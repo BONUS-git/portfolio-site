@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics — B.O.N.U.S.（モック: ledger）</title>
+<meta name="description" content="BONUS の自律実行率・自律完了率・人の介入・テスト結果などの指標を、定義・算出方法・対象期間・取得元・測定区分と一緒に示します。">
+<meta property="og:title" content="Metrics — B.O.N.U.S.">
+<meta property="og:description" content="BONUS の指標と測り方（架空のデータのモック）">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mockbar">モック・架空のデータ（案: ledger）</p>
+<div class="shell">
+<header class="site">
+  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2.5"/></svg><span>B.O.N.U.S.</span></a>
+  <nav aria-label="セクション"><ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="metrics.html" aria-current="page">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html">更新履歴</a></li>
+  </ul></nav>
+</header>
+<div class="body">
+<main>
+  <header class="page-head">
+    <p class="eyebrow">Metrics</p>
+    <h1>指標と測り方</h1>
+    <p class="lead">数値は、定義・算出方法・対象期間・取得元・測定区分（実測・推定・手動入力）と一緒に読んでください。計測中と未計測の指標は、値を出さずに注記だけを載せます。</p>
+  </header>
+
+  <section class="sec">
+    <h2>指標（7 件）</h2>
+    <div class="cards">
+      <article class="card metric" id="m-autonomy">
+        <h3>自律実行率 <span class="kind">実測</span></h3>
+        <p class="value">86<small>%</small></p>
+        <dl class="def">
+          <dt>定義</dt><dd>実行した工程のうち、人の操作なしに BONUS が実行した工程の割合</dd>
+          <dt>算出方法</dt><dd>分子: 人の操作なしで実行した工程の数 ／ 分母: 実行した工程の総数</dd>
+          <dt>対象期間</dt><dd>2026-10-01〜2026-10-31</dd>
+          <dt>取得元</dt><dd>実行の記録（監査ログ）</dd>
+          <dt>測定区分</dt><dd>実測</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-completion">
+        <h3>自律完了率 <span class="kind">実測</span></h3>
+        <p class="value">78<small>%</small></p>
+        <dl class="def">
+          <dt>定義</dt><dd>完了したチケットのうち、人の手直しなしで完了したものの割合</dd>
+          <dt>算出方法</dt><dd>分子: 人の手直しなしで完了したチケットの数 ／ 分母: 完了したチケットの数</dd>
+          <dt>対象期間</dt><dd>2026-10-01〜2026-10-31</dd>
+          <dt>取得元</dt><dd>チケットの記録（公開用に集計）</dd>
+          <dt>測定区分</dt><dd>実測</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-intervention">
+        <h3>人の介入回数・介入密度 <span class="kind">実測</span></h3>
+        <p class="value">14<small> 回</small> ・ 0.4<small> 回/件</small></p>
+        <dl class="def">
+          <dt>定義</dt><dd>人が承認・差し戻し・手直しをした回数と、完了したチケット 1 件あたりの回数</dd>
+          <dt>算出方法</dt><dd>回数: 介入の記録の件数 ／ 密度: 介入の回数 ÷ 完了したチケットの数</dd>
+          <dt>対象期間</dt><dd>2026-10-01〜2026-10-31</dd>
+          <dt>取得元</dt><dd>承認と差し戻しの記録</dd>
+          <dt>測定区分</dt><dd>実測</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-tests">
+        <h3>テスト結果 <span class="kind">実測</span></h3>
+        <p class="value">412<small> / 418 通過</small></p>
+        <dl class="def">
+          <dt>定義</dt><dd>自動テストを動かした結果</dd>
+          <dt>算出方法</dt><dd>分子: 通過したテストの数 ／ 分母: 動かしたテストの数（期間の最後の実行）</dd>
+          <dt>対象期間</dt><dd>2026-10-31 の実行</dd>
+          <dt>取得元</dt><dd>CI の結果</dd>
+          <dt>測定区分</dt><dd>実測</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-defects">
+        <h3>不具合・修正状況 <span class="kind">手動入力</span></h3>
+        <p class="value">9<small> 件中 7 件修正</small></p>
+        <dl class="def">
+          <dt>定義</dt><dd>完了のあとに見つかった不具合の件数と、その修正の状況</dd>
+          <dt>算出方法</dt><dd>件数の集計（発見・修正済み・対応中）。割合にはしない</dd>
+          <dt>対象期間</dt><dd>2026-10-01〜2026-10-31</dd>
+          <dt>取得元</dt><dd>不具合の記録（公開用に要約）</dd>
+          <dt>測定区分</dt><dd>手動入力</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-time">
+        <h3>開発時間・AI 実行時間 <span class="kind pending">計測中</span></h3>
+        <p class="value pending">計測中（値はまだ出しません）</p>
+        <dl class="def">
+          <dt>定義</dt><dd>チケットの起票から完了までの時間と、そのうち AI が実行していた時間</dd>
+          <dt>算出方法</dt><dd>チケットごとの合計。AI 実行時間 ÷ 開発時間 を割合として出す</dd>
+          <dt>対象期間</dt><dd>2026-11-28 から計測を始めた（1 か月に満たない）</dd>
+          <dt>取得元</dt><dd>実行の記録（監査ログ）</dd>
+          <dt>測定区分</dt><dd>実測（計測中）</dd>
+        </dl>
+      </article>
+      <article class="card metric" id="m-cost">
+        <h3>開発コスト <span class="kind pending">未計測</span></h3>
+        <p class="value pending">未計測</p>
+        <p class="small">この指標は未計測です。値は載せていません。</p>
+      </article>
+    </div>
+    <p class="mocknote">開発コストは OQ-003 の暫定（「未計測」の注記だけ）に従っています。</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>最終更新: 2026-11-28 14:05（JST）・公開前検証: 通過</p>
+  <p><a href="updates.html">更新履歴を見る</a></p>
+  <p>このモックの中身はすべて架空のデータです。</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

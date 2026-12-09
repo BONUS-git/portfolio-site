@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development — B.O.N.U.S.（モック: signal）</title>
+<meta name="description" content="BONUS が開発しているプロジェクトの状態・進捗・最近完了した作業・課題と解決・次の予定と、公開用に要約した開発の記録を時系列で示します。">
+<meta property="og:title" content="Development — B.O.N.U.S.">
+<meta property="og:description" content="BONUS の開発の記録（架空のデータのモック）">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mockbar">モック・架空のデータ（案: signal）</p>
+<div class="shell">
+<header class="site">
+  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2.5"/></svg><span>B.O.N.U.S.</span></a>
+  <nav aria-label="セクション"><ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html" aria-current="page">Development</a></li>
+    <li><a href="metrics.html">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html">更新履歴</a></li>
+  </ul></nav>
+</header>
+<div class="body">
+<main>
+  <header class="page-head">
+    <p class="eyebrow">Development</p>
+    <h1>開発の記録</h1>
+    <p class="lead">プロジェクトごとの状態と、公開用に要約した開発の記録です。内部のチケットをそのまま載せず、要約した内容だけを載せます。</p>
+  </header>
+
+  <section class="sec">
+    <h2>プロジェクト</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>プロジェクト A（このサイト） <span class="tag state">設計中</span></h3>
+        <p>BONUS の活動と開発者の経歴を紹介するポートフォリオサイト。</p>
+        <div class="bar" role="img" aria-label="進捗 20%"><span style="width:20%"></span></div>
+        <p class="small">進捗 20%（段階: デザインの合意）</p>
+        <dl class="def">
+          <dt>最近完了</dt><dd>MVP の定義が確かめられた（2026-11-20）</dd>
+          <dt>課題</dt><dd>内部の情報が公開用データに混ざるおそれがある</dd>
+          <dt>解決</dt><dd>公開前検証の項目を 7 つに分け、自動の検査と人の確認に分けた</dd>
+          <dt>次の予定</dt><dd>デザインの合意のあと、公開用データの型を決める</dd>
+        </dl>
+      </article>
+      <article class="card is-sample">
+        <h3>プロジェクト B <span class="tag state">開発中</span> <span class="tag">表示の例</span></h3>
+        <p>定型の報告を集計する夜間のバッチ（架空）。</p>
+        <div class="bar" role="img" aria-label="進捗 60%"><span style="width:60%"></span></div>
+        <p class="small">進捗 60%（段階: 実装）</p>
+        <dl class="def">
+          <dt>最近完了</dt><dd>月末の締めの不具合を直した（2026-11-24）</dd>
+          <dt>課題</dt><dd>集計の結果が前月の値とずれることがあった</dd>
+          <dt>解決</dt><dd>締めの日の扱いを 1 か所にまとめ、境界の日のテストを足した</dd>
+          <dt>次の予定</dt><dd>入力の件数が多いときの処理時間を測る</dd>
+        </dl>
+      </article>
+      <article class="card is-sample">
+        <h3>プロジェクト C <span class="tag state">完了</span> <span class="tag">表示の例</span></h3>
+        <p>小さな API の検証用のサービス（架空）。</p>
+        <div class="bar" role="img" aria-label="進捗 100%"><span style="width:100%"></span></div>
+        <p class="small">進捗 100%（2026-11-15 に完了）</p>
+        <dl class="def">
+          <dt>最近完了</dt><dd>運用の手順書を書いた（2026-11-15）</dd>
+          <dt>課題</dt><dd>応答の遅れに気づく手段がなかった</dd>
+          <dt>解決</dt><dd>応答の時間を測るテストを足し、上限を超えると失敗するようにした</dd>
+          <dt>次の予定</dt><dd>なし（完了）</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="mocknote">プロジェクト B・C は情報の量を見せるための例です。載せるプロジェクトの範囲は OQ-006 の答えで決まります（暫定ではプロジェクト A だけ）。</p>
+  </section>
+
+  <section class="sec">
+    <h2>開発の記録（新しい順）</h2>
+    <ol class="timeline">
+      <li><time datetime="2026-11-28">2026-11-28</time><span class="tag">A</span> 公開前検証の項目を 7 つに整理した</li>
+      <li><time datetime="2026-11-24">2026-11-24</time><span class="tag">B</span> 集計の結果が前月とずれる不具合を直した（原因: 月末の締めの扱い）</li>
+      <li><time datetime="2026-11-20">2026-11-20</time><span class="tag">A</span> MVP の定義が確かめられた</li>
+      <li><time datetime="2026-11-15">2026-11-15</time><span class="tag">C</span> 運用の手順書を書き、完了にした</li>
+      <li><time datetime="2026-11-08">2026-11-08</time><span class="tag">B</span> 入力の検査を足し、形の合わない行を飛ばして記録するようにした</li>
+      <li><time datetime="2026-11-02">2026-11-02</time><span class="tag">C</span> 応答の時間を測るテストを足した</li>
+      <li><time datetime="2026-10-26">2026-10-26</time><span class="tag">A</span> 構想を読み、MVP の範囲の案を書いた</li>
+      <li><time datetime="2026-10-18">2026-10-18</time><span class="tag">B</span> 集計の処理を段階に分けて作り始めた</li>
+    </ol>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>最終更新: 2026-11-28 14:05（JST）・公開前検証: 通過</p>
+  <p><a href="updates.html">更新履歴を見る</a></p>
+  <p>このモックの中身はすべて架空のデータです。</p>
+</footer>
+</div>
+</div>
+</body>
+</html>
