@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Development — B.O.N.U.S. Portfolio（モック 案 C）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<p class="mockbar">モック（架空のデータ）・案 C「タイムライン」</p>
+<header class="site">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
+  <nav aria-label="セクション"><ul class="nav pills">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html" aria-current="page">Development</a></li>
+    <li><a href="metrics.html">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html">更新履歴</a></li>
+  </ul></nav>
+</header>
+<div class="layout">
+<main id="main" class="main">
+  <h1>Development</h1>
+  <p class="lead">プロジェクトの状態と、開発の流れを時系列で示します。公開用に要約した記録だけを載せています。</p>
+
+  <section>
+    <h2>開発の履歴</h2>
+    <p class="small">最近完了した作業・課題と解決を、新しい順に並べています。</p>
+    <ol class="timeline">
+      <li class="tl-item tl-done"><time datetime="2026-12-08">2026-12-08</time><div><p class="tl-meta"><span class="kind">完了</span> プロジェクト A</p><p class="tl-title">画面のモックの案を 3 つ作成</p></div></li>
+      <li class="tl-item tl-done"><time datetime="2026-12-05">2026-12-05</time><div><p class="tl-meta"><span class="kind">完了</span> プロジェクト A</p><p class="tl-title">MVP の定義の案を作成</p></div></li>
+      <li class="tl-item tl-issue"><time datetime="2026-12-03">2026-12-03</time><div><p class="tl-meta"><span class="kind">課題と解決</span> プロジェクト B</p><p class="tl-title"><span class="small-label">課題</span>テストが時刻に依存して不安定だった</p><p><span class="small-label">解決</span>時刻を固定してから動かす形に置き換え、10 回続けて通ることを確かめた</p></div></li>
+      <li class="tl-item tl-done"><time datetime="2026-11-28">2026-11-28</time><div><p class="tl-meta"><span class="kind">完了</span> プロジェクト B</p><p class="tl-title">入力の検査を追加</p></div></li>
+      <li class="tl-item tl-issue"><time datetime="2026-11-24">2026-11-24</time><div><p class="tl-meta"><span class="kind">課題と解決</span> プロジェクト B</p><p class="tl-title"><span class="small-label">課題</span>見直しで、公開してはならない語の混入を見つけた</p><p><span class="small-label">解決</span>検査の一覧に語の形を足し、同じ混入で失敗するテストを足した</p></div></li>
+      <li class="tl-item tl-done"><time datetime="2026-11-19">2026-11-19</time><div><p class="tl-meta"><span class="kind">完了</span> プロジェクト C</p><p class="tl-title">最終の確認を終えて完了</p></div></li>
+      <li class="tl-item tl-done"><time datetime="2026-11-12">2026-11-12</time><div><p class="tl-meta"><span class="kind">完了</span> プロジェクト C</p><p class="tl-title">集計の結果を表で出す機能を追加</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>次の予定</h2>
+    <ul class="next">
+      <li><span class="when">2026-12 中旬</span> <strong>プロジェクト A</strong> デザインの合意を受けて、公開用データの契約を作る</li>
+      <li><span class="when">2026-12 下旬</span> <strong>プロジェクト B</strong> 出力の形を 1 つ追加する</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>プロジェクト</h2>
+    <ul class="projects">
+      <li class="project">
+        <div class="project-head"><h3>プロジェクト A（このサイト）</h3><span class="state state-wip">開発中</span></div>
+        <p>BONUS と開発者のポートフォリオサイト。今はデザインの合意を待っています。</p>
+        <div class="progress"><span class="progress-label">進捗</span><span class="bar" role="img" aria-label="進捗 20%"><span style="width:20%"></span></span><span class="num">20%</span></div>
+        <p class="small">次の予定: デザインの合意のあと、公開用データの契約を作る</p>
+      </li>
+      <li class="project">
+        <div class="project-head"><h3>プロジェクト B</h3><span class="state state-wip">開発中</span></div>
+        <p>文書の整理を自動化する小さな道具。入力の検査と出力の形を作っています。</p>
+        <div class="progress"><span class="progress-label">進捗</span><span class="bar" role="img" aria-label="進捗 65%"><span style="width:65%"></span></span><span class="num">65%</span></div>
+        <p class="small">次の予定: 出力の形を 1 つ追加する</p>
+      </li>
+      <li class="project">
+        <div class="project-head"><h3>プロジェクト C</h3><span class="state state-done">完了</span></div>
+        <p>記録を集計して表にする道具。最終の確認を終えています。</p>
+        <div class="progress"><span class="progress-label">進捗</span><span class="bar" role="img" aria-label="進捗 100%"><span style="width:100%"></span></span><span class="num">100%</span></div>
+        <p class="small">次の予定: —</p>
+      </li>
+    </ul>
+  </section>
+</main>
+<aside class="rail" aria-label="最近の更新">
+  <h2 class="rail-h">最近の更新</h2>
+  <p class="rail-last">最終更新 <strong>2026-12-08 21:40</strong></p>
+  <ol class="rail-list">
+    <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><a href="development.html">Development</a><span>画面のモックの案の作成を記録</span></li>
+    <li><time datetime="2026-12-05T18:10">2026-12-05 18:10</time><a href="development.html">Development</a><span>MVP の定義の案の完了を記録</span></li>
+    <li><time datetime="2026-12-03T09:30">2026-12-03 09:30</time><a href="metrics.html">Metrics</a><span>11 月の指標を更新</span></li>
+    <li><time datetime="2026-12-01T20:05">2026-12-01 20:05</time><a href="development.html">Development</a><span>プロジェクト B の課題と解決を追加</span></li>
+    <li><time datetime="2026-11-28T17:45">2026-11-28 17:45</time><a href="metrics.html">Metrics</a><span>テスト結果を更新</span></li>
+  </ol>
+  <p><a class="more" href="updates.html">更新履歴をすべて見る</a></p>
+</aside>
+</div>
+<footer class="foot"><p>最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time>（JST）・公開前検証を通ったデータだけを表示しています。</p><p class="mock-note">このページはデザインのモックです。数値・名前・日付はすべて架空です。</p></footer>
+</body>
+</html>
