@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Metrics — B.O.N.U.S. Portfolio（モック 案 AC）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<p class="mockbar">モック（架空のデータ）・案 AC「コンパクト＋タイムライン」</p>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
+  <details class="menu"><summary>メニュー</summary><nav aria-label="セクション（狭い画面）"><ul class="nav">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="metrics.html" aria-current="page">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html">更新履歴</a></li>
+  </ul></nav></details>
+</header>
+<aside class="side" aria-label="ナビと最近の更新">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
+  <nav aria-label="セクション"><ul class="nav">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="metrics.html" aria-current="page">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html">更新履歴</a></li>
+  </ul></nav>
+  <p class="status"><span class="pulse" aria-hidden="true"></span> 稼働中</p>
+  <section class="rail" aria-labelledby="rail-side">
+    <h2 id="rail-side">最近の更新</h2>
+    <p class="rail-last">最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time></p>
+    <ol class="rail-list">
+      <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><span>画面のモックの案の作成を記録</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-12-05T18:10">2026-12-05 18:10</time><span>MVP の定義の案の完了を記録</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-12-03T09:30">2026-12-03 09:30</time><span>11 月の指標を更新</span><a href="metrics.html">Metrics</a></li>
+      <li><time datetime="2026-12-01T20:05">2026-12-01 20:05</time><span>プロジェクト B の課題と解決を追加</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-11-28T17:45">2026-11-28 17:45</time><span>テスト結果を更新</span><a href="metrics.html">Metrics</a></li>
+    </ol>
+    <p><a href="updates.html">更新履歴をすべて見る</a></p>
+  </section>
+</aside>
+<main id="main" class="main">
+  <h1>Metrics</h1>
+  <p class="lead">数値だけを強調せず、定義・期間・測定区分と、測定上の制約を一緒に示します。</p>
+  <p class="legend">測定区分: <span class="cat cat-m">実測</span> 記録から数えた値 <span class="cat cat-e">推定</span> 一部から見積もった値 <span class="cat cat-h">手動入力</span> 人が記録した値 <span class="cat cat-n">未計測</span> 値を載せていない</p>
+
+  <section>
+    <h2>指標 <span class="small">2026-11-01〜2026-11-30</span></h2>
+    <ul class="mgrid">
+      <li class="mcard"><div class="mcard-top"><h3>自律実行率</h3><span class="cat cat-m">実測</span></div><p class="mval">87.5<small>%</small></p>
+        <p class="mfrac"><span class="num">140 / 160</span> 件（人の介入なしで終えた実行 / すべての実行）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>人の介入なしで始まり、最後まで動いた実行の割合</dd></div><div><dt>取得元</dt><dd>実行の記録</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>自律完了率</h3><span class="cat cat-m">実測</span></div><p class="mval">78.0<small>%</small></p>
+        <p class="mfrac"><span class="num">39 / 50</span> 件（差し戻しなしで完了した作業 / 完了した作業）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>差し戻しなしで受け入れ確認を満たした作業の割合</dd></div><div><dt>取得元</dt><dd>作業の記録</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>人の介入の密度</h3><span class="cat cat-m">実測</span></div><p class="mval">0.22<small>回／作業</small></p>
+        <p class="mfrac"><span class="num">11 / 50</span>（人の介入の回数 / 完了した作業の件数）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>作業 1 件あたりに人が介入した回数</dd></div><div><dt>取得元</dt><dd>作業の記録</dd></div><div><dt>注記</dt><dd>承認を待つだけの時間は介入に数えない</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>テスト結果</h3><span class="cat cat-m">実測</span></div><p class="mval">99.2<small>% 合格</small></p>
+        <p class="mfrac"><span class="num">1,240 / 1,250</span> 件（合格したテスト / 実行したテスト）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>期間の最後の実行で合格したテストの割合</dd></div><div><dt>取得元</dt><dd>テストの実行結果</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>不具合と修正</h3><span class="cat cat-m">実測</span></div><p class="mval">7 / 8<small>件 修正済み</small></p>
+        <p class="mfrac"><span class="num">7 / 8</span> 件（修正済みの不具合 / 見つかった不具合）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>期間に見つかった不具合のうち、修正を終えたもの</dd></div><div><dt>取得元</dt><dd>不具合の記録</dd></div><div><dt>注記</dt><dd>見直しで見つけたものを含む</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>AI 実行時間・人の作業時間</h3><span class="cat cat-h">実測と手動入力</span></div><p class="mval">96.4<small>時間</small> / 14<small>時間</small></p>
+        <p class="mfrac">AI 実行時間 <span class="cat cat-m">実測</span>・人の作業時間 <span class="cat cat-h">手動入力</span>（割合ではなく、それぞれの合計）</p><p class="small">期間 <span class="num">2026-11-01〜2026-11-30</span></p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>AI が実行していた時間と、人が確認と判断に使った時間</dd></div><div><dt>取得元</dt><dd>実行の記録・人の記録</dd></div><div><dt>注記</dt><dd>人の作業時間は自己申告で、確かめていない</dd></div></dl></details></li>
+      <li class="mcard"><div class="mcard-top"><h3>開発コスト</h3><span class="cat cat-n">未計測</span></div><p class="mval mval-none">未計測</p>
+        <p class="mfrac">公開するかを確かめ中のため、値を載せていません。</p><p class="small">期間 —</p>
+        <details><summary>定義・取得元・注記</summary><dl class="mdef"><div><dt>定義</dt><dd>開発にかかった費用</dd></div><div><dt>取得元</dt><dd>—</dd></div></dl></details></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>推移</h2>
+    <figure class="chart">
+      <svg role="img" aria-labelledby="trend-t trend-d" viewBox="0 0 640 240" width="100%">
+        <title id="trend-t">自律実行率の週ごとの推移</title>
+        <desc id="trend-d">2026-10-12 の週の 72% から 2026-11-30 の週の 88% まで。値は下の表にもある。</desc>
+        <line class="grid" x1="48" x2="584" y1="204" y2="204"/><text class="axis" x="40" y="208" text-anchor="end">60%</text>
+        <line class="grid" x1="48" x2="584" y1="157" y2="157"/><text class="axis" x="40" y="161" text-anchor="end">70%</text>
+        <line class="grid" x1="48" x2="584" y1="110" y2="110"/><text class="axis" x="40" y="114" text-anchor="end">80%</text>
+        <line class="grid" x1="48" x2="584" y1="63" y2="63"/><text class="axis" x="40" y="67" text-anchor="end">90%</text>
+        <line class="grid" x1="48" x2="584" y1="16" y2="16"/><text class="axis" x="40" y="20" text-anchor="end">100%</text>
+        <text class="axis" x="48" y="228" text-anchor="middle">10/12</text>
+        <text class="axis" x="124.6" y="228" text-anchor="middle">10/19</text>
+        <text class="axis" x="201.1" y="228" text-anchor="middle">10/26</text>
+        <text class="axis" x="277.7" y="228" text-anchor="middle">11/02</text>
+        <text class="axis" x="354.3" y="228" text-anchor="middle">11/09</text>
+        <text class="axis" x="430.9" y="228" text-anchor="middle">11/16</text>
+        <text class="axis" x="507.4" y="228" text-anchor="middle">11/23</text>
+        <text class="axis" x="584" y="228" text-anchor="middle">11/30</text>
+        <polyline class="series" points="48,147.6 124.6,133.5 201.1,114.7 277.7,119.4 354.3,95.9 430.9,86.5 507.4,81.8 584,72.4"/>
+        <circle class="dot" cx="48" cy="147.6" r="4"><title>10/12 の週: 72%</title></circle>
+        <circle class="dot" cx="124.6" cy="133.5" r="4"><title>10/19 の週: 75%</title></circle>
+        <circle class="dot" cx="201.1" cy="114.7" r="4"><title>10/26 の週: 79%</title></circle>
+        <circle class="dot" cx="277.7" cy="119.4" r="4"><title>11/02 の週: 78%</title></circle>
+        <circle class="dot" cx="354.3" cy="95.9" r="4"><title>11/09 の週: 83%</title></circle>
+        <circle class="dot" cx="430.9" cy="86.5" r="4"><title>11/16 の週: 85%</title></circle>
+        <circle class="dot" cx="507.4" cy="81.8" r="4"><title>11/23 の週: 86%</title></circle>
+        <circle class="dot" cx="584" cy="72.4" r="4"><title>11/30 の週: 88%</title></circle>
+        <text class="label" x="594" y="77">88%</text>
+      </svg>
+      <figcaption>自律実行率（週ごと・実測）。縦軸は 60% から始まる。</figcaption>
+    </figure>
+    <details class="table-view"><summary>表で見る</summary><div class="scroll"><table>
+      <thead><tr><th scope="col">週の始まり</th><th scope="col">自律実行率</th></tr></thead>
+      <tbody><tr><td>10/12</td><td class="num">72%</td></tr><tr><td>10/19</td><td class="num">75%</td></tr><tr><td>10/26</td><td class="num">79%</td></tr><tr><td>11/02</td><td class="num">78%</td></tr><tr><td>11/09</td><td class="num">83%</td></tr><tr><td>11/16</td><td class="num">85%</td></tr><tr><td>11/23</td><td class="num">86%</td></tr><tr><td>11/30</td><td class="num">88%</td></tr></tbody>
+    </table></div></details>
+  </section>
+
+  <section>
+    <h2>測定上の制約</h2>
+    <ul class="limits">
+      <li>期間が 1 か月と短く件数も少ないため、割合は週ごとに大きく動きます。</li>
+      <li>作業の大きさをそろえていません。件数の比べは目安です。</li>
+      <li>開発コストは未計測です。値の代わりに注記だけを載せています。</li>
+    </ul>
+  </section>
+</main>
+<aside class="rail rail-bottom" aria-labelledby="rail-bottom">
+  <h2 id="rail-bottom">最近の更新</h2>
+  <p class="rail-last">最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time></p>
+  <ol class="rail-list">
+    <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><span>画面のモックの案の作成を記録</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-12-05T18:10">2026-12-05 18:10</time><span>MVP の定義の案の完了を記録</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-12-03T09:30">2026-12-03 09:30</time><span>11 月の指標を更新</span><a href="metrics.html">Metrics</a></li>
+    <li><time datetime="2026-12-01T20:05">2026-12-01 20:05</time><span>プロジェクト B の課題と解決を追加</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-11-28T17:45">2026-11-28 17:45</time><span>テスト結果を更新</span><a href="metrics.html">Metrics</a></li>
+  </ol>
+  <p><a href="updates.html">更新履歴をすべて見る</a></p>
+</aside>
+<footer class="foot"><p>最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time>（JST）・公開前検証を通ったデータだけを表示しています。</p><p class="mock-note">このページはデザインのモックです。数値・名前・日付はすべて架空です。</p></footer>
+</div>
+</body>
+</html>

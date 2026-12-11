@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>背景（ライト）: 左を向いた BONUS の横顔と、格子・タイムライン・浮いた画面の線</title>
+  <!-- 色は notes.md §5「背景の作り」の表と同じ。最も暗い色は髪とヘッドセットの #5b6675（文字の比の計算の前提） -->
+  <defs>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .40  0 0 0 0 .31  .16 0 0 0 0"/>
+    </filter>
+    <filter id="fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .18" numOctaves="2" seed="3" result="f"/>
+      <feColorMatrix in="f" type="matrix" values="0 0 0 0 .55  0 0 0 0 .50  0 0 0 0 .42  .07 0 0 0 0"/>
+    </filter>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="edge"><rect width="1000" height="1000" fill="url(#fade)"/></mask>
+    <radialGradient id="window" cx="1" cy=".22" r=".55">
+      <stop offset="0" stop-color="#e2b277" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e2b277" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="1" x2="0" y1="0" y2="0">
+      <stop offset="0" stop-color="#6c7585"/>
+      <stop offset=".6" stop-color="#5b6675"/>
+    </linearGradient>
+  </defs>
+
+  <g mask="url(#edge)">
+    <!-- 紙と光 -->
+    <rect width="1000" height="1000" fill="#f3efe7"/>
+    <rect width="1000" height="1000" filter="url(#fiber)"/>
+    <rect width="1000" height="1000" filter="url(#paper)"/>
+    <rect width="1000" height="1000" fill="url(#window)"/>
+
+    <!-- システム: 薄い格子 -->
+    <g stroke="#275652" stroke-opacity=".10" stroke-width="1">
+      <path d="M100 0V1000M200 0V1000M300 0V1000M400 0V1000M500 0V1000M600 0V1000"/>
+      <path d="M0 100H640M0 200H640M0 300H640M0 400H640M0 500H640M0 600H640M0 700H640M0 800H640M0 900H640"/>
+    </g>
+
+    <!-- システム: 横のタイムライン -->
+    <g stroke="#275652" stroke-width="1.5" fill="#f3efe7">
+      <path d="M60 880H640" stroke-opacity=".38"/>
+      <circle cx="140" cy="880" r="5" stroke-opacity=".5"/>
+      <circle cx="260" cy="880" r="5" stroke-opacity=".5"/>
+      <circle cx="380" cy="880" r="5" stroke-opacity=".5"/>
+      <circle cx="500" cy="880" r="5" stroke-opacity=".5"/>
+      <circle cx="610" cy="880" r="6" fill="#7aa8a1" stroke-opacity=".6"/>
+    </g>
+
+    <!-- システム: 輪郭だけの小さな面 3 つ（推移・確認の一覧・記録） -->
+    <g fill="#faf8f3" fill-opacity=".55" stroke="#275652" stroke-opacity=".42" stroke-width="1.5">
+      <rect x="400" y="250" width="190" height="118" rx="3"/>
+      <rect x="455" y="420" width="160" height="104" rx="3"/>
+      <rect x="380" y="578" width="178" height="96" rx="3"/>
+    </g>
+    <g fill="none" stroke="#275652" stroke-opacity=".38" stroke-width="1.5" stroke-linecap="round">
+      <path d="M416 270H470"/>
+      <path d="M418 346L450 322L478 334L510 300L540 314L572 284"/>
+      <path d="M473 444h10v10h-10zM473 468h10v10h-10zM473 492h10v10h-10z"/>
+      <path d="M492 449H590M492 473H576M492 497H560"/>
+      <path d="M396 600H446M396 620H500M410 640H530M396 658H470"/>
+    </g>
+
+    <!-- 横顔（左を向く）: 肩と上着 -->
+    <path d="M596 1000C604 905 636 845 700 812L776 790C846 792 906 806 952 842C986 870 1000 920 1000 1000Z" fill="#6a7486"/>
+    <path d="M712 806L776 792L752 904L732 1000H700Z" fill="#f6efe2"/>
+    <path d="M776 792L752 904L732 1000" fill="none" stroke="#5b6675" stroke-width="3"/>
+    <path d="M712 806L690 870" fill="none" stroke="#5b6675" stroke-width="3"/>
+    <!-- 首 -->
+    <path d="M744 630L802 636L808 794L750 806Z" fill="#dfcab5"/>
+    <!-- 顔 -->
+    <path d="M716 318C700 350 692 388 690 418C689 436 682 450 671 470C664 484 663 494 673 499C681 503 687 506 686 513C684 521 690 526 686 533C682 541 690 548 688 557C686 571 690 589 707 605C731 627 771 641 801 631L822 420Z" fill="#ecdccb"/>
+    <path d="M694 420C702 413 714 412 723 416" fill="none" stroke="#5b6675" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M699 440C705 444 712 444 717 440" fill="none" stroke="#5b6675" stroke-width="3" stroke-linecap="round"/>
+    <path d="M684 534C688 536 692 536 695 534" fill="none" stroke="#b98f80" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 髪（ボブ） -->
+    <path d="M704 334C710 264 770 226 842 228C914 232 954 292 950 372C948 442 960 502 948 562L930 598L912 578L896 608L872 586L848 612L826 592C810 560 800 522 798 484L762 474C750 424 742 384 720 362Z" fill="url(#hair)"/>
+    <path d="M704 334C718 300 760 288 796 300C772 330 752 362 744 404C734 384 718 364 702 356Z" fill="#5b6675"/>
+    <!-- 青緑の房 -->
+    <path d="M790 300C804 380 812 470 828 592L848 612C840 520 830 420 814 302Z" fill="#7aa8a1"/>
+    <!-- ヘッドセット（眼鏡はない） -->
+    <path d="M808 452C802 364 814 284 852 236" fill="none" stroke="#5b6675" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="808" cy="476" r="23" fill="#5b6675"/>
+    <circle cx="808" cy="476" r="8" fill="#8fc0b9"/>
+    <path d="M794 490C764 520 734 536 706 541" fill="none" stroke="#5b6675" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="704" cy="541" r="5" fill="#8fc0b9"/>
+    <!-- 右の後ろからの暖かい光（頭の後ろの縁と肩） -->
+    <path d="M884 238C932 258 954 302 950 372C948 442 960 502 948 562" fill="none" stroke="#d4a066" stroke-width="5" stroke-opacity=".75" stroke-linecap="round"/>
+    <path d="M904 814C950 840 984 878 998 936" fill="none" stroke="#d4a066" stroke-width="4" stroke-opacity=".6" stroke-linecap="round"/>
+  </g>
+</svg>
