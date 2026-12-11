@@ -23,7 +23,7 @@
   color-scheme: dark;
 }
 
-/* 背景はマスターの画像そのもの 1 層（../master-images/20261211-f41f7e11-01.jpg、4:3。画面に固定・z-index -1）。
+/* 背景はマスターの画像そのもの 1 層（../master-images/20261211-948c3381-01.jpg、4:3。画面に固定・z-index -1）。
    描き直さず、切らず、覆いも色の変換もフィルターもなしで全体を見せる。画像の外の余りは地の色（html の --bg）。
    重ねるのは、地とつなぐための端のぼかし（mask）だけ。
    文字と意味のある線はすべて面（--surface）の上に置く（下の「面」） */
@@ -31,7 +31,7 @@ html { background: var(--bg); }
 body::after {
   content: ""; position: fixed; z-index: -1; pointer-events: none;
   aspect-ratio: 4 / 3;
-  background: url("../master-images/20261211-f41f7e11-01.jpg") 0 0 / 100% 100% no-repeat;
+  background: url("../master-images/20261211-948c3381-01.jpg") 0 0 / 100% 100% no-repeat;
 }
 /* 画面が画像より横長: 高さを画面に合わせて右に寄せ、左の端をぼかす。左の余りは地の色 */
 @media (min-aspect-ratio: 4/3) {
