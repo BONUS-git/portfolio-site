@@ -1,63 +1,36 @@
 /* 案 AC「コンパクト＋タイムライン」: A の密度（左のサイドナビと格子）と C の時系列（全画面の最近の更新）を統合。
-   配色はインクの紺・紙の生成り・くすんだ青緑・窓の琥珀。ライトが既定、OS がダークの設定ならダーク。
+   配色は背景の深い紺に合わせたダークの 1 つ（寒色で彩度を抑える）。OS の配色の設定によらない。
+   光るのは背景の絵の中だけ。UI にネオンの色・光る縁・グラデーションの文字・影は使わない。
    値は .ai/design/notes.md §5 の配色の表と同じ */
 :root {
-  --bg: #f3efe7;
-  --surface: rgb(250 248 243 / .9);
-  --surface-2: #efe9de;
-  --border: #d6cfc2;
-  --track: #ddd6c9;
-  --text: #1e2633;
-  --muted: #475060;
-  --accent: #275652;
-  --dev: #6e411d;
-  --ok: #2e5533;
-  --warn: #7e3522;
-  --mock-bg: #e8dcc4;
-  --mock-text: #3b2a12;
+  --bg: #0b1320;
+  --surface: rgb(16 27 42 / .84);
+  --surface-2: #16233a;
+  --border: #26384f;
+  --track: #22324a;
+  --text: #e2e8ef;
+  --muted: #a6b3c2;
+  --accent: #86bcd8;
+  --dev: #d6b88e;
+  --ok: #93c6a6;
+  --warn: #e3a690;
+  --mock-bg: #1b2a40;
+  --mock-text: #dde6f0;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --radius: 4px;
   --sans: system-ui, sans-serif;
   --mono: ui-monospace, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161b24;
-    --surface: rgb(28 34 48 / .9);
-    --surface-2: #252d3c;
-    --border: #364052;
-    --track: #343d4d;
-    --text: #ebe6dc;
-    --muted: #bdb7ac;
-    --accent: #8fc0b9;
-    --dev: #e4ae72;
-    --ok: #9cc79a;
-    --warn: #eca893;
-    --mock-bg: #3a3020;
-    --mock-text: #f0e4cc;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
-/* 背景: 上から 琥珀の光（右上から）→ 地の色の覆い（左ほど濃い）→ 横顔とシステムの絵（右寄せ・固定）→ 地 */
+/* 背景: 上から 地の色の覆い（左ほど濃い）→ 紺の地・光・輪・回路・粒・横顔の絵（右寄せ・固定）→ 地 */
 html { background: var(--bg); }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(55% 65% at 100% 12%, rgb(217 163 95 / .12), rgb(217 163 95 / 0) 70%),
-    linear-gradient(90deg, rgb(243 239 231 / .97) 0%, rgb(243 239 231 / .9) 50%, rgb(243 239 231 / .72) 100%),
-    url("backdrop-light.svg") right center / auto 100% no-repeat,
+    linear-gradient(90deg, rgb(11 19 32 / .96) 0%, rgb(11 19 32 / .86) 50%, rgb(11 19 32 / .55) 100%),
+    url("backdrop.svg") right center / auto 100% no-repeat,
     var(--bg);
-}
-@media (prefers-color-scheme: dark) {
-  body::before {
-    background:
-      radial-gradient(55% 65% at 100% 12%, rgb(224 168 106 / .08), rgb(224 168 106 / 0) 70%),
-      linear-gradient(90deg, rgb(22 27 36 / .97) 0%, rgb(22 27 36 / .9) 50%, rgb(22 27 36 / .72) 100%),
-      url("backdrop-dark.svg") right center / auto 100% no-repeat,
-      var(--bg);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,7 +57,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mockbar { margin: 0; padding: var(--s1) var(--s4); background: var(--mock-bg); color: var(--mock-text); font-size: 12px; font-weight: 700; text-align: center; }
 .mock-note { font-size: 12px; color: var(--muted); }
 
-/* 面: 半透明の紙。影・光る縁・グラデーションは使わない */
+/* 面: 半透明の紺。影・光る縁・グラデーションは使わない */
 .panel, .tile, .mcard, .chart, .diagram, .project, .tl-item > div, .ulist li > div,
 .comps li, .safety li, .role li, .works li, .bound-col, .features li, .links a, .profile, .facts div, .next li, .limits li {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -308,20 +281,10 @@ caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom
   .foot { padding: var(--s4) var(--s5) var(--s6); max-width: none; }
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 1079px) and (prefers-color-scheme: light) {
   body::before {
     background:
-      linear-gradient(rgb(243 239 231 / .86), rgb(243 239 231 / .86)),
-      url("backdrop-light.svg") right bottom / auto 100% no-repeat,
-      var(--bg);
-  }
-}
-@media (max-width: 1079px) and (prefers-color-scheme: dark) {
-  body::before {
-    background:
-      linear-gradient(rgb(22 27 36 / .86), rgb(22 27 36 / .86)),
-      url("backdrop-dark.svg") right bottom / auto 100% no-repeat,
+      linear-gradient(rgb(11 19 32 / .86), rgb(11 19 32 / .86)),
+      url("backdrop.svg") right bottom / auto 100% no-repeat,
       var(--bg);
   }
 }

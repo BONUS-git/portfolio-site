@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>背景: 深い紺の地に、左を向いた BONUS の横顔、柔らかな青い光、同心の輪、回路の線、光の粒</title>
+  <!-- 色は notes.md §5「背景の作り」と同じ。最も明るい色は、地と粒の質感と光の芯の上に重なる縁の光・粒・点
+       （#7fb8d6、不透明度 .5）を合成した #55809c（文字の比の計算の前提）。白い芯・数字や文字の形は描かない -->
+  <defs>
+    <radialGradient id="ground" cx=".7" cy=".42" r=".75">
+      <stop offset="0" stop-color="#10233a"/>
+      <stop offset="1" stop-color="#060c16"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".6" cy=".45" r=".8">
+      <stop offset=".55" stop-color="#03070d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#03070d" stop-opacity=".55"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .72  0 0 0 0 .82  .05 0 0 0 0"/>
+    </filter>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="700" cy="420" r="300">
+      <stop offset="0" stop-color="#6fb2d6" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#6fb2d6" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#6fb2d6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="edge"><rect width="1000" height="1000" fill="url(#fade)"/></mask>
+  </defs>
+
+  <g mask="url(#edge)">
+    <!-- 1. 地: 中心の紺から四隅の黒に近い紺へ。周辺を暗くする覆い -->
+    <rect width="1000" height="1000" fill="url(#ground)"/>
+    <rect width="1000" height="1000" fill="url(#vignette)"/>
+
+    <!-- 2. 粒の質感（ごく薄く） -->
+    <rect width="1000" height="1000" filter="url(#grain)"/>
+
+    <!-- 3. 焦点の光（ヘッドセットのあたり。白い芯は使わない） -->
+    <rect width="1000" height="1000" fill="url(#glow)"/>
+
+    <!-- 4. 同心の輪: 実線・破線・目盛り -->
+    <g fill="none" stroke="#7fb8d6">
+      <circle cx="700" cy="420" r="168" stroke-width="6" stroke-opacity=".18" stroke-dasharray="2 7"/>
+      <circle cx="700" cy="420" r="205" stroke-width="1" stroke-opacity=".35"/>
+      <circle cx="700" cy="420" r="250" stroke-width="1" stroke-opacity=".24" stroke-dasharray="10 8"/>
+      <circle cx="700" cy="420" r="300" stroke-width="1" stroke-opacity=".18" stroke-dasharray="1 9"/>
+    </g>
+
+    <!-- 5. 回路の線: 水平と 45° の折れ線、端に小さな点 -->
+    <g fill="none" stroke="#7fb8d6" stroke-width="1" stroke-opacity=".32">
+      <path d="M520 360H430L400 330H330"/>
+      <path d="M505 420H380"/>
+      <path d="M510 470H450L420 500H350"/>
+      <path d="M545 300L500 255H410"/>
+      <path d="M560 560L520 600H440"/>
+      <path d="M620 250V170L650 140H780"/>
+      <path d="M860 300L900 260H990"/>
+      <path d="M880 470H990"/>
+      <path d="M850 600L890 640V720"/>
+      <path d="M700 625V700L670 730V800"/>
+      <path d="M770 220L800 190V120"/>
+    </g>
+    <g fill="#7fb8d6" fill-opacity=".5">
+      <circle cx="330" cy="330" r="2.5"/>
+      <circle cx="380" cy="420" r="2.5"/>
+      <circle cx="350" cy="500" r="2.5"/>
+      <circle cx="410" cy="255" r="2.5"/>
+      <circle cx="440" cy="600" r="2.5"/>
+      <circle cx="780" cy="140" r="2.5"/>
+      <circle cx="990" cy="260" r="2.5"/>
+      <circle cx="990" cy="470" r="2.5"/>
+      <circle cx="890" cy="720" r="2.5"/>
+      <circle cx="670" cy="800" r="2.5"/>
+      <circle cx="800" cy="120" r="2.5"/>
+    </g>
+
+    <!-- 6. 奥行きの粒（小さな点と、ぼかした手前の粒） -->
+    <g fill="#7fb8d6">
+      <circle cx="318" cy="42" r="1" fill-opacity=".3"/>
+      <circle cx="356" cy="118" r="1.5" fill-opacity=".22"/>
+      <circle cx="402" cy="76" r="1" fill-opacity=".38"/>
+      <circle cx="446" cy="164" r="1.2" fill-opacity=".28"/>
+      <circle cx="488" cy="58" r="2" fill-opacity=".18"/>
+      <circle cx="534" cy="132" r="1" fill-opacity=".45"/>
+      <circle cx="582" cy="36" r="1.5" fill-opacity=".3"/>
+      <circle cx="628" cy="96" r="1" fill-opacity=".22"/>
+      <circle cx="694" cy="52" r="1.2" fill-opacity=".38"/>
+      <circle cx="742" cy="84" r="2" fill-opacity=".2"/>
+      <circle cx="846" cy="44" r="1" fill-opacity=".32"/>
+      <circle cx="902" cy="112" r="1.5" fill-opacity=".26"/>
+      <circle cx="958" cy="68" r="1" fill-opacity=".4"/>
+      <circle cx="974" cy="178" r="1.2" fill-opacity=".22"/>
+      <circle cx="930" cy="214" r="1" fill-opacity=".3"/>
+      <circle cx="312" cy="226" r="1.2" fill-opacity=".2"/>
+      <circle cx="368" cy="282" r="1" fill-opacity=".34"/>
+      <circle cx="458" cy="214" r="1.5" fill-opacity=".24"/>
+      <circle cx="596" cy="196" r="1" fill-opacity=".4"/>
+      <circle cx="642" cy="306" r="1.2" fill-opacity=".3"/>
+      <circle cx="584" cy="388" r="1" fill-opacity=".45"/>
+      <circle cx="616" cy="452" r="1.5" fill-opacity=".3"/>
+      <circle cx="560" cy="510" r="1" fill-opacity=".38"/>
+      <circle cx="476" cy="392" r="1.2" fill-opacity=".22"/>
+      <circle cx="438" cy="452" r="1" fill-opacity=".3"/>
+      <circle cx="332" cy="392" r="1.5" fill-opacity=".2"/>
+      <circle cx="300" cy="566" r="1" fill-opacity=".28"/>
+      <circle cx="384" cy="636" r="1.2" fill-opacity=".24"/>
+      <circle cx="482" cy="548" r="1" fill-opacity=".34"/>
+      <circle cx="526" cy="660" r="1.5" fill-opacity=".22"/>
+      <circle cx="608" cy="612" r="1" fill-opacity=".4"/>
+      <circle cx="648" cy="676" r="1.2" fill-opacity=".26"/>
+      <circle cx="572" cy="732" r="1" fill-opacity=".3"/>
+      <circle cx="468" cy="716" r="2" fill-opacity=".16"/>
+      <circle cx="338" cy="702" r="1" fill-opacity=".3"/>
+      <circle cx="402" cy="778" r="1.2" fill-opacity=".22"/>
+      <circle cx="514" cy="812" r="1" fill-opacity=".36"/>
+      <circle cx="610" cy="846" r="1.5" fill-opacity=".2"/>
+      <circle cx="316" cy="842" r="1" fill-opacity=".26"/>
+      <circle cx="430" cy="886" r="1.2" fill-opacity=".3"/>
+      <circle cx="548" cy="928" r="1" fill-opacity=".24"/>
+      <circle cx="356" cy="954" r="1.5" fill-opacity=".18"/>
+      <circle cx="652" cy="958" r="1" fill-opacity=".3"/>
+      <circle cx="476" cy="976" r="1" fill-opacity=".22"/>
+      <circle cx="954" cy="330" r="1" fill-opacity=".34"/>
+      <circle cx="986" cy="398" r="1.5" fill-opacity=".22"/>
+      <circle cx="944" cy="532" r="1" fill-opacity=".3"/>
+      <circle cx="978" cy="596" r="1.2" fill-opacity=".24"/>
+      <circle cx="926" cy="406" r="1" fill-opacity=".4"/>
+      <circle cx="972" cy="682" r="1" fill-opacity=".26"/>
+      <circle cx="988" cy="772" r="1.5" fill-opacity=".2"/>
+      <circle cx="934" cy="852" r="1" fill-opacity=".3"/>
+      <circle cx="986" cy="926" r="1.2" fill-opacity=".22"/>
+      <circle cx="704" cy="874" r="1" fill-opacity=".2"/>
+      <circle cx="760" cy="942" r="1.2" fill-opacity=".18"/>
+      <circle cx="810" cy="168" r="1" fill-opacity=".36"/>
+      <circle cx="872" cy="182" r="1.5" fill-opacity=".24"/>
+      <circle cx="540" cy="250" r="1" fill-opacity=".3"/>
+      <circle cx="664" cy="230" r="1.2" fill-opacity=".34"/>
+      <circle cx="500" cy="300" r="1" fill-opacity=".26"/>
+      <circle cx="352" cy="166" r="1" fill-opacity=".3"/>
+      <circle cx="420" cy="350" r="1.2" fill-opacity=".2"/>
+      <circle cx="300" cy="470" r="1" fill-opacity=".24"/>
+      <circle cx="396" cy="540" r="1.5" fill-opacity=".18"/>
+      <circle cx="456" cy="610" r="1" fill-opacity=".3"/>
+      <circle cx="640" cy="776" r="1" fill-opacity=".24"/>
+    </g>
+    <g fill="#7fb8d6" filter="url(#soft)">
+      <circle cx="372" cy="214" r="6" fill-opacity=".2"/>
+      <circle cx="436" cy="704" r="7" fill-opacity=".16"/>
+      <circle cx="560" cy="96" r="5" fill-opacity=".22"/>
+      <circle cx="604" cy="884" r="8" fill-opacity=".14"/>
+      <circle cx="502" cy="458" r="4" fill-opacity=".24"/>
+      <circle cx="956" cy="140" r="6" fill-opacity=".18"/>
+      <circle cx="342" cy="606" r="5" fill-opacity=".2"/>
+      <circle cx="968" cy="560" r="7" fill-opacity=".14"/>
+      <circle cx="660" cy="150" r="4" fill-opacity=".22"/>
+      <circle cx="320" cy="890" r="6" fill-opacity=".16"/>
+    </g>
+
+    <!-- 7. 横顔（左を向く。紺のシルエット。眼鏡なし。顔の前は空ける） -->
+    <!-- 肩と上着 -->
+    <path d="M596 1000C604 905 636 845 700 812L776 790C846 792 906 806 952 842C986 870 1000 920 1000 1000Z" fill="#0b1726"/>
+    <path d="M712 806L776 792L752 904L732 1000H700Z" fill="#12233a"/>
+    <path d="M776 792L752 904L732 1000" fill="none" stroke="#060c16" stroke-width="3"/>
+    <!-- 首 -->
+    <path d="M744 630L802 636L808 794L750 806Z" fill="#0c1828"/>
+    <!-- 顔 -->
+    <path d="M716 318C700 350 692 388 690 418C689 436 682 450 671 470C664 484 663 494 673 499C681 503 687 506 686 513C684 521 690 526 686 533C682 541 690 548 688 557C686 571 690 589 707 605C731 627 771 641 801 631L822 420Z" fill="#0d1a2b"/>
+    <!-- 髪（ボブ） -->
+    <path d="M704 334C710 264 770 226 842 228C914 232 954 292 950 372C948 442 960 502 948 562L930 598L912 578L896 608L872 586L848 612L826 592C810 560 800 522 798 484L762 474C750 424 742 384 720 362Z" fill="#08111e"/>
+    <!-- くすんだ青緑の房 -->
+    <path d="M790 300C804 380 812 470 828 592L848 612C840 520 830 420 814 302Z" fill="#1d3a40"/>
+    <!-- ヘッドセット -->
+    <path d="M808 452C802 364 814 284 852 236" fill="none" stroke="#142235" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="808" cy="476" r="23" fill="#142235"/>
+    <circle cx="808" cy="476" r="7" fill="none" stroke="#7fb8d6" stroke-width="1.5" stroke-opacity=".5"/>
+    <path d="M794 490C764 520 734 536 706 541" fill="none" stroke="#142235" stroke-width="6" stroke-linecap="round"/>
+    <!-- 光の側の青い縁の光（顔の輪郭と髪の前） -->
+    <path d="M716 318C700 350 692 388 690 418C689 436 682 450 671 470C664 484 663 494 673 499C681 503 687 506 686 513C684 521 690 526 686 533C682 541 690 548 688 557C686 571 690 589 707 605" fill="none" stroke="#7fb8d6" stroke-width="1.5" stroke-opacity=".5" stroke-linecap="round"/>
+    <path d="M704 334C712 280 760 240 830 230" fill="none" stroke="#7fb8d6" stroke-width="1.5" stroke-opacity=".4" stroke-linecap="round"/>
+    <path d="M700 812C660 834 626 880 606 960" fill="none" stroke="#7fb8d6" stroke-width="1.5" stroke-opacity=".3" stroke-linecap="round"/>
+  </g>
+</svg>
