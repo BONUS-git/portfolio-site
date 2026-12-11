@@ -1,6 +1,6 @@
 /* 案 AC「コンパクト＋タイムライン」: A の密度（左のサイドナビと格子）と C の時系列（全画面の最近の更新）を統合。
-   配色は参考の画像から決めたダークの 1 つ（青緑がかった紺の地に、シアン・緑・鋼の青の 3 系統と黄緑）。
-   OS の配色の設定によらない。光るのは背景の参考の画像の中だけ。UI に光る縁・グラデーションの文字・影は使わない。
+   配色は背景の画像から決めたダークの 1 つ（青緑がかった紺の地に、シアン・緑・鋼の青の 3 系統と黄緑）。
+   OS の配色の設定によらない。光るのは背景の画像の中だけ。UI に光る縁・グラデーションの文字・影は使わない。
    値は .ai/design/notes.md §5 の配色の表と同じ */
 :root {
   --bg: #04111a;
@@ -23,28 +23,17 @@
   color-scheme: dark;
 }
 
-/* 背景は 2 層（どちらも画面に固定・z-index -1。文書の順に下から重なる）。
-   body::before = 描き足し: 地の色の覆い（0.5）→ extend.svg（手で描いた雰囲気の延長）→ 地。画面いっぱい。
-   body::after  = 参考の画像そのもの（4:3。切らず・覆いも色の変換もフィルターもなしで全体を見せる）→ 画像の場所の点線の枠 image-slot.svg。
-                  端は mask でぼかして描き足しとつなぐ。
-   画像の上に覆いは重ねない。文字と意味のある線はすべて面（--surface）の上に置く（下の「面」）。
-   reference.jpg はレポジトリにない（.gitignore）。ないときは画像の場所に image-slot.svg の点線の枠が見える */
+/* 背景はマスターの画像そのもの 1 層（../master-images/20261211-f41f7e11-01.jpg、4:3。画面に固定・z-index -1）。
+   描き直さず、切らず、覆いも色の変換もフィルターもなしで全体を見せる。画像の外の余りは地の色（html の --bg）。
+   重ねるのは、地とつなぐための端のぼかし（mask）だけ。
+   文字と意味のある線はすべて面（--surface）の上に置く（下の「面」） */
 html { background: var(--bg); }
-body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
-body::before {
-  inset: 0;
-  background:
-    linear-gradient(rgb(4 17 26 / .5), rgb(4 17 26 / .5)),
-    url("extend.svg") center / cover no-repeat,
-    var(--bg);
-}
 body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
   aspect-ratio: 4 / 3;
-  background:
-    url("reference.jpg") 0 0 / 100% 100% no-repeat,
-    url("image-slot.svg") 0 0 / 100% 100% no-repeat;
+  background: url("../master-images/20261211-f41f7e11-01.jpg") 0 0 / 100% 100% no-repeat;
 }
-/* 画面が画像より横長: 高さを画面に合わせて右に寄せ、左の端をぼかす。左の余りは描き足し */
+/* 画面が画像より横長: 高さを画面に合わせて右に寄せ、左の端をぼかす。左の余りは地の色 */
 @media (min-aspect-ratio: 4/3) {
   body::after {
     top: 0; right: 0; height: 100%; width: auto;
@@ -52,7 +41,7 @@ body::after {
     mask-image: linear-gradient(90deg, transparent 0, #000 14%);
   }
 }
-/* 画面が画像より縦長: 幅を画面に合わせて上下の中央に置き、上下の端をぼかす。上下の余りは描き足し */
+/* 画面が画像より縦長: 幅を画面に合わせて上下の中央に置き、上下の端をぼかす。上下の余りは地の色 */
 @media (max-aspect-ratio: 4/3) {
   body::after {
     left: 0; width: 100%; height: auto; top: 50%; translate: 0 -50%;
