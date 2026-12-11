@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>更新履歴 — B.O.N.U.S. Portfolio（モック 案 A）</title>
+<meta name="color-scheme" content="light dark">
+<title>更新履歴 — B.O.N.U.S. Portfolio（モック 案 AC）</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<p class="mockbar">モック（架空のデータ）・案 A「コンソール」</p>
+<p class="mockbar">モック（架空のデータ）・案 AC「コンパクト＋タイムライン」</p>
 <div class="shell">
-<aside class="side">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
+  <details class="menu"><summary>メニュー</summary><nav aria-label="セクション（狭い画面）"><ul class="nav">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="metrics.html">Metrics</a></li>
+    <li><a href="developer.html">Developer</a></li>
+    <li><a href="updates.html" aria-current="page">更新履歴</a></li>
+  </ul></nav></details>
+</header>
+<aside class="side" aria-label="ナビと最近の更新">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
   <nav aria-label="セクション"><ul class="nav">
     <li><a href="index.html">Overview</a></li>
@@ -21,22 +32,23 @@
     <li><a href="developer.html">Developer</a></li>
     <li><a href="updates.html" aria-current="page">更新履歴</a></li>
   </ul></nav>
-  <div class="side-status"><p><span class="pulse" aria-hidden="true"></span> <span class="mono">稼働中</span></p><p class="mono small">更新 2026-12-08 21:40</p></div>
+  <p class="status"><span class="pulse" aria-hidden="true"></span> 稼働中</p>
+  <section class="rail" aria-labelledby="rail-side">
+    <h2 id="rail-side">最近の更新</h2>
+    <p class="rail-last">最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time></p>
+    <ol class="rail-list">
+      <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><span>画面のモックの案の作成を記録</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-12-05T18:10">2026-12-05 18:10</time><span>MVP の定義の案の完了を記録</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-12-03T09:30">2026-12-03 09:30</time><span>11 月の指標を更新</span><a href="metrics.html">Metrics</a></li>
+      <li><time datetime="2026-12-01T20:05">2026-12-01 20:05</time><span>プロジェクト B の課題と解決を追加</span><a href="development.html">Development</a></li>
+      <li><time datetime="2026-11-28T17:45">2026-11-28 17:45</time><span>テスト結果を更新</span><a href="metrics.html">Metrics</a></li>
+    </ol>
+    <p><a href="development.html">開発の履歴を見る</a></p>
+  </section>
 </aside>
-<header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
-  <details class="menu"><summary>メニュー</summary><nav aria-label="セクション（スマートフォン）"><ul class="nav">
-    <li><a href="index.html">Overview</a></li>
-    <li><a href="architecture.html">Architecture</a></li>
-    <li><a href="development.html">Development</a></li>
-    <li><a href="metrics.html">Metrics</a></li>
-    <li><a href="developer.html">Developer</a></li>
-    <li><a href="updates.html" aria-current="page">更新履歴</a></li>
-  </ul></nav></details>
-</header>
 <main id="main" class="main">
   <h1>更新履歴</h1>
-  <p class="lead">公開用データの更新ごとの記録です。すべて公開前検証を通り、マスターが確かめてから反映しています。</p>
+  <p class="lead">公開用データの更新ごとの記録です。すべて公開前検証を通り、マスターが確かめてから反映しています。BONUS が公開用データを更新するたびに 1 件ずつ増えます。公開前検証を通らなかった更新は反映されず、ここにも載りません。</p>
   <p class="last">最終更新 <strong><time datetime="2026-12-08T21:40">2026-12-08 21:40</time></strong>（JST）</p>
   <ol class="ulist">
     <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><div><p class="u-sum">画面のモックの案の作成を記録</p><p class="u-meta"><a href="development.html">Development</a> <span class="tag tag-ok">公開前検証: 通過</span> <span class="tag">マスター確認済み</span></p></div></li>
@@ -51,6 +63,18 @@
     <li><time datetime="2026-11-10T08:50">2026-11-10 08:50</time><div><p class="u-sum">公開用データの初版を反映</p><p class="u-meta"><a href="index.html">Overview</a> <span class="tag tag-ok">公開前検証: 通過</span> <span class="tag">マスター確認済み</span></p></div></li>
   </ol>
 </main>
+<aside class="rail rail-bottom" aria-labelledby="rail-bottom">
+  <h2 id="rail-bottom">最近の更新</h2>
+  <p class="rail-last">最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time></p>
+  <ol class="rail-list">
+    <li><time datetime="2026-12-08T21:40">2026-12-08 21:40</time><span>画面のモックの案の作成を記録</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-12-05T18:10">2026-12-05 18:10</time><span>MVP の定義の案の完了を記録</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-12-03T09:30">2026-12-03 09:30</time><span>11 月の指標を更新</span><a href="metrics.html">Metrics</a></li>
+    <li><time datetime="2026-12-01T20:05">2026-12-01 20:05</time><span>プロジェクト B の課題と解決を追加</span><a href="development.html">Development</a></li>
+    <li><time datetime="2026-11-28T17:45">2026-11-28 17:45</time><span>テスト結果を更新</span><a href="metrics.html">Metrics</a></li>
+  </ol>
+  <p><a href="development.html">開発の履歴を見る</a></p>
+</aside>
 <footer class="foot"><p>最終更新 <time datetime="2026-12-08T21:40">2026-12-08 21:40</time>（JST）・公開前検証を通ったデータだけを表示しています。</p><p class="mock-note">このページはデザインのモックです。数値・名前・日付はすべて架空です。</p></footer>
 </div>
 </body>
