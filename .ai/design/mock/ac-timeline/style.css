@@ -1,6 +1,6 @@
 /* 案 AC「コンパクト＋タイムライン」: A の密度（左のサイドナビと格子）と C の時系列（全画面の最近の更新）を統合。
    配色は参考の画像から決めたダークの 1 つ（青緑がかった紺の地に、シアン・緑・鋼の青の 3 系統と黄緑）。
-   OS の配色の設定によらない。光るのは背景の絵の中だけ。UI に光る縁・グラデーションの文字・影は使わない。
+   OS の配色の設定によらない。光るのは背景の参考の画像の中だけ。UI に光る縁・グラデーションの文字・影は使わない。
    値は .ai/design/notes.md §5 の配色の表と同じ */
 :root {
   --bg: #04111a;
@@ -23,13 +23,14 @@
   color-scheme: dark;
 }
 
-/* 背景: 上から 地の色の覆い（左ほど濃い）→ 紺の地・光・放射の線・線の束・文字の列・輪・粒・横顔の絵（右寄せ・固定）→ 地 */
+/* 背景: 上から 地の色の覆い（左ほど濃い）→ 参考の画像そのもの（加工しない。右寄せ・画面いっぱい・固定）→ 地。
+   reference.jpg はレポジトリに入れない（.gitignore）。置かないときは紺の地だけが見える */
 html { background: var(--bg); }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(4 17 26 / .96) 0%, rgb(4 17 26 / .86) 50%, rgb(4 17 26 / .68) 100%),
-    url("backdrop.svg") right center / auto 100% no-repeat,
+    linear-gradient(90deg, rgb(4 17 26 / .96) 0%, rgb(4 17 26 / .88) 50%, rgb(4 17 26 / .80) 100%),
+    url("reference.jpg") right center / cover no-repeat,
     var(--bg);
 }
 
@@ -284,7 +285,7 @@ caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom
   body::before {
     background:
       linear-gradient(rgb(4 17 26 / .86), rgb(4 17 26 / .86)),
-      url("backdrop.svg") right bottom / auto 100% no-repeat,
+      url("reference.jpg") right center / cover no-repeat,
       var(--bg);
   }
 }
