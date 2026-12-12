@@ -63,6 +63,7 @@
 | 拒否の一覧（実在の顧客名）の置き場 | なし（K-003 で作る） | `.ai/adr/0001-deny-list-outside-repo.md`（決定・影響） | ADR 0001 拒否の一覧はレポジトリの外に置く |
 | 端末と部品の構成と主な技術・モックの画面との対応 | なし（K-003 で作る） | `.ai/adr/0002-static-web-site-architecture.md`（決定の端末・部品・技術） | ADR 0002 Web の静的サイトを外の依存のない生成で作る |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）が M1 の完了にかかるか | なし（K-003 で作る） | `.ai/adr/0003-external-waits-outside-m1-done.md`（決定・影響） | ADR 0003 F-10 の外待ちを M1 の完了にかけない |
+| BONUS からの更新の方式・取り込みの条件・本物の拒否の一覧の運び方・送る用の認証情報の範囲 | なし（K-003 で作る） | `.ai/adr/0004-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0004 公開用データの更新は置き場へのコミットで行う |
 
 ## デザイン
 
@@ -104,5 +105,5 @@
 | PS-009 | なし（K-003 で作る） | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる（open） |
 | PS-010 | なし（K-003 で作る） | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる（done） |
 | PS-011 | なし（K-003 で作る） | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR（done） |
-| PS-012 | なし（K-003 で作る） | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（open） |
+| PS-012 | なし（K-003 で作る） | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
 | PS-013 | なし（K-003 で作る） | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（open） |
