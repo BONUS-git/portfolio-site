@@ -23,3 +23,4 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 |---|---|---|
 | [0001](0001-deny-list-outside-repo.md) | 拒否の一覧はレポジトリの外に置く | 採用 |
 | [0002](0002-static-web-site-architecture.md) | Web の静的サイトを外の依存のない生成で作る | 採用 |
+| [0003](0003-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 採用 |
