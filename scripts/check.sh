@@ -6,9 +6,19 @@ cd "$(dirname "$0")/.."
 
 test -s .ai/brief.md
 test -s LICENSE
-for f in .ai/*.md .ai/adr/*.md .ai/reviews/*.md; do
+for f in .ai/*.md .ai/adr/*.md .ai/reviews/*.md .ai/diagrams/*.md; do
     [ -e "$f" ] || continue
     test -s "$f" || { echo "空の文書: $f" >&2; exit 1; }
+done
+
+# 図（.ai/diagrams/<種類>-<名前>.md）: 対応する FR・ADR・「確かめた M」の行と、Mermaid のブロックがちょうど 1 つある
+for f in .ai/diagrams/*.md; do
+    [ -e "$f" ] || continue
+    for key in '- FR: ' '- ADR: ' '- 確かめた M: '; do
+        grep -q -F -e "$key" "$f" || { echo "図に「$key」の行がない: $f" >&2; exit 1; }
+    done
+    blocks=$(grep -c -x '```mermaid' "$f" || true)
+    [ "$blocks" -eq 1 ] || { echo "図の Mermaid のブロックが 1 つでない（$blocks 個）: $f" >&2; exit 1; }
 done
 
 # 拒否の一覧の置き場（.ai/adr/0001-deny-list-outside-repo.md）。本物の一覧はレポジトリの外に置く。

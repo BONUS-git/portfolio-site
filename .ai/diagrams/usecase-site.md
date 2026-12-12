@@ -1,0 +1,103 @@
+# ユースケース図 — ポートフォリオサイト
+
+- FR: F-02〜F-13（`.ai/mvp.md`。`.ai/requirements.md` はまだないので、MVP の F を書く。F-01 は流れに入る前の合意で、図に描かない）
+- ADR: 0002, 0003, 0004
+- 確かめた M: M1
+
+誰が何をするかと、公開用データ → 公開前検証 → ビルド → 公開サイトの一方向（太い矢印）と公開の境界を描く。
+もとにするのは、確かめた `.ai/mvp.md` の「中心の体験」と「最初に通す流れ」、M1 の F、モック ac-timeline の 6 画面
+（`.ai/design/mock/ac-timeline/`）。
+
+```mermaid
+flowchart LR
+    viewer(["閲覧者<br/>採用担当者・技術面接の担当者"])
+    bonus(["BONUS"])
+    master(["マスター"])
+
+    subgraph internal["BONUS の内部（公開しない）"]
+        ucGen(["公開用データを作る<br/>M2 で確かめる・G-008"])
+        ucV1(["コミットの前に公開前検証を動かす<br/>検証の 1・本物の拒否の一覧"])
+    end
+
+    subgraph repo["公開のレポジトリと自動の実行の環境"]
+        ucSend(["作業の枝にコミットし<br/>取り込みを依頼する F-10"])
+        ucApprove(["取り込みを承認する<br/>OQ-005 の暫定"])
+        data[("公開用データ content/<br/>F-02")]
+        verify(["公開前検証 F-03<br/>C1〜C7 とスキーマ"])
+        build(["ビルド<br/>ページの生成とビルドの結果の検査"])
+    end
+
+    subgraph site["公開サイト（静的配信。内部へつながらない F-13）"]
+        ucOverview(["Overview を読む F-04"])
+        ucDev(["Development を読む F-05"])
+        ucMetrics(["Metrics を読む F-06"])
+        ucArch(["Architecture を読む F-07"])
+        ucDeveloper(["Developer を読む F-08"])
+        ucUpdates(["更新履歴・最終更新日時を見る F-09"])
+        ucShare(["共有のリンクから入る F-12"])
+        ucDevice(["PC とスマートフォンで読む F-11"])
+    end
+
+    bonus --- ucGen
+    ucGen --> ucV1
+    ucV1 ==>|"公開の境界を一方向に越える"| ucSend
+    bonus --- ucSend
+    master --- ucApprove
+    ucSend --> ucApprove
+    ucApprove ==> data
+    data ==> verify
+    verify ==>|"通ったデータだけ"| build
+    build ==> ucOverview
+
+    ucOverview --> ucDev
+    ucOverview --> ucMetrics
+    ucOverview --> ucArch
+    ucOverview --> ucDeveloper
+    ucOverview --> ucUpdates
+    ucShare --> ucOverview
+
+    viewer --- ucShare
+    viewer --- ucOverview
+    viewer --- ucDev
+    viewer --- ucMetrics
+    viewer --- ucArch
+    viewer --- ucDeveloper
+    viewer --- ucUpdates
+    viewer --- ucDevice
+```
+
+## 読み方
+
+- 太い矢印（`==>`）が公開用データの一方向の流れ。公開サイトから公開のレポジトリや BONUS の内部へ戻る矢印はない（F-13）
+- 公開の境界は「BONUS の内部」の枠の外側の線。越えるのは、BONUS 側の検証の 1 を通った公開用データだけ（ADR 0004）。
+  公開のレポジトリは誰にでも読めるので、送った作業の枝はマスターの承認の前から読める（ADR 0004・G-021）
+- 「公開用データを作る」と「作業の枝にコミットする」を BONUS が実際に行うのは M2 で確かめる（ADR 0003・G-008）。
+  M1 では受け取り側（契約・検査・反映・記録）を架空の更新データで確かめる
+- 閲覧者の線（`---`）は使う関係で、データの流れではない
+
+## ユースケースと F と画面
+
+| ユースケース | F | モックの画面 |
+|---|---|---|
+| 公開用データを作る | F-10（`[外待ち]`・M2） | なし |
+| コミットの前に公開前検証を動かす | F-03・F-10 | なし |
+| 作業の枝にコミットし取り込みを依頼する | F-10 | なし |
+| 取り込みを承認する | F-10（OQ-005 の暫定） | なし |
+| 公開前検証 | F-03 | なし |
+| ビルド | F-04〜F-09・F-12・F-13 | なし |
+| Overview を読む | F-04 | `index.html` |
+| Development を読む | F-05 | `development.html` |
+| Metrics を読む | F-06 | `metrics.html` |
+| Architecture を読む | F-07 | `architecture.html` |
+| Developer を読む | F-08 | `developer.html` |
+| 更新履歴・最終更新日時を見る | F-09 | `updates.html`（と全画面の「最近の更新」） |
+| 共有のリンクから入る | F-12 | 各ページの OGP |
+| PC とスマートフォンで読む | F-11 | 全画面（3 段の幅。ADR 0002） |
+
+## 図で自分で決めた細部
+
+- Mermaid にユースケース図の専用の形がないので、flowchart で役割を丸い端の節点、ユースケースを丸い節点で描く `[assumed]`
+- 閲覧者の入口を Overview と共有のリンクの 2 つにし、各セクションへは Overview の導線から進む形で描く
+  （`.ai/mvp.md` F-04 の「各セクションへの導線」） `[assumed]`
+- 「ビルド」を 1 つのユースケースにまとめ、ページの生成とビルドの結果の検査の分け方はコンポーネント図
+  （`.ai/diagrams/component-site.md`）に任せる `[assumed]`
