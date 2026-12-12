@@ -1,5 +1,5 @@
 # PS-010 K-002 ブリーフの見出しを F か「入れない」に対応させる
-状態: open
+状態: done
 M: M1
 種類: 設計の文書 `[assumed]`
 
@@ -23,9 +23,9 @@ brief-map.md を作り、各見出しを `.ai/mvp.md` の F か「入れない�
 
 ## 受け入れ確認
 
-- [ ] `.ai/` 直下に brief-map.md があり、`.ai/brief.md` の見出し 39 件のすべてが、`.ai/mvp.md` の F か「入れない」と理由のどちらかに対応している
-- [ ] brief-map.md が名指す F が、どれも `.ai/mvp.md` にある
-- [ ] この変更で `.ai/mvp.md` と `.ai/brief.md` が変わっていない
-- [ ] 作った文書を地図 `.ai/INDEX.md` に載せ、「まだないもの」から外している
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/` 直下に brief-map.md があり、`.ai/brief.md` の見出し 39 件のすべてが、`.ai/mvp.md` の F か「入れない」と理由のどちらかに対応している
+- [x] brief-map.md が名指す F が、どれも `.ai/mvp.md` にある
+- [x] この変更で `.ai/mvp.md` と `.ai/brief.md` が変わっていない
+- [x] 作った文書を地図 `.ai/INDEX.md` に載せ、「まだないもの」から外している
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
