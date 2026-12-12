@@ -77,7 +77,7 @@
 | Developer の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/developer.html` | モック（Developer） |
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
-| マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景の参考） |
+| マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターが生成した背景の画像。モックと本番のサイトの背景に使う（OQ-008 決定） |
 
 ## 図
 
