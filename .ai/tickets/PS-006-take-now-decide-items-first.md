@@ -1,5 +1,5 @@
 # PS-006 R-013 K-001 地図 .ai/INDEX.md をほかの K より先に作る
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -23,7 +23,7 @@ M: M1
     作った変更で地図に載せる
 - 作る（同じ変更で）: 残りの K のチケットを 1 つの K に 1 枚ずつ（K-002・K-003・K-004・K-005 の計 4 枚）、`状態: open`・
   `M: M1` で。番号は `.ai/tickets/` の続き番号。題に対応する K-NNN を 1 つ入れる。各チケットの目的・範囲・受け入れ確認は
-  `.ai/triage.md` 仕分け 1 の各 K の理由の列に沿って書く
+  `.ai/triage.md` 仕分け 1 の各 K の理由の列に沿って書く（K-002 = PS-010・K-004 = PS-011・K-005 = PS-012・K-003 = PS-013）
   - K-002: `.ai/brief-map.md`（ブリーフの見出しを `.ai/mvp.md` の F か「入れない」と理由に対応させる。`mvp.md` は変えない）
   - K-004: 端末と部品の構成と主な技術の ADR
   - K-005: 更新の方式（Git へのコミットか、限定した公開用 API か）の ADR
@@ -36,7 +36,8 @@ M: M1
     F-10 の作りを決める前提になる。PS-005 を K-005 の直前に取る）
   - K-003 は K-005 のチケットに依存する
 - 変えない: `.ai/tickets/PS-004-deny-list-outside-repo.md`・`.ai/tickets/PS-005-m1-done-and-external-waits.md`（依存は「なし」の
-  まま。順は K のチケットの依存の側で決める）・`.ai/triage.md`・`.ai/gaps.md`・`.ai/mvp.md`
+  まま。順は K のチケットの依存の側で決める）・`.ai/gaps.md`・`.ai/mvp.md`
+- 変える: `.ai/triage.md` 仕分け 1 の K-001 の行だけ（理由の列に済みの印と `残りはない` を書く。仕分けの列とほかの行は変えない）
 
 ## 依存
 
@@ -44,11 +45,12 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `.ai/INDEX.md` があり、`.ai/mvp.md`・`.ai/open-questions.md`・`.ai/design/notes.md`・`.ai/design/mock/ac-timeline/`・`.ai/adr/`・`.ai/gaps.md`・`.ai/triage.md`・`.ai/reviews/`・`.ai/tickets/`・`.ai/status.md` のそれぞれが名指されている
-- [ ] `.ai/INDEX.md` の地図が名指すパスが、どれもレポジトリにある
-- [ ] `.ai/INDEX.md` に、図と `.ai/brief-map.md` がまだないこと（K-003・K-002 で作る）が書かれている
-- [ ] `.ai/tickets/` に、K-002・K-003・K-004・K-005 のそれぞれを題に 1 つだけ含むチケットが 1 枚ずつあり、どれも `状態: open`・`M: M1` である
-- [ ] K-002 のチケットの依存に PS-006、K-004 に K-002 のチケットと PS-004、K-005 に K-004 のチケットと PS-005、K-003 に K-005 のチケットが書かれている
-- [ ] この変更で `.ai/tickets/PS-004-deny-list-outside-repo.md`・`.ai/tickets/PS-005-m1-done-and-external-waits.md`・`.ai/mvp.md` が変わっていない
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/INDEX.md` があり、`.ai/mvp.md`・`.ai/open-questions.md`・`.ai/design/notes.md`・`.ai/design/mock/ac-timeline/`・`.ai/adr/`・`.ai/gaps.md`・`.ai/triage.md`・`.ai/reviews/`・`.ai/tickets/`・`.ai/status.md` のそれぞれが名指されている
+- [x] `.ai/INDEX.md` の地図が名指すパスが、どれもレポジトリにある
+- [x] `.ai/INDEX.md` に、図と `.ai/brief-map.md` がまだないこと（K-003・K-002 で作る）が書かれている
+- [x] `.ai/tickets/` に、K-002・K-003・K-004・K-005 のそれぞれを題に 1 つだけ含むチケットが 1 枚ずつあり、どれも `状態: open`・`M: M1` である
+- [x] K-002 のチケットの依存に PS-006、K-004 に K-002 のチケットと PS-004、K-005 に K-004 のチケットと PS-005、K-003 に K-005 のチケットが書かれている
+- [x] `.ai/triage.md` 仕分け 1 の K-001 の行の理由の列に、済みの印と `残りはない` が書かれ、ほかの行が変わっていない
+- [x] この変更で `.ai/tickets/PS-004-deny-list-outside-repo.md`・`.ai/tickets/PS-005-m1-done-and-external-waits.md`・`.ai/mvp.md` が変わっていない
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
