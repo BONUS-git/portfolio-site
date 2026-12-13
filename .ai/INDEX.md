@@ -92,6 +92,7 @@
 |---|---|---|---|
 | 2026-12-11 の評価の指摘 R-001〜R-012 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-11.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
 | 2026-12-12 の評価の指摘 R-013〜R-015 | なし | `.ai/reviews/0002-phase-evaluation-2026-12-12.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
+| 2026-12-13 の評価の指摘 R-016〜R-019 | なし | `.ai/reviews/0003-phase-evaluation-2026-12-13.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
 
 ## チケット
 
@@ -110,3 +111,5 @@
 | PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR（done） |
 | PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
 | PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（done） |
+| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（open） |
+| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（open） |
