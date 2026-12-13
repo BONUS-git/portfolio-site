@@ -78,7 +78,7 @@
 | Developer の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/developer.html` | モック（Developer） |
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
-| マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景の参考） |
+| マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
 
 ## 図
 
@@ -114,3 +114,5 @@
 | PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（done） |
 | PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（done） |
 | PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（open） |
+| PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる（done） |
+| PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
