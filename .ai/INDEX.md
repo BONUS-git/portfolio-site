@@ -117,3 +117,4 @@
 | PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（done） |
 | PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる（done） |
 | PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
+| PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する（done） |
