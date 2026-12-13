@@ -34,6 +34,7 @@
 |---|---|---|---|
 | マスターの構想の原文 | なし | `.ai/brief.md` | マスターの構想の原文（変えない） |
 | M1 で作るもの・入れないもの | `.ai/diagrams/usecase-site.md` | `.ai/mvp.md`（中心の体験・M1 に入れる機能 F-01〜F-13・入れない機能） | MVP の定義 |
+| M の一覧・M1 の段の順と依存と受け入れ条件・M2 の範囲 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
 
 ## マスターに聞くこと
@@ -111,5 +112,5 @@
 | PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR（done） |
 | PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
 | PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（done） |
-| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（open） |
+| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（done） |
 | PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（open） |
