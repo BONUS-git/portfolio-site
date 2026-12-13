@@ -62,9 +62,10 @@
 |---|---|---|---|
 | ADR の書き方 | なし | `.ai/adr/README.md` | ADR の書き方と形 |
 | 拒否の一覧（実在の顧客名）の置き場 | `.ai/diagrams/component-site.md` | `.ai/adr/0001-deny-list-outside-repo.md`（決定・影響） | ADR 0001 拒否の一覧はレポジトリの外に置く |
-| 端末と部品の構成と主な技術・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0002-static-web-site-architecture.md`（決定の端末・部品・技術） | ADR 0002 Web の静的サイトを外の依存のない生成で作る |
+| 置き換えた前の構成の決定（処理系の名前を決めていなかった版） | なし | `.ai/adr/0002-static-web-site-architecture.md` | ADR 0002 Web の静的サイトを外の依存のない生成で作る（置き換え（→ 0005）） |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0003-external-waits-outside-m1-done.md`（決定・影響） | ADR 0003 F-10 の外待ちを M1 の完了にかけない |
 | BONUS からの更新の方式・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0004-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0004 公開用データの更新はレポジトリへのコミットで行う |
+| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0005-static-site-python-stdlib.md`（決定の端末・部品・技術） | ADR 0005 Web の静的サイトを Python 3.12 の標準ライブラリで作る |
 
 ## デザイン
 
@@ -84,8 +85,8 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（F-02〜F-13・ADR 0002・0003・0004・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（F-01〜F-13・ADR 0002・0004・0001・0003・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（F-02〜F-13・ADR 0005・0003・0004・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（F-01〜F-13・ADR 0005・0004・0001・0003・確かめた M: M1） |
 
 ## 段階の評価
 
@@ -113,6 +114,6 @@
 | PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
 | PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（done） |
 | PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（done） |
-| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（open） |
+| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（done） |
 | PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる（done） |
 | PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
