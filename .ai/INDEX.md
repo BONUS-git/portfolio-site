@@ -151,3 +151,4 @@
 | PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く（done） |
 | PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える（done） |
 | PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
+| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（open） |
