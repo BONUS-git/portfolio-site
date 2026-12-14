@@ -62,6 +62,7 @@
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
 | M1 の部品・データの流れ・置き場と技術選定（各項目の根拠の ADR・`[assumed]` の既定と理由） | `.ai/diagrams/component-site.md` | `.ai/architecture.md`（1. 前提・2. 構成・3. 技術選定・4. あとで決めるもの） | システムアーキテクチャと技術選定 |
+| 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-040 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
 
 ## 決めたこと（ADR）
 
@@ -137,3 +138,4 @@
 | PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（open） |
 | PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する（done） |
 | PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く（done） |
+| PS-029 | なし | `.ai/tickets/PS-029-api-design.md` | API 設計方針を api.md に書き FR を割り当てる（done） |
