@@ -57,6 +57,12 @@
 |---|---|---|---|
 | 実装済み・未実装・暫定対応と達成の事実 | なし | `.ai/status.md`（達成の事実・暫定対応） | 進捗の写し（秘書がマージのたびに書く。変えない） |
 
+## 設計
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| M1 の部品・データの流れ・置き場と技術選定（各項目の根拠の ADR・`[assumed]` の既定と理由） | `.ai/diagrams/component-site.md` | `.ai/architecture.md`（1. 前提・2. 構成・3. 技術選定・4. あとで決めるもの） | システムアーキテクチャと技術選定 |
+
 ## 決めたこと（ADR）
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
@@ -130,3 +136,4 @@
 | PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（open） |
 | PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（open） |
 | PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する（done） |
+| PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く（done） |
