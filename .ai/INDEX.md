@@ -37,6 +37,7 @@
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
 | 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-040・NFR-001〜NFR-015） |
+| F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
 
@@ -146,3 +147,4 @@
 | PS-031 | なし | `.ai/tickets/PS-031-async-design.md` | 非同期処理の設計を async.md に書く（done） |
 | PS-032 | なし | `.ai/tickets/PS-032-security-design.md` | セキュリティ設計を security.md に書く（done） |
 | PS-033 | なし | `.ai/tickets/PS-033-repo-wide-check.md` | G-038 レポジトリ全体の点検 S-16 を check.sh に足す（open） |
+| PS-034 | なし | `.ai/tickets/PS-034-features.md` | 機能一覧と優先順位を features.md に書く（done） |
