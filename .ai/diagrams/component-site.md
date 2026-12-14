@@ -1,6 +1,6 @@
 # コンポーネント図 — ポートフォリオサイト
 
-- FR: F-01〜F-13（`.ai/mvp.md`。`.ai/requirements.md` はまだないので、MVP の F を書く）
+- FR: F-01〜F-13（`.ai/mvp.md`。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）
 - ADR: 0005, 0004, 0001, 0003
 - 確かめた M: M1
 
