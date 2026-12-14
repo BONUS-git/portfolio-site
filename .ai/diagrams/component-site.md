@@ -1,6 +1,6 @@
 # コンポーネント図 — ポートフォリオサイト
 
-- FR: F-01〜F-13（`.ai/mvp.md`。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）
+- FR: F-01〜F-13（`.ai/mvp.md`。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
 - ADR: 0005, 0004, 0001, 0003
 - 確かめた M: M1
 
@@ -11,7 +11,7 @@ ADR 0005 の 6 つの部品と置き場、ADR 0004 の更新の経路（BONUS �
 ```mermaid
 flowchart LR
     subgraph internal["BONUS の内部（公開しない）"]
-        bGen["公開用データの生成<br/>M2 で確かめる・G-008"]
+        bGen["公開用データの生成<br/>FR-034・M2 で確かめる・G-008"]
         bVerify["公開前検証 検証の 1<br/>tools/verify/ と同じ検査"]
         bList[("本物の拒否の一覧<br/>BONUS の手元")]
     end
@@ -47,9 +47,9 @@ flowchart LR
 
     bGen --> bVerify
     bList -.->|"DENY_LIST_FILE"| bVerify
-    bVerify ==>|"通ったときだけ送る。公開の境界を一方向に越える"| work
+    bVerify ==>|"通ったときだけ送る。公開の境界を一方向に越える。FR-040・M2"| work
     work ==> req
-    master -.->|"承認"| req
+    master -.->|"承認 FR-040・M2・G-022"| req
     req ==>|"取り込み"| mainBr
     mainBr ==> content
 
@@ -81,6 +81,8 @@ flowchart LR
   公開のための実行で本物の一覧が渡らないか読めなければ、検査を通さず失敗にし、`dist/` を公開に使わない
 - 送る用の認証情報が届くのは作業の枝への送りと取り込みの依頼の作成まで。主の枝・自動の実行の定義・`scripts/`・`tools/` は
   変えられない（ADR 0004）
+- BONUS の送り（FR-040）と、マスターの承認で主の枝に取り込むこと（FR-040。主の枝の保護）は M2 で確かめる（`.ai/gaps.md`
+  G-008・G-022）。M1 で確かめるのは受け取り側（FR-031〜FR-033）まで
 - 検証の 3 の実行の設定・保護した実行の場・主の枝の保護・配信は M2 の作業（ADR 0003・0004、`.ai/gaps.md` G-022）。
   M1 でジョブが作るのは部品と `scripts/check.sh`（検証の 2）まで
 - 置き場の名前（`content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/build.sh`）は ADR 0005 の `[assumed]` で、
@@ -96,7 +98,7 @@ flowchart LR
 | ページの生成 | `tools/build/`・`templates/` | F-04〜F-09・F-12 | 0005 |
 | 静的ファイル | `assets/` | F-01・F-11 | 0005 |
 | ビルドの結果の検査 | `tools/verify/` の中 | F-13 | 0005 |
-| 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ | F-10 | 0004・0003 |
+| 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ | F-10（受け取りの点検は FR-032・M1。送りと承認は FR-040・M2・G-008・G-022） | 0004・0003 |
 | 検証の 2・検証の 3 | 自動の実行の環境 | F-03・F-10・F-13 | 0004 |
 | 配信 | 静的ホスティング（役割の名前） | F-13 | 0005・0004 |
 
