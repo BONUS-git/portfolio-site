@@ -65,6 +65,7 @@
 | 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-040 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
 | DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-16 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -143,3 +144,5 @@
 | PS-029 | なし | `.ai/tickets/PS-029-api-design.md` | API 設計方針を api.md に書き FR を割り当てる（done） |
 | PS-030 | なし | `.ai/tickets/PS-030-db-design.md` | DB 設計方針とデータのライフサイクルを db.md に書く（done） |
 | PS-031 | なし | `.ai/tickets/PS-031-async-design.md` | 非同期処理の設計を async.md に書く（done） |
+| PS-032 | なし | `.ai/tickets/PS-032-security-design.md` | セキュリティ設計を security.md に書く（done） |
+| PS-033 | なし | `.ai/tickets/PS-033-repo-wide-check.md` | G-038 レポジトリ全体の点検 S-16 を check.sh に足す（open） |
