@@ -150,3 +150,4 @@
 | PS-034 | なし | `.ai/tickets/PS-034-features.md` | 機能一覧と優先順位を features.md に書く（done） |
 | PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く（done） |
 | PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える（done） |
+| PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
