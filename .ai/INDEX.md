@@ -34,7 +34,7 @@
 |---|---|---|---|
 | マスターの構想の原文 | なし | `.ai/brief.md` | マスターの構想の原文（変えない） |
 | M1 で作るもの・入れないもの | `.ai/diagrams/usecase-site.md` | `.ai/mvp.md`（中心の体験・M1 に入れる機能 F-01〜F-13・入れない機能） | MVP の定義 |
-| M の一覧・M1 の段の順と依存と受け入れ条件・M2 の範囲 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC） | 開発ロードマップ |
+| M の一覧・M1 の段の順と依存と受け入れ条件・M2 の範囲 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧（M ごとの FR）・2. M1 の段・3. M2・4. チケットと TC） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
 | 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-040・NFR-001〜NFR-015） |
 
@@ -128,5 +128,5 @@
 | PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる（open） |
 | PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる（open） |
 | PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（open） |
-| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（open） |
+| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（done） |
 | PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する（done） |

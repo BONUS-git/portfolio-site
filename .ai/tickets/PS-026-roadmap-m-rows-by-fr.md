@@ -1,5 +1,5 @@
 # PS-026 G-028 roadmap の M の行を FR-NNN で書く
-状態: open
+状態: done
 M: M1
 種類: 設計の文書
 
@@ -23,9 +23,9 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `.ai/roadmap.md`「1. M の一覧」の M の行が FR-NNN で書かれ、F-NN だけで書いた M の行がない
-- [ ] `.ai/roadmap.md` の M の行の FR-NNN が、すべて `.ai/requirements.md` にある
-- [ ] `.ai/gaps.md` G-028 の理由の列に `残りはない` がある
-- [ ] この変更で `.ai/mvp.md` が変わっていない
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/roadmap.md`「1. M の一覧」の M の行が FR-NNN で書かれ、F-NN だけで書いた M の行がない
+- [x] `.ai/roadmap.md` の M の行の FR-NNN が、すべて `.ai/requirements.md` にある
+- [x] `.ai/gaps.md` G-028 の理由の列に `残りはない` がある
+- [x] この変更で `.ai/mvp.md` が変わっていない
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
