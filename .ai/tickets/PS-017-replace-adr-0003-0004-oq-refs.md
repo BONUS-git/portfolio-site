@@ -21,7 +21,7 @@ G-009 を「要回答の OQ-007（費用の上限）」に結びつける）と 
 - 変える: `.ai/adr/README.md` の一覧・地図 `.ai/INDEX.md`・図の `- ADR:` の行・`.ai/brief-map.md`・`.ai/gaps.md`・
   `.ai/roadmap.md`・open のチケットで、今の決定として ADR 0003・0004 を指す参照を新しい ADR にする
 - 変える: `.ai/gaps.md` G-024 の理由に `残りはない` を書く
-- 変えない: `.ai/mvp.md`（ADR 0003 の反映は PS-007 の G-010 にある。参照の番号の直しは PS-007 の `mvp.md` だけの変更にまとめる）・
+- 変えない: `.ai/mvp.md`（ADR 0003 の反映は G-010 にある。参照の番号の直しは PS-020（G-010 の (a)）の `mvp.md` だけの変更にまとめる）・
   `.ai/triage.md`・`.ai/status.md`・done のチケットと評価（`.ai/reviews/`）
 
 ## 依存

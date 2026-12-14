@@ -121,3 +121,10 @@
 | PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
 | PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する（done） |
 | PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる（open） |
+| PS-020 | なし | `.ai/tickets/PS-020-g010-mvp-only-change.md` | G-010 mvp.md だけを直す 1 回の変更を出す（(a)）（open） |
+| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた行を閉じる（(b)）（open） |
+| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる（open） |
+| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる（open） |
+| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる（open） |
+| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（open） |
+| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（open） |
