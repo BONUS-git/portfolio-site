@@ -1,6 +1,6 @@
 # ユースケース図 — ポートフォリオサイト
 
-- FR: F-02〜F-13（`.ai/mvp.md`。`.ai/requirements.md` はまだないので、MVP の F を書く。F-01 は流れに入る前の合意で、図に描かない）
+- FR: F-02〜F-13（`.ai/mvp.md`。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」。F-01 は流れに入る前の合意で、図に描かない）
 - ADR: 0005, 0003, 0004
 - 確かめた M: M1
 
