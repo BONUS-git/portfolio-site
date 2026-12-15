@@ -207,3 +207,4 @@
 | PS-060 | なし | `.ai/tickets/PS-060-r034-review-finding.md` | R-034 scripts/check.sh が何を動かすかが文書でそろわない |
 | PS-061 | なし | `.ai/tickets/PS-061-r035-review-finding.md` | R-035 Overview のメトリクスの抜粋の出どころが決まっていない |
 | PS-062 | なし | `.ai/tickets/PS-062-index-map-after-ps058.md` | 地図に PS-058 のあとに足された文書を載せ、切れたリンクを直す |
+| PS-063 | なし | `.ai/tickets/PS-063-g049-receive-diagram-requirements-source.md` | G-049 受け取りの図と requirements.md の出どころをそろえる |
