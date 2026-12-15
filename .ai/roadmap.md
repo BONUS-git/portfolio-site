@@ -202,7 +202,7 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 | PS-035 段階の依存 | done | M1・M2 の段階の依存（この文書の 5.） | なし | なし |
 | PS-036 open-questions.md の区分と状態 | done | M1 の全体（`.ai/open-questions.md`） | なし | なし |
 | PS-041 environment.md（R-025） | done | M1 の全体（`.ai/environment.md`） | なし | なし |
-| PS-042 environment.md の表の点検 | open | M1 の全体（`scripts/check.sh` の点検） | PS-041 | なし |
+| PS-042 environment.md の表の点検 | done | M1 の全体（`scripts/check.sh` の点検） | PS-041 | なし |
 
 M1-2〜M1-7 の実装のチケットは、「5. 段階の依存」の表の順で切る。
 

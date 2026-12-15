@@ -1,5 +1,5 @@
 # PS-043 roadmap.md 4. の PS-042 の状態をそろえる（G-043）
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -20,8 +20,8 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `.ai/roadmap.md` 4. の表の PS-042 の行の状態の列が `done` である
-- [ ] `.ai/gaps.md` G-043 の行の理由の列に `残りはない` と PS-043 がある
-- [ ] この変更で `.ai/roadmap.md` の PS-042 の行の状態の列のほか、`.ai/gaps.md` の G-043 のほかの行、`.ai/mvp.md` が変わっていない
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/roadmap.md` 4. の表の PS-042 の行の状態の列が `done` である
+- [x] `.ai/gaps.md` G-043 の行の理由の列に `残りはない` と PS-043 がある
+- [x] この変更で `.ai/roadmap.md` の PS-042 の行の状態の列のほか、`.ai/gaps.md` の G-043 のほかの行、`.ai/mvp.md` が変わっていない
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
