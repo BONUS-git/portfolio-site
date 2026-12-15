@@ -192,3 +192,4 @@
 | PS-050 | なし | `.ai/tickets/PS-050-m1-scope-diagrams.md` | M1 の範囲の図を描き、図の「確かめた M」をそろえる |
 | PS-051 | なし | `.ai/tickets/PS-051-r004-review-finding.md` | R-004 費用の上限の OQ と G-009 の出どころ（直っていることを確かめる） |
 | PS-052 | なし | `.ai/tickets/PS-052-r006-review-finding.md` | R-006 著作権者の表記と表示名の問い（OQ-002 で直っていることを確かめる） |
+| PS-053 | なし | `.ai/tickets/PS-053-r017-review-finding.md` | R-017 roadmap の FR の形と要求仕様の段階（PS-026 で直っていることを確かめる） |
