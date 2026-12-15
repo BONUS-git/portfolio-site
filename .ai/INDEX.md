@@ -178,3 +178,4 @@
 | PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く（done） |
 | PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（done） |
 | PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる（done） |
+| PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す（open） |
