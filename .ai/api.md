@@ -48,6 +48,9 @@ FR の表で指すための区分（3.4）。
 - しないこと: 内部 DB・内部 API の写しを置かない（FR-006）。生成物（`dist/`）を置かない
 - `[assumed]` の決めごと:
   - 文字の符号は UTF-8。理由: 標準ライブラリの `json` と `pathlib` の既定で読め、BONUS 側も同じ形で書ける
+  - セクションをまたぐ参照は 1 つだけ: `overview.json` の `metric_highlights`（抜粋する指標の ID の配列）から
+    `metrics.json` の `id` へ。値・測定区分・注記は `metrics.json` から ID で引き、`overview.json` に写さない。
+    理由と詳細は `.ai/db.md` 2.
   - JSON から Markdown を指すパスは `content/text/` の中の相対のパスだけを許し、`..`・絶対のパス・URL は断る。
     理由: 生成の処理がレポジトリの外や `content/` の外を読まないようにし、C4（利用者のホームを含む絶対パス）とも合う
   - `content/updates.json` は末尾への追記だけにし、既にある記録を書き換えない。理由: 更新履歴（FR-029）と
@@ -121,7 +124,7 @@ FR の表で指すための区分（3.4）。
 | 境界 | 渡すもの | 向き | 断る条件 |
 |---|---|---|---|
 | BONUS → データ | 作業の枝へのコミット（`content/` の下だけ） | 一方向 | `content/` の外の変更（G-030 の点検）・検証の 2 の失敗 |
-| データ → 生成 | `content/`・`schema/`・`templates/site.json` のファイル | 一方向（生成はデータを書かない） | スキーマに合わない・C1〜C7・`content/text/` の外を指すパス |
+| データ → 生成 | `content/`・`schema/`・`templates/site.json` のファイル | 一方向（生成はデータを書かない） | スキーマに合わない・C1〜C7・`content/text/` の外を指すパス・`metrics.json` にない指標の ID と ID の重なり（`metrics.json` の `id` の重なり・`metric_highlights` の重なり） |
 | 外 → 生成 | `DENY_LIST_FILE` のパス | 一方向 | 渡らない・読めない |
 | 生成 → `dist/` | HTML・CSS・画像 | 一方向 | ビルドの結果の検査の失敗（`dist/` を消す） |
 | 定時・バッチ → 生成 | 入口の起動と環境変数 | 起動して終了の値を受ける | 終了の値が 0 でない |
@@ -149,8 +152,8 @@ FR の表で指すための区分（3.4）。
 | FR-014 | 生成 | スキーマの検査は `tools/verify/` の自前の検査 |
 | FR-015 | 生成 | 検査のテストを `scripts/check.sh` から動かす |
 | FR-016 | データ | マスターが確かめるのは取り込みの依頼の `content/` の差分で、処理を持たない |
-| FR-017 | 生成 | Overview を公開用データから作る |
-| FR-018 | 生成 | 抜粋に測定区分と注記を付けて出す |
+| FR-017 | 生成 | Overview を公開用データから作る。メトリクスの抜粋は `metric_highlights` の ID で `metrics.json` から引く |
+| FR-018 | 生成 | 抜粋に測定区分と注記を付けて出す。`metrics.json` の同じ指標から出し、Metrics のページと同じにする |
 | FR-019 | 生成 | `scripts/build.sh` の順と、失敗で `dist/` を消すこと |
 | FR-020 | 生成 | Development を公開用データから時系列で作る |
 | FR-021 | 生成 | 生データの形を検査（C5）とスキーマで断る |

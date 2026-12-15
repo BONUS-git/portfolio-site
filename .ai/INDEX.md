@@ -204,3 +204,4 @@
 | PS-058 | なし | `.ai/tickets/PS-058-index-map-after-ps054.md` | 地図に PS-054 のあとに足された文書を載せ、切れたリンクを直す |
 | PS-059 | なし | `.ai/tickets/PS-059-r033-review-finding.md` | R-033 ビルドの結果の検査に OGP が入るかが文書でそろわない |
 | PS-060 | なし | `.ai/tickets/PS-060-r034-review-finding.md` | R-034 scripts/check.sh が何を動かすかが文書でそろわない |
+| PS-061 | なし | `.ai/tickets/PS-061-r035-review-finding.md` | R-035 Overview のメトリクスの抜粋の出どころが決まっていない |

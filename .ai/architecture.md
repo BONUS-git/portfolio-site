@@ -25,9 +25,9 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 
 | 部品 | 置き場 | 中の形 | FR | ADR |
 |---|---|---|---|---|
-| 公開用データ | `content/` | 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から相対のパスで指す）`[assumed]` | FR-003・FR-005・FR-006 | 0005 |
+| 公開用データ | `content/` | 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から相対のパスで指す）`[assumed]`。セクションをまたぐ参照は `overview.json` の `metric_highlights` から `metrics.json` の `id` への 1 つだけ（`.ai/db.md` 2.） | FR-003・FR-005・FR-006 | 0005 |
 | スキーマ | `schema/` | 公開用データの JSON 1 つに 1 つの型（`schema/<セクション>.schema.json`）`[assumed]` | FR-004 | 0005 |
-| 公開前検証 | `tools/verify/` | C1〜C7 の検査とスキーマの検査。入口は `python3 -m tools.verify content`（ビルドの結果の検査は `--dist dist`）`[assumed]` | FR-007〜FR-015 | 0005・0001・0007 |
+| 公開前検証 | `tools/verify/` | C1〜C7 の検査とスキーマの検査（抜粋の ID の参照の点検を含む）。入口は `python3 -m tools.verify content`（ビルドの結果の検査は `--dist dist`）`[assumed]` | FR-007〜FR-015 | 0005・0001・0007 |
 | ページの生成 | `tools/build/`・`templates/` | 6 画面のテンプレート（`templates/*.html`）・部分のテンプレート（ナビ・最近の更新）・サイトの設定 `templates/site.json`・Markdown の部分集合の変換・インラインの SVG の生成 | FR-017〜FR-030・FR-036 | 0005 |
 | 静的ファイル | `assets/` | `style.css`（モック ac-timeline の `style.css` が元）と背景の画像。そのまま `dist/` に写す | FR-001・FR-035 | 0005 |
 | ビルドの結果の検査 | `tools/verify/` の中 | `dist/` の全体に、内部への接続先・外への読み込み・スクリプトがなく、ファイルの種類が HTML・CSS・画像だけであることと、各 HTML にタイトル・説明・OGP の欄があることを確かめる | FR-036・FR-037・NFR-004・NFR-013 | 0005 |
@@ -105,7 +105,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | テスト | `unittest`。`tests/test_*.py` を `python3 -m unittest discover -s tests -t .` で `scripts/check.sh` から動かす | 0005 | FR-015・NFR-007 | 枠は ADR の決定。置き場と動かし方は `[assumed]`: 既存のシェルのテストと同じ `tests/` に置けば、確かめの入り口が 1 つのまま |
 | 公開用データの形 | 1 セクション 1 つの JSON と `content/text/*.md` | 0005 | FR-003 | `[assumed]` ADR は「JSON と Markdown」だけを決める。セクションごとに分けると、スキーマと画面が 1 対 1 になり、BONUS の差分もセクションごとに読める |
 | スキーマの書き方 | JSON Schema の小さな部分集合（`type`・`properties`・`required`・`items`・`enum`・`pattern`・`additionalProperties: false`）を JSON で書く | 0005 | FR-004・FR-014 | `[assumed]` 広く知られた書き方なので BONUS 側も型を読める。全体を受ける検査器は外の依存になるので、要る部分だけにして自前の検査で足りる大きさにする |
-| スキーマの検査 | `tools/verify/` に自前で書く（上の部分集合だけ） | 0005 | FR-014 | `[assumed]` 外の依存を入れない（ADR の決定）ため。知らないキーワードがあれば失敗にし、黙って通さない |
+| スキーマの検査 | `tools/verify/` に自前で書く（上の部分集合だけ）。あわせて、ファイルをまたぐ ID の参照の点検（`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID）を書く | 0005 | FR-014・FR-017・FR-018 | `[assumed]` 外の依存を入れない（ADR の決定）ため。知らないキーワードがあれば失敗にし、黙って通さない。スキーマの部分集合ではファイルをまたぐ参照を書けない |
 | 公開前検証 C1〜C7 | 正規表現（`re`）と型の検査。各項目に偽の値で失敗するテストとサンプルが通るテスト | 0005・0001 | FR-007〜FR-013・FR-015 | ADR の決定。項目ごとの規則の細部は M1-3 のチケットで決める |
 | 拒否の一覧の渡し方 | `DENY_LIST_FILE` でファイルのパスを渡す。公開前検証の入口 `python3 -m tools.verify content` と、それを呼ぶ `scripts/build.sh` で、公開のための実行かによらず、渡らないか読めなければ失敗（終了の値 2。入口と終了の値は `.ai/api.md` 3.2）。`scripts/check.sh` は外から値を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡し、環境変数なしで通る | 0001・0005 | FR-009・NFR-002 | 公開のための実行で失敗にするのは ADR の決定。公開のためでない実行でも必須にするのは `[assumed]`: 公開のための実行かを見分ける条件を持たなければ、取り違えで一覧なしに通ることがない。check.sh が自分で偽の一覧を渡すのは `[assumed]`: 秘書の CI は環境変数なしで check.sh を動かし、検証の 2 は偽の一覧で動く（ADR 0007） |
 | 検査の失敗の出力 | ファイル・欄のパス・検査の項目（C1〜C7・スキーマ）だけを出し、見つけた値は出さない | 0001・0007 | FR-007〜FR-013 | `[assumed]` 自動の実行のログは公開されうるので、秘密や拒否の語をログに写さない（既存の `scripts/check.sh` の拒否の一覧の点検と同じ扱い。ADR 0007 は一覧の中身をログに出さない） |

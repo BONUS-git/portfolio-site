@@ -53,7 +53,9 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
   - ジョブが作るもの
     - レポジトリの根に `.python-version`（中身は `3.12` の 1 行）があり、`scripts/check.sh` が Python のコードを
       動かす前に `python3` の版を `.python-version` と比べ、ないか違えば失敗する（ADR 0005）
-    - 各セクション（Overview・Development・Metrics・Architecture・Developer・更新履歴）の公開用データの型が `schema/` にある
+    - 各セクション（Overview・Development・Metrics・Architecture・Developer・更新履歴）の公開用データの型が `schema/` にある。
+      `metrics.json` の各指標は `id`（ファイルの中で一意・`^[a-z][a-z0-9-]*$`）を持ち、`overview.json` は抜粋する指標の ID の配列
+      `metric_highlights`（1 件以上・重なりなし）を持つ。値・測定区分・注記は `overview.json` に持たない（`.ai/db.md` 2.・3.1）
     - 各セクションの架空の値だけのサンプルが `content/` にあり、スキーマに合う
     - `sh scripts/check.sh` がサンプルをスキーマで確かめ、合わないデータで失敗するテストがある
   - マスターが確かめるもの: ADR 0007 の更新の方式でよいこと（`.ai/mvp.md` F-02）
@@ -65,6 +67,8 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
   - ジョブが作るもの
     - 公開前検証（`tools/verify/`）が C1〜C7 とスキーマの検査をネットワークなしで動かし、`sh scripts/check.sh` から動く
     - C1〜C7 のそれぞれに、架空の偽の値を混ぜると失敗するテストと、架空のサンプルが通るテストがある
+    - スキーマの検査が、`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID で失敗する
+      （終了の値 1・項目は `スキーマ`）テストがある（`.ai/api.md` 3.5）
     - 拒否の一覧は `DENY_LIST_FILE` で受け取り、`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡す。
       公開のための実行で一覧が渡らないか読めないなら失敗する（ADR 0001・0005）
   - マスターが確かめるもの: `.ai/mvp.md` F-03 のマスターが確かめるもの（自動の検査で判断しきれないもの）
@@ -81,6 +85,8 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
       `.ai/async.md` 3.3）
     - 公開前検証を通らない公開用データでは、ビルドが失敗し `dist/` を公開に使わないことをテストで確かめる
     - テンプレートは値を必ず HTML のエスケープを通して埋める（ADR 0005）
+    - Overview のメトリクスの抜粋は、`overview.json` の ID で `metrics.json` から値・測定区分・注記を引き、`dist/metrics.html`
+      の同じ指標と同じにする（FR-018。`.ai/db.md` 2.）
   - マスターが確かめるもの: `.ai/mvp.md` F-04 のマスターが確かめるもの（合意したデザインと大きな乖離がない・概要が伝わる）
 
 ### M1-5 各セクション（F-05〜F-08）
@@ -227,6 +233,7 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 | PS-057 R-032 M1 のシーケンス図の設計のレビュー | M1 の全体（`.ai/reviews/0010-m1-sequence-design-review.md`） | なし | なし |
 | PS-059 R-033 ビルドの結果の検査の OGP | M1-4・M1-7（F-12・F-13。`.ai/architecture.md` 2.1・3.・`.ai/diagrams/sequence-m1-build-view.md`） | なし | なし |
 | PS-060 R-034 scripts/check.sh の段 | M1-2〜M1-6（`.ai/async.md` 3.3・`.ai/architecture.md` 2.1・`.ai/api.md` 3.2・3.3・`.ai/diagrams/sequence-m1-update-receive.md`） | なし | なし |
+| PS-061 R-035 Overview のメトリクスの抜粋の出どころ | M1-2〜M1-4（F-02〜F-04。`.ai/db.md` 2.・3.1・`.ai/api.md` 3.5） | なし | なし |
 
 M1-2〜M1-7 の実装のチケットは、「5. 段階の依存」の表の順で切る。
 
