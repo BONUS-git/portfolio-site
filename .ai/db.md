@@ -37,6 +37,13 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   理由: スキーマの検査は知らない欄（`additionalProperties: false`）と足りない欄で失敗する（`.ai/architecture.md` 3.）ので、
   型とデータがずれたコミットは検査で止まる。型の変更はジョブの変更で、BONUS は型を変えない（ADR 0007）ので、
   移し替えの処理（マイグレーション）を別に持たない
+- セクションをまたぐ参照 `[assumed]`: セクションの JSON どうしの参照は 1 つだけで、`overview.json` の `metric_highlights`
+  から `metrics.json` の指標の `id` への一方向。`overview.json` は抜粋する指標の ID だけを持ち、値・測定区分・注記を
+  写して持たない（FR-017・FR-018）。`tools.build` が ID で `metrics.json` から引き、Metrics のページと同じ値・測定区分・
+  注記で出す。理由: 値を 1 か所に置けば、抜粋と Metrics のページがずれず、ずれたときにどちらが正か決める処理が要らない。
+  C7（測定区分と注記）も `metrics.json` だけを見れば足り、OQ-003 の答えで変わるのも `metrics.json` だけになる。
+  `metrics.json` にない ID と ID の重なりは公開前検証のスキーマの検査で断る（`.ai/api.md` 3.5）。ほかの参照は、同じセクションの中の
+  `content/text/*.md` へのパスだけ
 
 置き場のまとめ:
 
@@ -79,6 +86,8 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 - どの形式で: 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・
   `developer.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から `content/text/` の中の相対のパスで指す）。
   UTF-8（`.ai/architecture.md` 2.1・`.ai/api.md` 3.1）。会社名・顧客名・個人名・案件名の欄を型に持たない（FR-028）
+- 指標の ID `[assumed]`: `metrics.json` の各指標は `id` を持つ。ファイルの中で一意で、形は `^[a-z][a-z0-9-]*$`。
+  `overview.json` の `metric_highlights` は、抜粋する指標の `id` の配列（1 件以上・同じ ID を 2 度書かない）（2.）
 
 #### 保つ
 
@@ -91,6 +100,8 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 - 消し方: 欄やファイルを消すコミットで消す。ジョブは変更で、BONUS は作業の枝のコミットで行い、主の枝への取り込みで
   サイトから消える（次のビルドの `dist/` に出ない）
+- 抜粋に指された指標を消すときは、同じコミットで `overview.json` の `metric_highlights` からもその ID を消す
+  `[assumed]`。理由: 残すと切れた参照になり、公開前検証で止まる（`.ai/api.md` 3.5）
 - git の履歴: 消した値も git の履歴に残り、公開されたまま。M1 の `content/` は架空の値だけなので、残っても害がない。
   M2 から BONUS が送る値は、拒否の一覧の語・個人情報・認証情報・実在の人や団体を検証の 1 で入れる前に止める
   （3. の共通の考え方）。入ってしまったときは G-032

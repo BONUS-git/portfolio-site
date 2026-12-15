@@ -1,6 +1,6 @@
 # シーケンス図 — M1 のビルドと閲覧
 
-- FR: FR-006, FR-007〜FR-014, FR-017, FR-019, FR-020, FR-022, FR-023, FR-025, FR-027, FR-029, FR-031, FR-036, FR-037
+- FR: FR-006, FR-007〜FR-014, FR-017, FR-018, FR-019, FR-020, FR-022, FR-023, FR-025, FR-027, FR-029, FR-031, FR-036, FR-037
 - ADR: 0005, 0001
 - 確かめた M: M1
 
@@ -28,7 +28,7 @@ sequenceDiagram
     else 版が合う
         build->>verify: python3 -m tools.verify content
         verify->>verify: content/ と schema/ と DENY_LIST_FILE の一覧を読む
-        verify->>verify: C1〜C7 とスキーマの検査（読むだけ）
+        verify->>verify: C1〜C7 とスキーマの検査（指標の ID の参照を含む。読むだけ）
         alt 検証で見つけた（終了の値 1）
             verify-->>build: 1 と失敗の行（ファイル・欄のパス・項目だけ）
             build->>dist: 消す
@@ -43,6 +43,7 @@ sequenceDiagram
             gen->>gen: 公開用データだけを読む（内部の DB と API を読まない）
             gen->>gen: 値を HTML のエスケープを通してテンプレートに埋める
             gen->>gen: 最終更新日時と更新履歴を updates.json の at から作る（現在の時刻を読まない）
+            gen->>gen: Overview の抜粋は metrics.json の指標を overview.json の ID で引く
             gen->>dist: 6 ページ（Overview・各セクション・更新履歴）とタイトル・説明・OGP を書く
             gen->>dist: assets/ をそのまま写す
             build->>verify: python3 -m tools.verify --dist dist
@@ -83,4 +84,6 @@ sequenceDiagram
   省く（`.ai/async.md` 3.2 にある） `[assumed]`
 - ページの生成の中の段（データを読む・エスケープ・日時・書く・写す）は、受け持つ FR が見分けられる粒度で自分への矢印に
   分け、テンプレートの部品ごとには分けない `[assumed]`
+- 抜粋の ID の参照の点検（`metrics.json` にない ID・ID の重なり）はスキーマの検査の中に描き、別の分かれにしない
+  （失敗は「検証で見つけた」に含まれる） `[assumed]`
 - 閲覧者の入口は Overview とし、共有のリンクからの入口は `.ai/diagrams/usecase-site.md` に任せる `[assumed]`
