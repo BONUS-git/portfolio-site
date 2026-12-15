@@ -176,7 +176,7 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 
 | チケット | 状態 | 受け持つ段 | 前に要るもの | TC |
 |---|---|---|---|---|
-| PS-007 mvp.md の直しを 1 枚に | open | M1 の全体（`.ai/mvp.md` を ADR 0001・0003 にそろえる） | なし | なし |
+| PS-007 mvp.md の直しを 1 枚に | open | M1 の全体（`.ai/gaps.md` G-011 の行を閉じる印） | なし | なし |
 | PS-009 G-007 の行を閉じる | open | M1-1（`.ai/gaps.md` G-007 の行） | なし | なし |
 | PS-014 roadmap | done | M1 の段の順と M2（この文書） | なし | なし |
 | PS-015 処理系の ADR | done | M1-2 の依存（ADR 0005） | PS-014 | なし |
@@ -201,8 +201,14 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 | PS-034 features.md | done | M1・M2 の機能一覧（`.ai/features.md`） | なし | なし |
 | PS-035 段階の依存 | done | M1・M2 の段階の依存（この文書の 5.） | なし | なし |
 | PS-036 open-questions.md の区分と状態 | done | M1 の全体（`.ai/open-questions.md`） | なし | なし |
+| PS-037 拒否の一覧の点検のテストを git の設定から切り離す（G-040） | open | M1 の全体（`tests/check-deny-list.test.sh`） | なし | なし |
+| PS-038 environment.md の構築計画 | done | M1 の全体（受け持ちは PS-041・PS-042。このチケットは中身を持たない） | なし | なし |
+| PS-039 environment.md がなく受け持つチケットもない（R-025） | done | M1 の全体（受け持ちは PS-041・PS-042。このチケットは中身を持たない） | なし | なし |
+| PS-040 帳簿だけのチケットをまとめる（R-026） | open | M1 の全体（`.ai/tickets/`・`.ai/gaps.md` の閉じる印を PS-021 に集める） | なし | なし |
 | PS-041 environment.md（R-025） | done | M1 の全体（`.ai/environment.md`） | なし | なし |
 | PS-042 environment.md の表の点検 | done | M1 の全体（`scripts/check.sh` の点検） | PS-041 | なし |
+| PS-043 roadmap.md 4. の PS-042 の状態（G-043） | done | M1 の全体（この表の PS-042 の行） | なし | なし |
+| PS-044 roadmap.md 4. に欠けたチケットの行（G-044） | done | M1 の全体（この表） | なし | なし |
 
 M1-2〜M1-7 の実装のチケットは、「5. 段階の依存」の表の順で切る。
 
