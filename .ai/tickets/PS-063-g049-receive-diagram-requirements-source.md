@@ -1,5 +1,5 @@
 # PS-063 受け取りの図と requirements.md の出どころをそろえる（G-049）
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -26,13 +26,13 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] 受け取りの図に、公開前検証の終了の値 2 の分かれがある
-- [ ] 送る矢印に `verification: passed` があり、`- FR:` に FR-030 がある
-- [ ] `.ai/requirements.md` 冒頭の出どころが「採用の ADR 0001・0005・0006・0007」になっている
-- [ ] 送る矢印に `at`・`summary`・`verification: passed` がある
-- [ ] 受け取りの図の「読み方」に FR-030 と `.ai/db.md` 3.2 を参照する項がある
-- [ ] `.ai/gaps.md` G-049 の理由に `残りはない` と PS-063 がある
-- [ ] `.ai/roadmap.md` 4. の表に PS-063 の行がある
-- [ ] `.ai/mvp.md` が変わっていない
-- [ ] 絶対パスがない
-- [ ] `sh scripts/check.sh` が通る
+- [x] 受け取りの図に、公開前検証の終了の値 2 の分かれがある
+- [x] 送る矢印に `verification: passed` があり、`- FR:` に FR-030 がある
+- [x] `.ai/requirements.md` 冒頭の出どころが「採用の ADR 0001・0005・0006・0007」になっている
+- [x] 送る矢印に `at`・`summary`・`verification: passed` がある
+- [x] 受け取りの図の「読み方」に FR-030 と `.ai/db.md` 3.2 を参照する項がある
+- [x] `.ai/gaps.md` G-049 の理由に `残りはない` と PS-063 がある
+- [x] `.ai/roadmap.md` 4. の表に PS-063 の行がある
+- [x] `.ai/mvp.md` が変わっていない
+- [x] 絶対パスがない
+- [x] `sh scripts/check.sh` が通る
