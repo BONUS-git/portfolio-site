@@ -1,12 +1,12 @@
 # シーケンス図 — M1 の更新の受け取り
 
 - FR: FR-015, FR-016, FR-031, FR-032, FR-033
-- ADR: 0004, 0003, 0001
+- ADR: 0007, 0006, 0001
 - 確かめた M: M1
 
-M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0004 の更新の経路と `.ai/async.md` 3.3
+M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0007 の更新の経路と `.ai/async.md` 3.3
 （送るたびの実行。検証の 2）で描く。送る者は M1 ではジョブが作る架空の更新データで、BONUS が実際に送るのは M2
-（FR-034・FR-040。ADR 0003・G-008）。受け取ったあとのビルドは `.ai/diagrams/sequence-m1-build-view.md`。
+（FR-034・FR-040。ADR 0006・G-008）。受け取ったあとのビルドは `.ai/diagrams/sequence-m1-build-view.md`。
 
 ```mermaid
 sequenceDiagram
@@ -50,7 +50,7 @@ sequenceDiagram
 
 ## 読み方
 
-- 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0004）。点検は
+- 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0007）。点検は
   `CHECK_PR_BASE` があるときに枝の名前によらず動き、分かれ目が求められなければ失敗にする（G-030）
 - 公開前検証の結果はコミットと `DENY_LIST_FILE`・`CHECK_PR_BASE` だけで決まり、レポジトリの中に書かない
   （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0001）
@@ -59,7 +59,7 @@ sequenceDiagram
 - マスターが取り込みの依頼の `content/` の差分を確かめること（FR-016）は M1 の FR で、人の確認のため処理を持たない
   （`.ai/api.md`・`.ai/async.md` 2.）。確かめる範囲は OQ-005 の答えで変わる（暫定: すべての更新）。承認して主の枝に
   取り込むこと（FR-040）は M2 で、別の矢印に分けて描く
-- BONUS 側の収集と生成（FR-034）・送りと承認（FR-040）・送る用の認証情報は M2 で確かめ、M1 の完了にかけない（ADR 0003）
+- BONUS 側の収集と生成（FR-034）・送りと承認（FR-040）・送る用の認証情報は M2 で確かめ、M1 の完了にかけない（ADR 0006）
 
 ## 図で自分で決めた細部
 
