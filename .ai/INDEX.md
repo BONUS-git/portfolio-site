@@ -201,3 +201,4 @@
 | PS-055 | なし | `.ai/tickets/PS-055-triage-decide-now-item.md` | 仕分け 6 に「今決める」の K-NNN がないことを確かめる |
 | PS-056 | なし | `.ai/tickets/PS-056-g046-ps020-ps048-adr-0006-refs.md` | G-046 PS-020・PS-048 の ADR 0003 の参照を ADR 0006 にする |
 | PS-057 | なし | `.ai/tickets/PS-057-r032-m1-design-review.md` | R-032 M1 のシーケンス図を読んだ設計のレビュー |
+| PS-058 | なし | `.ai/tickets/PS-058-index-map-after-ps054.md` | 地図に PS-054 のあとに足された文書を載せ、切れたリンクを直す |
