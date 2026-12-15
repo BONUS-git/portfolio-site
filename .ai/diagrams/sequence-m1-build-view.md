@@ -47,7 +47,7 @@ sequenceDiagram
             gen->>dist: assets/ をそのまま写す
             build->>verify: python3 -m tools.verify --dist dist
             verify->>dist: 読む（一覧は読まない）
-            alt ビルドの結果の検査で見つけた（内部への接続先・外への読み込み・スクリプト・OGP の欠け）
+            alt ビルドの結果の検査で見つけた（内部への接続先・外への読み込み・スクリプト・許さないファイルの種類・OGP の欠け）
                 verify-->>build: 0 でない終了の値と失敗の行
                 build->>dist: 消す
                 build-->>job: 0 でない終了の値
