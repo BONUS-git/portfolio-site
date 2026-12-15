@@ -104,7 +104,7 @@
 | 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039・ADR 0005・0003・0004・確かめた M: M1） |
 | 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039・ADR 0005・0004・0001・0003・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0005・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → `content/` の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-031〜FR-033・ADR 0004・0003・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-031〜FR-033・ADR 0004・0003・0001・確かめた M: M1） |
 
 ## 確かめの台本とテスト
 
@@ -193,3 +193,4 @@
 | PS-051 | なし | `.ai/tickets/PS-051-r004-review-finding.md` | R-004 費用の上限の OQ と G-009 の出どころ（直っていることを確かめる） |
 | PS-052 | なし | `.ai/tickets/PS-052-r006-review-finding.md` | R-006 著作権者の表記と表示名の問い（OQ-002 で直っていることを確かめる） |
 | PS-053 | なし | `.ai/tickets/PS-053-r017-review-finding.md` | R-017 roadmap の FR の形と要求仕様の段階（PS-026 で直っていることを確かめる） |
+| PS-054 | なし | `.ai/tickets/PS-054-index-map-all-files.md` | 地図に .ai/ のすべての文書と図を載せ、切れたリンクを直す |
