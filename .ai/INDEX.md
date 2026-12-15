@@ -182,3 +182,7 @@
 | PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる（done） |
 | PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す（done） |
 | PS-045 | なし | `.ai/tickets/PS-045-roadmap-ticket-table-status-column.md` | R-029 roadmap 4. の状態の列が帳簿の直しを生み続ける（open） |
+| PS-046 | なし | `.ai/tickets/PS-046-g011-mvp-oq-refs.md` | G-011 mvp.md の OQ の参照と F-13 の費用をそろえる（open） |
+| PS-047 | なし | `.ai/tickets/PS-047-g012-mvp-f03-c3.md` | G-012 mvp.md F-03 を拒否の一覧の ADR にそろえる（open） |
+| PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする（open） |
+| PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す（open） |
