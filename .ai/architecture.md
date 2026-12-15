@@ -30,7 +30,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 公開前検証 | `tools/verify/` | C1〜C7 の検査とスキーマの検査。入口は `python3 -m tools.verify content`（ビルドの結果の検査は `--dist dist`）`[assumed]` | FR-007〜FR-015 | 0005・0001・0007 |
 | ページの生成 | `tools/build/`・`templates/` | 6 画面のテンプレート（`templates/*.html`）・部分のテンプレート（ナビ・最近の更新）・サイトの設定 `templates/site.json`・Markdown の部分集合の変換・インラインの SVG の生成 | FR-017〜FR-030・FR-036 | 0005 |
 | 静的ファイル | `assets/` | `style.css`（モック ac-timeline の `style.css` が元）と背景の画像。そのまま `dist/` に写す | FR-001・FR-035 | 0005 |
-| ビルドの結果の検査 | `tools/verify/` の中 | `dist/` の全体に、内部への接続先・外への読み込み・スクリプトがなく、ファイルの種類が HTML・CSS・画像だけであることを確かめる | FR-037・NFR-004・NFR-013 | 0005 |
+| ビルドの結果の検査 | `tools/verify/` の中 | `dist/` の全体に、内部への接続先・外への読み込み・スクリプトがなく、ファイルの種類が HTML・CSS・画像だけであることと、各 HTML にタイトル・説明・OGP の欄があることを確かめる | FR-036・FR-037・NFR-004・NFR-013 | 0005 |
 
 `[assumed]` の理由:
 
@@ -108,10 +108,10 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 画面と出力のファイル | モックと同じ 6 画面（`dist/index.html`・`architecture.html`・`development.html`・`metrics.html`・`developer.html`・`updates.html`）と `dist/style.css` | 0005 | FR-017〜FR-029 | ADR の決定（ファイル名は ADR の中で `[assumed]`） |
 | 背景の画像 | マスターの画像を `assets/` に置き、CSS の `url(` の 1 か所で指す | 0005 | FR-001・FR-035 | ADR の決定（OQ-008 の決定） |
 | サイトの設定 | `templates/site.json` にサイト名・説明・本番の URL・OGP の画像のパスを置く。本番の URL は M1 では `https://example.invalid/`（`.ai/gaps.md` G-029） | 0005・0007 | FR-036 | `[assumed]` サイト全体の設定は BONUS が変える公開用データではないので、BONUS が変えない置き場（`content/` の外）に置く。本番の URL はホスティングの契約のあとに決まる |
-| SEO・OGP | 各ページの `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:image`・`og:url`。`og:image` は背景の画像を使う | 0005 | FR-036 | `[assumed]` OGP の画像を新しく作らず、マスターが本番でも使うとした画像（OQ-008 の決定）を使う。値はビルドの結果の検査で確かめる |
+| SEO・OGP | 各ページの `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:image`・`og:url`。`og:image` は背景の画像を使う | 0005 | FR-036 | `[assumed]` OGP の画像を新しく作らず、マスターが本番でも使うとした画像（OQ-008 の決定）を使う。各欄があることをビルドの結果の検査で確かめる（`og:url` の値は G-029 のとおり M1 では確かめない） |
 | 更新の記録 | `content/updates.json` の配列。1 件は `at`（ISO 8601、`+09:00` つき）・`summary`（公開用の要約）・`verification`（`passed` だけを許す）。最終更新日時は `at` のいちばん新しい値。「最近の更新」は新しい 5 件 | 0007・0005 | FR-029・FR-030 | `[assumed]` 版管理の履歴は公開しない内部の情報を含みうるので、更新履歴は公開用データの中の記録から作る（ADR 0007 の「記録」）。`verification` は BONUS が検証の 1 を通したあとに書き、検証の 2・3 が同じ検査を独立に動かすので、自己申告だけには頼らない。時刻の帯は日本の時刻に固定する |
 | ビルドの結果の扱い | `scripts/build.sh` は始めに `dist/` を空にして書き、どこかで失敗するか止める合図（EXIT・INT・TERM）で終われば `dist/` を消して失敗で終わる。強制終了では半分の `dist/` が残りうるので、使う側は終了の値が 0 のときだけ `dist/` を使う（`.ai/async.md` 3.2） | 0005 | FR-019 | `[assumed]` ADR の「失敗すれば `dist/` を公開に使わない」を、失敗した `dist/` を残さない形で守り、残りうる強制終了は終了の値で見分ける。図の流れ（生成 → `dist/` → 検査）もそのまま |
-| ビルドの結果の検査 | `dist/` のファイルの拡張子を `.html`・`.css`・`.jpg`・`.png`・`.svg` に限り、`<script`・`on…=` の属性・`javascript:`・外の URL を読む `src`／`@import`／`url(`／`<link rel="stylesheet">`・内部の接続先の形（C4 と同じ規則）がないことを確かめる | 0005 | FR-037・NFR-004・NFR-005・NFR-013 | 検査の対象は ADR の決定。拡張子と形の一覧は `[assumed]`: モックが使う種類だけを許し、ほかは失敗にする |
+| ビルドの結果の検査 | `dist/` のファイルの拡張子を `.html`・`.css`・`.jpg`・`.png`・`.svg` に限り、`<script`・`on…=` の属性・`javascript:`・外の URL を読む `src`／`@import`／`url(`／`<link rel="stylesheet">`・内部の接続先の形（C4 と同じ規則）がないことを確かめる。各 HTML に `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:image`・`og:url` があることを確かめる | 0005 | FR-036・FR-037・NFR-004・NFR-005・NFR-013 | 検査の対象は ADR の決定。拡張子と形の一覧は `[assumed]`: モックが使う種類だけを許し、ほかは失敗にする。OGP の欄は `[assumed]`: FR-036 を同じ検査で受ける。`og:url` の値は G-029 のとおり M1 では確かめず、欄があることだけを見る |
 | 更新の方式 | レポジトリへのコミット。公開用 API は作らない | 0007 | FR-031・FR-032 | ADR の決定 |
 | `content/` の外の点検 | 取り込みの依頼の実行（検証の 2）で、自動の実行の定義が取り込み先の枝の名前を環境変数 `CHECK_PR_BASE` で渡す。`scripts/check.sh` は、`CHECK_PR_BASE` があれば、枝の名前によらず常に、取り込み先の枝との分かれ目からの差分（`git merge-base`・`git diff --name-only`）に `content/` の外のパスがあれば失敗にする。分かれ目が求められない（取り込み先の枝が写しにない・浅い写しで届かない）ときも失敗にし、黙って通さない。`CHECK_PR_BASE` がない実行（取り込みの依頼でない送り）では動かさない | 0007 | FR-032 | 点検を作り、取り込みの依頼の差分に検証の 2 でかけることは ADR の決定（範囲は狭めない）。動かす条件と値の渡し方は `[assumed]`: 動かすかを決める値を、送る側が変えられない自動の実行の定義（ADR 0007。送る用の認証情報では書けず、変えるにはマスターの承認が要る）だけが渡すので、送る側は枝の名前などで点検を外せない。ジョブの変更は取り込みの依頼でなく秘書のマージで入るので、`content/` の外を変えても点検にかからない。定義に渡す設定を足すのは M1 の `[外待ち]`（`.ai/gaps.md` G-030） |
 | BONUS 側の手順の文書 | `docs/bonus-update.md` | 0007・0006 | FR-033 | 文書を作ることは ADR の決定。置き場は `[assumed]`（2.3 の理由） |

@@ -1,5 +1,5 @@
 # PS-049 G-017 mvp.md F-11 にモックとの比べを足す
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -22,8 +22,8 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `.ai/mvp.md` F-11 のジョブが作るものに、各ページについて確かめたモック（`.ai/design/mock/ac-timeline/`）と実装の画面を
+- [x] `.ai/mvp.md` F-11 のジョブが作るものに、各ページについて確かめたモック（`.ai/design/mock/ac-timeline/`）と実装の画面を
       PC とスマートフォンの幅で比べた `compare.md` がある
-- [ ] `.ai/mvp.md` F-11 に、スクリーンショットの置き場 `design/shots/` がある
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/mvp.md` F-11 に、スクリーンショットの置き場 `design/shots/` がある
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
