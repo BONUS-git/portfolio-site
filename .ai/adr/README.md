@@ -23,6 +23,8 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 |---|---|---|
 | [0001](0001-deny-list-outside-repo.md) | 拒否の一覧はレポジトリの外に置く | 採用 |
 | [0002](0002-static-web-site-architecture.md) | Web の静的サイトを外の依存のない生成で作る | 置き換え（→ 0005） |
-| [0003](0003-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 採用 |
-| [0004](0004-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 採用 |
+| [0003](0003-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 置き換え（→ 0006） |
+| [0004](0004-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 置き換え（→ 0007） |
 | [0005](0005-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 採用 |
+| [0006](0006-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 採用 |
+| [0007](0007-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 採用 |
