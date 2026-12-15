@@ -190,3 +190,4 @@
 | PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする |
 | PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す |
 | PS-050 | なし | `.ai/tickets/PS-050-m1-scope-diagrams.md` | M1 の範囲の図を描き、図の「確かめた M」をそろえる |
+| PS-051 | なし | `.ai/tickets/PS-051-r004-review-finding.md` | R-004 費用の上限の OQ と G-009 の出どころ（直っていることを確かめる） |
