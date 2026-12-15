@@ -43,7 +43,14 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 
 - `scripts/build.sh`: 版の点検 → 公開前検証 → ページの生成（`dist/`）→ ビルドの結果の検査。どれかが失敗すれば `dist/` を
   消して失敗で終わる（FR-019）
-- `scripts/check.sh`（既存）: 偽の拒否の一覧で上の 3 つを動かし、それぞれのテストと `content/` の外の点検（2.2）を動かす（FR-015）
+- `scripts/check.sh`（既存）: 今ある固定の点検（文書の点検・S-01・S-02・S-17）のあと、① 版の点検（`.python-version`）→
+  ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
+  ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
+  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`unittest` と今あるシェルの
+  テスト）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
+  （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
+  「レポジトリの中に書かない」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
+  確かめられる。版の点検を最初に置くのは、ADR 0005 が Python のコードを動かす前と決めているため
 
 ### 2.2 データの流れ
 
