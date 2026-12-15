@@ -109,6 +109,7 @@
 | 2026-12-13 の評価の指摘 R-016〜R-019 | なし | `.ai/reviews/0003-phase-evaluation-2026-12-13.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
 | 2026-12-14 の評価の指摘 R-020〜R-021 | なし | `.ai/reviews/0004-phase-evaluation-2026-12-14.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
 | 2026-12-14 の点検の指摘 R-022〜R-024 | なし | `.ai/reviews/0005-code-review-2026-12-14.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・設計（根幹）・M1） |
+| 2026-12-15 の評価の指摘 R-025〜R-028 | なし | `.ai/reviews/0006-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
 
 ## チケット
 
@@ -152,3 +153,5 @@
 | PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える（done） |
 | PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
 | PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（open） |
+| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（open） |
+| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（open） |
