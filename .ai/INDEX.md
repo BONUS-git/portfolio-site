@@ -101,8 +101,10 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（F-02〜F-13・ADR 0005・0003・0004・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（F-01〜F-13・ADR 0005・0004・0001・0003・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039・ADR 0005・0003・0004・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039・ADR 0005・0004・0001・0003・確かめた M: M1） |
+| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0005・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → `content/` の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-031〜FR-033・ADR 0004・0003・0001・確かめた M: M1） |
 
 ## 確かめの台本とテスト
 
@@ -187,3 +189,4 @@
 | PS-047 | なし | `.ai/tickets/PS-047-g012-mvp-f03-c3.md` | G-012 mvp.md F-03 を拒否の一覧の ADR にそろえる |
 | PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする |
 | PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す |
+| PS-050 | なし | `.ai/tickets/PS-050-m1-scope-diagrams.md` | M1 の範囲の図を描き、図の「確かめた M」をそろえる |

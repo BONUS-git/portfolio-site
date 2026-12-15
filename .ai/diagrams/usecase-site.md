@@ -1,6 +1,6 @@
 # ユースケース図 — ポートフォリオサイト
 
-- FR: F-02〜F-13（`.ai/mvp.md`。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」。F-01 は流れに入る前の合意で、図に描かない）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
+- FR: FR-003〜FR-033, FR-035〜FR-039（M1。`.ai/mvp.md` の F-02〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」。F-01（FR-001〜FR-002）は流れに入る前の合意で、図に描かない）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
 - ADR: 0005, 0003, 0004
 - 確かめた M: M1
 

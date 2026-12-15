@@ -1,0 +1,72 @@
+# シーケンス図 — M1 の更新の受け取り
+
+- FR: FR-015, FR-016, FR-031, FR-032, FR-033
+- ADR: 0004, 0003, 0001
+- 確かめた M: M1
+
+M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0004 の更新の経路と `.ai/async.md` 3.3
+（送るたびの実行。検証の 2）で描く。送る者は M1 ではジョブが作る架空の更新データで、BONUS が実際に送るのは M2
+（FR-034・FR-040。ADR 0003・G-008）。受け取ったあとのビルドは `.ai/diagrams/sequence-m1-build-view.md`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor sender as 送る者（M1 はジョブの架空の更新データ）
+    participant work as 作業の枝
+    participant check as scripts/check.sh（検証の 2）
+    participant verify as tools.verify
+    actor master as マスター
+
+    sender->>sender: docs/bonus-update.md の手順を読む（置き場・形・コミットの前の検査）
+    sender->>work: content/ の変更と updates.json の 1 件を同じコミットに書いて送る
+    work->>check: 送るたびに動く（確認の環境と手元）
+    alt CHECK_PR_BASE がある（取り込みの依頼。渡す設定は G-030）
+        check->>work: 取り込み先の枝との分かれ目を求める
+        alt 分かれ目が求められない
+            check-->>sender: 失敗の行と 0 でない終了の値
+        else content/ の外を変えている
+            check-->>sender: 失敗の行（変えたパスの場所だけ）と 0 でない終了の値
+        else content/ の下だけ
+            check->>check: 次の検査へ進む
+        end
+    else CHECK_PR_BASE がない
+        check->>check: content/ の外の点検を動かさない
+    end
+    check->>verify: 偽の一覧を DENY_LIST_FILE に渡して content を確かめる
+    verify->>verify: C1〜C7 とスキーマの検査（読むだけ）
+    alt 検証で見つけた
+        verify-->>check: 1 と失敗の行（見つけた値と一覧の中身は出さない）
+        check-->>sender: 0 でない終了の値（反映されない）
+    else 通る
+        verify-->>check: 0
+        check->>check: 検査のテストを動かす（C1〜C7 の通る形と失敗する形。ネットワークなし）
+        check-->>sender: check: ok と終了の値 0
+    end
+    Note over sender,check: 失敗したら直したコミットを送り直す。前の実行の結果を使わず、送るたびに最初から動く
+    master->>work: 取り込みの依頼の content/ の差分を確かめる（FR-016・M1。人の確認で処理を持たない）
+    Note over work,master: 承認と主の枝への取り込み・本物の一覧での実行（検証の 3）・配信は M2（FR-040・G-022）
+    master-->>work: 承認して主の枝に取り込む（FR-040・M2）
+```
+
+## 読み方
+
+- 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0004）。点検は
+  `CHECK_PR_BASE` があるときに枝の名前によらず動き、分かれ目が求められなければ失敗にする（G-030）
+- 公開前検証の結果はコミットと `DENY_LIST_FILE`・`CHECK_PR_BASE` だけで決まり、レポジトリの中に書かない
+  （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0001）
+- 通った更新データが更新履歴に記録されて表示されるまでの一続き（FR-031）は、`.ai/diagrams/sequence-m1-build-view.md` の
+  ビルドの流れで描く。M1 はこの一続きを架空の更新データのテストで確かめる
+- マスターが取り込みの依頼の `content/` の差分を確かめること（FR-016）は M1 の FR で、人の確認のため処理を持たない
+  （`.ai/api.md`・`.ai/async.md` 2.）。確かめる範囲は OQ-005 の答えで変わる（暫定: すべての更新）。承認して主の枝に
+  取り込むこと（FR-040）は M2 で、別の矢印に分けて描く
+- BONUS 側の収集と生成（FR-034）・送りと承認（FR-040）・送る用の認証情報は M2 で確かめ、M1 の完了にかけない（ADR 0003）
+
+## 図で自分で決めた細部
+
+- 送る者を 1 つの役割にまとめ、M1 のジョブの架空の更新データと M2 の BONUS を同じ線で描く（受け取り側から見て同じ経路の
+  ため） `[assumed]`
+- `content/` の外の点検を公開前検証より先に描く（外を変えた変更は中身を確かめる前に断る） `[assumed]`
+- マスターの差分の確認（FR-016・M1）と承認（FR-040・M2）を別の矢印にして最後に描き、主の枝・検証の 3・配信の参加者は
+  描かない（M1 の範囲の外） `[assumed]`
+- `docs/bonus-update.md`（FR-033 の手順の文書）は M1-6 の実装のチケットで作る。図はそこに書く中身（置き場・形・コミットの
+  前の検査）を描く `[assumed]`
