@@ -197,3 +197,4 @@
 | PS-053 | なし | `.ai/tickets/PS-053-r017-review-finding.md` | R-017 roadmap の FR の形と要求仕様の段階（PS-026 で直っていることを確かめる） |
 | PS-054 | なし | `.ai/tickets/PS-054-index-map-all-files.md` | 地図に .ai/ のすべての文書と図を載せ、切れたリンクを直す |
 | PS-055 | なし | `.ai/tickets/PS-055-triage-decide-now-item.md` | 仕分け 6 に「今決める」の K-NNN がないことを確かめる |
+| PS-056 | なし | `.ai/tickets/PS-056-g046-ps020-ps048-adr-0006-refs.md` | G-046 PS-020・PS-048 の ADR 0003 の参照を ADR 0006 にする |
