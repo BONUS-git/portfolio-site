@@ -4,7 +4,8 @@ M1 のサイトで、人が画面を開く操作の外で動く処理（出来�
 受け持つ FR・きっかけ・入力と出力・冪等性（同じ入力で 2 回動いたときの結果）・失敗とやり直しのときの動きに分けて書く。
 範囲は M1 だけで、M1 の外の処理は書かず `.ai/gaps.md` の行に置く。層の責務と境界の入出力の正本は `.ai/api.md`
 （3.3 定時・バッチの処理）、データのライフサイクルの正本は `.ai/db.md` で、この文書はそれを処理ごとの動きに分け直し、
-それらの文書と ADR にない細部を `[assumed]` の既定で決める（理由をその場に書く）。図は `.ai/diagrams/component-site.md`。
+それらの文書と ADR にない細部を `[assumed]` の既定で決める（理由をその場に書く）。図は `.ai/diagrams/component-site.md`
+（部品と経路）と、`.ai/diagrams/sequence-m1-build-view.md`（3.1・3.2）・`.ai/diagrams/sequence-m1-update-receive.md`（3.3）。
 
 ## 1. 前提
 
