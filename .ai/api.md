@@ -66,10 +66,10 @@ FR の表で指すための区分（3.4）。
 | 入口 | 入力 | 出力 | 区別 |
 |---|---|---|---|
 | `python3 -m tools.verify content` | `content/`・`schema/`・`DENY_LIST_FILE` | 終了の値・失敗の行 | architecture.md の決定 |
-| `python3 -m tools.verify --dist dist` | `dist/`（`DENY_LIST_FILE` は読まない） | 終了の値・失敗の行 | architecture.md の決定 |
-| `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | `dist/` | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる |
+| `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
+| `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す） | `check: ok` か失敗 | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検 → ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証 → ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -102,7 +102,7 @@ FR の表で指すための区分（3.4）。
 
 | 実行 | きっかけ | 動かすもの | いつの M か |
 |---|---|---|---|
-| 送るたびの実行（検証の 2） | 送り・取り込みの依頼 | `scripts/check.sh`（偽の一覧）。取り込みの依頼なら `CHECK_PR_BASE` で `content/` の外の点検 | M1。`CHECK_PR_BASE` を渡す設定は `[外待ち]`（G-030） |
+| 送るたびの実行（検証の 2） | 送り・取り込みの依頼 | `scripts/check.sh`（版の点検・偽の一覧での公開前検証・一時の場所へのページの生成と `--dist` の検査・テスト）。取り込みの依頼なら `CHECK_PR_BASE` で `content/` の外の点検 | M1。`CHECK_PR_BASE` を渡す設定は `[外待ち]`（G-030） |
 | 取り込みのあとの実行（検証の 3） | 主の枝への取り込み | 本物の一覧で `scripts/build.sh`、通れば配信 | M2（G-022・G-035） |
 | BONUS 側の収集と生成 | BONUS の作業の区切り | 公開用データを作り、検証の 1 を通して作業の枝へ送る | M2・このレポジトリの外（G-008・G-031・G-036） |
 
