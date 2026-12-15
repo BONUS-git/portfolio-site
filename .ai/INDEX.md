@@ -66,6 +66,7 @@
 | 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-040 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
 | DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
+| 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
 | 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-16 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
@@ -152,6 +153,8 @@
 | PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く（done） |
 | PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える（done） |
 | PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
-| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（open） |
-| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（open） |
+| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（done。受け持ちは PS-041・PS-042） |
+| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（done。受け持ちは PS-041・PS-042） |
 | PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（open） |
+| PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く（done） |
+| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（open） |

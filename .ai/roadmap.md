@@ -148,6 +148,8 @@ M2 の行と同じにする。
 - G-019 `[外待ち]`: 秘書の点検の固定コードの直し（このレポジトリのジョブが作るものはない）
 - G-031: BONUS 側で送りを始めるきっかけと、作業の枝が重なったときの `content/updates.json` の扱い（FR-040。M2 を今の M に
   するときに決め、`docs/bonus-update.md` に書く）
+- G-042: IaC の細部（宣言のファイルの置き場と形・道具の選定・適用する者と場所）。M1 では作らず適用しない
+  （`.ai/environment.md` 5.。G-015 の ADR と一緒に決める）
 - G-003: 開発コストを金額で公開するか・どの費用を含めるかをマスターに聞く（FR-024。OQ-003。M1 は「未計測」の注記だけ）
 
 ### 受け入れ条件
@@ -199,6 +201,8 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 | PS-034 features.md | done | M1・M2 の機能一覧（`.ai/features.md`） | なし | なし |
 | PS-035 段階の依存 | done | M1・M2 の段階の依存（この文書の 5.） | なし | なし |
 | PS-036 open-questions.md の区分と状態 | done | M1 の全体（`.ai/open-questions.md`） | なし | なし |
+| PS-041 environment.md（R-025） | done | M1 の全体（`.ai/environment.md`） | なし | なし |
+| PS-042 environment.md の表の点検 | open | M1 の全体（`scripts/check.sh` の点検） | PS-041 | なし |
 
 M1-2〜M1-7 の実装のチケットは、「5. 段階の依存」の表の順で切る。
 
