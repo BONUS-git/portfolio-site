@@ -141,7 +141,7 @@
 | PS-004 | なし | `.ai/tickets/PS-004-deny-list-outside-repo.md` | R-003 拒否の一覧の置き場を決める（done） |
 | PS-005 | なし | `.ai/tickets/PS-005-m1-done-and-external-waits.md` | R-005 外待ちの生成が M1 の完了にかかるか決める（done） |
 | PS-006 | なし | `.ai/tickets/PS-006-take-now-decide-items-first.md` | R-013 K-001 地図をほかの K より先に作る（done） |
-| PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる（open） |
+| PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる（done） |
 | PS-008 | なし | `.ai/tickets/PS-008-close-done-g004-row.md` | R-015 済んだ G-004 の行を閉じる（done） |
 | PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる（done） |
 | PS-010 | なし | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる（done） |
@@ -153,13 +153,13 @@
 | PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる（done） |
 | PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
 | PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する（done） |
-| PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる（open） |
+| PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる（done） |
 | PS-020 | なし | `.ai/tickets/PS-020-g010-mvp-only-change.md` | G-010 mvp.md だけを直す 1 回の変更を出す（(a)）（open） |
-| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた行を閉じる（(b)）（open） |
-| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる（open） |
-| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる（open） |
-| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる（open） |
-| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（open） |
+| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた 5 行（G-010・G-011・G-012・G-014・G-017）を閉じる（(b)）（open） |
+| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる（done） |
+| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる（done） |
+| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる（done） |
+| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（done） |
 | PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（done） |
 | PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する（done） |
 | PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く（done） |
@@ -174,7 +174,7 @@
 | PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
 | PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（done。受け持ちは PS-041・PS-042） |
 | PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（done。受け持ちは PS-041・PS-042） |
-| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（open） |
+| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（done） |
 | PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く（done） |
 | PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（done） |
 | PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる（done） |
