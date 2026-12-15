@@ -143,7 +143,7 @@
 | PS-006 | なし | `.ai/tickets/PS-006-take-now-decide-items-first.md` | R-013 K-001 地図をほかの K より先に作る（done） |
 | PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる（open） |
 | PS-008 | なし | `.ai/tickets/PS-008-close-done-g004-row.md` | R-015 済んだ G-004 の行を閉じる（done） |
-| PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる（open） |
+| PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる（done） |
 | PS-010 | なし | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる（done） |
 | PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR（done） |
 | PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
