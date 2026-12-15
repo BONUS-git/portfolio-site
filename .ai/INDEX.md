@@ -9,7 +9,8 @@
   バッククォートで名指すのは、レポジトリにあるパスだけにする
   - ADR（adr/NNNN-題.md）→「決めたこと（ADR）」
   - 段階の評価（reviews/NNNN-題.md）→「段階の評価」
-  - チケット（tickets/PS-NNN-題.md）→「チケット」
+  - チケット（tickets/PS-NNN-題.md）→「チケット」。行には状態（`open`・`done`）を写さない。状態はチケットのファイルの
+    `状態:` の行で見る（チケットを閉じる変更は、この表を直さない）
   - 図（diagrams/種類-名前.md）→「図」。同じ変更で、その図が描く行の図の列を「なし」から図のパスに書き換える
   - デザインのモックの案やファイル（design/ の下）→「デザイン」
   - そのほかの文書（`.ai/README.md` の表にある文書）→ いちばん近い節。合う節がなければ節を足す
@@ -137,52 +138,52 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| PS-001 | なし | `.ai/tickets/PS-001-mvp-definition.md` | MVP の定義の案を書く（done） |
-| PS-002 | なし | `.ai/tickets/PS-002-agree-mock-visual-choices.md` | R-001 モックの見た目の選択 7 つ（done） |
-| PS-003 | なし | `.ai/tickets/PS-003-decide-oq-004-by-policy.md` | R-002 OQ-004 を方針で決定にする（done） |
-| PS-004 | なし | `.ai/tickets/PS-004-deny-list-outside-repo.md` | R-003 拒否の一覧の置き場を決める（done） |
-| PS-005 | なし | `.ai/tickets/PS-005-m1-done-and-external-waits.md` | R-005 外待ちの生成が M1 の完了にかかるか決める（done） |
-| PS-006 | なし | `.ai/tickets/PS-006-take-now-decide-items-first.md` | R-013 K-001 地図をほかの K より先に作る（done） |
-| PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる（done） |
-| PS-008 | なし | `.ai/tickets/PS-008-close-done-g004-row.md` | R-015 済んだ G-004 の行を閉じる（done） |
-| PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる（done） |
-| PS-010 | なし | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる（done） |
-| PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR（done） |
-| PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR（done） |
-| PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図（done） |
-| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める（done） |
-| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える（done） |
-| PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる（done） |
-| PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する（open） |
-| PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する（done） |
-| PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる（done） |
-| PS-020 | なし | `.ai/tickets/PS-020-g010-mvp-only-change.md` | G-010 mvp.md だけを直す 1 回の変更を出す（(a)）（open） |
-| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた 5 行（G-010・G-011・G-012・G-014・G-017）を閉じる（(b)）（open） |
-| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる（done） |
-| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる（done） |
-| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる（done） |
-| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる（done） |
-| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く（done） |
-| PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する（done） |
-| PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く（done） |
-| PS-029 | なし | `.ai/tickets/PS-029-api-design.md` | API 設計方針を api.md に書き FR を割り当てる（done） |
-| PS-030 | なし | `.ai/tickets/PS-030-db-design.md` | DB 設計方針とデータのライフサイクルを db.md に書く（done） |
-| PS-031 | なし | `.ai/tickets/PS-031-async-design.md` | 非同期処理の設計を async.md に書く（done） |
-| PS-032 | なし | `.ai/tickets/PS-032-security-design.md` | セキュリティ設計を security.md に書く（done） |
-| PS-033 | なし | `.ai/tickets/PS-033-repo-wide-check.md` | G-038 レポジトリ全体の点検 S-16 を check.sh に足す（open） |
-| PS-034 | なし | `.ai/tickets/PS-034-features.md` | 機能一覧と優先順位を features.md に書く（done） |
-| PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く（done） |
-| PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える（done） |
-| PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す（open） |
-| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（done。受け持ちは PS-041・PS-042） |
-| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（done。受け持ちは PS-041・PS-042） |
-| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（done） |
-| PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く（done） |
-| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（done） |
-| PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる（done） |
-| PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す（done） |
-| PS-045 | なし | `.ai/tickets/PS-045-roadmap-ticket-table-status-column.md` | R-029 roadmap 4. の状態の列が帳簿の直しを生み続ける（open） |
-| PS-046 | なし | `.ai/tickets/PS-046-g011-mvp-oq-refs.md` | G-011 mvp.md の OQ の参照と F-13 の費用をそろえる（open） |
-| PS-047 | なし | `.ai/tickets/PS-047-g012-mvp-f03-c3.md` | G-012 mvp.md F-03 を拒否の一覧の ADR にそろえる（open） |
-| PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする（open） |
-| PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す（open） |
+| PS-001 | なし | `.ai/tickets/PS-001-mvp-definition.md` | MVP の定義の案を書く |
+| PS-002 | なし | `.ai/tickets/PS-002-agree-mock-visual-choices.md` | R-001 モックの見た目の選択 7 つ |
+| PS-003 | なし | `.ai/tickets/PS-003-decide-oq-004-by-policy.md` | R-002 OQ-004 を方針で決定にする |
+| PS-004 | なし | `.ai/tickets/PS-004-deny-list-outside-repo.md` | R-003 拒否の一覧の置き場を決める |
+| PS-005 | なし | `.ai/tickets/PS-005-m1-done-and-external-waits.md` | R-005 外待ちの生成が M1 の完了にかかるか決める |
+| PS-006 | なし | `.ai/tickets/PS-006-take-now-decide-items-first.md` | R-013 K-001 地図をほかの K より先に作る |
+| PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる |
+| PS-008 | なし | `.ai/tickets/PS-008-close-done-g004-row.md` | R-015 済んだ G-004 の行を閉じる |
+| PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる |
+| PS-010 | なし | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる |
+| PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR |
+| PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR |
+| PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図 |
+| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める |
+| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える |
+| PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる |
+| PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する |
+| PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する |
+| PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる |
+| PS-020 | なし | `.ai/tickets/PS-020-g010-mvp-only-change.md` | G-010 mvp.md だけを直す 1 回の変更を出す（(a)） |
+| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた 5 行（G-010・G-011・G-012・G-014・G-017）を閉じる（(b)） |
+| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる |
+| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる |
+| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる |
+| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる |
+| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く |
+| PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する |
+| PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く |
+| PS-029 | なし | `.ai/tickets/PS-029-api-design.md` | API 設計方針を api.md に書き FR を割り当てる |
+| PS-030 | なし | `.ai/tickets/PS-030-db-design.md` | DB 設計方針とデータのライフサイクルを db.md に書く |
+| PS-031 | なし | `.ai/tickets/PS-031-async-design.md` | 非同期処理の設計を async.md に書く |
+| PS-032 | なし | `.ai/tickets/PS-032-security-design.md` | セキュリティ設計を security.md に書く |
+| PS-033 | なし | `.ai/tickets/PS-033-repo-wide-check.md` | G-038 レポジトリ全体の点検 S-16 を check.sh に足す |
+| PS-034 | なし | `.ai/tickets/PS-034-features.md` | 機能一覧と優先順位を features.md に書く |
+| PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く |
+| PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える |
+| PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す |
+| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（受け持ちは PS-041・PS-042） |
+| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（受け持ちは PS-041・PS-042） |
+| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める |
+| PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く |
+| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる |
+| PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる |
+| PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す |
+| PS-045 | なし | `.ai/tickets/PS-045-roadmap-ticket-table-status-column.md` | R-029 roadmap 4. の状態の列が帳簿の直しを生み続ける |
+| PS-046 | なし | `.ai/tickets/PS-046-g011-mvp-oq-refs.md` | G-011 mvp.md の OQ の参照と F-13 の費用をそろえる |
+| PS-047 | なし | `.ai/tickets/PS-047-g012-mvp-f03-c3.md` | G-012 mvp.md F-03 を拒否の一覧の ADR にそろえる |
+| PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする |
+| PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す |
