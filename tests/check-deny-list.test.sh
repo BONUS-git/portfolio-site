@@ -18,6 +18,8 @@ setup() {
     echo "ticket" > "$tmp/r/.ai/tickets/PS-000-deny-list-example.md"
     echo "adr" > "$tmp/r/.ai/adr/0000-deny-list-example.md"
     printf '# comment\n\nFAKE-a\nFAKE-b\n' > "$tmp/r/tests/fixtures/deny-list.fake.txt"
+    # 拒否の一覧の点検のあとに環境の計画の表の点検（S-17）が動くので、通る形の表を置く
+    cp "$root/tests/fixtures/environment.pass.md" "$tmp/r/.ai/environment.md"
     if [ "${1:-git}" = git ]; then
         git -C "$tmp/r" init -q
     fi

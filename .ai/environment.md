@@ -11,7 +11,7 @@ M1 の開発と検証の環境の計画を書く。書くのはスタックの�
   0004（更新はレポジトリへのコミット）・0005（Web の静的サイトを Python 3.12 の標準ライブラリで作る）。
   ADR 0002 は `置き換え（→ 0005）` なので前提にしない
 - `.ai/architecture.md` 3. 技術選定（処理系・版の固定・テスト・配信）と、`.ai/security.md` 4. 秘密の値・6. 判断を LLM の裁量に
-  しない方針（固定の点検 S-01〜S-16）
+  しない方針（固定の点検 S-01〜S-18）
 - 費用と配信の前提は OQ-009 の決定（案 A: 独自ドメインなし・年 0 円）。外待ちは `.ai/gaps.md` G-009・G-025・G-030
 
 ## 2. スタック
@@ -75,8 +75,15 @@ M1 では IaC のファイルを作らず、使わない（配信は M1 の外�
 
 | 道具 | 主版 | 場所（ジョブ か CI） | 確かめ方（`<道具> --version`） | 待つチケット |
 |---|---|---|---|---|
-| `python3` | `3.12`（ADR 0005） | ジョブ・CI | `python3 --version` | M1-2 の最初の実装のチケット（まだ切っていない。`.ai/gaps.md` G-025） |
-| `git` | `2` `[assumed]`（`scripts/check.sh` が `git rev-parse`・`git ls-files` を使い、M1-6 で作る S-15 が `git merge-base` を使う） | ジョブ・CI | `git --version` | なし（今の `scripts/check.sh` が使う） |
+| `python3` | `3.12`（ADR 0005） | ジョブ | `python3 --version` |  |
+| `python3` | `3.12`（ADR 0005） | CI | `python3 --version` |  |
+| `git` | `2` `[assumed]`（`scripts/check.sh` が `git rev-parse`・`git ls-files` を使い、M1-6 で作る S-15 が `git merge-base` を使う） | ジョブ | `git --version` |  |
+| `git` | `2` `[assumed]`（同上） | CI | `git --version` |  |
 
-- 秘書はこの表を読んで、マスターに道具の用意を頼む（DLG-20）。行は道具ごとに 1 行で、確かめ方は `<道具> --version` の形にする
-- この表の形（最後の節であること・5 列の見出し・確かめ方の列）を `scripts/check.sh` で確かめる点検は、PS-042 が足す
+- 秘書はこの表を読んで、マスターに道具の用意を頼む（DLG-20）。行は道具と場所ごとに 1 行。場所は `ジョブ` か `CI`、
+  確かめ方は `` `<道具> --version` ``、待つチケットは `PS-NNN` か空にする
+- `python3` を待つのは M1-2 の最初の実装のチケットで、まだ切っていないので待つチケットは空にしている（`.ai/gaps.md` G-025）。
+  切ったら、その `PS-NNN` を `python3` の 2 行に書く。`git` は今の `scripts/check.sh` が使うので、待つチケットはない
+- この表の形（最後の `## ` の節であること・5 列の見出し・データの行の列の数・場所・確かめ方・待つチケットの形）は
+  `scripts/check.sh` の S-17 が確かめ、その通る形と失敗する形は `tests/check-environment.test.sh`（S-18）が確かめる
+  （`.ai/security.md` 6.）

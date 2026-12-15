@@ -1,7 +1,7 @@
 # 地図（INDEX）
 
-読む順の入り口（CLAUDE.md の「読む順」）。知りたいこと → 図 → 文書の節の順に引く。`.ai/` のファイルを 1 ファイル 1 行で、
-種類ごとの節に載せる。図の列は、その行の中身を描く図（`.ai/diagrams/`）のパスで、描く図がない行は「なし」。
+読む順の入り口（CLAUDE.md の「読む順」）。知りたいこと → 図 → 文書の節の順に引く。`.ai/` のファイルと、`.ai/` の外の確かめの台本・
+テスト・偽のファイルを 1 ファイル 1 行で、種類ごとの節に載せる。図の列は、その行の中身を描く図（`.ai/diagrams/`）のパスで、描く図がない行は「なし」。
 
 ## 足し方
 
@@ -13,6 +13,8 @@
   - 図（diagrams/種類-名前.md）→「図」。同じ変更で、その図が描く行の図の列を「なし」から図のパスに書き換える
   - デザインのモックの案やファイル（design/ の下）→「デザイン」
   - そのほかの文書（`.ai/README.md` の表にある文書）→ いちばん近い節。合う節がなければ節を足す
+  - `.ai/` の外の確かめの台本（scripts/check.sh）・テスト（tests/ の下）・偽のファイル（tests/fixtures/ の下）→
+    「確かめの台本とテスト」（パスはレポジトリの根から書く）
 - 消したファイルや名前を変えたファイルは、同じ変更で行を消すか直す
 
 ## まだないもの
@@ -67,7 +69,7 @@
 | DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
-| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-16 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-18 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -100,6 +102,23 @@
 |---|---|---|---|
 | 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（F-02〜F-13・ADR 0005・0003・0004・確かめた M: M1） |
 | 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（F-01〜F-13・ADR 0005・0004・0001・0003・確かめた M: M1） |
+
+## 確かめの台本とテスト
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 確かめの入り口と固定の点検（S-01・S-02・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03） |
+| 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18） |
+| 偽の拒否の一覧 | なし | `tests/fixtures/deny-list.fake.txt` | 偽のファイル（S-02。ADR 0001） |
+| 環境の計画の表の通る例 | なし | `tests/fixtures/environment.pass.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（データの行の列が足りない） | なし | `tests/fixtures/environment.short-columns.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（節が最後でない） | なし | `tests/fixtures/environment.not-last.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（場所の値が違う） | なし | `tests/fixtures/environment.bad-place.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（見出しの行が違う） | なし | `tests/fixtures/environment.bad-header.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（データの行がない） | なし | `tests/fixtures/environment.no-rows.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（確かめ方が `--version` でない） | なし | `tests/fixtures/environment.no-version.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（待つチケットの形が違う） | なし | `tests/fixtures/environment.bad-ticket.md` | 偽のファイル（S-18） |
 
 ## 段階の評価
 
@@ -157,4 +176,4 @@
 | PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（done。受け持ちは PS-041・PS-042） |
 | PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める（open） |
 | PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く（done） |
-| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（open） |
+| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（done） |
