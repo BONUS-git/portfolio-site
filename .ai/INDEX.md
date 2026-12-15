@@ -130,6 +130,7 @@
 | 2026-12-14 の評価の指摘 R-020〜R-021 | なし | `.ai/reviews/0004-phase-evaluation-2026-12-14.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
 | 2026-12-14 の点検の指摘 R-022〜R-024 | なし | `.ai/reviews/0005-code-review-2026-12-14.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・設計（根幹）・M1） |
 | 2026-12-15 の評価の指摘 R-025〜R-028 | なし | `.ai/reviews/0006-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
+| 2026-12-15 の評価の指摘 R-029〜R-030 | なし | `.ai/reviews/0007-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
 
 ## チケット
 
@@ -179,3 +180,4 @@
 | PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる（done） |
 | PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる（done） |
 | PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す（done） |
+| PS-045 | なし | `.ai/tickets/PS-045-roadmap-ticket-table-status-column.md` | R-029 roadmap 4. の状態の列が帳簿の直しを生み続ける（open） |
