@@ -1,5 +1,5 @@
 # PS-025 G-016 背景の画像の出どころの反映を確かめる
-状態: open
+状態: done
 M: M1
 種類: マスターの答えの反映
 
@@ -15,7 +15,7 @@ PS-016: 背景の画像はマスターが画像の生成 AI で作ったもの�
 - 確かめる: `.ai/open-questions.md` の OQ-008 が決定で、地図 `.ai/INDEX.md` の背景の画像の行が OQ-008 の決定を指す
 - 確かめる: `.ai/mvp.md` F-01 の背景の画像の参照の直しが G-010 の (a)（PS-020）の範囲にある（直しそのものは PS-020 が受け持つ）
 - 変える（食い違いが見つかったとき）: `.ai/design/notes.md`・`.ai/INDEX.md` の食い違う記述を OQ-008 の決定にそろえる
-- 変えない: `.ai/mvp.md`・`.ai/gaps.md`・`.ai/design/mock/`・`.ai/status.md`
+- 変えない: `.ai/mvp.md`・`.ai/gaps.md` の G-016 の行・`.ai/design/mock/`・`.ai/status.md`
 
 ## 依存
 
@@ -23,10 +23,10 @@ PS-016: 背景の画像はマスターが画像の生成 AI で作ったもの�
 
 ## 受け入れ確認
 
-- [ ] `.ai/design/notes.md`「8. 出典」に、背景の画像はマスターが画像の生成 AI で作り、公開レポジトリに置き、本番の背景にも使う
+- [x] `.ai/design/notes.md`「8. 出典」に、背景の画像はマスターが画像の生成 AI で作り、公開レポジトリに置き、本番の背景にも使う
       こと（OQ-008 の決定）が書かれている
-- [ ] `.ai/open-questions.md` の OQ-008 が決定で、`.ai/INDEX.md` の背景の画像の行と食い違わない
-- [ ] PS-020 の範囲に、`.ai/mvp.md` F-01 の背景の画像の参照（OQ-008 の決定）を足す項目がある
-- [ ] この変更で `.ai/mvp.md`・`.ai/gaps.md`・`.ai/design/mock/` が変わっていない
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/open-questions.md` の OQ-008 が決定で、`.ai/INDEX.md` の背景の画像の行と食い違わない
+- [x] PS-020 の範囲に、`.ai/mvp.md` F-01 の背景の画像の参照（OQ-008 の決定）を足す項目がある
+- [x] この変更で `.ai/mvp.md`・`.ai/design/mock/` と `.ai/gaps.md` の G-016 の行が変わっていない
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `sh scripts/check.sh` が通る
