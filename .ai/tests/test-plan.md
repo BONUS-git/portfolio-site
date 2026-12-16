@@ -14,7 +14,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
   - `部品`: FR の本体ではなく、`scripts/check.sh` の点検やそのテストなど、確かめる部品を確かめる（部品の TC の FR の列は、
     いちばん近い FR を書く）
 - テストの名前（関数名・ケース名・出力の行）に `TC-NNN` を入れ、TC とテストが結びつくようにする
-- 失敗の確かめは、終了の値と、失敗の行に項目（`C1`〜`C7`・`スキーマ`・`dist`）だけが出て、見つけた値が出ないことを見る
+- 失敗の確かめは、終了の値と、失敗の行に項目（`C1`〜`C7`・`スキーマ`・`dist`・`生成`）だけが出て、見つけた値が出ないことを見る
   （`.ai/api.md` 3.2）
 - 入力の値は、本物と見分けのつく偽の値（`FAKE-`・`example.invalid`・「プロジェクト A」）だけ。拒否の一覧は
   `tests/fixtures/deny-list.fake.txt`（ADR 0001）
@@ -43,8 +43,8 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-017 | FR-014 | 単体 | `metrics.json` の `id` の重なり・`overview.json` の `metric_highlights` の重なり・`metrics.json` にない ID を持つ `metric_highlights` で、終了の値 1・項目 `スキーマ` で失敗する（`.ai/api.md` 3.5）。重ならず `metrics.json` にある ID は通る | PS-069 |
 | TC-018 | FR-015 | 結合 | C1〜C7 のそれぞれに、失敗するテストと通るテストがテストの名前の `TC-008`〜`TC-015` つきである。`scripts/check.sh` がそれらを動かし、1 つでも落ちると失敗する。ネットワークを使わない。一覧は `tests/verify-tests.tsv`、点検は `tests/check_test_list.py`: 一覧のテストが JUnit にない・落ちた・skip、JUnit の TC-008〜TC-015 のテストが一覧にない、skip が 1 件でもある、のどれでも失敗する | PS-072 |
 | TC-019 | FR-016 | 文書 | `docs/bonus-update.md` に、マスターが取り込みの依頼の `content/` の差分で確かめる項目（C3 の拒否の一覧にない言い方・C6 の抽象度・C7 の成果の確認と誇張）と、確かめる範囲（暫定: すべての更新。OQ-005）の節がある | PS-080 |
-| TC-020 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、概要とコンセプト・稼働と開発の状況・主要な特徴・主要メトリクスの抜粋・各セクションへの導線（Development・Metrics・Architecture・Developer・更新履歴）が `overview.json` の値から出る。`<` を含む値が HTML のエスケープを通して出る | PS-073 |
-| TC-021 | FR-018 | 結合 | Overview のメトリクスの抜粋が、`metric_highlights` の ID で `metrics.json` から引いた値・測定区分・注記と同じである。未計測の指標は注記が出る。`metrics.json` の値を変えた一時のデータで、抜粋も同じに変わる | PS-073 |
+| TC-020 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、概要とコンセプト・稼働と開発の状況・主要な特徴・主要メトリクスの抜粋・各セクションへの導線（Development・Metrics・Architecture・Developer・更新履歴）が、出どころの値から出る（概要・コンセプト・状況・特徴・抜粋の ID は `overview.json`、抜粋の値は `metrics.json`、Developer の入口は `developer.json`、ナビと導線は `templates/site.json`）。`<` を含む値が HTML のエスケープを通して出る | PS-073 |
+| TC-021 | FR-018 | 結合 | Overview のメトリクスの抜粋と状況の指標（`status.metrics`）が、`metric_highlights` の ID で `metrics.json` から引いた値・測定区分・注記と同じである。未計測の指標は注記が出る。`metrics.json` の値を変えた一時のデータで、抜粋も同じに変わる | PS-073 |
 | TC-022 | FR-019 | 結合 | `scripts/build.sh` が版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査の順に動き、通れば `dist/index.html` を作る。公開前検証を落とす一時のデータ・ビルドの結果の検査を落とす入力・版の不一致・`DENY_LIST_FILE` なしのどれでも終了の値が 0 でなく、`dist/` が残らない | PS-073 |
 | TC-023 | FR-019 | 結合 | `scripts/check.sh` が一時の場所にページを生成し、その場所に `python3 -m tools.verify --dist` を動かす。終わったあと `dist/` ができておらず、一時の場所が消えている（失敗したときも） | PS-073 |
 | TC-024 | FR-020 | 結合 | `development.html` に、プロジェクトごとの概要・状態・進捗・最近完了した作業・課題と解決・次の予定・公開できる開発履歴が時系列（日付の順）で出る。プロジェクトが 0 件・1 件・複数件の一時のデータで崩れない | PS-074 |
@@ -79,6 +79,8 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-053 | FR-015 | 部品 | Python のテストの台本 `tests/run_tests.py` が、通るテストで終了の値 0、落ちるテストで終了の値 1 になり、結果を JUnit XML に書く（`scripts/check.sh` が `test-results/` に出す）（NFR-007） | PS-068 |
 | TC-054 | FR-010 | 部品 | C4 の関数 `tools.verify.rules_c4_c6.find_home_paths`（PS-033 から呼ぶ）が、`content/` の項目でないものを含むどの文字列でも、偽のユーザー名を含む絶対パスの形で当たった範囲 `(開始, 終了)` だけを返し（値は返さない）、URL の経路の中の `home` の段や相対パスのようなきれいな文字列では空を返す（`.ai/api.md` 3.2） | PS-089 |
 | TC-055 | FR-007 | 部品 | C1 の関数 `tools.verify.rules.find_credentials`（PS-033 から呼ぶ）が、偽の認証情報の形を含む文字列で当たった範囲 `(開始, 終了)` だけを返し、ふつうの文（`password: 必須` のような値のない形を含む）では空を返す（`.ai/api.md` 3.2） | PS-070 |
+| TC-057 | FR-017 | 部品 | テンプレートの値の埋め込み `tools/build/render.py` が、`Markup` でない値を HTML のエスケープ（引用符も）に通し、足りない値で `KeyError`（生成の失敗）になる。本文の変換 `tools/build/markdown.py` が、見出し・段落・箇条書き・強調・リンクを変換し、生の HTML をエスケープし、`javascript:`・`http:`・`//`・`/`・`..` のリンクを `MarkdownError`（生成の失敗。値は出さない）で断る（S-13。部品の TC は TC-056 を PS-090 が受け持つため TC-057） | PS-073 |
+| TC-058 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、「いまの動き」（タイムライン）とプロジェクトの進捗の panel が `development.json` の決まった欄の値から出る。`<` を含む値が HTML のエスケープを通して出る（PS-074 で欄が決まったあと。G-056） | PS-092 |
 
 ## TC を置かないもの
 

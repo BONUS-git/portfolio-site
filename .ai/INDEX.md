@@ -165,7 +165,25 @@
 | 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
-| Overview の型 | なし | `schema/overview.schema.json` | 型（`metric_highlights` 1 件以上） |
+| Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形） | なし | `tools/verify/dist.py` | コード（PS-073。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+
+## ページの生成（ビルド）
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| ビルドの入口（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査。失敗で `dist/` を消す） | なし | `scripts/build.sh` | 確かめの台本（PS-073。S-12。`.ai/api.md` 3.2） |
+| ページの生成の入口 `python3 -m tools.build content <出力先>` | なし | `tools/build/__main__.py` | コード（PS-073。`.ai/api.md` 3.2） |
+| テンプレートの値の埋め込み（HTML のエスケープ） | なし | `tools/build/render.py` | コード（PS-073。S-13） |
+| 本文の Markdown の変換（リンクの規則） | なし | `tools/build/markdown.py` | コード（PS-073。S-13） |
+| 指標 1 件の見せ方（Overview の抜粋と PS-075 の metrics.html が使う） | なし | `tools/build/metrics_view.py` | コード（PS-073） |
+| Overview（`index.html`）の生成 | なし | `tools/build/overview.py` | コード（PS-073。FR-017〜FR-019） |
+| 生成のパッケージ | なし | `tools/build/__init__.py` | コード（空） |
+| サイトの殻の値（名前・説明・`base_url`・ナビと導線） | なし | `templates/site.json` | 設定（PS-073。G-029） |
+| ページの殻と Overview の本文のテンプレート | なし | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073） |
+| 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |
+| 生成物にそのまま写す CSS（モックの `style.css` から印を除いたもの） | なし | `assets/style.css` | 静的ファイル（PS-073。`.ai/design/notes.md` 9.） |
+| Overview の確かめ・抜粋・ビルドの入口・一時の場所・拒否の一覧・エスケープのテスト | なし | `tests/test_tc020_overview.py`・`tests/test_tc021_metric_highlights.py`・`tests/test_tc022_build_script.py`・`tests/test_tc023_check_build_tmp.py`・`tests/test_tc050_build_list_file.py`・`tests/test_tc057_markdown_escape.py` | テスト（TC-020〜TC-023・TC-050・TC-057。PS-073） |
 | Development の型 | なし | `schema/development.schema.json` | 型 |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型 |
@@ -291,3 +309,5 @@
 | PS-089 | なし | `.ai/tickets/PS-089-g052-verify-c1-c4-callable.md` | G-052 S-16 が呼ぶ C1・C4 の関数を確かめて決める |
 | PS-090 | なし | `.ai/tickets/PS-090-g053-c5-c6-false-positives.md` | G-053 M1-4 のビルドで C5・C6 の偽陽性を確かめて数えない語に足す |
 | PS-091 | なし | `.ai/tickets/PS-091-m1-deploy-readiness.md` | M1 の準備書 .ai/deploy/readiness.md を書く |
+| PS-092 | なし | `.ai/tickets/PS-092-g056-overview-motion-progress.md` | G-056 Overview の「いまの動き」とプロジェクトの進捗の panel |
+| PS-093 | なし | `.ai/tickets/PS-093-g057-background-image.md` | G-057 背景の画像 `assets/background.jpg` を置く |

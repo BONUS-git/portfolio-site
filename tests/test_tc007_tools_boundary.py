@@ -1,7 +1,9 @@
 import ast
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -43,7 +45,47 @@ sys.exit(code)
 """
 
 
+AUDIT_BUILD_RUNNER = AUDIT_RUNNER.replace(
+    "from tools.verify.__main__ import main", "from tools.build.__main__ import main")
+
+
 class Tc007ToolsBoundary(unittest.TestCase):
+    def test_tc007_build_opens_only_content_templates_assets(self):
+        """ページの生成（tools.build）が開くのは、一時の content・templates/・assets/・出力先・自分のコード・標準ライブラリだけで、
+        ネットワークを使わない。"""
+        tmp, cleanup = temp_content()
+        self.addCleanup(cleanup)
+        out_root = Path(tempfile.mkdtemp(prefix="ps073-"))
+        self.addCleanup(lambda: shutil.rmtree(out_root, ignore_errors=True))
+        out = out_root / "dist"
+        p = subprocess.run(
+            [sys.executable, "-c", AUDIT_BUILD_RUNNER, str(tmp), str(out)],
+            cwd=ROOT, capture_output=True, text=True,
+            env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"},
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertTrue((out / "index.html").is_file())
+        allowed = [str(tmp.resolve()), str(tmp), str(ROOT / "templates"), str(ROOT / "assets"),
+                   str(out_root.resolve()), str(out_root)]
+        opened = [l.split(" ", 1)[1] for l in p.stdout.splitlines() if l.startswith("open ")]
+        self.assertTrue(opened)
+        self.assertTrue(any(o.startswith(str(ROOT / "templates")) for o in opened))
+        for path in opened:
+            full = path if os.path.isabs(path) else str(ROOT / path)
+            if full.startswith(str(ROOT / "tools")) or full.startswith(str(ROOT / "tests")):
+                continue  # 自分のコードの読み込み（import）
+            if any(full.startswith(a) for a in allowed):
+                continue
+            if full.startswith(sys.prefix) or full.startswith(sys.base_prefix) or full.startswith(sys.exec_prefix):
+                continue  # 標準ライブラリの読み込み
+            self.fail(f"想定外の場所を開いた: {full}")
+        self.assertFalse([l for l in p.stdout.splitlines() if l.startswith("socket.")])
+
+    def test_tc007_build_imports_only_allowed_standard_modules(self):
+        allowed = {"json", "html", "string", "re", "pathlib", "shutil", "sys", "tools"}
+        for f in sorted((ROOT / "tools" / "build").glob("*.py")):
+            self.assertLessEqual(imported_modules(f.read_text(encoding="utf-8")), allowed, f.name)
+
     def test_tc007_import_scanner_detects_socket(self):
         self.assertIn("socket", imported_modules("import socket"))
         self.assertIn("urllib", imported_modules("from urllib.request import urlopen"))

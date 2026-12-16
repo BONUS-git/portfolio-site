@@ -63,6 +63,15 @@ def check_metric_ids(content_dir, overview, metrics):
         if not isinstance(h, str) or h in seen or h not in ids:
             lines.append(f"{Path(content_dir) / 'overview.json'}: $.metric_highlights[{j}]: スキーマ")
         seen.append(h)
+    # 状況の指標（status.metrics）も同じ決まり。ページの中で tile が重ならないよう、抜粋とも重ねない
+    status = overview.get("status")
+    status_ids = status.get("metrics") if isinstance(status, dict) else None
+    if isinstance(status_ids, list):
+        seen_status = []
+        for j, h in enumerate(status_ids):
+            if not isinstance(h, str) or h in seen_status or h in seen or h not in ids:
+                lines.append(f"{Path(content_dir) / 'overview.json'}: $.status.metrics[{j}]: スキーマ")
+            seen_status.append(h)
     return lines
 
 

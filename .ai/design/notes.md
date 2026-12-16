@@ -225,3 +225,20 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   コントラスト比は WCAG の相対輝度の定義で計算した
 - MDN Web Docs — `color-scheme`、`prefers-reduced-motion`、`<details>` 要素、`background-size: cover`
 - 実在の製品やサイトのデザインは写していない
+
+## 9. 生成したページでモックと違えるところ
+
+`tools/build/`（PS-073）が生成する Overview（`index.html`）と `assets/style.css` は、確かめたモック `mock/ac-timeline/` を基準にし、
+次のところだけ違える。
+
+- モックの印（`.mockbar`・`.mock-note`・`--mock-bg`・`--mock-text`）は出さない。生成したページはモックでないため
+- 「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、`development.json` に履歴と進捗の欄がないので出さない（G-056）。
+  PS-074 で欄が決まったあと、PS-081 の前に足す
+- 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。
+  稼働の状態の欄だけが sidebar と facts に出る
+- 主要メトリクスの tile は、`metrics.json` に分子と分母の欄がないので、モックの「140 / 160 件」の代わりに期間と注記を出す。
+  値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
+- まだないページ（Architecture・Development・Metrics・Developer・更新履歴）への導線は、PS-074〜PS-078 で埋まるまで、
+  リンクの先がない（`templates/site.json` の `sections` から作る）
+- 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。画像の配置は G-057
+- ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
