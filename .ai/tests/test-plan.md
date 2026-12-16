@@ -72,7 +72,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-046 | FR-007 | 部品 | PS-033 のレポジトリ全体の点検（S-16。`.ai/security.md` 6.）が、`content/` の外のファイルに認証情報の形（`FAKE-` で始まらない偽の値）を置いた一時のレポジトリで失敗し、置かない形で通る。失敗の出力にファイル名と項目だけがあり、見つけた値がない | PS-033 |
 | TC-047 | FR-010 | 部品 | S-16 が、ユーザー名を含む絶対パスの形を置いた一時のレポジトリで失敗し、`tests/fixtures/` の偽の値と `FAKE-`・`example.invalid` の語では失敗しない | PS-033 |
 | TC-048 | FR-009 | 部品 | PS-037 の拒否の一覧の点検（`scripts/check.sh` の S-02）のテスト `tests/check-deny-list.test.sh` が、利用者の git の全体の除外の設定（`core.excludesFile`・既定の `git/ignore`）と `TMPDIR` の置き場によらず、通る形と失敗する形の結果が変わらない | PS-037 |
-| TC-049 | FR-015 | 部品 | PS-068 の版の点検が、`.python-version` が `3.12` の 1 行であることと、`python3` の版を Python のコードを動かす前に比べ、ないか違えば失敗し（一時の `.python-version` で `3.11` を与える）、一致すれば通ることを確かめる（NFR-007・ADR 0005） | PS-068 |
+| TC-049 | FR-015 | 部品 | PS-068 の版の点検が、`.python-version` が `3.12` の 1 行であることと、`python3` の版を Python のコードを動かす前に比べ、ないか違えば失敗し（一時の `.python-version` で `3.11` を与える）、一致すれば通ることを確かめる（NFR-007・ADR 0008） | PS-068 |
 | TC-050 | FR-009 | 結合 | `scripts/build.sh` の `DENY_LIST_FILE` の断る条件: 環境変数がない・空・存在しないパス・ディレクトリ・数える行のない一覧のそれぞれで、`scripts/build.sh` が終了の値 0 でなく、ページの生成に進まず、`dist/` が残らない。偽の一覧（`tests/fixtures/deny-list.fake.txt`）では公開前検証に渡る。失敗の出力に一覧の行の中身が出ない | PS-073 |
 | TC-051 | FR-015 | 部品 | 環境の計画の表の点検（S-17。`.ai/security.md` 6.）が、通る形の `.ai/environment.md` で通り、最後の節が「## マスターが用意するもの」でない・見出しの行が 5 列でない・データの行がない・列が足りない・場所が `ジョブ` か `CI` でない・確かめ方が `<道具> --version` でない・待つチケットの形が違う、のそれぞれで失敗する（NFR-007。いちばん近い FR を FR-015 とした `[assumed]`） | PS-084 |
 | TC-052 | FR-015 | 部品 | S-17 の自己テスト（S-18。`tests/check-environment.test.sh`）が `scripts/check.sh` から動き、`tests/fixtures/environment.*.md` の通る例と落ちる例の結果が、利用者の git の設定によらず変わらない（NFR-007） | PS-084 |
