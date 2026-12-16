@@ -49,8 +49,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と今あるシェルの
-  テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。M1-2 の時点の ③ は暫定の
-  `python3 -m tools.verify.schema content schema` で、PS-069 が入口 `python3 -m tools.verify content` に置き換える。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
+  テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
   「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
   確かめられる。版の点検を最初に置くのは、ADR 0008 が Python のコードを動かす前と決めているため

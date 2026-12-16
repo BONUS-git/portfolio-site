@@ -1,0 +1,70 @@
+"""公開用データの参照の検査（標準ライブラリだけ）。
+
+本文のパス（`content/text/` の中だけを指せる）と、指標の ID の重なり・参照を確かめる。
+失敗の行は `<ファイル>: <欄のパス>: スキーマ` の形で、見つけた値は出さない。
+"""
+import json
+from pathlib import Path
+
+# 本文のパスを持つ欄: (ファイル, 欄の名前) [assumed]
+TEXT_FIELDS = (("overview", "concept_text"), ("architecture", "summary_text"))
+
+
+def _text_path_ok(value, content_dir):
+    if not isinstance(value, str) or not value:
+        return False
+    if value.startswith("/") or ":" in value or "\\" in value:
+        return False
+    parts = value.split("/")
+    if ".." in parts or "" in parts or parts[0] != "text":
+        return False
+    base = (Path(content_dir) / "text").resolve()
+    try:
+        target = (Path(content_dir) / value).resolve()
+        target.relative_to(base)
+        if not target.is_file():
+            return False
+        target.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def check_text_paths(content_dir, loaded):
+    """loaded: {セクション名: 読んだ JSON}。断る行の一覧を返す。"""
+    lines = []
+    for section, field in TEXT_FIELDS:
+        data = loaded.get(section)
+        if not isinstance(data, dict):
+            continue
+        if not _text_path_ok(data.get(field), content_dir):
+            lines.append(f"{Path(content_dir) / (section + '.json')}: $.{field}: スキーマ")
+    return lines
+
+
+def check_metric_ids(content_dir, overview, metrics):
+    """metrics の id の重なり、metric_highlights の重なりと未知の ID を断る行を返す。"""
+    # 型の誤りは check_dirs がすでに行を出している。ここでは何もせずに返す
+    if not isinstance(overview, dict) or not isinstance(metrics, dict):
+        return []
+    metric_list = metrics.get("metrics")
+    highlights = overview.get("metric_highlights")
+    if not isinstance(metric_list, list) or not isinstance(highlights, list):
+        return []
+    lines = []
+    ids = []
+    for i, m in enumerate(metric_list):
+        mid = m.get("id") if isinstance(m, dict) else None
+        if mid in ids:
+            lines.append(f"{Path(content_dir) / 'metrics.json'}: $.metrics[{i}].id: スキーマ")
+        ids.append(mid)
+    seen = []
+    for j, h in enumerate(highlights):
+        if not isinstance(h, str) or h in seen or h not in ids:
+            lines.append(f"{Path(content_dir) / 'overview.json'}: $.metric_highlights[{j}]: スキーマ")
+        seen.append(h)
+    return lines
+
+
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))

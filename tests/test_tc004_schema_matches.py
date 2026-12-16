@@ -1,6 +1,6 @@
 import unittest
 
-from tests.support import CONTENT, ROOT, SCHEMA, SECTIONS, load, run_schema
+from tests.support import CONTENT, ROOT, SCHEMA, SECTIONS, load, run_verify
 
 
 class Tc004SchemaMatches(unittest.TestCase):
@@ -9,7 +9,7 @@ class Tc004SchemaMatches(unittest.TestCase):
             self.assertTrue((SCHEMA / f"{name}.schema.json").is_file(), name)
 
     def test_tc004_content_matches_schemas(self):
-        code, err = run_schema(CONTENT)
+        code, err = run_verify(CONTENT)
         self.assertEqual(code, 0, err)
 
     def test_tc004_metric_id_pattern_and_highlights_min_items(self):
@@ -28,7 +28,8 @@ class Tc004SchemaMatches(unittest.TestCase):
 
     def test_tc004_check_sh_runs_schema_check(self):
         text = (ROOT / "scripts" / "check.sh").read_text(encoding="utf-8")
-        self.assertIn("python3 -m tools.verify.schema content schema", text)
+        self.assertIn("python3 -m tools.verify content", text)
+        self.assertNotIn("tools.verify.schema", text)
 
 
 if __name__ == "__main__":
