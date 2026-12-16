@@ -269,3 +269,4 @@
 | PS-086 | なし | `.ai/tickets/PS-086-ps068-premise-g025.md` | PS-068 の前提 G-025 を解く |
 | PS-087 | なし | `.ai/tickets/PS-087-m1-retros-restore-overwrite.md` | retros.md の上書きされた節を戻し、上書きの失敗を記録する |
 | PS-088 | なし | `.ai/tickets/PS-088-m1-retros-restore-overwrite.md` | retros.md の上書きされた節を戻し、上書きと戻された変更を記録する |
+| PS-089 | なし | `.ai/tickets/PS-089-g052-verify-c1-c4-callable.md` | G-052 S-16 が呼ぶ C1・C4 の関数を確かめて決める |
