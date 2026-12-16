@@ -7,9 +7,10 @@
 
 数えないもの `[assumed]`: `tests/fixtures/` の下のファイルと、当たった範囲の中に語の頭の `FAKE-` か `example.invalid` が
 あるもの（範囲の外までは広げない）。読めないファイルは飛ばさず、UTF-8 でないものは置き換えて読み、記号リンクは指す先の文字列を照らす。
-失敗のときは `S-16: <パス>: C1|C4` だけを標準エラーに出し、値・行番号・位置は出さない。
+失敗のときは `S-16: <パス>: C1|C4|受け口` だけを標準エラーに出し、値・行番号・位置は出さない。
 終了の値: 0 当たりなし・1 当たりあり・2 引数の誤り・一覧が読めない・一覧が 0 件。
 """
+import fnmatch
 import os
 import re
 import sys
@@ -20,6 +21,11 @@ from tools.verify.rules_c4_c6 import find_home_paths
 _FIXTURES = "tests/fixtures/"
 _FAKE_MARK = re.compile(r"(?<![A-Za-z0-9])(?:FAKE-|example\.invalid)", re.ASCII)
 _CHECKS = (("C1", find_credentials), ("C4", find_home_paths))
+# 受け口・転送の設定のファイル名（小文字で照らす）[assumed]
+_INBOUND_CONFIG_NAMES = (
+    "nginx.conf", "nginx*.conf", ".htaccess", "_redirects", "httpd.conf", "apache2.conf", "haproxy.cfg", "caddyfile",
+    "compose.yml", "compose.yaml", "docker-compose*.yml", "docker-compose*.yaml", "*.ovpn", "wg*.conf", "sshd_config",
+)
 
 
 def _read(path):
@@ -32,6 +38,12 @@ def _read(path):
 
 def _is_fake(text, span):
     return _FAKE_MARK.search(normalize(text)[span[0]:span[1]]) is not None
+
+
+def is_inbound_config(rel):
+    """受け口・転送の設定のファイルの名前か（内部システムへの着信接続を前提にする設定。`.ai/security.md` S-16）。"""
+    name = rel.rsplit("/", 1)[-1].lower()
+    return any(fnmatch.fnmatchcase(name, pattern) for pattern in _INBOUND_CONFIG_NAMES)
 
 
 def scan_file(path):
@@ -60,6 +72,9 @@ def main(argv):
             continue
         if not os.path.lexists(rel) or (os.path.isdir(rel) and not os.path.islink(rel)):
             continue  # 消された追跡中のファイル・サブモジュールのディレクトリ
+        if is_inbound_config(rel):
+            print(f"S-16: {rel}: 受け口", file=sys.stderr)
+            failed += 1
         try:
             hits = scan_file(rel)
         except OSError:

@@ -127,8 +127,8 @@
 | 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・デザインの点検。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-002・TC-061・TC-040・TC-039。PS-081・PS-097） |
 | デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py` | テスト（TC-001・TC-002・TC-061・TC-039・TC-040。PS-081・PS-097） |
-| レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
-| S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py` | テスト（TC-046・TC-047。PS-033） |
+| レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
+| S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py`・`tests/test_tc043_dist_boundary.py`（受け口の設定のファイル名） | テスト（TC-046・TC-047・TC-043。PS-033・PS-082） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
 | 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019。PS-080） |
 | 手順の文書の点検の通る形と失敗する形 | なし | `tests/test_tc038_bonus_update_doc.py`・`tests/test_tc019_master_review_doc.py` | テスト（TC-038・TC-019。PS-080） |
@@ -181,7 +181,8 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`updates.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。S-14。`og:image` の実在は G-060。`.ai/api.md` 3.2） |
+| SEO・OGP と公開の境界のテスト | なし | `tests/test_tc041_ogp.py`・`tests/test_tc042_dist_internal.py`・`tests/test_tc043_dist_boundary.py` | テスト（TC-041〜TC-043。PS-082） |
 
 ## ページの生成（ビルド）
 
@@ -205,8 +206,8 @@
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
 | Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
 | 生成のパッケージ | なし | `tools/build/__init__.py` | コード（空） |
-| サイトの殻の値（名前・説明・`base_url`・ナビと導線） | なし | `templates/site.json` | 設定（PS-073。G-029） |
-| ページの殻（左と本文の下の「最近の更新」・足元の最終更新日時）と Overview の本文のテンプレート | `.ai/diagrams/usecase-site.md` | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073・PS-078） |
+| サイトの殻の値（名前・説明・`base_url`・`og_image`・ナビと導線） | なし | `templates/site.json` | 設定（PS-073・PS-082。G-029） |
+| ページの殻（OGP の meta・左と本文の下の「最近の更新」・足元の最終更新日時）と Overview の本文のテンプレート | `.ai/diagrams/usecase-site.md` | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073・PS-078） |
 | 更新の記録の読み込みと表示（新しい順・5 件・最終更新日時・section のリンク先） | なし | `tools/build/updates_view.py` | コード（PS-078。FR-029・FR-030。欄は `.ai/db.md` 3.2） |
 | 更新履歴（`updates.html`）の生成 | `.ai/diagrams/usecase-site.md` | `tools/build/updates.py` | コード（PS-078。モックは `.ai/design/mock/ac-timeline/updates.html`） |
 | 更新履歴の本文のテンプレートと部品（時刻・rail の 1 件・履歴の 1 件） | なし | `templates/updates.html`・`templates/partials/time.html`・`rail-item.html`・`update-item.html` | テンプレート（PS-078） |

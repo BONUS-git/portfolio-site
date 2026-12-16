@@ -93,10 +93,21 @@ FR の表で指すための区分（3.4）。
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
-- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`style.css` を空でないファイルとして
-  持つことだけを確かめ、なければ `<dir>/<名前>: $: dist` の行を出して終了の値 1。`<dir>` がディレクトリでなければ 2。
+- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` を次のとおり確かめる。失敗は
+  `<dir>/<相対パス>: $: dist` の行（1 ファイル 1 行。値は出さない）と終了の値 1。`<dir>` がディレクトリでなければ 2。
   `DENY_LIST_FILE` は読まない。引数が `--dist` だけのときと、ほかの `-` で始まる引数は今までどおり 2。
-  内部への接続先・外への読み込み・スクリプトの検査は PS-082 が足す `[assumed]`
+  - `index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`updates.html`・`style.css` が空でないファイルである
+  - すべてのファイルの拡張子が `.html`・`.css`・`.jpg`・`.png`・`.svg` のどれか（記号リンクは不可）
+  - `.html`・`.css`・`.svg` に、`<script`・`on…=` の属性・`javascript:`・外への読み込み（絶対 URL の `src`・`srcset`・`poster`・`data`・
+    `action`・`formaction`、`<link>`（と SVG の `<image>`・`<use>`）の絶対 URL の `href`、`@import`、絶対 URL の `url(`）・
+    `<iframe`・`<object`・`<embed`・`<base`・内部への接続先（`rules_c4_c6.find_c4` を呼ぶ。C4 と同じ規則）がない。
+    `<a href>` の外へのリンクは許す
+  - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
+    `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
+  - `og:image` が指すファイルの実在の点検は、画像（PS-093）が入ってから足す（G-060）
+- ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
+  `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
+  ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`
 - `python3 -m tools.build <content> <出力先>`（`tools/build/`）の終了の値は、0 が生成した、1 が生成の失敗、2 が使い方の誤り
   （引数が 2 つでない・`-` で始まる・`content` がディレクトリでない・出力先が空でない既存の場所）。失敗の行は
   `<ファイル>: <欄のパス>: 生成`（値は出さない）。テンプレートに足りない値、`metric_highlights`・`status.metrics` の ID が `metrics.json` にない、
