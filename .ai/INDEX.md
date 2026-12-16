@@ -115,9 +115,10 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-16・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
 | S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py` | テスト（TC-046・TC-047。PS-033） |
+| `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
 | 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03。TC-048。結果は `test-results/tc-048-check-list.xml`） |
 | 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18。TC-051・TC-052。結果は test-results/tc-051-052-check-environment.xml） |
 | M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039） |

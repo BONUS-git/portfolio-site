@@ -27,10 +27,14 @@ sequenceDiagram
         check-->>sender: 失敗の行と 0 でない終了の値
     end
     alt CHECK_PR_BASE がある（取り込みの依頼。渡す設定は G-030）
-        check->>work: 取り込み先の枝との分かれ目を求める
-        alt 分かれ目が求められない
+        check->>check: CHECK_PR_BASE の値を確かめる（空・- で始まる・枝の名前の形でないものは断る）
+        alt 値を断る
+            check-->>sender: 失敗の行（項目だけ。値は出さない）と 0 でない終了の値
+        end
+        check->>work: 取り込み先の枝を refs/remotes/origin/名前 → refs/heads/名前 の順で探し、分かれ目を求める
+        alt 枝がない・分かれ目が求められない
             check-->>sender: 失敗の行と 0 でない終了の値
-        else content/ の外を変えている
+        else content/ の外を変えている（改名は分けて数える）
             check-->>sender: 失敗の行（変えたパスの場所だけ）と 0 でない終了の値
         else content/ の下だけ
             check->>check: 次の検査へ進む

@@ -90,6 +90,12 @@ class TempRepo:
         p.write_bytes(data)
         return p
 
+    def commit_all(self, message):
+        """全部を足して、偽の名前でコミットする（空のコミットも許す）。"""
+        self.git("add", "-A")
+        self.git("-c", "user.name=Fake Tester", "-c", "user.email=fake@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", message)
+
     def check(self):
         """sh scripts/check.sh を動かす。(終了の値, 標準エラー) を返す。"""
         p = subprocess.run(["sh", "scripts/check.sh"], cwd=self.root, capture_output=True, text=True, env=self.env)
@@ -97,6 +103,30 @@ class TempRepo:
 
     def cleanup(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+class PrBaseMixin:
+    """S-15 のテストの共通の setUp。main で base をコミットし、作業の枝に移る。"""
+
+    WORK_BRANCH = "bonus/update-20261216-1200"
+
+    def setUp(self):
+        self.repo = TempRepo()
+        self.addCleanup(self.repo.cleanup)
+        self.repo.write("docs/keep.md", "架空の文書。\n")
+        self.repo.commit_all("base")
+        self.repo.git("checkout", "-q", "-b", self.WORK_BRANCH)
+
+    def touch_content(self):
+        p = self.repo.root / "content" / "text" / "overview-concept.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\n架空の追記。\n", encoding="utf-8")
+
+    def run_check(self, base="main"):
+        """CHECK_PR_BASE=base（None なら渡さない）で check.sh を動かす。"""
+        self.repo.env.pop("CHECK_PR_BASE", None)
+        if base is not None:
+            self.repo.env["CHECK_PR_BASE"] = base
+        return self.repo.check()
 
 
 def _plain_env(deny_list=FAKE_LIST):

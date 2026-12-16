@@ -8,9 +8,11 @@ export PYTHONDONTWRITEBYTECODE=1
 # 後始末は 1 か所にまとめる: S-16 の一覧の一時のファイルと、④ の一時の出力先（dist/ は作らない。TC-023）。
 # 終了でも中断でも消す
 scan_list=""
+pr_list=""
 build_tmp=""
 cleanup() {
     [ -z "$scan_list" ] || rm -f "$scan_list"
+    [ -z "$pr_list" ] || rm -f "$pr_list"
     [ -z "$build_tmp" ] || rm -rf "$build_tmp"
 }
 trap cleanup EXIT
@@ -115,6 +117,33 @@ env_err=$(awk '
     }
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
+
+# ② `content/` の外の点検（S-15。FR-032・ADR 0007）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
+# 常に動く。分かれ目（git merge-base）から HEAD のコミットまでの差分に content/ の外があれば失敗にする。分かれ目が求められなくても失敗。
+# 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）
+if [ -n "${CHECK_PR_BASE+set}" ]; then
+    case "$CHECK_PR_BASE" in
+        '') echo "S-15: CHECK_PR_BASE: 空" >&2; exit 1 ;;
+        -*) echo "S-15: CHECK_PR_BASE: - で始まる" >&2; exit 1 ;;
+    esac
+    git check-ref-format "refs/heads/$CHECK_PR_BASE" >/dev/null 2>&1 \
+        || { echo "S-15: CHECK_PR_BASE: 枝の名前の形でない" >&2; exit 1; }
+    pr_base=""
+    for ref in "refs/remotes/origin/$CHECK_PR_BASE" "refs/heads/$CHECK_PR_BASE"; do
+        if git rev-parse --verify --quiet "$ref^{commit}" >/dev/null 2>&1; then pr_base=$ref; break; fi
+    done
+    [ -n "$pr_base" ] || { echo "S-15: 取り込み先の枝がない（分かれ目が求められない）" >&2; exit 1; }
+    pr_fork=$(git merge-base "$pr_base" HEAD 2>/dev/null) || { echo "S-15: 分かれ目が求められない" >&2; exit 1; }
+    pr_list=$(mktemp)
+    git diff --no-renames --name-only -z "$pr_fork" HEAD -- > "$pr_list" || { echo "S-15: git diff が失敗した" >&2; exit 1; }
+    outside=$(tr '\0' '\n' < "$pr_list" | grep -v '^content/' || true)
+    rm -f "$pr_list"
+    pr_list=""
+    if [ -n "$outside" ]; then
+        printf '%s\n' "$outside" | while IFS= read -r p; do printf 'S-15: %s: content/ の外\n' "$p" >&2; done
+        exit 1
+    fi
+fi
 
 # ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C7 を動かす
 DENY_LIST_FILE="$fake_list" python3 -m tools.verify content
