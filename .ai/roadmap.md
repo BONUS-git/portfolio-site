@@ -234,6 +234,7 @@ M2 の段の分け方と、M2 の中の設計の細部（G-015 の ADR など）
 | PS-059 R-033 ビルドの結果の検査の OGP | M1-4・M1-7（F-12・F-13。`.ai/architecture.md` 2.1・3.・`.ai/diagrams/sequence-m1-build-view.md`） | なし | なし |
 | PS-060 R-034 scripts/check.sh の段 | M1-2〜M1-6（`.ai/async.md` 3.3・`.ai/architecture.md` 2.1・`.ai/api.md` 3.2・3.3・`.ai/diagrams/sequence-m1-update-receive.md`） | なし | なし |
 | PS-061 R-035 Overview のメトリクスの抜粋の出どころ | M1-2〜M1-4（F-02〜F-04。`.ai/db.md` 2.・3.1・`.ai/api.md` 3.5） | なし | なし |
+| PS-063 G-049 受け取りの図と requirements.md の出どころ | M1-6（F-09・F-10。`.ai/diagrams/sequence-m1-update-receive.md`）・M1 の全体（`.ai/requirements.md` 冒頭） | なし | なし |
 
 M1-2〜M1-7 の実装のチケットは、「5. 段階の依存」の表の順で切る。
 
