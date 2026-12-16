@@ -72,7 +72,7 @@
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
 | デプロイに要るサーバーの側の 9 項目の状態と根拠（実際の値は書かない） | なし | `.ai/deploy/readiness.md`（読み方・準備の表） | デプロイの準備書（確かめた M: M1） |
-| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-20 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-21 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -166,7 +166,7 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
 
 ## ページの生成（ビルド）
 
@@ -180,6 +180,9 @@
 | Metrics（`metrics.html`）の生成と、推移の図（SVG・表） | なし | `tools/build/metrics.py`・`tools/build/metrics_chart.py` | コード（PS-075。FR-022〜FR-024。欄は `.ai/db.md` 3.1） |
 | Metrics の本文のテンプレートと部品（指標のカード・推移・測定上の制約） | なし | `templates/metrics.html`・`templates/partials/metric-card.html`・`trend.html`・`limit.html` | テンプレート（PS-075） |
 | Metrics の確かめ（項目と札・抜粋との一致・推移の SVG・未計測と計測中・開発コスト） | なし | `tests/test_tc026_metrics_page.py`・`tests/test_tc027_metrics_no_value.py`・`tests/test_tc028_development_cost.py` | テスト（TC-026〜TC-028。PS-075） |
+| Architecture（`architecture.html`）の生成と、構成図（SVG）・製品名の語の点検 | なし | `tools/build/architecture.py`・`tools/build/architecture_diagram.py` | コード（PS-076。FR-025・FR-026。S-21。欄は `.ai/db.md` 3.1） |
+| Architecture の本文のテンプレートと部品（役割・使用技術・境界の項目・設計判断） | なし | `templates/architecture.html`・`templates/partials/comp.html`・`chip.html`・`bound-item.html`・`decision.html` | テンプレート（PS-076） |
+| Architecture の確かめ（6 項目・構成図の SVG・箱の数・C4/C6 と製品名の語） | なし | `tests/test_tc029_architecture_page.py`・`tests/test_tc030_architecture_abstraction.py` | テスト（TC-029・TC-030。PS-076） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py` | コード（PS-073。FR-017〜FR-019） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
 | Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
@@ -193,7 +196,7 @@
 | Overview の確かめ・抜粋・ビルドの入口・一時の場所・拒否の一覧・エスケープのテスト | なし | `tests/test_tc020_overview.py`・`tests/test_tc021_metric_highlights.py`・`tests/test_tc022_build_script.py`・`tests/test_tc023_check_build_tmp.py`・`tests/test_tc050_build_list_file.py`・`tests/test_tc057_markdown_escape.py` | テスト（TC-020〜TC-023・TC-050・TC-057。PS-073） |
 | Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
-| Architecture の型 | なし | `schema/architecture.schema.json` | 型 |
+| Architecture の型 | なし | `schema/architecture.schema.json` | 型（`flow`・`components`・`technologies`・`boundary`・`safety`・`decisions`。`.ai/db.md` 3.1） |
 | Developer の型 | なし | `schema/developer.schema.json` | 型 |
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
 | Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |

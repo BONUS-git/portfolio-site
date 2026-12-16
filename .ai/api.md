@@ -93,7 +93,7 @@ FR の表で指すための区分（3.4）。
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
-- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`style.css` を空でないファイルとして
+- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`architecture.html`・`style.css` を空でないファイルとして
   持つことだけを確かめ、なければ `<dir>/<名前>: $: dist` の行を出して終了の値 1。`<dir>` がディレクトリでなければ 2。
   `DENY_LIST_FILE` は読まない。引数が `--dist` だけのときと、ほかの `-` で始まる引数は今までどおり 2。
   内部への接続先・外への読み込み・スクリプトの検査は PS-082 が足す `[assumed]`
@@ -158,6 +158,14 @@ FR の表で指すための区分（3.4）。
   （C7 の二重の守り）と、`development-cost` が `not-measured` 以外・`value`・`trend` を持つとき（OQ-003・G-003 の暫定）は、
   `<metrics.json>: $.metrics[i].<value|trend|measurement>: 生成` で断り（値は出さない）、`metrics.html` を作らない。
   推移の図は `trend` を持つ値のある指標ごとに生成で SVG に書く（外への読み込みを持たない）
+- `architecture.html` の生成（`tools/build/architecture.py`・`architecture_diagram.py`。FR-025・FR-026・TC-029・TC-030）
+  `[assumed]`: 構成図は `architecture.json` の `flow` から SVG（横長と縦長）に書く（外への読み込みを持たない）。
+  次は `<architecture.json>: <欄のパス>: 生成` で断り（値は出さない）、`architecture.html` を作らない。
+  - 公開の側の箱が 5 件以上: `$.flow.public`（型の検査が `maxItems` を持たないので生成で止める）
+  - 製品名の語の点検（OQ-004 の決定。役割の名前で書く）: `architecture.json` のすべての文字列（`summary_text` のパスは除く）と要約の本文に、
+    固定の一覧 `ALLOWED_WORDS`（`BONUS`・`CI`・`JSON`・`Markdown`・`SVG`・`HTML`・`CSS`・`URL`・`DB`・`API`）にない 2 文字以上のラテン文字の語
+    （`foreign_words()`。リンク先の URL は数えない。1 文字は数えない）があれば、その欄のパス（要約は `$.summary_text`）で断る。
+    見つけた語は出さない。実在の製品名の一覧は持たない（一覧を足すなら、一般の語に限る）
 - C1〜C7 のテストの一覧は `tests/verify-tests.tsv`（TC・項目・形・テストの名前）で、点検は `tests/check_test_list.py`（TC-018）。
   一覧のテストが JUnit にない・failure・error・skipped、JUnit の `test_tc008`〜`test_tc015` のテストが一覧にない、
   skipped が 1 件でもある、のどれでも終了の値 1
@@ -235,8 +243,8 @@ FR の表で指すための区分（3.4）。
 | FR-022 | 生成 | Metrics の定義・分母と分子（算出方法）・期間・取得元・区分を出し、推移の図を SVG で作る |
 | FR-023 | 生成 | 未計測・計測中の値を注記として出す |
 | FR-024 | データ・生成 | 開発コストを「未計測」の値として公開用データに置き、生成は「未計測」以外を断る（OQ-003 の暫定） |
-| FR-025 | 生成 | Architecture を公開用データから作り、構成図を SVG で作る |
-| FR-026 | 生成 | 抽象度を検査（C4・C6）で守る |
+| FR-025 | 生成 | Architecture を公開用データから作り、構成図を SVG で作る（公開の側の箱は 1〜4 件。5 件以上は生成が断る） |
+| FR-026 | 生成 | 抽象度を検査（C4・C6）で守り、生成が製品名の語の点検（固定の一覧にないラテン文字の語）で断る |
 | FR-027 | 生成 | Developer を公開用データから作る |
 | FR-028 | データ | 会社名・顧客名・個人名・案件名の欄を型に持たない |
 | FR-029 | 生成 | 最終更新日時と更新履歴を `updates.json` から作る |

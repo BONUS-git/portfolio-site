@@ -127,7 +127,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 
 ## 6. 判断を LLM の裁量にしない方針
 
-- サイトへの公開（`content/` の公開用データから `dist/` を作って出すこと）を決めるのは、下の S-04〜S-14 の終了の値と、
+- サイトへの公開（`content/` の公開用データから `dist/` を作って出すこと）を決めるのは、下の S-04〜S-14・S-21 の終了の値と、
   マスターの承認だけにする `[assumed]`。LLM（BONUS・ジョブ・秘書の見直し）の判断では、公開を決めない
   （FR-015・FR-016・FR-032・ADR 0007）
 - レポジトリへの変更（ジョブの変更と、BONUS の取り込みの依頼）では、`sh scripts/check.sh` が通ること（今は S-01〜S-03・
@@ -165,20 +165,21 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）、`development.json` の中の参照（プロジェクト名の重なり・`project` の参照・`resolution` の有無・暦にない日付。TC-024）を断る | 実装済み | FR-004・FR-014・FR-020・FR-021・FR-028 |
 | S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | 実装済み（`tools/verify/` と `scripts/build.sh`。TC-050） | FR-009・NFR-002・ADR 0001・ADR 0008 |
 | S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | 実装済み（`tools/build/render.py`・`markdown.py`。TC-020・TC-057） | FR-021・NFR-004・ADR 0008 |
-| S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | `--dist` の最小の形（生成物 `index.html`・`development.html`・`metrics.html`・`style.css` があること）は PS-073・PS-074・PS-075、残り（拡張子・スクリプト・外への読み込み・内部の接続先）は PS-082 が足し、M1-7 で全体を確かめる | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |
+| S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | `--dist` の最小の形（生成物 `index.html`・`development.html`・`metrics.html`・`architecture.html`・`style.css` があること）は PS-073・PS-074・PS-075・PS-076、残り（拡張子・スクリプト・外への読み込み・内部の接続先）は PS-082 が足し、M1-7 で全体を確かめる | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |
 | S-15 | `content/` の外の点検（`CHECK_PR_BASE` があるとき、分かれ目からの差分に `content/` の外があれば失敗。分かれ目が求められなくても失敗） | `scripts/check.sh` | M1-6 で作る（渡す設定は G-030） | FR-032・ADR 0007 |
 | S-16 | レポジトリ全体の点検（追跡中と無視されていない未追跡のファイルに、C1 と C4 の絶対パスの規則をかける）。入口 `python3 -m tools.verify.repo_scan <一覧>`（`scripts/check.sh` が `git ls-files -z --cached --others --exclude-standard` で作った一覧を渡す。`tools/` からは git を呼ばない）。`repo_scan` は生成の処理ではなく確かめの台本（`check.sh`）からだけ呼ばれ、レポジトリ全体を読む。FR-006 の「`tools/` が読む場所」の決まり（TC-007）の除外で、TC-007 のテストが、ほかの `tools/` のコードから import されないことと、ネットワーク・DB のライブラリを import しないことを確かめる。規則は写さず `find_credentials`・`find_home_paths` を呼ぶ。`tests/fixtures/` の下と、当たった範囲の中に語の頭の `FAKE-`・`example.invalid` があるものは数えない（範囲の外へは広げない）`[assumed]`。読めないファイルは飛ばさず、UTF-8 でないものは置き換えて読み、記号リンクは指す先の文字列を照らす `[assumed]`。失敗のときは `S-16: <パス>: C1\|C4` だけを出す（値・行番号・位置は出さない）。終了の値は 0 当たりなし・1 当たりあり・2 一覧が読めない・引数の誤り・一覧が 0 件。S-16 は `tests/fixtures/` の外のすべてのファイルを照らすので、規則のソース・文書・テストにも、ホームの絶対パスや認証情報の形をそのまま書けない（規則の正規表現は `/(?:root)` のように当たる形を変えずに書き分け、文書は形を言葉で説明し、テストは実行時に値を組み立てる）。TC-046・TC-047 | `scripts/check.sh` | 実装済み（G-038・PS-033） | NFR-001・FR-007・FR-010 |
 | S-17 | 環境の計画の表の点検（`.ai/environment.md` があり、最後の `## ` の節が「## マスターが用意するもの」で、その表の見出しの行が決まった 5 列、データの行が 1 行以上でどれも 5 列、場所が `ジョブ` か `CI`、確かめ方が `` `<道具> --version` ``、待つチケットが `PS-NNN` か空） | `scripts/check.sh` | 実装済み | DLG-20・`.ai/environment.md` |
 | S-18 | 環境の計画の表の点検の自己テスト（S-17 の通る形と失敗する形。利用者の git の設定によらない（TC-051・TC-052）） | `tests/check-environment.test.sh`（`scripts/check.sh` から） | 実装済み | DLG-20・`.ai/environment.md` |
 | S-19 | 処理系の版の点検（`.python-version` の主.副と `python3` の版を、Python のコードを動かす前に比べ、ファイルがない・形が違う・版が違うで失敗。TC-049） | `scripts/check-python-version.sh`（`scripts/check.sh` の最初） | 実装済み | NFR-007・ADR 0008 |
 | S-20 | サンプルの本文の点検（私生活の語・金額の形・名前の由来の語・絶対パスの形が `content/` にない。点検が偽の文で当たる自己テストつき。TC-006） | `tests/test_tc006_fictitious.py`（`scripts/check.sh` から） | 実装済み | FR-005・FR-028・NFR-001 |
+| S-21 | 製品名の語の点検（`architecture.json` のすべての文字列と要約の本文に、固定の一覧 `ALLOWED_WORDS` にないラテン文字の語があれば生成が欄のパスだけで断る。実在の製品名の一覧は持たず、偽の語で確かめる。OQ-004） | `tools/build/architecture.py`（`foreign_words`。TC-030。`scripts/check.sh` から） | 実装済み（PS-076） | FR-026・OQ-004 |
 
 固定の点検で決めないもの（マスターが決める。FR-016・OQ-005）:
 
 - C1 が通す範囲: 数字を含まない ASCII の値の代入（例 `password=abcdefgh`）。誤検知を避けて通す範囲で、
   補う手段はマスターの確認（FR-016）。規則を広げるなら向かう M を付けて `.ai/gaps.md` に行を足す（`.ai/api.md` 3.2）
 - 拒否の一覧にない言い方の機密（C3 の外）
-- 構成の説明の抽象度（C6 の外。FR-026）
+- 構成の説明の抽象度のうち、C4・C6 と製品名の語の点検（S-21）の外の言い回し（FR-026）
 - 成果の確認と誇張（C7 の外。NFR-012）
 - 公開の範囲そのもの（載せる経歴の範囲・表示名・開発コスト・プロジェクトの範囲。OQ-001・OQ-002・OQ-003・OQ-006）
 

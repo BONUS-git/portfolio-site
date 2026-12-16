@@ -238,8 +238,8 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   稼働の状態の欄だけが sidebar と facts に出る
 - 主要メトリクスの tile は、`metrics.json` に分子と分母の欄がないので、モックの「140 / 160 件」の代わりに期間と注記を出す。
   値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
-- まだないページ（Architecture・Developer・更新履歴）への導線は、PS-076〜PS-078 で埋まるまで、
-  リンクの先がない（`templates/site.json` の `sections` から作る）。Development は PS-074、Metrics は PS-075 で作った
+- まだないページ（Developer・更新履歴）への導線は、PS-077・PS-078 で埋まるまで、
+  リンクの先がない（`templates/site.json` の `sections` から作る）。Development は PS-074、Metrics は PS-075、Architecture は PS-076 で作った
 - 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。画像の配置は G-057
 - ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
 
@@ -273,4 +273,17 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
 - 測定上の制約は、`metrics.json` の `limits` の文のあとに、値のない指標ごとの 1 文（「…は未計測です。値の代わりに注記だけを載せています。」）を
   自動で足す。0 件のときは空の文を出す（モックにない）
 - 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。モックの印（`.mockbar`・`.mock-note`）も出さない
+- 稼働の状態の文字・背景の画像のパス・ナビの名前・導線の文字・サイトの説明は、Overview と同じ（上の節）
+
+### Architecture（`architecture.html`。PS-076）
+
+`tools/build/architecture.py`・`architecture_diagram.py` が生成する。モックは `mock/ac-timeline/architecture.html`。
+`assets/style.css` は変えない（モックと同じ class で足りる）。違えるところ:
+
+- `architecture.json` の `summary_text`（要約の本文）を、構成図の下（同じ「全体の構成」の節）に出す（モックにない）
+- 構成図はデータ（`flow`）から描く。内部の箱 1 つと、公開の側の箱 1〜4 件（座標はモックと同じ。件数が減ると右が空く）。
+  箱の題は 10 字まで、添え書きは 14 字まで `[assumed]`（モックの「BONUS の内部」「JSON・Markdown」が入る長さ）。
+  図の題（`<title>`）は箱の題から作る
+- 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。モックの印（`.mockbar`・`.mock-note`）も出さない
+- 使用技術と箱の文は、製品名を書かず役割の名前で書く。外部の製品名の疑いの語は生成が断る（S-21）
 - 稼働の状態の文字・背景の画像のパス・ナビの名前・導線の文字・サイトの説明は、Overview と同じ（上の節）
