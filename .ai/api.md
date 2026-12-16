@@ -72,7 +72,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 は PS-070〜PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C3 は動く。C4〜C7 は PS-071・PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -95,6 +95,21 @@ FR の表で指すための区分（3.4）。
   スキーマの場所はレポジトリの `schema/` に固定し、引数では受けない `[assumed]`
   （使い方の文に引数の値を出さず、別の場所のスキーマで通すことを防ぐ）。
   `content/text/` の外を指す本文のパス（`..`・絶対パス・URL・記号リンク）は、項目 `スキーマ` で断る（S-11）。
+- C1〜C3 は、6 つの JSON の文字列の値（キーは見ない）と `content/text/` の下のすべてのファイルに、C1 → C2 → C3 の順でかける
+  `[assumed]`。欄のパスは JSON では `$.experience[0]` の形、本文のファイルでは `$`。記号リンクと UTF-8 で読めない本文は、
+  確かめられないので項目 `スキーマ` で断る。文字列は NFKC に直し、C3 は casefold もかける（全角・大文字小文字の違いで
+  すり抜けさせない）
+- C1・C2 の規則の正本は `tools/verify/rules.py`。C1 は秘密鍵の見出し・よく知られた鍵の前置き（`AKIA`・`ghp_` など）・
+  `bearer` のあとの長い値・`api_key`・`secret`・`token`・`password`（と `パスワード` など）の代入・URL の中の
+  `user:pass@`。鍵の前置きは前が英数字のとき当てない（`risk-management` は通る）。代入の形の値は ASCII の記号と
+  英数字で数字を 1 字以上含み 6 字以上のものだけ（`password: 必須項目です` は通る）`[assumed]`。数字を含まない
+  ASCII の語だけの値（例 `token=abcdefgh`）は当たらない（誤って通る範囲）`[assumed]`。C2 はメールの形（`example.invalid` も当たる）と電話番号の形。
+  「連絡先を載せない」は OQ-002 の暫定（FR-027）で、C2 はこの暫定の上にある。OQ-002 が連絡先を載せる答えになったら、
+  載せる連絡先の欄の値の扱い（メールの形を許す欄）を C2 の規則に足す。
+  C3 は一覧の語が本文に部分の文字列として含まれること。C1 の関数 `find_credentials` は当たった範囲 `(開始, 終了)` だけを
+  返し（値は返さない）、PS-033（S-16）が呼ぶ。この返す形が C1 の関数の正本で、部品の TC は TC-055（PS-070）
+- `DENY_LIST_FILE` が使えないときは、標準エラーに `DENY_LIST_FILE: 渡っていない`・`読めない`・`数える行がない` のどれか
+  1 行だけを出して終了の値 2 にする（パスと一覧の中身は出さない）。数える行は、空でなく `#` で始まらない行
 - 同じ入力からは同じ `dist/` を作り、現在の時刻を読まない。最終更新日時は `updates.json` の `at` から作る。
   理由: 何度ビルドしても差が出ず、テストで出力を比べられる
 

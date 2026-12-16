@@ -12,14 +12,25 @@ SCHEMA = ROOT / "schema"
 SECTIONS = ("overview", "development", "metrics", "architecture", "developer", "updates")
 
 
-def run_verify(content_dir, extra_args=None):
-    """入口 tools.verify を子のプロセスで動かす。(終了の値, 標準エラー) を返す。"""
+FAKE_LIST = ROOT / "tests" / "fixtures" / "deny-list.fake.txt"
+
+
+def run_verify_env(content_dir, env, extra_args=None):
+    """env をそのまま渡して入口を動かす。(終了の値, 標準エラー) を返す。"""
     args = [str(content_dir)] if content_dir is not None else []
     p = subprocess.run(
         [sys.executable, "-m", "tools.verify", *args, *(extra_args or [])],
-        cwd=ROOT, capture_output=True, text=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"},
+        cwd=ROOT, capture_output=True, text=True, env=env,
     )
     return p.returncode, p.stderr
+
+
+def run_verify(content_dir, extra_args=None, deny_list=FAKE_LIST):
+    """入口 tools.verify を子のプロセスで動かす。既定では偽の一覧を渡す。(終了の値, 標準エラー) を返す。"""
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
+    if deny_list is not None:
+        env["DENY_LIST_FILE"] = str(deny_list)
+    return run_verify_env(content_dir, env, extra_args)
 
 
 def temp_content():
