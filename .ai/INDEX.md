@@ -14,6 +14,7 @@
   - 図（diagrams/種類-名前.md）→「図」。同じ変更で、その図が描く行の図の列を「なし」から図のパスに書き換える
   - デザインのモックの案やファイル（design/ の下）→「デザイン」
   - そのほかの文書（`.ai/README.md` の表にある文書）→ いちばん近い節。合う節がなければ節を足す
+  - docs/ の下の手順の文書 →「運用の手順」
   - `.ai/` の外の確かめの台本（scripts/check.sh）・テスト（tests/ の下）・偽のファイル（tests/fixtures/ の下）→
     「確かめの台本とテスト」（パスはレポジトリの根から書く）
 - 消したファイルや名前を変えたファイルは、同じ変更で行を消すか直す
@@ -72,7 +73,7 @@
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
 | デプロイに要るサーバーの側の 9 項目の状態と根拠（実際の値は書かない） | なし | `.ai/deploy/readiness.md`（読み方・準備の表） | デプロイの準備書（確かめた M: M1） |
-| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-21 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-22 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -111,14 +112,23 @@
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0008・0001・確かめた M: M1） |
 | 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-030〜FR-033・FR-037・ADR 0007・0006・0001・0008・確かめた M: M1） |
 
+## 運用の手順
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0007） |
+
 ## 確かめの台本とテスト
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
 | S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py` | テスト（TC-046・TC-047。PS-033） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
+| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019。PS-080） |
+| 手順の文書の点検の通る形と失敗する形 | なし | `tests/test_tc038_bonus_update_doc.py`・`tests/test_tc019_master_review_doc.py` | テスト（TC-038・TC-019。PS-080） |
+| 更新の受け取りの一続き（通る更新は履歴と最終更新日時に出る・通らない更新は反映されず `dist/` が残らない） | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc035_receive_flow.py` | テスト（TC-035。PS-080） |
 | 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03。TC-048。結果は `test-results/tc-048-check-list.xml`） |
 | 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18。TC-051・TC-052。結果は test-results/tc-051-052-check-environment.xml） |
 | M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039） |

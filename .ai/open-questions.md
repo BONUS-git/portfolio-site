@@ -194,7 +194,7 @@
   消すコミットだけにして履歴は残すか。`content/updates.json` の記録に入ったときに、追記だけの決まりの例外にするかも同じ答えで
   決まる）。
 - gaps: G-032
-- 影響の範囲: G-032、`.ai/db.md` 3.・3.2・3.9、`docs/bonus-update.md`（M2 で書く）
+- 影響の範囲: G-032、`.ai/db.md` 3.・3.2・3.9、`docs/bonus-update.md`（履歴に入ったときの扱いは M2 で足す）
 - 出どころ: PS-030（`.ai/db.md`）・秘書の見直し R1-F1
 
 ### OQ-011 — 公開用データを 1 セクション 1 つの JSON と `content/text/*.md` にする

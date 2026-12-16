@@ -42,7 +42,7 @@ FR の表で指すための区分（3.4）。
   - `schema/`: 公開用データの JSON 1 つに 1 つの型（`schema/<セクション>.schema.json`）
   - `templates/site.json`: サイトの設定（BONUS は変えない）
   - 偽の拒否の一覧 `tests/fixtures/deny-list.fake.txt`（本物はレポジトリの外。ADR 0001）
-  - `docs/bonus-update.md`: BONUS 側の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼）
+  - `docs/bonus-update.md`: BONUS 側の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲）
 - 入力: BONUS のコミット（`content/` の下だけ）と、ジョブの変更
 - 出力: 生成の処理（3.2）が読むファイル
 - しないこと: 内部 DB・内部 API の写しを置かない（FR-006）。生成物（`dist/`）を置かない
@@ -75,7 +75,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）。最初の固定の点検の段（S-01・S-02・S-16・S-17 と同じ段。`CHECK_SELFTEST=0` でも飛ばさない）に S-22: `python3 -m tests.check_bonus_doc docs/bonus-update.md` が、手順の文書の節と必須の語・文書に認証情報・ホームの絶対パス・ホスト名・URL がないことを確かめる（TC-038・TC-019。失敗は `S-22: 手順の文書の点検が失敗した` と、文書のパスと項目の行だけ）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 

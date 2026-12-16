@@ -118,6 +118,10 @@ env_err=$(awk '
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
 
+# BONUS 側の手順の文書の点検（S-22。TC-038・TC-019）。節の見出しと必須の語があり、文書に認証情報・ホームの絶対パス・
+# ホスト名・URL がない。固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは文書のパスと項目だけを出す
+python3 -m tests.check_bonus_doc docs/bonus-update.md || { echo "S-22: 手順の文書の点検が失敗した" >&2; exit 1; }
+
 # ② `content/` の外の点検（S-15。FR-032・ADR 0007）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
 # 常に動く。分かれ目（git merge-base）から HEAD のコミットまでの差分に content/ の外があれば失敗にする。分かれ目が求められなくても失敗。
 # 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）
