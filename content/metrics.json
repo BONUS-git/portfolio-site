@@ -1,0 +1,50 @@
+{
+  "metrics": [
+    {
+      "id": "autonomous-execution-rate",
+      "label": "自動で完了した変更の割合（架空）",
+      "definition": "人の手を借りずに完了した変更の割合（架空）",
+      "method": "完了した変更の数 ÷ 依頼した変更の数（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 A",
+      "value": 12,
+      "unit": "%",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "test-pass-rate",
+      "label": "テストが通った割合（架空）",
+      "definition": "最初の実行で通ったテストの割合（架空）",
+      "method": "通ったテストの数 ÷ 実行したテストの数（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 B",
+      "value": 34,
+      "unit": "%",
+      "measurement": "estimated",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "review-count",
+      "label": "見直しの回数（架空）",
+      "definition": "変更ごとの見直しの回数の合計（架空）",
+      "method": "見直しの記録を数える（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 C",
+      "value": 1234,
+      "unit": "回",
+      "measurement": "manual",
+      "note": "架空のサンプルの値です。手で入力した値の例です。"
+    },
+    {
+      "id": "development-cost",
+      "label": "開発コスト（架空）",
+      "definition": "開発に使った資源の量（架空）",
+      "method": "未計測のため算出していません（架空）",
+      "period": "架空の期間: 未定",
+      "source": "なし（架空）",
+      "measurement": "not-measured",
+      "note": "未計測です（架空）。"
+    }
+  ]
+}

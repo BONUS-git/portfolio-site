@@ -72,7 +72,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検 → ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証 → ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（M1-2 の時点は暫定の `python3 -m tools.verify.schema content schema`。型にない欄・足りない欄は親の欄のパスを出す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 

@@ -12,7 +12,8 @@ M: M1
 ## 範囲
 
 - 作る: `tools/verify/`（入口・終了の値 0/1/2・失敗の行 `<ファイル>: <欄のパス>: <項目>`・見つけた値を出さない）。
-  PS-068 の型の検査を引き継ぐ（`.ai/api.md` 3.2）
+  PS-068 の型の検査（`tools/verify/schema.py` の `validate`・`check_dirs`）を引き継ぐ（`.ai/api.md` 3.2）。
+  `scripts/check.sh` の暫定の段 `python3 -m tools.verify.schema content schema` を、入口 `python3 -m tools.verify content` に置き換える
 - 作る: `content/text/` の外を指すパス（`..`・絶対パス・URL）を断る検査
 - 作る: `tools/` が読む場所と import を確かめる固定のテスト（ネットワーク・DB のライブラリを使わない）
 - 変える: `scripts/check.sh` の段に公開前検証（偽の一覧を自分で `DENY_LIST_FILE` に渡す）とテストを足す。

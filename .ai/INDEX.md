@@ -71,7 +71,7 @@
 | DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
-| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-18 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-20 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -127,6 +127,39 @@
 | 環境の計画の表の落ちる例（データの行がない） | なし | `tests/fixtures/environment.no-rows.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（確かめ方が `--version` でない） | なし | `tests/fixtures/environment.no-version.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（待つチケットの形が違う） | なし | `tests/fixtures/environment.bad-ticket.md` | 偽のファイル（S-18） |
+| 処理系の版の点検（Python のコードの前に動く） | なし | `scripts/check-python-version.sh` | 確かめの台本（S-19。TC-049。ADR 0008） |
+| 処理系の版の固定 | なし | `.python-version` | 版の固定（`3.12` の 1 行。ADR 0008） |
+| Python のテストの台本（JUnit XML を `test-results/` に） | なし | `tests/run_tests.py` | テストの台本（TC-053） |
+| テストの共通の部品 | なし | `tests/support.py` | テストの部品 |
+| `content/` の 6 つの JSON と本文の存在 | なし | `tests/test_tc003_content_files.py` | テスト（TC-003） |
+| `content/` が型に合う | なし | `tests/test_tc004_schema_matches.py` | テスト（TC-004） |
+| 型に合わないデータの失敗と通る形 | なし | `tests/test_tc005_schema_failures.py` | テスト（TC-005） |
+| サンプルが架空だけで私生活・金額・名前の由来・絶対パスの語がない | なし | `tests/test_tc006_fictitious.py` | テスト（TC-006。S-20） |
+| 版の点検の通る形と失敗する形 | なし | `tests/test_tc049_python_version.py` | テスト（TC-049） |
+| テストの台本の終了の値と JUnit XML | なし | `tests/test_tc053_runner.py` | テスト（TC-053） |
+
+## 公開用データと検査の部品
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 型の検査（JSON Schema の部分集合。標準ライブラリだけ） | なし | `tools/verify/schema.py` | コード（PS-069 が入口から使う。`.ai/api.md` 3.2） |
+| 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
+| `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
+| テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
+| Overview の型 | なし | `schema/overview.schema.json` | 型（`metric_highlights` 1 件以上） |
+| Development の型 | なし | `schema/development.schema.json` | 型 |
+| Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
+| Architecture の型 | なし | `schema/architecture.schema.json` | 型 |
+| Developer の型 | なし | `schema/developer.schema.json` | 型 |
+| 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
+| Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
+| Development のサンプル | なし | `content/development.json` | 架空の公開用データ |
+| Metrics のサンプル | なし | `content/metrics.json` | 架空の公開用データ（開発コストは「未計測」） |
+| Architecture のサンプル | なし | `content/architecture.json` | 架空の公開用データ |
+| Developer のサンプル | なし | `content/developer.json` | 架空の公開用データ |
+| 更新の記録のサンプル | なし | `content/updates.json` | 架空の公開用データ |
+| コンセプトの本文のサンプル | なし | `content/text/overview-concept.md` | 架空の本文（役割・機能・開発の進め方だけ） |
+| 構成の流れの本文のサンプル | なし | `content/text/architecture-summary.md` | 架空の本文 |
 
 ## 段階の評価
 

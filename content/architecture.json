@@ -1,0 +1,8 @@
+{
+  "summary_text": "text/architecture-summary.md",
+  "components": [
+    {"role": "言語 A", "description": "実装の部品を書く言語の例です（架空）。"},
+    {"role": "テスト用の枠組み A", "description": "変更ごとのテストを動かす部品の例です（架空）。"},
+    {"role": "静的な配信 A", "description": "生成したページを配る部品の例です（架空）。"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "システム A（架空のサンプル）",
+  "tagline": "自動で開発を進め、検証を通った変更だけを公開するシステムの紹介です（架空）。",
+  "concept_text": "text/overview-concept.md",
+  "metric_highlights": ["autonomous-execution-rate", "test-pass-rate", "development-cost"]
+}

@@ -162,7 +162,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-08 | 公開前検証 C5（内部チケットの ID の形と本文の写し） | 同上 | M1-3 で作る | FR-011・FR-021・FR-015 |
 | S-09 | 公開前検証 C6（構成の細部の形） | 同上 | M1-3 で作る | FR-012・FR-026・FR-015 |
 | S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | M1-3 で作る | FR-013・FR-015・NFR-012 |
-| S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | 同上 | M1-3 で作る | FR-004・FR-014・FR-028 |
+| S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/schema.py`（`scripts/check.sh` の ③。暫定の入口 `python3 -m tools.verify.schema content schema`）。知らない欄・足りない欄・知らないキーワードは実装済み（TC-005）。ID の重なりと `metrics.json` にない ID は M1-3（PS-069）で足す | 一部実装済み（M1-2）、残りは M1-3 で作る | FR-004・FR-014・FR-028 |
 | S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | M1-3 で作る | FR-009・NFR-002・ADR 0001・ADR 0008 |
 | S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | M1-4 で作る | FR-021・NFR-004・ADR 0008 |
 | S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | M1-4 で作り、M1-7 で全体を確かめる | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |
@@ -170,6 +170,8 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-16 | レポジトリ全体の点検（追跡中と無視されていない未追跡のファイルに、C1 と C4 の絶対パスの規則をかける） | `scripts/check.sh` | 未実装（G-038・PS-033。M1-3 のあと） | NFR-001・FR-007・FR-010 |
 | S-17 | 環境の計画の表の点検（`.ai/environment.md` があり、最後の `## ` の節が「## マスターが用意するもの」で、その表の見出しの行が決まった 5 列、データの行が 1 行以上でどれも 5 列、場所が `ジョブ` か `CI`、確かめ方が `` `<道具> --version` ``、待つチケットが `PS-NNN` か空） | `scripts/check.sh` | 実装済み | DLG-20・`.ai/environment.md` |
 | S-18 | 環境の計画の表の点検の自己テスト（S-17 の通る形と失敗する形） | `tests/check-environment.test.sh`（`scripts/check.sh` から） | 実装済み | DLG-20・`.ai/environment.md` |
+| S-19 | 処理系の版の点検（`.python-version` の主.副と `python3` の版を、Python のコードを動かす前に比べ、ファイルがない・形が違う・版が違うで失敗。TC-049） | `scripts/check-python-version.sh`（`scripts/check.sh` の最初） | 実装済み | NFR-007・ADR 0008 |
+| S-20 | サンプルの本文の点検（私生活の語・金額の形・名前の由来の語・絶対パスの形が `content/` にない。点検が偽の文で当たる自己テストつき。TC-006） | `tests/test_tc006_fictitious.py`（`scripts/check.sh` から） | 実装済み | FR-005・FR-028・NFR-001 |
 
 固定の点検で決めないもの（マスターが決める。FR-016・OQ-005）:
 

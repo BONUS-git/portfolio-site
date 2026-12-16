@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": ["name", "years", "skills", "experience", "phases", "leadership", "strengths", "bonus_role", "scope", "tech", "scale", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "years": {"type": "integer"},
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "leadership": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "strengths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "bonus_role": {"type": "string", "minLength": 1, "maxLength": 200},
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "tech": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "scale": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    }
+  }
+}
