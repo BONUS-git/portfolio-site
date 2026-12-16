@@ -27,19 +27,19 @@ class Tc009Personal(unittest.TestCase):
         for name, fake in FAKES.items():
             with self.subTest(name=name):
                 v = load(p)
-                v["experience"][0] = "連絡先 " + fake + " まで"
+                v["strengths"][0] = "連絡先 " + fake + " まで"
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual(code, 1)
                 self.assertTrue(
-                    any(l.endswith("developer.json: $.experience[0]: C2") for l in err.splitlines()), err)
+                    any(l.endswith("developer.json: $.strengths[0]: C2") for l in err.splitlines()), err)
                 self.assertNotIn(fake, err)
                 dump(p, original)
 
     def test_tc009_date_and_url_are_not_personal(self):
         p = self.dir / "developer.json"
         v = load(p)
-        v["experience"][0] = "2026-12-16 https://example.invalid/fake/page 12 画面・34 本"
+        v["strengths"][0] = "2026-12-16 https://example.invalid/fake/page 12 画面・34 本"
         dump(p, v)
         self.assertEqual(run_verify(self.dir), (0, ""))
         self.assertEqual(find_personal("2026-12-16 https://example.invalid/fake"), [])

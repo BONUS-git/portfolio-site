@@ -48,11 +48,11 @@ class Tc012Internal(unittest.TestCase):
         for name, fake in FAKES.items():
             with self.subTest(name=name):
                 v = load(p)
-                v["experience"][0] = "前置き " + fake + " 後ろ"
+                v["strengths"][0] = "前置き " + fake + " 後ろ"
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual(code, 1)
-                self.assertTrue(_has(err, "developer.json: $.experience[0]: C4"), err)
+                self.assertTrue(_has(err, "developer.json: $.strengths[0]: C4"), err)
                 self.assertNotIn(fake, err)
                 dump(p, original)
 
@@ -81,11 +81,11 @@ class Tc012Internal(unittest.TestCase):
         for fake in fakes:
             with self.subTest(fake=fake):
                 v = load(p)
-                v["experience"][0] = fake
+                v["strengths"][0] = fake
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual(code, 1)
-                self.assertTrue(_has(err, "developer.json: $.experience[0]: C4"), err)
+                self.assertTrue(_has(err, "developer.json: $.strengths[0]: C4"), err)
                 self.assertNotIn(fake, err)
                 dump(p, original)
 
@@ -94,7 +94,7 @@ class Tc012Internal(unittest.TestCase):
         for text in OK_TEXTS:
             with self.subTest(text=text):
                 v = load(p)
-                v["experience"][0] = text
+                v["strengths"][0] = text
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual((code, err), (0, ""))

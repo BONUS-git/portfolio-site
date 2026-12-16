@@ -166,7 +166,7 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
 
 ## ページの生成（ビルド）
 
@@ -183,6 +183,9 @@
 | Architecture（`architecture.html`）の生成と、構成図（SVG）・製品名の語の点検 | なし | `tools/build/architecture.py`・`tools/build/architecture_diagram.py` | コード（PS-076。FR-025・FR-026。S-21。欄は `.ai/db.md` 3.1） |
 | Architecture の本文のテンプレートと部品（役割・使用技術・境界の項目・設計判断） | なし | `templates/architecture.html`・`templates/partials/comp.html`・`chip.html`・`bound-item.html`・`decision.html` | テンプレート（PS-076） |
 | Architecture の確かめ（6 項目・構成図の SVG・箱の数・C4/C6 と製品名の語） | なし | `tests/test_tc029_architecture_page.py`・`tests/test_tc030_architecture_abstraction.py` | テスト（TC-029・TC-030。PS-076） |
+| Developer（`developer.html`）の生成 | なし | `tools/build/developer.py` | コード（PS-077。FR-027・FR-028。欄は `.ai/db.md` 3.1） |
+| Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`） | テンプレート（PS-077） |
+| Developer の確かめ（8 つの枠・表示名・連絡先なし・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py` | コード（PS-073。FR-017〜FR-019） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
 | Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
@@ -197,7 +200,7 @@
 | Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型（`flow`・`components`・`technologies`・`boundary`・`safety`・`decisions`。`.ai/db.md` 3.1） |
-| Developer の型 | なし | `schema/developer.schema.json` | 型 |
+| Developer の型 | なし | `schema/developer.schema.json` | 型（`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
 | Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
 | Development のサンプル | なし | `content/development.json` | 架空の公開用データ |

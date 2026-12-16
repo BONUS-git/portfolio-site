@@ -238,8 +238,8 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   稼働の状態の欄だけが sidebar と facts に出る
 - 主要メトリクスの tile は、`metrics.json` に分子と分母の欄がないので、モックの「140 / 160 件」の代わりに期間と注記を出す。
   値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
-- まだないページ（Developer・更新履歴）への導線は、PS-077・PS-078 で埋まるまで、
-  リンクの先がない（`templates/site.json` の `sections` から作る）。Development は PS-074、Metrics は PS-075、Architecture は PS-076 で作った
+- まだないページ（更新履歴）への導線は、PS-078 で埋まるまで、リンクの先がない（`templates/site.json` の `sections` から作る）。
+  Development は PS-074、Metrics は PS-075、Architecture は PS-076、Developer は PS-077 で作った
 - 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。画像の配置は G-057
 - ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
 
@@ -286,4 +286,16 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   図の題（`<title>`）は箱の題から作る
 - 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。モックの印（`.mockbar`・`.mock-note`）も出さない
 - 使用技術と箱の文は、製品名を書かず役割の名前で書く。外部の製品名の疑いの語は生成が断る（S-21）
+- 稼働の状態の文字・背景の画像のパス・ナビの名前・導線の文字・サイトの説明は、Overview と同じ（上の節）
+
+### Developer（`developer.html`。PS-077）
+
+`tools/build/developer.py` が生成する。モックは `mock/ac-timeline/developer.html`。`assets/style.css` は変えない
+（モックと同じ class で足りる）。値はモックの架空の値を `content/developer.json` に写した。違えるところ:
+
+- 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。モックの印（`.mockbar`・`.mock-note`）も出さない
+- 開発経験の 1 件に「技術」の行を足す（FR-028: 担当範囲・技術・規模・成果。モックは担当・規模・成果の 3 行）。
+  `tech` はモックにないので、一般の言葉（「言語 A」など）で足した
+- 技術スタックの添え書きの文を「役割の名前で書いています（製品名は載せていません）。」にする（モックは「モックでは名前を伏せています。」）
+- 頭文字は表示名の最後の語の 1 文字目から作る（モックは固定の「A」）
 - 稼働の状態の文字・背景の画像のパス・ナビの名前・導線の文字・サイトの説明は、Overview と同じ（上の節）

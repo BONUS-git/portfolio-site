@@ -29,12 +29,12 @@ class Tc008Credentials(unittest.TestCase):
         for name, fake in FAKES.items():
             with self.subTest(name=name):
                 v = load(p)
-                v["experience"][0] = "前置き " + fake + " 後ろ"
+                v["strengths"][0] = "前置き " + fake + " 後ろ"
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual(code, 1)
                 self.assertTrue(
-                    any(l.endswith("developer.json: $.experience[0]: C1") for l in err.splitlines()), err)
+                    any(l.endswith("developer.json: $.strengths[0]: C1") for l in err.splitlines()), err)
                 self.assertNotIn(fake, err)
                 dump(p, original)
 
