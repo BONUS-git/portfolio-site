@@ -241,6 +241,7 @@
 | 2026-12-15 の評価の指摘 R-032 | なし | `.ai/reviews/0009-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
 | M1 のシーケンス図の設計のレビューの指摘 R-033〜R-038 | なし | `.ai/reviews/0010-m1-sequence-design-review.md`（読んだ範囲・確かめた結果・指摘） | 設計のレビュー（段階の手順 4・M1） |
 | 2026-12-16 の評価の指摘 R-039〜R-040 | なし | `.ai/reviews/0011-phase-evaluation-2026-12-16.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
+| M1 の実装のセキュリティの見直しの指摘 R-041〜R-045 | なし | `.ai/reviews/0012-m1-security-review.md`（読んだ範囲・`.ai/security.md` の項目ごとの表・指摘） | セキュリティの見直し（PS-094・M1） |
 
 ## チケット
 
@@ -339,3 +340,6 @@
 | PS-091 | なし | `.ai/tickets/PS-091-m1-deploy-readiness.md` | M1 の準備書 .ai/deploy/readiness.md を書く |
 | PS-092 | なし | `.ai/tickets/PS-092-g056-overview-motion-progress.md` | G-056 Overview の「いまの動き」とプロジェクトの進捗の panel |
 | PS-093 | なし | `.ai/tickets/PS-093-g057-background-image.md` | G-057 背景の画像 `assets/background.jpg` を置く |
+| PS-094 | なし | `.ai/tickets/PS-094-m1-security-review.md` | M1 の実装のセキュリティの見直し |
+| PS-095 | なし | `.ai/tickets/PS-095-content-unknown-files.md` | R-041 `content/` の知らないファイルと記号リンクを断る |
+| PS-096 | なし | `.ai/tickets/PS-096-updates-append-only.md` | R-042 `content/updates.json` が追記だけであることの点検 |
