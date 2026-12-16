@@ -284,7 +284,7 @@
 - 区分: 不足仕様
 - 状態: 自分で決めた
 - 判断の種類: データの置き場
-- 決めたこと: 更新の記録は `content/updates.json` の配列（`at`・`summary`・`verification`）に置き、サイトの更新履歴はこの記録から
+- 決めたこと: 更新の記録は `content/updates.json` の配列（`at`・`section`・`summary`・`verification`）に置き、サイトの更新履歴はこの記録から
   作る。git の履歴を画面に出さない。
 - 理由: 版管理の履歴は公開しない内部の情報を含みうる（ADR 0007 の「記録」）。`verification` は自己申告なので、検証の 2・3 が
   同じ検査を独立に動かす。

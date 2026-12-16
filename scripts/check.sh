@@ -3,6 +3,10 @@
 # ネットワークなしで動くこと。コードとテストが増えたら、ここから動かす。
 set -eu
 cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+
+# ① 版の点検（S-19・ADR 0008）: Python のコードを動かす前に、python3 の版を .python-version と比べる
+sh scripts/check-python-version.sh
 
 test -s .ai/brief.md
 test -s LICENSE
@@ -92,10 +96,15 @@ env_err=$(awk '
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
 
+# ③ 公開用データの型の検査（暫定。PS-069 が入口 python3 -m tools.verify content に置き換える）
+python3 -m tools.verify.schema content schema
+
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
     sh "$list_test"
     sh "$env_test"
+    # ⑥ Python のテスト（結果は JUnit XML で test-results/ に）
+    python3 -m tests.run_tests --junit test-results/unittest.xml
 fi
 
 echo "check: ok"

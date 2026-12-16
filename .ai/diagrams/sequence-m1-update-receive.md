@@ -20,7 +20,7 @@ sequenceDiagram
     actor master as マスター
 
     sender->>sender: docs/bonus-update.md の手順を読む（置き場・形・コミットの前の検査）
-    sender->>work: content/ の変更と updates.json の 1 件（at・summary・verification: passed）を同じコミットに書いて送る
+    sender->>work: content/ の変更と updates.json の 1 件（at・section・summary・verification: passed）を同じコミットに書いて送る
     work->>check: 送るたびに動く（確認の環境と手元）
     check->>check: 版の点検（.python-version と python3 の版を比べる。Python のコードを動かす前）
     alt 版がないか違う
@@ -81,7 +81,7 @@ sequenceDiagram
 - `scripts/check.sh` の段は、版の点検 → `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ 公開前検証 → 一時の場所へのページの
   生成 → その場所へのビルドの結果の検査 → テストの順（`.ai/async.md` 3.3・`.ai/architecture.md` 2.1）。生成の先は
   レポジトリの外の一時の場所で、`dist/` を作らず、レポジトリの中に書かない
-- 送る者は `content/` の変更と同じコミットで `content/updates.json` に 1 件（`at`・`summary`・`verification: passed`）を足す（FR-030・`.ai/db.md` 3.2）。`verification` は送る者が書く印で、`scripts/check.sh`（検証の 2）は同じ検査を独立に動かし、印に頼らない（`.ai/architecture.md` 3.「更新の記録」）
+- 送る者は `content/` の変更と同じコミットで `content/updates.json` に 1 件（`at`・`section`・`summary`・`verification: passed`）を足す（FR-030・`.ai/db.md` 3.2）。`verification` は送る者が書く印で、`scripts/check.sh`（検証の 2）は同じ検査を独立に動かし、印に頼らない（`.ai/architecture.md` 3.「更新の記録」）
 - 通った更新データが更新履歴に記録されて表示されるまでの一続き（FR-031）は、`.ai/diagrams/sequence-m1-build-view.md` の
   ビルドの流れで描く。M1 はこの一続きを架空の更新データのテストで確かめる
 - マスターが取り込みの依頼の `content/` の差分を確かめること（FR-016）は M1 の FR で、人の確認のため処理を持たない

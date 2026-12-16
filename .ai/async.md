@@ -146,14 +146,15 @@ FR-037（ビルドの結果の検査）
 - 入力: レポジトリの作業ツリー（コミットの状態）・偽の一覧 `tests/fixtures/deny-list.fake.txt`（自分で `DENY_LIST_FILE` に
   渡す。外から受けない）・`CHECK_PR_BASE`（あるときだけ）と、その枝との分かれ目（`git merge-base`）・`.python-version`・
   `content/`・`schema/`・`templates/`・`assets/`
-- 順（`.ai/architecture.md` 2.1 と同じ。`[assumed]`）: 今ある固定の点検（文書の点検・S-01・S-02・S-17）→
-  ① 版の点検（`.python-version`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ）→ ③ 公開前検証（偽の一覧）→
+- 順（`.ai/architecture.md` 2.1 と同じ。`[assumed]`）: ① 版の点検（`.python-version`）→
+  今ある固定の点検（文書の点検・S-01・S-02・S-17）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ）→ ③ 公開前検証（偽の一覧）→
   ④ `mktemp -d` で作る一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
-  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`unittest` と今あるシェルの
+  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml` と今あるシェルの
   テスト）。どれかが失敗すれば、そこで 0 でない終了の値で終わる
 - 出力: 通れば `check: ok` と終了の値 0。失敗すれば理由の行（一覧の中身や見つけた値は出さない）と 0 でない終了の値
-- 書くもの: レポジトリの中には書かない。ページの生成の先とテストが作る一時のレポジトリやファイルは、`mktemp` で作る
-  レポジトリの外の場所に置き、`trap` で消す。`dist/` は作らず、消さない（`dist/` を作るのは `scripts/build.sh` だけ）
+- 書くもの: レポジトリの中に書くのは、`.gitignore` で除く `test-results/` の JUnit XML だけ（`[assumed]` 例外。理由: テストの
+  結果を `test-results/` に出す決まり（NFR-007）で、コミットされず検査の結果にも入らない）。ページの生成の先とテストが作る一時のレポジトリや
+  ファイルは、`mktemp` で作るレポジトリの外の場所に置き、`trap` で消す。`dist/` は作らず、消さない（`dist/` を作るのは `scripts/build.sh` だけ）
 
 #### 冪等性
 

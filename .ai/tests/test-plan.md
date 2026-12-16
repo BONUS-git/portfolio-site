@@ -29,7 +29,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-003 | FR-003 | 単体 | `content/` に `overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json` があり、UTF-8 の JSON として読める。長い本文は `content/text/` の Markdown だけにある | PS-068 |
 | TC-004 | FR-004 | 単体 | `schema/<セクション>.schema.json` が 6 つあり、`content/` の各 JSON が対応する型に合う（`sh scripts/check.sh` が確かめる）。`metrics.json` の指標は `id`（`^[a-z][a-z0-9-]*$`）を持ち、`overview.json` は `metric_highlights`（1 件以上）を持つ型である | PS-068 |
 | TC-005 | FR-004 | 単体 | 必須の欄がない・型が違う・型にない欄がある一時のデータで、スキーマの検査が失敗する（終了の値が 0 でない）。通る形も同じテストの中で確かめる | PS-068 |
-| TC-006 | FR-005 | 単体 | `content/` のサンプルの値が架空だけである: URL のホストは `example.invalid` だけで、プロジェクト名は「プロジェクト A」の形。メールアドレス・実在の人や団体の名前の欄がない（固定の点検） | PS-068 |
+| TC-006 | FR-005 | 単体 | `content/` のサンプルの値が架空だけである: URL のホストは `example.invalid` だけで、プロジェクト名は「プロジェクト A」の形。メールアドレス・実在の人や団体の名前の欄がない。あわせて、私生活（お金・収入・給与・家族・健康・住まい・契約）の語・金額の形・名前の由来の語・絶対パスの形がサンプルの本文（JSON と `content/text/`）にない（固定の点検。点検が偽の文で当たる自己テストつき）（固定の点検） | PS-068 |
 | TC-007 | FR-006 | 単体 | `tools/` の Python が、ネットワークと DB の標準ライブラリ（`socket`・`urllib`・`http`・`ssl`・`sqlite3` など）を import せず、読む場所が `content/`・`schema/`・`templates/`・`assets/` だけである（import と開くパスを調べる固定のテスト）。`content/text/` の外を指すパス（`..`・絶対パス・URL）はスキーマの検査で断る | PS-069 |
 | TC-008 | FR-007 | 単体 | C1: 認証情報の形（API キー・トークン・パスワード・秘密鍵。テストの中で組み立てた偽の値）を混ぜた一時のデータで `python3 -m tools.verify content` が終了の値 1・項目 `C1` で失敗し、サンプルは通る。失敗の行に値が出ない | PS-070 |
 | TC-009 | FR-008 | 単体 | C2: メールアドレス・電話番号の形（偽の値）を混ぜると終了の値 1・項目 `C2` で失敗し、サンプルは通る。失敗の行に値が出ない | PS-070 |
@@ -76,12 +76,13 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-050 | FR-009 | 結合 | `scripts/build.sh` の `DENY_LIST_FILE` の断る条件: 環境変数がない・空・存在しないパス・ディレクトリ・数える行のない一覧のそれぞれで、`scripts/build.sh` が終了の値 0 でなく、ページの生成に進まず、`dist/` が残らない。偽の一覧（`tests/fixtures/deny-list.fake.txt`）では公開前検証に渡る。失敗の出力に一覧の行の中身が出ない | PS-073 |
 | TC-051 | FR-015 | 部品 | 環境の計画の表の点検（S-17。`.ai/security.md` 6.）が、通る形の `.ai/environment.md` で通り、最後の節が「## マスターが用意するもの」でない・見出しの行が 5 列でない・データの行がない・列が足りない・場所が `ジョブ` か `CI` でない・確かめ方が `<道具> --version` でない・待つチケットの形が違う、のそれぞれで失敗する（NFR-007。いちばん近い FR を FR-015 とした `[assumed]`） | PS-084 |
 | TC-052 | FR-015 | 部品 | S-17 の自己テスト（S-18。`tests/check-environment.test.sh`）が `scripts/check.sh` から動き、`tests/fixtures/environment.*.md` の通る例と落ちる例の結果が、利用者の git の設定によらず変わらない（NFR-007） | PS-084 |
+| TC-053 | FR-015 | 部品 | Python のテストの台本 `tests/run_tests.py` が、通るテストで終了の値 0、落ちるテストで終了の値 1 になり、結果を JUnit XML に書く（`scripts/check.sh` が `test-results/` に出す）（NFR-007） | PS-068 |
 
 ## TC を置かないもの
 
 - M2 の FR（FR-034・FR-040）: M1 の行の外。M2 を今の M にするときに TC を置く（`.ai/roadmap.md` 3.）
 - 非機能要件（NFR-001〜NFR-015）: 表の FR の列は FR-NNN の形で、NFR を直接は持たない。NFR は、その確かめ方の列が指す FR の TC
-  （NFR-001 は TC-046・TC-047、NFR-002 は TC-011・TC-048・TC-050、NFR-003〜NFR-005・NFR-013 は TC-042・TC-043、NFR-007 は TC-018・TC-049・TC-051・TC-052、
+  （NFR-001 は TC-046・TC-047、NFR-002 は TC-011・TC-048・TC-050、NFR-003〜NFR-005・NFR-013 は TC-042・TC-043、NFR-007 は TC-018・TC-049・TC-051・TC-052・TC-053、
   NFR-008・NFR-009 は TC-039・TC-040、NFR-012 は TC-015・TC-027）が受け持つ。NFR-010・NFR-014 は発行と失効がマスターの作業
 - マスターが確かめるもの（`.ai/roadmap.md` の各段の「マスターが確かめるもの」）: 見た目の合意・概要の伝わり方・費用が低コストに
   収まること・公開後の接続の確かめ。TC にしない

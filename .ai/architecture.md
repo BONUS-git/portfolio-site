@@ -44,13 +44,15 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 
 - `scripts/build.sh`: 版の点検 → 公開前検証 → ページの生成（`dist/`）→ ビルドの結果の検査。どれかが失敗すれば `dist/` を
   消して失敗で終わる（FR-019）
-- `scripts/check.sh`（既存）: 今ある固定の点検（文書の点検・S-01・S-02・S-17）のあと、① 版の点検（`.python-version`）→
+- `scripts/check.sh`（既存）: ① 版の点検（`.python-version`。`scripts/check-python-version.sh`。S-19）→ 今ある固定の点検
+  （文書の点検・S-01・S-02・S-17）→
   ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
-  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`unittest` と今あるシェルの
-  テスト）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
+  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と今あるシェルの
+  テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。M1-2 の時点の ③ は暫定の
+  `python3 -m tools.verify.schema content schema` で、PS-069 が入口 `python3 -m tools.verify content` に置き換える。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
-  「レポジトリの中に書かない」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
+  「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
   確かめられる。版の点検を最初に置くのは、ADR 0008 が Python のコードを動かす前と決めているため
 
 ### 2.2 データの流れ
@@ -103,9 +105,9 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 処理系 | Python 3.12 系。生成・検査・テストを標準ライブラリだけで書き、外の依存を入れない | 0008 | NFR-007 | ADR の決定 |
 | 使う標準のモジュール | ADR が挙げる `json`・`re`・`html`・`pathlib`・`unittest` に、`string`・`os`・`sys`・`shutil`・`argparse` を足す | 0008 | NFR-007 | `[assumed]` ADR の決定は「標準ライブラリだけ・外の依存なし」で、挙げたモジュールは理由の例。足すものも標準ライブラリで、決定の範囲の中 |
 | 版の固定 | 根の `.python-version`（`3.12`）の 1 か所。`scripts/check.sh`・`scripts/build.sh` が版を比べ、違えば失敗 | 0008 | NFR-007 | ADR の決定 |
-| テスト | `unittest`。`tests/test_*.py` を `python3 -m unittest discover -s tests -t .` で `scripts/check.sh` から動かす | 0008 | FR-015・NFR-007 | 枠は ADR の決定。置き場と動かし方は `[assumed]`: 既存のシェルのテストと同じ `tests/` に置けば、確かめの入り口が 1 つのまま |
+| テスト | `unittest`。`tests/test_*.py` を `python3 -m tests.run_tests --junit test-results/unittest.xml`（台本 `tests/run_tests.py`。TC-053）で `scripts/check.sh` から動かす | 0008 | FR-015・NFR-007 | 枠は ADR の決定。置き場と動かし方は `[assumed]`: 既存のシェルのテストと同じ `tests/` に置けば、確かめの入り口が 1 つのまま |
 | 公開用データの形 | 1 セクション 1 つの JSON と `content/text/*.md` | 0008 | FR-003 | `[assumed]` ADR は「JSON と Markdown」だけを決める。セクションごとに分けると、スキーマと画面が 1 対 1 になり、BONUS の差分もセクションごとに読める |
-| スキーマの書き方 | JSON Schema の小さな部分集合（`type`・`properties`・`required`・`items`・`enum`・`pattern`・`additionalProperties: false`）を JSON で書く | 0008 | FR-004・FR-014 | `[assumed]` 広く知られた書き方なので BONUS 側も型を読める。全体を受ける検査器は外の依存になるので、要る部分だけにして自前の検査で足りる大きさにする |
+| スキーマの書き方 | JSON Schema の小さな部分集合（`type`・`properties`・`required`・`items`・`enum`・`pattern`・`minItems`・`minLength`・`maxLength`・`additionalProperties: false`。注記用に `$schema`・`title`・`description` も受ける）を JSON で書く | 0008 | FR-004・FR-014 | `[assumed]` 広く知られた書き方なので BONUS 側も型を読める。全体を受ける検査器は外の依存になるので、要る部分だけにして自前の検査で足りる大きさにする |
 | スキーマの検査 | `tools/verify/` に自前で書く（上の部分集合だけ）。あわせて、ファイルをまたぐ ID の参照の点検（`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID）を書く | 0008 | FR-014・FR-017・FR-018 | `[assumed]` 外の依存を入れない（ADR の決定）ため。知らないキーワードがあれば失敗にし、黙って通さない。スキーマの部分集合ではファイルをまたぐ参照を書けない |
 | 公開前検証 C1〜C7 | 正規表現（`re`）と型の検査。各項目に偽の値で失敗するテストとサンプルが通るテスト | 0008・0001 | FR-007〜FR-013・FR-015 | ADR の決定。項目ごとの規則の細部は M1-3 のチケットで決める |
 | 拒否の一覧の渡し方 | `DENY_LIST_FILE` でファイルのパスを渡す。公開前検証の入口 `python3 -m tools.verify content` と、それを呼ぶ `scripts/build.sh` で、公開のための実行かによらず、渡らないか読めなければ失敗（終了の値 2。入口と終了の値は `.ai/api.md` 3.2）。`scripts/check.sh` は外から値を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡し、環境変数なしで通る | 0001・0008 | FR-009・NFR-002 | 公開のための実行で失敗にするのは ADR の決定。公開のためでない実行でも必須にするのは `[assumed]`: 公開のための実行かを見分ける条件を持たなければ、取り違えで一覧なしに通ることがない。check.sh が自分で偽の一覧を渡すのは `[assumed]`: 秘書の CI は環境変数なしで check.sh を動かし、検証の 2 は偽の一覧で動く（ADR 0007） |
@@ -117,7 +119,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 背景の画像 | マスターの画像を `assets/` に置き、CSS の `url(` の 1 か所で指す | 0008 | FR-001・FR-035 | ADR の決定（OQ-008 の決定） |
 | サイトの設定 | `templates/site.json` にサイト名・説明・本番の URL・OGP の画像のパスを置く。本番の URL は M1 では `https://example.invalid/`（`.ai/gaps.md` G-029） | 0008・0007 | FR-036 | `[assumed]` サイト全体の設定は BONUS が変える公開用データではないので、BONUS が変えない置き場（`content/` の外）に置く。本番の URL はホスティングの契約のあとに決まる |
 | SEO・OGP | 各ページの `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:image`・`og:url`。`og:image` は背景の画像を使う | 0008 | FR-036 | `[assumed]` OGP の画像を新しく作らず、マスターが本番でも使うとした画像（OQ-008 の決定）を使う。各欄があることをビルドの結果の検査で確かめる（`og:url` の値は G-029 のとおり M1 では確かめない） |
-| 更新の記録 | `content/updates.json` の配列。1 件は `at`（ISO 8601、`+09:00` つき）・`summary`（公開用の要約）・`verification`（`passed` だけを許す）。最終更新日時は `at` のいちばん新しい値。「最近の更新」は新しい 5 件 | 0007・0008 | FR-029・FR-030 | `[assumed]` 版管理の履歴は公開しない内部の情報を含みうるので、更新履歴は公開用データの中の記録から作る（ADR 0007 の「記録」）。`verification` は BONUS が検証の 1 を通したあとに書き、検証の 2・3 が同じ検査を独立に動かすので、自己申告だけには頼らない。時刻の帯は日本の時刻に固定する |
+| 更新の記録 | `content/updates.json` の配列。1 件は `at`（ISO 8601、`+09:00` つき）・`section`（`overview`・`development`・`metrics`・`architecture`・`developer` のどれか）・`summary`（公開用の要約）・`verification`（`passed` だけを許す）。最終更新日時は `at` のいちばん新しい値。「最近の更新」は新しい 5 件 | 0007・0008 | FR-029・FR-030 | `[assumed]` 版管理の履歴は公開しない内部の情報を含みうるので、更新履歴は公開用データの中の記録から作る（ADR 0007 の「記録」）。`verification` は BONUS が検証の 1 を通したあとに書き、検証の 2・3 が同じ検査を独立に動かすので、自己申告だけには頼らない。時刻の帯は日本の時刻に固定する |
 | ビルドの結果の扱い | `scripts/build.sh` は始めに `dist/` を空にして書き、どこかで失敗するか止める合図（EXIT・INT・TERM）で終われば `dist/` を消して失敗で終わる。強制終了では半分の `dist/` が残りうるので、使う側は終了の値が 0 のときだけ `dist/` を使う（`.ai/async.md` 3.2） | 0008 | FR-019 | `[assumed]` ADR の「失敗すれば `dist/` を公開に使わない」を、失敗した `dist/` を残さない形で守り、残りうる強制終了は終了の値で見分ける。図の流れ（生成 → `dist/` → 検査）もそのまま |
 | ビルドの結果の検査 | `dist/` のファイルの拡張子を `.html`・`.css`・`.jpg`・`.png`・`.svg` に限り、`<script`・`on…=` の属性・`javascript:`・外の URL を読む `src`／`@import`／`url(`／`<link rel="stylesheet">`・内部の接続先の形（C4 と同じ規則）がないことを確かめる。各 HTML に `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:image`・`og:url` があることを確かめる | 0008 | FR-036・FR-037・NFR-004・NFR-005・NFR-013 | 検査の対象は ADR の決定。拡張子と形の一覧は `[assumed]`: モックが使う種類だけを許し、ほかは失敗にする。OGP の欄は `[assumed]`: FR-036 を同じ検査で受ける。`og:url` の値は G-029 のとおり M1 では確かめず、欄があることだけを見る |
 | 更新の方式 | レポジトリへのコミット。公開用 API は作らない | 0007 | FR-031・FR-032 | ADR の決定 |
