@@ -91,5 +91,5 @@ M1 では IaC のファイルを作らず、使わない（配信は M1 の外�
 - ジョブの `python3` を待つのは M1-2 の最初の実装のチケット PS-068。CI の `python3` は M1-2 の前提にしないので、待つチケットは空。
   `git` は今の `scripts/check.sh` が使うので、待つチケットはない
 - この表の形（最後の `## ` の節であること・5 列の見出し・データの行の列の数・場所・確かめ方・待つチケットの形）は
-  `scripts/check.sh` の S-17 が確かめ、その通る形と失敗する形は `tests/check-environment.test.sh`（S-18）が確かめる
+  `scripts/check.sh` の S-17 が確かめ、その通る形と失敗する形は `tests/check-environment.test.sh`（S-18。TC-051・TC-052）が確かめる
   （`.ai/security.md` 6.）
