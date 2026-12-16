@@ -77,6 +77,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-051 | FR-015 | 部品 | 環境の計画の表の点検（S-17。`.ai/security.md` 6.）が、通る形の `.ai/environment.md` で通り、最後の節が「## マスターが用意するもの」でない・見出しの行が 5 列でない・データの行がない・列が足りない・場所が `ジョブ` か `CI` でない・確かめ方が `<道具> --version` でない・待つチケットの形が違う、のそれぞれで失敗する（NFR-007。いちばん近い FR を FR-015 とした `[assumed]`） | PS-084 |
 | TC-052 | FR-015 | 部品 | S-17 の自己テスト（S-18。`tests/check-environment.test.sh`）が `scripts/check.sh` から動き、`tests/fixtures/environment.*.md` の通る例と落ちる例の結果が、利用者の git の設定によらず変わらない（NFR-007） | PS-084 |
 | TC-053 | FR-015 | 部品 | Python のテストの台本 `tests/run_tests.py` が、通るテストで終了の値 0、落ちるテストで終了の値 1 になり、結果を JUnit XML に書く（`scripts/check.sh` が `test-results/` に出す）（NFR-007） | PS-068 |
+| TC-054 | FR-010 | 部品 | C4 の関数 `tools.verify.rules_c4_c6.find_home_paths`（PS-033 から呼ぶ）が、`content/` の項目でないものを含むどの文字列でも、偽のユーザー名を含む絶対パスの形で当たった範囲 `(開始, 終了)` だけを返し（値は返さない）、URL の経路の `/home/` や相対パスのようなきれいな文字列では空を返す（`.ai/api.md` 3.2） | PS-089 |
 | TC-055 | FR-007 | 部品 | C1 の関数 `tools.verify.rules.find_credentials`（PS-033 から呼ぶ）が、偽の認証情報の形を含む文字列で当たった範囲 `(開始, 終了)` だけを返し、ふつうの文（`password: 必須` のような値のない形を含む）では空を返す（`.ai/api.md` 3.2） | PS-070 |
 
 ## TC を置かないもの
