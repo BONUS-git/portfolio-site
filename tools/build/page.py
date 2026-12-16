@@ -25,8 +25,10 @@ def join(parts):
     return Markup("\n".join(parts))
 
 
-def layout(templates_dir, site, current_href, page_title, status_state, main):
-    """全ページの殻。ナビ（site.json の sections）と稼働の状態を埋める。"""
+def layout(templates_dir, site, current_href, page_title, status_state, main, records):
+    """全ページの殻。ナビ（site.json の sections）・稼働の状態・「最近の更新」と最終更新日時（records。新しい順）を埋める。"""
+    from tools.build import updates_view  # updates_view が page を読むので、ここで読む
+
     nav = join(
         partial(
             templates_dir, "nav-item", href=s["href"], label=s["label"],
@@ -38,4 +40,6 @@ def layout(templates_dir, site, current_href, page_title, status_state, main):
         Path(templates_dir) / "layout.html", "templates/layout.html",
         title=f"{page_title} — {site['site_name']}", description=site["description"],
         nav=nav, status_state=status_state, main=main,
+        last=updates_view.last_time(templates_dir, records), rail=updates_view.rail(templates_dir, records),
+        foot_last=Markup("最終更新 %s（JST）・" % updates_view.last_time(templates_dir, records)) if records else Markup(""),
     )

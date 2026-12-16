@@ -11,7 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from tools.build import architecture, developer, development, metrics, overview
+from tools.build import architecture, developer, development, metrics, overview, updates
 from tools.build.render import BuildError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +33,7 @@ def generate(content_dir, out_dir, templates_dir=TEMPLATES_DIR, assets_dir=ASSET
         "metrics.html": metrics.build_metrics(content_dir, templates_dir),
         "architecture.html": architecture.build_architecture(content_dir, templates_dir),
         "developer.html": developer.build_developer(content_dir, templates_dir),
+        "updates.html": updates.build_updates(content_dir, templates_dir),
     }
     assets_dir = Path(assets_dir)
     if not assets_dir.is_dir():

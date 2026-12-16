@@ -6,6 +6,7 @@
 """
 from pathlib import Path
 
+from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import BuildError, Markup, render_file
 
@@ -68,4 +69,5 @@ def build_development(content_dir, templates_dir):
         nexts=_section_body(templates_dir, "next", nexts, '    <ul class="next">\n%s\n    </ul>'),
         projects=_section_body(templates_dir, "projects", projects, '    <ul class="projects">\n%s\n    </ul>'),
     )
-    return layout(templates_dir, site, "development.html", "Development", status_state, main)
+    records = updates_view.load_records(content_dir, site)
+    return layout(templates_dir, site, "development.html", "Development", status_state, main, records)

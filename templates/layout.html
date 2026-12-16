@@ -17,17 +17,29 @@
 $nav
   </ul></nav></details>
 </header>
-<aside class="side" aria-label="ナビ">
+<aside class="side" aria-label="ナビと最近の更新">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">B.O.N.U.S.<small>Portfolio</small></span></a>
   <nav aria-label="セクション"><ul class="nav">
 $nav
   </ul></nav>
   <p class="status"><span class="pulse" aria-hidden="true"></span> $status_state</p>
+  <section class="rail" aria-labelledby="rail-side">
+    <h2 id="rail-side">最近の更新</h2>
+    <p class="rail-last">最終更新 $last</p>
+$rail
+    <p><a href="updates.html">更新履歴を見る</a></p>
+  </section>
 </aside>
 <main id="main" class="main">
 $main
 </main>
-<footer class="foot"><p>公開前検証を通ったデータだけを表示しています。</p></footer>
+<aside class="rail rail-bottom" aria-labelledby="rail-bottom">
+  <h2 id="rail-bottom">最近の更新</h2>
+  <p class="rail-last">最終更新 $last</p>
+$rail
+  <p><a href="updates.html">更新履歴を見る</a></p>
+</aside>
+<footer class="foot"><p>$foot_last公開前検証を通ったデータだけを表示しています。</p></footer>
 </div>
 </body>
 </html>

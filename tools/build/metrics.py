@@ -7,6 +7,7 @@
 from pathlib import Path
 
 from tools.build import metrics_chart, metrics_view
+from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import BuildError, Markup, escape, render_file
 
@@ -120,4 +121,5 @@ def build_metrics(content_dir, templates_dir):
         trends=_section_body(templates_dir, "trends", trends, "%s"),
         limits=_section_body(templates_dir, "limits", limits, '    <ul class="limits">\n%s\n    </ul>'),
     )
-    return layout(templates_dir, site, "metrics.html", "Metrics", status_state, main)
+    records = updates_view.load_records(content_dir, site)
+    return layout(templates_dir, site, "metrics.html", "Metrics", status_state, main, records)
