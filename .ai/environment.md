@@ -75,15 +75,15 @@ M1 では IaC のファイルを作らず、使わない（配信は M1 の外�
 
 | 道具 | 主版 | 場所（ジョブ か CI） | 確かめ方（`<道具> --version`） | 待つチケット |
 |---|---|---|---|---|
-| `python3` | `3.12`（ADR 0005） | ジョブ | `python3 --version` |  |
-| `python3` | `3.12`（ADR 0005） | CI | `python3 --version` |  |
+| `python3` | `3.12`（ADR 0005） | ジョブ | `python3 --version` | PS-068 |
+| `python3` | `3.12`（ADR 0005） | CI | `python3 --version` | PS-068 |
 | `git` | `2` `[assumed]`（`scripts/check.sh` が `git rev-parse`・`git ls-files` を使い、M1-6 で作る S-15 が `git merge-base` を使う） | ジョブ | `git --version` |  |
 | `git` | `2` `[assumed]`（同上） | CI | `git --version` |  |
 
 - 秘書はこの表を読んで、マスターに道具の用意を頼む（DLG-20）。行は道具と場所ごとに 1 行。場所は `ジョブ` か `CI`、
   確かめ方は `` `<道具> --version` ``、待つチケットは `PS-NNN` か空にする
-- `python3` を待つのは M1-2 の最初の実装のチケットで、まだ切っていないので待つチケットは空にしている（`.ai/gaps.md` G-025）。
-  切ったら、その `PS-NNN` を `python3` の 2 行に書く。`git` は今の `scripts/check.sh` が使うので、待つチケットはない
+- `python3` を待つのは M1-2 の最初の実装のチケット PS-068（`.ai/gaps.md` G-025）。
+  `git` は今の `scripts/check.sh` が使うので、待つチケットはない
 - この表の形（最後の `## ` の節であること・5 列の見出し・データの行の列の数・場所・確かめ方・待つチケットの形）は
   `scripts/check.sh` の S-17 が確かめ、その通る形と失敗する形は `tests/check-environment.test.sh`（S-18）が確かめる
   （`.ai/security.md` 6.）
