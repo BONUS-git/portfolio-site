@@ -1,5 +1,5 @@
 # PS-092 G-056 Overview の「いまの動き」とプロジェクトの進捗の panel
-状態: open
+状態: done
 M: M1
 種類: 実装
 
@@ -25,7 +25,7 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] TC-058: Overview に「いまの動き」と進捗の panel が `development.json` から出て、`<` を含む値がエスケープされるテストがある
-- [ ] `.ai/gaps.md` の G-056 の理由に `残りはない` がある
-- [ ] 上のテストの名前に TC の番号が入っている
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-058: Overview に「いまの動き」と進捗の panel が `development.json` から出て、`<` を含む値がエスケープされるテストがある
+- [x] `.ai/gaps.md` の G-056 の理由に `残りはない` がある
+- [x] 上のテストの名前に TC の番号が入っている
+- [x] `sh scripts/check.sh` が通る

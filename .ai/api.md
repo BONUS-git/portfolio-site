@@ -250,7 +250,7 @@ FR の表で指すための区分（3.4）。
 | FR-014 | 生成 | スキーマの検査は `tools/verify/` の自前の検査 |
 | FR-015 | 生成 | 検査のテストを `scripts/check.sh` から動かす |
 | FR-016 | データ | マスターが確かめるのは取り込みの依頼の `content/` の差分で、処理を持たない |
-| FR-017 | 生成 | Overview を公開用データから作る。メトリクスの抜粋は `metric_highlights` の ID で `metrics.json` から引く |
+| FR-017 | 生成 | Overview を公開用データから作る。メトリクスの抜粋は `metric_highlights` の ID で `metrics.json` から引く。「いまの動き」は `development.json` の `history` の新しい順の先頭 4 件、プロジェクトの panel は同じ `development.json` の `projects` から作る |
 | FR-018 | 生成 | 抜粋に測定区分と注記を付けて出す。`metrics.json` の同じ指標から出し、Metrics のページと同じにする |
 | FR-019 | 生成 | `scripts/build.sh` の順と、失敗で `dist/` を消すこと |
 | FR-020 | 生成 | Development を公開用データから時系列で作る |

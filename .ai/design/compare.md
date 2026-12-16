@@ -26,7 +26,7 @@
 
 | ページ | 幅 | モック | 生成したページ | スクリーンショット | 撮った | ジョブが確かめたこと | 違い |
 |---|---|---|---|---|---|---|---|
-| Overview | PC | `.ai/design/mock/ac-timeline/index.html` | `index.html` | shots/overview-pc.png | 未（G-059） | 1080px 以上で幅 248px の固定のサイドナビ（ナビ・稼働の点・最近の更新の rail）と本文の 2 段。`.dash` は 6 列の格子、`.facts` は 5 列 | 「いまの動き」とプロジェクトの進捗の panel はまだない（G-056・PS-092）。メトリクスの tile は分子と分母の代わりに期間と注記。ナビと導線は `site.json` から作る |
+| Overview | PC | `.ai/design/mock/ac-timeline/index.html` | `index.html` | shots/overview-pc.png | 未（G-059） | 1080px 以上で幅 248px の固定のサイドナビ（ナビ・稼働の点・最近の更新の rail）と本文の 2 段。`.dash` は 6 列の格子、`.facts` は 5 列 | 「いまの動き」は `development.json` の `history` の新しい順の先頭 4 件（モックと同じ件数）で、0 件なら Development と同じ空の文を出す（モックに空の状態はない）。プロジェクトの panel は `projects` を全部出す（モックは 3 件、今は 1 件）。名前に「（このサイト）」は付けない。メトリクスの tile は分子と分母の代わりに期間と注記。ナビと導線は `site.json` から作る |
 | Overview | スマートフォン | `.ai/design/mock/ac-timeline/index.html` | `index.html` | shots/overview-sp.png | 未（G-059） | 1079px 以下でサイドナビを隠し、上のバーと `<details>` のメニューに替わる。最近の更新は本文の下。639px 以下で `.dash`・`.features`・`.mini-projects` は 1 列、`.facts` は 2 列 | PC と同じ |
 | Development | PC | `.ai/design/mock/ac-timeline/development.html` | `development.html` | shots/development-pc.png | 未（G-059） | サイドナビと rail の構造は Overview と同じ。タイムラインと `.projects`（幅 260px 以上で並ぶ自動の列） | プロジェクトは 1 件（モックは 3 件）。名前の添え書きなし。0 件の空の文を足した。履歴は新しい順に並べ替える |
 | Development | スマートフォン | `.ai/design/mock/ac-timeline/development.html` | `development.html` | shots/development-sp.png | 未（G-059） | 上のバーとメニュー、rail が本文の下。`.projects` は 358px の本文の幅に 260px の列が 2 つ入らず 1 列 | PC と同じ |
