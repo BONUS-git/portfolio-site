@@ -24,7 +24,7 @@ setup() {
     cp "$root/scripts/check-python-version.sh" "$tmp/r/scripts/check-python-version.sh"
     cp "$root/.python-version" "$tmp/r/.python-version"
     cp "$root/.gitignore" "$tmp/r/.gitignore"
-    cp -R "$root/content" "$root/schema" "$root/tools" "$tmp/r/"
+    cp -R "$root/content" "$root/schema" "$root/tools" "$root/templates" "$root/assets" "$tmp/r/"
     echo "brief" > "$tmp/r/.ai/brief.md"
     echo "license" > "$tmp/r/LICENSE"
     printf 'FAKE-a\n' > "$tmp/r/tests/fixtures/deny-list.fake.txt"

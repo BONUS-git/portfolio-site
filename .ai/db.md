@@ -89,6 +89,16 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 - サンプルの中身（FR-005）: M1 のサンプルは、システムの役割・機能・開発の進め方だけを、架空で本物と見分けのつく値
   （`example.invalid`・「プロジェクト A」・12・1234 など）で書く。私生活（お金・収入・給与・家族・健康・住まい・契約）・金額・
   名前の由来・実名・勤務先・連絡先・アカウントの ID・絶対パスを書かない（TC-006・S-20 が確かめる）
+- Overview の欄 `[assumed]`（FR-017）: `overview.json` は `title`・`tagline`・`concept_text`（`content/text/` の Markdown のパス）・
+  `status`（稼働と開発の状況。`state`＝稼働の状態の文字列、`facts`＝1 件以上の `{label, value}`、`metrics`＝状況に出す
+  指標の `id` の配列）・`features`（主な特徴。1 件以上の `{title, text}`）・`metric_highlights` を持つ。
+  数の値は `metrics.json` から ID で引き、`overview.json` に写さない（2.）。`facts` は数でない状態の文字だけを持ち、
+  `label`・`value` に数字（0〜9・全角）を書けない（型の `pattern` が断る。TC-021）。数で表す項目は `status.metrics`
+  に指標の ID で書く（`metric_highlights` と同じく、ビルドが測定区分・期間・注記つきの tile で出す。ID は `metrics.json`
+  にあり、`status.metrics` の中と `metric_highlights` と重ならない）。
+  理由: FR-017 は「公開用データから」概要・状況・特徴を出すので、
+  状況と特徴の文字をテンプレートに固定で書かず、型に持たせる。測定区分のない数が Overview に出る抜け道を作らない。ナビの名前と導線の文字は `templates/site.json`（サイトの
+  殻の値）に置く。「いまの動き」とプロジェクトの進捗の panel の欄は `development.json` に決まったあとに足す（G-056）
 - Developer の欄 `[assumed]`: `developer.json` は FR-027 の項目に合わせ、`name`（表示名）・`years`（経験年数）・
   `skills`（経験領域）・`experience`（開発経験）・`phases`（担当工程）・`leadership`（推進とリードの経験）・
   `strengths`（強みと関心）・`bonus_role`（BONUS での役割。1 つの文字列）に加え、FR-028 の 4 つの欄

@@ -2,5 +2,19 @@
   "title": "システム A（架空のサンプル）",
   "tagline": "自動で開発を進め、検証を通った変更だけを公開するシステムの紹介です（架空）。",
   "concept_text": "text/overview-concept.md",
+  "status": {
+    "state": "稼働中（架空）",
+    "facts": [
+      {"label": "公開の方式（架空）", "value": "人が承認してから公開（架空）"},
+      {"label": "データの更新（架空）", "value": "検証を通った変更だけ（架空）"}
+    ],
+    "metrics": ["review-count"]
+  },
+  "features": [
+    {"title": "自ら更新する紹介（架空）", "text": "公開用のデータから、このサイトを作り直します（架空）。"},
+    {"title": "自律と承認の境界（架空）", "text": "計画・実装・テストは自動で進み、公開は人が決めます（架空）。"},
+    {"title": "公開前検証（架空）", "text": "混入してはいけない値を、公開の前に自動で検査します（架空）。"},
+    {"title": "定義つきのメトリクス（架空）", "text": "すべての指標に定義・期間・測定区分を付け、未計測は未計測と書きます（架空）。"}
+  ],
   "metric_highlights": ["autonomous-execution-rate", "test-pass-rate", "development-cost"]
 }

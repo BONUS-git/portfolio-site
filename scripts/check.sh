@@ -5,6 +5,17 @@ set -eu
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
 
+# 後始末は 1 か所にまとめる: S-16 の一覧の一時のファイルと、④ の一時の出力先（dist/ は作らない。TC-023）。
+# 終了でも中断でも消す
+scan_list=""
+build_tmp=""
+cleanup() {
+    [ -z "$scan_list" ] || rm -f "$scan_list"
+    [ -z "$build_tmp" ] || rm -rf "$build_tmp"
+}
+trap cleanup EXIT
+trap 'exit 1' INT TERM
+
 # ① 版の点検（S-19・ADR 0008）: Python のコードを動かす前に、python3 の版を .python-version と比べる
 sh scripts/check-python-version.sh
 
@@ -55,7 +66,6 @@ not_fake=$(grep -v -E '^(#|[[:space:]]*$)' "$fake_list" | grep -c -v '^FAKE-' ||
 # C4（ユーザー名を含む絶対パスの形）の規則をかける。一覧は一時のファイルを通して渡し、git の失敗が隠れないようにする。
 # 失敗のときはファイル名と項目（C1・C4）だけを出し、見つけた値は出さない（.ai/api.md 3.2）。tools/ からは git を呼ばない（TC-007）
 scan_list=$(mktemp)
-trap 'rm -f "$scan_list"' EXIT
 git ls-files -z --cached --others --exclude-standard > "$scan_list" \
     || { echo "S-16: git ls-files が失敗した" >&2; exit 1; }
 python3 -m tools.verify.repo_scan "$scan_list" || { echo "S-16: レポジトリ全体の点検が失敗した" >&2; exit 1; }
@@ -108,6 +118,13 @@ env_err=$(awk '
 
 # ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C7 を動かす
 DENY_LIST_FILE="$fake_list" python3 -m tools.verify content
+
+# ④ ページの生成と ⑤ ビルドの結果の検査（TC-023）。dist/ は作らず、一時の場所に生成して検査し、終わったら消す
+build_tmp=$(mktemp -d)
+python3 -m tools.build content "$build_tmp/dist" || { echo "ページの生成が失敗した" >&2; exit 1; }
+python3 -m tools.verify --dist "$build_tmp/dist" || { echo "ビルドの結果の検査が失敗した" >&2; exit 1; }
+rm -rf "$build_tmp"
+build_tmp=""
 
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then

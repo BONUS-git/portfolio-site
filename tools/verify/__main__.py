@@ -1,6 +1,7 @@
 """公開前検証の入口（標準ライブラリだけ）。
 
 動かし方: python3 -m tools.verify <content のディレクトリ>
+        python3 -m tools.verify --dist <ビルドの結果のディレクトリ>（拒否の一覧は読まない。tools/verify/dist.py）
 終了の値: 0 = すべて合う / 1 = 合わない・読めない / 2 = 使い方の誤り。
 失敗の出力は `<ファイル>: <欄のパス>: <項目>`（スキーマ・C1〜C7）の 1 件 1 行で、見つけた値は出さない。
 スキーマの場所はレポジトリの `schema/` に固定する [assumed]。
@@ -11,7 +12,7 @@ import os
 import sys
 from pathlib import Path
 
-from tools.verify import check_c4_c6, check_c7, refs, schema, texts, words as words_mod
+from tools.verify import check_c4_c6, check_c7, dist, refs, schema, texts, words as words_mod
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 USAGE = "使い方: python3 -m tools.verify <content>"
@@ -56,7 +57,20 @@ def _line_key(line):
     return (file_, tokens, rank)
 
 
+def main_dist(dist_dir):
+    """`--dist <dir>`: ビルドの結果の検査（最小の形）。拒否の一覧は読まない。"""
+    if not Path(dist_dir).is_dir():
+        print(USAGE, file=sys.stderr)
+        return 2
+    lines = dist.check(dist_dir)
+    for line in lines:
+        print(line, file=sys.stderr)
+    return 1 if lines else 0
+
+
 def main(argv, schema_dir=SCHEMA_DIR, environ=None):
+    if len(argv) == 2 and argv[0] == "--dist" and not argv[1].startswith("-"):
+        return main_dist(argv[1])
     if len(argv) != 1 or argv[0].startswith("-"):
         print(USAGE, file=sys.stderr)
         return 2

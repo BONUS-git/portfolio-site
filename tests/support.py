@@ -71,7 +71,7 @@ class TempRepo:
         (r / "tests" / "fixtures").mkdir(parents=True)
         for name in ("scripts/check.sh", "scripts/check-python-version.sh", ".python-version", ".gitignore"):
             shutil.copy(ROOT / name, r / name)
-        for name in ("content", "schema", "tools"):
+        for name in ("content", "schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / name, r / name, ignore=shutil.ignore_patterns("__pycache__"))
         (r / ".ai" / "brief.md").write_text("brief\n", encoding="utf-8")
         (r / "LICENSE").write_text("license\n", encoding="utf-8")
@@ -93,6 +93,76 @@ class TempRepo:
     def check(self):
         """sh scripts/check.sh を動かす。(終了の値, 標準エラー) を返す。"""
         p = subprocess.run(["sh", "scripts/check.sh"], cwd=self.root, capture_output=True, text=True, env=self.env)
+        return p.returncode, p.stderr
+
+    def cleanup(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def _plain_env(deny_list=FAKE_LIST):
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": os.environ.get("PATH", "/usr/bin:/bin")}
+    if deny_list is not None:
+        env["DENY_LIST_FILE"] = str(deny_list)
+    return env
+
+
+def run_build(content_dir, out_dir, cwd=ROOT):
+    """入口 tools.build を子のプロセスで動かす。(終了の値, 標準エラー) を返す。"""
+    p = subprocess.run(
+        [sys.executable, "-m", "tools.build", str(content_dir), str(out_dir)],
+        cwd=cwd, capture_output=True, text=True, env=_plain_env(None),
+    )
+    return p.returncode, p.stderr
+
+
+def run_dist(dist_dir, cwd=ROOT):
+    """`python3 -m tools.verify --dist <dir>` を動かす。拒否の一覧は渡さない。(終了の値, 標準エラー) を返す。"""
+    p = subprocess.run(
+        [sys.executable, "-m", "tools.verify", "--dist", str(dist_dir)],
+        cwd=cwd, capture_output=True, text=True, env=_plain_env(None),
+    )
+    return p.returncode, p.stderr
+
+
+def build_pages(content_dir):
+    """content_dir から一時の場所へページを生成し、(出力先, 後始末) を返す。生成が失敗したら AssertionError。"""
+    tmp = Path(tempfile.mkdtemp(prefix="ps073-"))
+    out = tmp / "dist"
+    code, err = run_build(content_dir, out)
+    if code != 0:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise AssertionError(f"生成が失敗した: {err}")
+    return out, lambda: shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TempBuildTree:
+    """scripts/build.sh が動く最小の一時のレポジトリ（git なし）。TC-022・TC-050 が使う。"""
+
+    def __init__(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="ps073-"))
+        self.root = self.tmp / "r"
+        r = self.root
+        (r / "scripts").mkdir(parents=True)
+        (r / "tests" / "fixtures").mkdir(parents=True)
+        for name in ("scripts/build.sh", "scripts/check-python-version.sh", ".python-version"):
+            shutil.copy(ROOT / name, r / name)
+        for name in ("content", "schema", "tools", "templates", "assets"):
+            shutil.copytree(ROOT / name, r / name, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy(FAKE_LIST, r / "tests" / "fixtures" / "deny-list.fake.txt")
+        self.fake_list = r / "tests" / "fixtures" / "deny-list.fake.txt"
+
+    def write(self, rel, data):
+        p = self.root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data.encode("utf-8") if isinstance(data, str) else data)
+        return p
+
+    def build(self, deny_list="default"):
+        """sh scripts/build.sh を動かす。deny_list が None なら DENY_LIST_FILE を渡さない。(終了の値, 標準エラー) を返す。"""
+        if deny_list == "default":
+            deny_list = self.fake_list
+        p = subprocess.run(["sh", "scripts/build.sh"], cwd=self.root, capture_output=True, text=True,
+                           env=_plain_env(deny_list))
         return p.returncode, p.stderr
 
     def cleanup(self):

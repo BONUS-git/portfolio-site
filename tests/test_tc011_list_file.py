@@ -74,7 +74,7 @@ class Tc011ListFile(unittest.TestCase):
                     ".ai/brief.md", "tests/fixtures/deny-list.fake.txt"):
             shutil.copy(ROOT / rel, repo / rel)
         shutil.copy(ROOT / "tests" / "fixtures" / "environment.pass.md", repo / ".ai" / "environment.md")
-        for rel in ("content", "schema", "tools"):
+        for rel in ("content", "schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / rel, repo / rel, ignore=shutil.ignore_patterns("__pycache__"))
         home = self.tmp / "home"
         home.mkdir(exist_ok=True)
