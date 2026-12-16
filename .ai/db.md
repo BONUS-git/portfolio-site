@@ -109,6 +109,16 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
     `tools/verify/refs.py` の `check_development` が断る）
   - 内部チケットの生データの形（ID・本文そのまま）の欄は型に持たない。どの階層も `additionalProperties: false` で、
     文字列の値は C5 が見る（FR-021・TC-025）。稼働の状態は `overview.json` の `status.state` から引く
+- Architecture の欄 `[assumed]`（FR-025・FR-026）: `architecture.json` は `summary_text`（`content/text/` の Markdown のパス。構成図の下に出す）・
+  `flow`・`components`・`technologies`・`boundary`・`safety`・`decisions` を必ず持つ。
+  - `flow`: `internal`（内部の箱 1 つ）と `public`（公開の側の箱。1 件以上で、図に描けるのは 4 件まで。5 件以上は型が持たない上限なので生成が断る）。
+    箱は `{title, sub}`（題は 10 字まで、添え書きは 14 字まで）。矢印は内部 → 公開の側の先頭 → … → 最後の一方向
+  - `components`: `{role, description}`（役割の名前と説明。1 件以上）
+  - `technologies`: 使用技術を役割の名前で書いた文字列の配列（1 件以上）。製品名は書かない（生成の語の点検が断る。`.ai/api.md` 3.2）
+  - `boundary`: `autonomous`（自律で行う）と `human`（人が承認する）の文字列の配列（どちらも 1 件以上）
+  - `safety`: `permissions`（権限）・`sandbox`（サンドボックス）・`audit_log`（監査ログ）の 3 つの文字列（3 つとも必須）
+  - `decisions`: `{title, reason}`（設計判断と理由。1 件以上）
+  - 内部のホスト名・ポート番号つきの接続先（C4・C6）は、どの欄でも公開前検証が断る（TC-030）
 - Developer の欄 `[assumed]`: `developer.json` は FR-027 の項目に合わせ、`name`（表示名）・`years`（経験年数）・
   `skills`（経験領域）・`experience`（開発経験）・`phases`（担当工程）・`leadership`（推進とリードの経験）・
   `strengths`（強みと関心）・`bonus_role`（BONUS での役割。1 つの文字列）に加え、FR-028 の 4 つの欄

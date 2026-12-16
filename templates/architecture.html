@@ -1,0 +1,49 @@
+  <h1>Architecture</h1>
+  <p class="lead">内部の構成をそのままではなく、公開してよい抽象度で説明します。</p>
+
+  <section>
+    <h2>全体の構成</h2>
+    <figure class="diagram">
+$wide
+$narrow
+      <figcaption>矢印は一方向。公開サイトから内部へは接続しない。</figcaption>
+    </figure>
+$summary
+  </section>
+
+  <section>
+    <h2>コンポーネントの役割</h2>
+    <ul class="comps">
+$components
+    </ul>
+  </section>
+
+  <section>
+    <h2>使用技術</h2>
+    <p class="small">役割の名前で書いています（製品名は載せていません）。</p>
+    <ul class="chips">$technologies</ul>
+  </section>
+
+  <section>
+    <h2>自律実行と人の承認の境界</h2>
+    <div class="bound">
+      <div class="bound-col"><h3>自律で行う</h3><ul>$autonomous</ul></div>
+      <div class="bound-col bound-human"><h3>人が承認する</h3><ul>$human</ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>安全設計</h2>
+    <ul class="safety">
+      <li><h3>権限</h3><p>$permissions</p></li>
+      <li><h3>サンドボックス</h3><p>$sandbox</p></li>
+      <li><h3>監査ログ</h3><p>$audit_log</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>設計判断と理由</h2>
+    <ol class="decisions">
+$decisions
+    </ol>
+  </section>
