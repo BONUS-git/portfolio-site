@@ -210,3 +210,4 @@
 | PS-063 | なし | `.ai/tickets/PS-063-g049-receive-diagram-requirements-source.md` | G-049 受け取りの図と requirements.md の出どころをそろえる |
 | PS-064 | なし | `.ai/tickets/PS-064-roadmap-replaced-note.md` | roadmap.md の「〜で置き換え」の注記を今の状態の書き方にする |
 | PS-065 | なし | `.ai/tickets/PS-065-index-map-after-ps062.md` | 地図に PS-062 のあとに足された文書を載せ、切れたリンクを直す |
+| PS-066 | なし | `.ai/tickets/PS-066-index-map-verify-in-run.md` | 地図の漏れと切れをこの実行の中で照合して記録する |
