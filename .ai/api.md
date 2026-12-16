@@ -51,6 +51,9 @@ FR の表で指すための区分（3.4）。
   - セクションをまたぐ参照は 1 つだけ: `overview.json` の `metric_highlights`（抜粋する指標の ID の配列）と
     `status.metrics`（状況に出す指標の ID の配列）から `metrics.json` の `id` へ。値・測定区分・注記は `metrics.json` から ID で引き、`overview.json` に写さない。
     理由と詳細は `.ai/db.md` 2.
+  - `development.json` の中の参照は型で書けないので、`tools/verify/refs.py` が断る: プロジェクトの `name` の重なり・
+    `history` と `next` の `project` が `projects` にない名前・`issue` に `resolution` がない／`done` に `resolution` がある・
+    `date` が暦にない日。失敗の行は `development.json: <欄のパス>: スキーマ`（値は出さない）。欄は `.ai/db.md` 3.1
   - JSON から Markdown を指すパスは `content/text/` の中の相対のパスだけを許し、`..`・絶対のパス・URL は断る。
     理由: 生成の処理がレポジトリの外や `content/` の外を読まないようにし、C4（利用者のホームを含む絶対パス）とも合う
   - `content/updates.json` は末尾への追記だけにし、既にある記録を書き換えない。理由: 更新履歴（FR-029）と
@@ -90,7 +93,7 @@ FR の表で指すための区分（3.4）。
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
-- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`style.css` を空でないファイルとして
+- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`style.css` を空でないファイルとして
   持つことだけを確かめ、なければ `<dir>/<名前>: $: dist` の行を出して終了の値 1。`<dir>` がディレクトリでなければ 2。
   `DENY_LIST_FILE` は読まない。引数が `--dist` だけのときと、ほかの `-` で始まる引数は今までどおり 2。
   内部への接続先・外への読み込み・スクリプトの検査は PS-082 が足す `[assumed]`

@@ -34,6 +34,8 @@ def run(content_dir, schema_dir, words):
     lines.extend(refs.check_text_paths(content_dir, loaded))
     if "overview" in loaded and "metrics" in loaded:
         lines.extend(refs.check_metric_ids(content_dir, loaded["overview"], loaded["metrics"]))
+    if "development" in loaded:
+        lines.extend(refs.check_development(content_dir, loaded["development"]))
     lines.extend(texts.check_texts(content_dir, loaded, words))
     lines.extend(check_c4_c6.check(content_dir, loaded))
     lines.extend(check_c7.check(content_dir))

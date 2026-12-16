@@ -162,7 +162,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-08 | 公開前検証 C5（内部チケットの ID の形と本文の写し） | 同上 | 実装済み | FR-011・FR-021・FR-015 |
 | S-09 | 公開前検証 C6（構成の細部の形） | 同上 | 実装済み | FR-012・FR-026・FR-015 |
 | S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | 実装済み: `tools/verify/check_c7.py`（TC-015） | FR-013・FR-015・NFR-012 |
-| S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）を断る | 実装済み | FR-004・FR-014・FR-028 |
+| S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）、`development.json` の中の参照（プロジェクト名の重なり・`project` の参照・`resolution` の有無・暦にない日付。TC-024）を断る | 実装済み | FR-004・FR-014・FR-020・FR-021・FR-028 |
 | S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | 実装済み（`tools/verify/` と `scripts/build.sh`。TC-050） | FR-009・NFR-002・ADR 0001・ADR 0008 |
 | S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | 実装済み（`tools/build/render.py`・`markdown.py`。TC-020・TC-057） | FR-021・NFR-004・ADR 0008 |
 | S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | `--dist` の最小の形（生成物があること）は PS-073、残り（拡張子・スクリプト・外への読み込み・内部の接続先）は PS-082 が足し、M1-7 で全体を確かめる | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |

@@ -12,7 +12,7 @@ SECTIONS = ("overview", "development", "metrics", "architecture", "developer", "
 _ANNOTATIONS = {"$schema", "title", "description"}
 _KEYWORDS = _ANNOTATIONS | {
     "type", "properties", "required", "items", "enum", "pattern",
-    "additionalProperties", "minItems", "maxLength", "minLength",
+    "additionalProperties", "minItems", "maxLength", "minLength", "minimum", "maximum",
 }
 _TYPES = {
     "object": lambda v: isinstance(v, dict),
@@ -43,6 +43,11 @@ def validate(value, schema, path="$"):
         if "maxLength" in schema and len(value) > schema["maxLength"]:
             errors.append(path)
         if "minLength" in schema and len(value) < schema["minLength"]:
+            errors.append(path)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if "minimum" in schema and value < schema["minimum"]:
+            errors.append(path)
+        if "maximum" in schema and value > schema["maximum"]:
             errors.append(path)
     if isinstance(value, dict):
         props = schema.get("properties", {})

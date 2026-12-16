@@ -3,6 +3,7 @@
 本文のパス（`content/text/` の中だけを指せる）と、指標の ID の重なり・参照を確かめる。
 失敗の行は `<ファイル>: <欄のパス>: スキーマ` の形で、見つけた値は出さない。
 """
+import datetime
 import json
 from pathlib import Path
 
@@ -72,6 +73,46 @@ def check_metric_ids(content_dir, overview, metrics):
             if not isinstance(h, str) or h in seen_status or h in seen or h not in ids:
                 lines.append(f"{Path(content_dir) / 'overview.json'}: $.status.metrics[{j}]: スキーマ")
             seen_status.append(h)
+    return lines
+
+
+def check_development(content_dir, development):
+    """development.json の型で書けない決まりを断る行を返す: プロジェクトの名前の重なり・`project` の参照・
+    `resolution` の有無（課題だけが持つ）・日付が暦にあること。型の誤りは check_dirs が出しているので黙る。"""
+    if not isinstance(development, dict):
+        return []
+    path = Path(content_dir) / "development.json"
+    projects = development.get("projects")
+    if not isinstance(projects, list):
+        return []
+    lines = []
+    names = []
+    for i, p in enumerate(projects):
+        name = p.get("name") if isinstance(p, dict) else None
+        if name in names:
+            lines.append(f"{path}: $.projects[{i}].name: スキーマ")
+        names.append(name)
+    for section in ("history", "next"):
+        items = development.get(section)
+        if not isinstance(items, list):
+            continue
+        for i, item in enumerate(items):
+            if not isinstance(item, dict):
+                continue
+            if item.get("project") not in names:
+                lines.append(f"{path}: $.{section}[{i}].project: スキーマ")
+            if section != "history":
+                continue
+            if "resolution" in item and item.get("kind") == "done":
+                lines.append(f"{path}: $.history[{i}].resolution: スキーマ")
+            if "resolution" not in item and item.get("kind") == "issue":
+                lines.append(f"{path}: $.history[{i}]: スキーマ")
+            date = item.get("date")
+            if isinstance(date, str):
+                try:
+                    datetime.date.fromisoformat(date)
+                except ValueError:
+                    lines.append(f"{path}: $.history[{i}].date: スキーマ")
     return lines
 
 
