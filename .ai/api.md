@@ -72,7 +72,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C3 は動く。C4〜C7 は PS-071・PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C6 は動く。C7 は PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -108,6 +108,22 @@ FR の表で指すための区分（3.4）。
   載せる連絡先の欄の値の扱い（メールの形を許す欄）を C2 の規則に足す。
   C3 は一覧の語が本文に部分の文字列として含まれること。C1 の関数 `find_credentials` は当たった範囲 `(開始, 終了)` だけを
   返し（値は返さない）、PS-033（S-16）が呼ぶ。この返す形が C1 の関数の正本で、部品の TC は TC-055（PS-070）
+- C4〜C6 は、C1〜C3 のあとに同じ場所（上と同じ範囲）へ C4 → C5 → C6 の順でかける `[assumed]`（`tools/verify/check_c4_c6.py`。
+  記号リンクと読めない本文は C1〜C3 の側が `スキーマ` で断るので、ここでは飛ばす）。規則の正本は
+  `tools/verify/rules_c4_c6.py` で、どの関数も当たった範囲だけを返す（NFKC に直してから照らす）`[assumed]`:
+  - C4: 利用者のホームを含む絶対パス（`/Users/<名>`・`/home/<名>`・`/root`・`X:\Users\<名>`。`https://…/home/…` のような URL の経路の部分は除くが、`file:///home/<名>/…` はローカルの絶対パスなので断る）・
+    内部のホスト名（`.internal`・`.local`・`.corp` などで終わる名前、`internal.…` の段、`localhost`、点のないホストの URL）・
+    プライベートのアドレス（10/8・172.16/12・192.168/16・127/8・169.254/16、IPv6 の `fc00::/7`・`fe80:`・`::1`）。
+    ユーザー名を含む絶対パスの形の関数 `find_home_paths` は単独で置き、PS-033（S-16）が呼ぶ（呼び方の確かめは PS-089）
+  - C5: `ABC-123` の形のチケット ID（`FAKE-` で始まる偽の値と `UTF-8`・`SHA-256` などの規格の名前・`M1-3` のような段の名前は数えない）・
+    チケットの本文の写しの形（行頭のチェックボックス・`状態:` `Status:` などの属性の行・`## 受け入れ確認` などの節の見出し）。
+    本文の写しは、FR-011 の「公開用の要約の欄でない欄」で断るのはもちろん、要約の欄でも断る `[assumed]`
+    （FR-011 より厳しい。チケットの本文の写しは要約の欄にあっても公開してよい内容でなく、欄の種類で規則を分けると
+    抜けが出るため）。範囲外の言い回しは FR-016 のマスターの確認が受ける
+  - C6: ポート番号つきの接続先（`host:5432`。ドメイン名・`localhost`・IPv4・点のないホストの URL・
+    点のないホストとポートの組 `db:5432`。時刻の `T09:00` は `t` + 数字で始まる名前を除いて通す）・設定ファイルの中身
+    （`ENV_NAME=値`・INI の節の行・設定の言語のコードブロック・`port:`・`host:` などの構成のキーの YAML の行・`/etc/` の下のパス）・版の番号つきの構成
+    （`名前/1.2.3`・`名前@1.2`・名前の次に 3 つの部分の版。`言語 A 3.12` のような 2 つの部分の版と `HTTP/1.1` は通す）
 - `DENY_LIST_FILE` が使えないときは、標準エラーに `DENY_LIST_FILE: 渡っていない`・`読めない`・`数える行がない` のどれか
   1 行だけを出して終了の値 2 にする（パスと一覧の中身は出さない）。数える行は、空でなく `#` で始まらない行
 - 同じ入力からは同じ `dist/` を作り、現在の時刻を読まない。最終更新日時は `updates.json` の `at` から作る。
