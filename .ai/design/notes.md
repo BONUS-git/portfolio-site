@@ -229,11 +229,11 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
 ## 9. 生成したページでモックと違えるところ
 
 `tools/build/`（PS-073）が生成する Overview（`index.html`）と `assets/style.css` は、確かめたモック `mock/ac-timeline/` を基準にし、
-次のところだけ違える。
+次のところだけ違える。ページ × 幅ごとの比べの表は `compare.md`。
 
 - モックの印（`.mockbar`・`.mock-note`・`--mock-bg`・`--mock-text`）は出さない。生成したページはモックでないため
 - 「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、まだ Overview に出さない（G-056）。
-  欄は PS-074 で `development.json` に決まったので、PS-092 が足す（PS-081 の前）
+  欄は PS-074 で `development.json` に決まったので、PS-092 が足す
 - 「最近の更新」の rail（左と本文の下）と最終更新の日時は `updates.json` から作り（PS-078）、「稼働と開発の状況」の facts に
   「最終更新」の行を出す（モックと同じ）
 - 主要メトリクスの tile は、`metrics.json` に分子と分母の欄がないので、モックの「140 / 160 件」の代わりに期間と注記を出す。

@@ -102,6 +102,8 @@
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
 | マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
+| 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。TC-061・TC-039） |
+| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場（PS-081。撮る作業は G-059。PS-097） |
 
 ## 図
 
@@ -122,7 +124,9 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・デザインの点検。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-002・TC-061・TC-040・TC-039。PS-081・PS-097） |
+| デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py` | テスト（TC-001・TC-002・TC-061・TC-039・TC-040。PS-081・PS-097） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
 | S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py` | テスト（TC-046・TC-047。PS-033） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
@@ -343,3 +347,4 @@
 | PS-094 | なし | `.ai/tickets/PS-094-m1-security-review.md` | M1 の実装のセキュリティの見直し |
 | PS-095 | なし | `.ai/tickets/PS-095-content-unknown-files.md` | R-041 `content/` の知らないファイルと記号リンクを断る |
 | PS-096 | なし | `.ai/tickets/PS-096-updates-append-only.md` | R-042 `content/updates.json` が追記だけであることの点検 |
+| PS-097 | なし | `.ai/tickets/PS-097-g059-compare-screenshots.md` | G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる |

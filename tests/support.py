@@ -76,8 +76,9 @@ class TempRepo:
         (r / ".ai" / "brief.md").write_text("brief\n", encoding="utf-8")
         (r / "LICENSE").write_text("license\n", encoding="utf-8")
         shutil.copytree(ROOT / "docs", r / "docs", ignore=shutil.ignore_patterns("__pycache__"))
-        for name in ("__init__.py", "check_bonus_doc.py"):  # S-22 の点検
+        for name in ("__init__.py", "check_bonus_doc.py", "check_design.py"):  # S-22 とデザインの点検
             shutil.copy(ROOT / "tests" / name, r / "tests" / name)
+        shutil.copytree(ROOT / ".ai" / "design", r / ".ai" / "design")  # デザインの点検（TC-001・TC-002・TC-039）
         shutil.copy(ROOT / "tests" / "fixtures" / "deny-list.fake.txt", r / "tests" / "fixtures" / "deny-list.fake.txt")
         shutil.copy(ROOT / "tests" / "fixtures" / "environment.pass.md", r / ".ai" / "environment.md")
         self.git("-c", "init.defaultBranch=main", "init", "-q")

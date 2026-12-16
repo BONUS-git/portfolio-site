@@ -13,6 +13,7 @@ M: M1
 - 作る: `assets/background.jpg`（`.ai/design/mock/master-images/20261211-948c3381-01.jpg` のバイトそのままのコピー。
   git の中では同じ blob）
 - 変える: G-057 の理由に `残りはない` を書く。`.ai/INDEX.md` に背景の画像の行（`assets/background.jpg`）を足す
+- 変える: `.ai/design/compare.md` の「全ページに共通の違い」（背景の画像がまだない、の項を外す）。スクリーンショットを撮る作業（G-059）はこのあと
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・ADR・`assets/style.css`
 
 ## 依存
