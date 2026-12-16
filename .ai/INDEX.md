@@ -1,0 +1,213 @@
+# 地図（INDEX）
+
+読む順の入り口（CLAUDE.md の「読む順」）。知りたいこと → 図 → 文書の節の順に引く。`.ai/` のファイルと、`.ai/` の外の確かめの台本・
+テスト・偽のファイルを 1 ファイル 1 行で、種類ごとの節に載せる。図の列は、その行の中身を描く図（`.ai/diagrams/`）のパスで、描く図がない行は「なし」。
+
+## 足し方
+
+- 新しいファイルを `.ai/` に足す変更で、同じ種類の節の表に 1 行足す（パスはバッククォートで囲み、.ai/ から書く）。
+  バッククォートで名指すのは、レポジトリにあるパスだけにする
+  - ADR（adr/NNNN-題.md）→「決めたこと（ADR）」
+  - 段階の評価（reviews/NNNN-題.md）→「段階の評価」
+  - チケット（tickets/PS-NNN-題.md）→「チケット」。行には状態（`open`・`done`）を写さない。状態はチケットのファイルの
+    `状態:` の行で見る（チケットを閉じる変更は、この表を直さない）
+  - 図（diagrams/種類-名前.md）→「図」。同じ変更で、その図が描く行の図の列を「なし」から図のパスに書き換える
+  - デザインのモックの案やファイル（design/ の下）→「デザイン」
+  - そのほかの文書（`.ai/README.md` の表にある文書）→ いちばん近い節。合う節がなければ節を足す
+  - `.ai/` の外の確かめの台本（scripts/check.sh）・テスト（tests/ の下）・偽のファイル（tests/fixtures/ の下）→
+    「確かめの台本とテスト」（パスはレポジトリの根から書く）
+- 消したファイルや名前を変えたファイルは、同じ変更で行を消すか直す
+
+## まだないもの
+
+まだレポジトリにないので、表には載せず、パスもバッククォートで名指さない。作った変更で、その節に行を足す。
+
+今はない（予定して名指すものがない）。
+
+## 入り口
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| どの文書のどの節を引くか | なし | `.ai/INDEX.md` | この地図（読む順の入り口） |
+| `.ai/` にどの文書を置くか | なし | `.ai/README.md` | `.ai/` の文書の一覧と段階の順 |
+
+## 構想と MVP
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| マスターの構想の原文 | なし | `.ai/brief.md` | マスターの構想の原文（変えない） |
+| M1 で作るもの・入れないもの | `.ai/diagrams/usecase-site.md` | `.ai/mvp.md`（中心の体験・M1 に入れる機能 F-01〜F-13・入れない機能） | MVP の定義 |
+| M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
+| ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-040・NFR-001〜NFR-015） |
+| F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
+
+## マスターに聞くこと
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| マスターに聞くこと・決まったこと | なし | `.ai/open-questions.md`（一覧・本文 OQ-NNN） | 未確定事項（OQ）の一覧と本文 |
+
+## 仕分けと持ち越し
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 今決めること・あとに回すことの仕分け | なし | `.ai/triage.md`（最新の回が上） | 仕分けの結果（秘書の仕分けのジョブが書く） |
+| 持ち越し・暫定と向かう M | なし | `.ai/gaps.md` | 持ち越しの一覧（G-NNN） |
+
+## 進捗
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 実装済み・未実装・暫定対応と達成の事実 | なし | `.ai/status.md`（達成の事実・暫定対応） | 進捗の写し（秘書がマージのたびに書く。変えない） |
+
+## 設計
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| M1 の部品・データの流れ・置き場と技術選定（各項目の根拠の ADR・`[assumed]` の既定と理由） | `.ai/diagrams/component-site.md` | `.ai/architecture.md`（1. 前提・2. 構成・3. 技術選定・4. あとで決めるもの） | システムアーキテクチャと技術選定 |
+| 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-040 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
+| DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
+| 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
+| 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-18 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+
+## 決めたこと（ADR）
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| ADR の書き方 | なし | `.ai/adr/README.md` | ADR の書き方と形 |
+| 拒否の一覧（実在の顧客名）の置き場 | `.ai/diagrams/component-site.md` | `.ai/adr/0001-deny-list-outside-repo.md`（決定・影響） | ADR 0001 拒否の一覧はレポジトリの外に置く |
+| 置き換えた前の構成の決定（処理系の名前を決めていなかった版） | なし | `.ai/adr/0002-static-web-site-architecture.md` | ADR 0002 Web の静的サイトを外の依存のない生成で作る（置き換え（→ 0005）） |
+| 置き換えた前の F-10 の外待ちの決定（OQ-007・OQ-009 が要回答だったときの参照の版） | なし | `.ai/adr/0003-external-waits-outside-m1-done.md` | ADR 0003 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0006）） |
+| 置き換えた前の更新の方式の決定（OQ-007 の暫定と ADR 0002 を参照していた版） | なし | `.ai/adr/0004-update-by-commit-to-repo.md` | ADR 0004 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0007）） |
+| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0005-static-site-python-stdlib.md`（決定の端末・部品・技術） | ADR 0005 Web の静的サイトを Python 3.12 の標準ライブラリで作る |
+| F-10 の外待ち（BONUS 側の生成・送る用の認証情報）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0006-external-waits-outside-m1-done.md`（決定・影響） | ADR 0006 F-10 の外待ちを M1 の完了にかけない |
+| BONUS からの更新の方式・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0007-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0007 公開用データの更新はレポジトリへのコミットで行う |
+
+## デザイン
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| デザインの意図・方針・合意した見た目 | なし | `.ai/design/notes.md`（2. マスターの指示から決まる方針・6. 合意した見た目の選択・7. 制約とアクセシビリティ） | デザインのモックの意図と方針 |
+| Overview の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/index.html` | モック（Overview） |
+| Development の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/development.html` | モック（Development） |
+| Metrics の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/metrics.html` | モック（Metrics） |
+| Architecture の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/architecture.html` | モック（Architecture） |
+| Developer の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/developer.html` | モック（Developer） |
+| 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
+| モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
+| マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
+
+## 図
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039・ADR 0005・0006・0007・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039・ADR 0005・0007・0001・0006・確かめた M: M1） |
+| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0005・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-030〜FR-033・FR-037・ADR 0007・0006・0001・0005・確かめた M: M1） |
+
+## 確かめの台本とテスト
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 確かめの入り口と固定の点検（S-01・S-02・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03） |
+| 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18） |
+| 偽の拒否の一覧 | なし | `tests/fixtures/deny-list.fake.txt` | 偽のファイル（S-02。ADR 0001） |
+| 環境の計画の表の通る例 | なし | `tests/fixtures/environment.pass.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（データの行の列が足りない） | なし | `tests/fixtures/environment.short-columns.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（節が最後でない） | なし | `tests/fixtures/environment.not-last.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（場所の値が違う） | なし | `tests/fixtures/environment.bad-place.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（見出しの行が違う） | なし | `tests/fixtures/environment.bad-header.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（データの行がない） | なし | `tests/fixtures/environment.no-rows.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（確かめ方が `--version` でない） | なし | `tests/fixtures/environment.no-version.md` | 偽のファイル（S-18） |
+| 環境の計画の表の落ちる例（待つチケットの形が違う） | なし | `tests/fixtures/environment.bad-ticket.md` | 偽のファイル（S-18） |
+
+## 段階の評価
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| 2026-12-11 の評価の指摘 R-001〜R-012 | なし | `.ai/reviews/0001-phase-evaluation-2026-12-11.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
+| 2026-12-12 の評価の指摘 R-013〜R-015 | なし | `.ai/reviews/0002-phase-evaluation-2026-12-12.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
+| 2026-12-13 の評価の指摘 R-016〜R-019 | なし | `.ai/reviews/0003-phase-evaluation-2026-12-13.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
+| 2026-12-14 の評価の指摘 R-020〜R-021 | なし | `.ai/reviews/0004-phase-evaluation-2026-12-14.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（根幹）・M1） |
+| 2026-12-14 の点検の指摘 R-022〜R-024 | なし | `.ai/reviews/0005-code-review-2026-12-14.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・設計（根幹）・M1） |
+| 2026-12-15 の評価の指摘 R-025〜R-028 | なし | `.ai/reviews/0006-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
+| 2026-12-15 の評価の指摘 R-029〜R-030 | なし | `.ai/reviews/0007-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
+| 2026-12-15 の評価の指摘 R-031 | なし | `.ai/reviews/0008-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計（詳細）・M1） |
+| 2026-12-15 の評価の指摘 R-032 | なし | `.ai/reviews/0009-phase-evaluation-2026-12-15.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
+| M1 のシーケンス図の設計のレビューの指摘 R-033〜R-038 | なし | `.ai/reviews/0010-m1-sequence-design-review.md`（読んだ範囲・確かめた結果・指摘） | 設計のレビュー（段階の手順 4・M1） |
+| 2026-12-16 の評価の指摘 R-039〜R-040 | なし | `.ai/reviews/0011-phase-evaluation-2026-12-16.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
+
+## チケット
+
+| 知りたいこと | 図 | 文書の節 | 何の文書か |
+|---|---|---|---|
+| PS-001 | なし | `.ai/tickets/PS-001-mvp-definition.md` | MVP の定義の案を書く |
+| PS-002 | なし | `.ai/tickets/PS-002-agree-mock-visual-choices.md` | R-001 モックの見た目の選択 7 つ |
+| PS-003 | なし | `.ai/tickets/PS-003-decide-oq-004-by-policy.md` | R-002 OQ-004 を方針で決定にする |
+| PS-004 | なし | `.ai/tickets/PS-004-deny-list-outside-repo.md` | R-003 拒否の一覧の置き場を決める |
+| PS-005 | なし | `.ai/tickets/PS-005-m1-done-and-external-waits.md` | R-005 外待ちの生成が M1 の完了にかかるか決める |
+| PS-006 | なし | `.ai/tickets/PS-006-take-now-decide-items-first.md` | R-013 K-001 地図をほかの K より先に作る |
+| PS-007 | なし | `.ai/tickets/PS-007-one-mvp-only-change.md` | R-014 mvp.md の直しを 1 枚にまとめる |
+| PS-008 | なし | `.ai/tickets/PS-008-close-done-g004-row.md` | R-015 済んだ G-004 の行を閉じる |
+| PS-009 | なし | `.ai/tickets/PS-009-close-done-g007-row.md` | R-015 済んだ G-007 の行を閉じる |
+| PS-010 | なし | `.ai/tickets/PS-010-brief-map.md` | K-002 ブリーフの見出しを F か「入れない」に対応させる |
+| PS-011 | なし | `.ai/tickets/PS-011-architecture-adr.md` | K-004 端末と部品の構成と主な技術の ADR |
+| PS-012 | なし | `.ai/tickets/PS-012-update-method-adr.md` | K-005 更新の方式の ADR |
+| PS-013 | なし | `.ai/tickets/PS-013-usecase-component-diagrams.md` | K-003 ユースケース図とコンポーネント図 |
+| PS-014 | なし | `.ai/tickets/PS-014-roadmap.md` | R-016 K-006 roadmap を書き M1 の順と M2 を定める |
+| PS-015 | なし | `.ai/tickets/PS-015-runtime-adr.md` | R-018 処理系と版の固定を決め ADR 0002 を置き換える |
+| PS-016 | なし | `.ai/tickets/PS-016-reflect-oq-007-008.md` | OQ-007・OQ-008 の答えを反映し OQ-009 を立てる |
+| PS-017 | なし | `.ai/tickets/PS-017-replace-adr-0003-0004-oq-refs.md` | G-024 ADR 0003・0004 を置き換え OQ-007 の決定と OQ-009 を参照する |
+| PS-018 | なし | `.ai/tickets/PS-018-reflect-oq-009.md` | OQ-009 の答えを反映する |
+| PS-019 | なし | `.ai/tickets/PS-019-f03-c3-fake-example-into-g010.md` | R-022 F-03 C3 の偽の値の例を G-010 (a) の範囲に入れる |
+| PS-020 | なし | `.ai/tickets/PS-020-g010-mvp-only-change.md` | G-010 mvp.md だけを直す 1 回の変更を出す（(a)） |
+| PS-021 | なし | `.ai/tickets/PS-021-close-g010-row.md` | G-010 mvp.md の直しを済ませた 5 行（G-010・G-011・G-012・G-014・G-017）を閉じる（(b)） |
+| PS-022 | なし | `.ai/tickets/PS-022-close-g012-row.md` | G-012 F-03 C3 を ADR 0001 にそろえた行を閉じる |
+| PS-023 | なし | `.ai/tickets/PS-023-close-g014-row.md` | G-014 mvp.md を外待ちの ADR にそろえた行を閉じる |
+| PS-024 | なし | `.ai/tickets/PS-024-close-g017-row.md` | G-017 F-11 にモックとの比べを足した行を閉じる |
+| PS-025 | なし | `.ai/tickets/PS-025-confirm-g016-image-source.md` | G-016 背景の画像の出どころの反映を確かめる |
+| PS-026 | なし | `.ai/tickets/PS-026-roadmap-m-rows-by-fr.md` | G-028 roadmap の M の行を FR-NNN で書く |
+| PS-027 | なし | `.ai/tickets/PS-027-requirements.md` | PS-026 の前提 requirements.md に FR と NFR を定義する |
+| PS-028 | なし | `.ai/tickets/PS-028-architecture.md` | システムアーキテクチャと技術選定を architecture.md に書く |
+| PS-029 | なし | `.ai/tickets/PS-029-api-design.md` | API 設計方針を api.md に書き FR を割り当てる |
+| PS-030 | なし | `.ai/tickets/PS-030-db-design.md` | DB 設計方針とデータのライフサイクルを db.md に書く |
+| PS-031 | なし | `.ai/tickets/PS-031-async-design.md` | 非同期処理の設計を async.md に書く |
+| PS-032 | なし | `.ai/tickets/PS-032-security-design.md` | セキュリティ設計を security.md に書く |
+| PS-033 | なし | `.ai/tickets/PS-033-repo-wide-check.md` | G-038 レポジトリ全体の点検 S-16 を check.sh に足す |
+| PS-034 | なし | `.ai/tickets/PS-034-features.md` | 機能一覧と優先順位を features.md に書く |
+| PS-035 | なし | `.ai/tickets/PS-035-roadmap-stage-dependencies.md` | roadmap に段階どうしの依存と各段階の受け入れ条件を書く |
+| PS-036 | なし | `.ai/tickets/PS-036-open-questions-structure.md` | open-questions.md を要回答・自分で決めたものの理由と ADR で整える |
+| PS-037 | なし | `.ai/tickets/PS-037-isolate-list-test-from-git-config.md` | G-040 拒否の一覧の点検のテストを利用者の git の設定から切り離す |
+| PS-038 | なし | `.ai/tickets/PS-038-environment-plan.md` | 開発・検証環境の構築計画を environment.md に書く（受け持ちは PS-041・PS-042） |
+| PS-039 | なし | `.ai/tickets/PS-039-environment-md-master-tools.md` | R-025 environment.md の表に python3 と git の行を書く（受け持ちは PS-041・PS-042） |
+| PS-040 | なし | `.ai/tickets/PS-040-merge-ledger-only-tickets.md` | R-026 帳簿だけのチケットを閉じ印を PS-021 に集める |
+| PS-041 | なし | `.ai/tickets/PS-041-environment-plan-r025.md` | R-025 開発・検証環境の構築計画を environment.md に書く |
+| PS-042 | なし | `.ai/tickets/PS-042-check-environment-master-tools.md` | environment.md のマスターが用意するものの表を check.sh で確かめる |
+| PS-043 | なし | `.ai/tickets/PS-043-roadmap-ps042-status-g043.md` | G-043 roadmap.md 4. の PS-042 の状態をそろえる |
+| PS-044 | なし | `.ai/tickets/PS-044-roadmap-missing-ticket-rows-g044.md` | G-044 roadmap.md 4. に欠けたチケットの行を足す |
+| PS-045 | なし | `.ai/tickets/PS-045-roadmap-ticket-table-status-column.md` | R-029 roadmap 4. の状態の列が帳簿の直しを生み続ける |
+| PS-046 | なし | `.ai/tickets/PS-046-g011-mvp-oq-refs.md` | G-011 mvp.md の OQ の参照と F-13 の費用をそろえる |
+| PS-047 | なし | `.ai/tickets/PS-047-g012-mvp-f03-c3.md` | G-012 mvp.md F-03 を拒否の一覧の ADR にそろえる |
+| PS-048 | なし | `.ai/tickets/PS-048-g014-mvp-external-waits-m2.md` | G-014 mvp.md の外待ちを M2 で確かめる形にする |
+| PS-049 | なし | `.ai/tickets/PS-049-g017-mvp-f11-mock-compare.md` | G-017 mvp.md F-11 にモックとの比べを足す |
+| PS-050 | なし | `.ai/tickets/PS-050-m1-scope-diagrams.md` | M1 の範囲の図を描き、図の「確かめた M」をそろえる |
+| PS-051 | なし | `.ai/tickets/PS-051-r004-review-finding.md` | R-004 費用の上限の OQ と G-009 の出どころ（直っていることを確かめる） |
+| PS-052 | なし | `.ai/tickets/PS-052-r006-review-finding.md` | R-006 著作権者の表記と表示名の問い（OQ-002 で直っていることを確かめる） |
+| PS-053 | なし | `.ai/tickets/PS-053-r017-review-finding.md` | R-017 roadmap の FR の形と要求仕様の段階（PS-026 で直っていることを確かめる） |
+| PS-054 | なし | `.ai/tickets/PS-054-index-map-all-files.md` | 地図に .ai/ のすべての文書と図を載せ、切れたリンクを直す |
+| PS-055 | なし | `.ai/tickets/PS-055-triage-decide-now-item.md` | 仕分け 6 に「今決める」の K-NNN がないことを確かめる |
+| PS-056 | なし | `.ai/tickets/PS-056-g046-ps020-ps048-adr-0006-refs.md` | G-046 PS-020・PS-048 の ADR 0003 の参照を ADR 0006 にする |
+| PS-057 | なし | `.ai/tickets/PS-057-r032-m1-design-review.md` | R-032 M1 のシーケンス図を読んだ設計のレビュー |
+| PS-058 | なし | `.ai/tickets/PS-058-index-map-after-ps054.md` | 地図に PS-054 のあとに足された文書を載せ、切れたリンクを直す |
+| PS-059 | なし | `.ai/tickets/PS-059-r033-review-finding.md` | R-033 ビルドの結果の検査に OGP が入るかが文書でそろわない |
+| PS-060 | なし | `.ai/tickets/PS-060-r034-review-finding.md` | R-034 scripts/check.sh が何を動かすかが文書でそろわない |
+| PS-061 | なし | `.ai/tickets/PS-061-r035-review-finding.md` | R-035 Overview のメトリクスの抜粋の出どころが決まっていない |
+| PS-062 | なし | `.ai/tickets/PS-062-index-map-after-ps058.md` | 地図に PS-058 のあとに足された文書を載せ、切れたリンクを直す |
+| PS-063 | なし | `.ai/tickets/PS-063-g049-receive-diagram-requirements-source.md` | G-049 受け取りの図と requirements.md の出どころをそろえる |
+| PS-064 | なし | `.ai/tickets/PS-064-roadmap-replaced-note.md` | roadmap.md の「〜で置き換え」の注記を今の状態の書き方にする |
+| PS-065 | なし | `.ai/tickets/PS-065-index-map-after-ps062.md` | 地図に PS-062 のあとに足された文書を載せ、切れたリンクを直す |
+| PS-066 | なし | `.ai/tickets/PS-066-index-map-verify-in-run.md` | 地図の漏れと切れをこの実行の中で照合して記録する |

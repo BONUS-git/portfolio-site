@@ -6,8 +6,96 @@ cd "$(dirname "$0")/.."
 
 test -s .ai/brief.md
 test -s LICENSE
-for f in .ai/*.md .ai/adr/*.md .ai/reviews/*.md; do
+for f in .ai/*.md .ai/adr/*.md .ai/reviews/*.md .ai/diagrams/*.md; do
     [ -e "$f" ] || continue
     test -s "$f" || { echo "空の文書: $f" >&2; exit 1; }
 done
+
+# 図（.ai/diagrams/<種類>-<名前>.md）: 対応する FR・ADR・「確かめた M」の行と、Mermaid のブロックがちょうど 1 つある
+for f in .ai/diagrams/*.md; do
+    [ -e "$f" ] || continue
+    for key in '- FR: ' '- ADR: ' '- 確かめた M: '; do
+        grep -q -F -e "$key" "$f" || { echo "図に「$key」の行がない: $f" >&2; exit 1; }
+    done
+    blocks=$(grep -c -x '```mermaid' "$f" || true)
+    [ "$blocks" -eq 1 ] || { echo "図の Mermaid のブロックが 1 つでない（$blocks 個）: $f" >&2; exit 1; }
+done
+
+# 拒否の一覧の置き場（.ai/adr/0001-deny-list-outside-repo.md）。本物の一覧はレポジトリの外に置く。
+# 失敗のときも一覧の行の中身は出さない（CI のログも公開される）。
+fake_list=tests/fixtures/deny-list.fake.txt
+list_test=tests/check-deny-list.test.sh
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 \
+    || { echo "拒否の一覧の点検: git の作業ツリーでない" >&2; exit 1; }
+# 1) 拒否の一覧の形のファイルが偽の一覧のほかにない（追跡中と、無視されていない未追跡のファイル）。
+#    題としてこの語を含む ADR（.ai/adr/NNNN-*deny-list*.md）とチケット（.ai/tickets/PS-NNN-*deny-list*.md）だけは数えない
+others=$(git ls-files --cached --others --exclude-standard \
+    | grep -i -E 'deny[-_]?list' \
+    | grep -v -E '^\.ai/adr/[0-9]{4}-[a-z0-9-]*deny-list[a-z0-9-]*\.md$' \
+    | grep -v -E '^\.ai/tickets/PS-[0-9]{3}-[a-z0-9-]*deny-list[a-z0-9-]*\.md$' \
+    | grep -v -x -F -e "$fake_list" -e "$list_test" || true)
+if [ -n "$others" ]; then
+    echo "拒否の一覧の形のファイルが $fake_list のほかにある（本物の一覧はレポジトリの外に置く）:" >&2
+    printf '%s\n' "$others" >&2
+    exit 1
+fi
+# 2) 偽の一覧があり、数える行（空行と # で始まる行を除く）が 1 行以上で、すべて FAKE- で始まる
+test -f "$fake_list" || { echo "偽の拒否の一覧がない: $fake_list" >&2; exit 1; }
+counted=$(grep -c -v -E '^(#|[[:space:]]*$)' "$fake_list" || true)
+[ "$counted" -ge 1 ] || { echo "偽の拒否の一覧に数える行がない: $fake_list" >&2; exit 1; }
+not_fake=$(grep -v -E '^(#|[[:space:]]*$)' "$fake_list" | grep -c -v '^FAKE-' || true)
+[ "$not_fake" -eq 0 ] \
+    || { echo "偽の拒否の一覧に FAKE- で始まらない行が $not_fake 行ある: $fake_list" >&2; exit 1; }
+
+# 環境の計画の表の点検（S-17。.ai/security.md 6.）。秘書は .ai/environment.md の最後の節の表を読んで、マスターに道具の
+# 用意を頼む（DLG-20）。表の形をここで確かめる。失敗のときはファイル名と項目（と行の番号）だけを出し、表の中身は出さない。
+env_doc=.ai/environment.md
+env_test=tests/check-environment.test.sh
+test -f "$env_doc" || { echo "環境の計画の表の点検: $env_doc: ファイルがない" >&2; exit 1; }
+env_err=$(awk '
+    function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
+    # 表の行を列に分ける。前後の | を外し、| で分ける。列の数を返し、中身は cell[] に入れる
+    function split_row(line,   n, i, parts) {
+        line = trim(line); sub(/^\|/, "", line); sub(/\|$/, "", line)
+        n = split(line, parts, "|")
+        for (i = 1; i <= n; i++) cell[i] = trim(parts[i])
+        return n
+    }
+    BEGIN { fence = 0; last = ""; last_line = 0 }
+    /^```/ { fence = !fence; next }
+    fence { next }
+    /^## / { last = $0; last_line = NR; delete body; nbody = 0; next }
+    last_line > 0 { nbody++; body[nbody] = $0; bodyline[nbody] = NR }
+    END {
+        if (last != "## マスターが用意するもの") { print "最後の ## の見出しが「## マスターが用意するもの」でない（" last_line " 行）"; exit }
+        start = 0
+        for (i = 1; i <= nbody; i++) if (body[i] ~ /^\|/) { start = i; break }
+        if (start == 0) { print "最後の節に表がない"; exit }
+        want = "| 道具 | 主版 | 場所（ジョブ か CI） | 確かめ方（`<道具> --version`） | 待つチケット |"
+        if (trim(body[start]) != want) { print "表の見出しの行が決まった 5 列でない（" bodyline[start] " 行）"; exit }
+        if (start + 1 > nbody || body[start + 1] !~ /^\|/ || split_row(body[start + 1]) != 5) {
+            print "表の区切りの行が 5 列でない（" bodyline[start] " 行の次）"; exit
+        }
+        for (i = 1; i <= 5; i++) if (cell[i] !~ /^:?-+:?$/) { print "表の区切りの行の形が違う（" bodyline[start + 1] " 行）"; exit }
+        rows = 0
+        for (i = start + 2; i <= nbody && body[i] ~ /^\|/; i++) {
+            rows++; ln = bodyline[i]
+            if (split_row(body[i]) != 5) { print "データの行が 5 列でない（" ln " 行）"; exit }
+            if (cell[3] != "ジョブ" && cell[3] != "CI") { print "場所の列が「ジョブ」か「CI」でない（" ln " 行）"; exit }
+            tool = cell[1]; gsub(/`/, "", tool)
+            if (tool == "" || cell[1] != "`" tool "`") { print "道具の列が `<道具>` の形でない（" ln " 行）"; exit }
+            if (cell[4] != "`" tool " --version`") { print "確かめ方の列が `<道具> --version` でない（" ln " 行）"; exit }
+            if (cell[5] != "" && cell[5] !~ /^PS-[0-9][0-9][0-9]$/) { print "待つチケットの列が PS-NNN か空でない（" ln " 行）"; exit }
+        }
+        if (rows == 0) { print "表にデータの行がない"; exit }
+    }
+' "$env_doc")
+[ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
+
+# 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
+if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
+    sh "$list_test"
+    sh "$env_test"
+fi
+
 echo "check: ok"
