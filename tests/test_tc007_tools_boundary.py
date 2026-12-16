@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, ROOT, SCHEMA, dump, load, run_verify, temp_content
+from tests.support import CONTENT, FAKE_LIST, ROOT, SCHEMA, dump, load, run_verify, temp_content
 
 FORBIDDEN = {
     "socket", "ssl", "http", "urllib", "urllib3", "ftplib", "smtplib", "poplib", "imaplib", "telnetlib",
@@ -60,7 +60,8 @@ class Tc007ToolsBoundary(unittest.TestCase):
         self.addCleanup(cleanup)
         p = subprocess.run(
             [sys.executable, "-c", AUDIT_RUNNER, str(tmp)],
-            cwd=ROOT, capture_output=True, text=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"},
+            cwd=ROOT, capture_output=True, text=True,
+            env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "DENY_LIST_FILE": str(FAKE_LIST)},
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         allowed = [str(tmp.resolve()), str(tmp), str(SCHEMA.resolve())]

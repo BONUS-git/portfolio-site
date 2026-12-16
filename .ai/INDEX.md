@@ -146,6 +146,10 @@
 | 公開前検証の入口 `python3 -m tools.verify content` | なし | `tools/verify/__main__.py` | コード（PS-069。`.ai/api.md` 3.2） |
 | 本文のパス・指標の ID の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069。S-11） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
+| C1（認証情報の形）・C2（個人情報の形）の規則 | なし | `tools/verify/rules.py` | コード（PS-070。S-04・S-05。`find_credentials` は PS-033 が呼ぶ。`.ai/api.md` 3.2） |
+| C3（拒否の一覧の語）と `DENY_LIST_FILE` の受け取り | なし | `tools/verify/words.py` | コード（PS-070。S-06・S-12。`.ai/api.md` 3.2） |
+| C1〜C3 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/texts.py` | コード（PS-070。`.ai/api.md` 3.2） |
+| C1〜C3 と拒否の一覧の受け渡しのテスト | なし | `tests/test_tc008_credentials.py`・`tests/test_tc009_personal.py`・`tests/test_tc010_words.py`・`tests/test_tc011_list_file.py`・`tests/test_tc055_find_credentials.py` | テスト（TC-008〜TC-011・TC-055） |
 | 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |

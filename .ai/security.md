@@ -155,15 +155,15 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-01 | 拒否の一覧の置き場の点検（拒否の一覧の形のファイルが偽の一覧のほかにない） | `scripts/check.sh` | 実装済み | NFR-002・ADR 0001 |
 | S-02 | 偽の拒否の一覧の点検（数える行が 1 行以上で、すべて `FAKE-` で始まる） | `scripts/check.sh` | 実装済み | NFR-002・ADR 0001 |
 | S-03 | 拒否の一覧の点検の自己テスト（S-01・S-02 の通る形と失敗する形。利用者の git の設定と `TMPDIR` によらない（TC-048）） | `tests/check-deny-list.test.sh`（`scripts/check.sh` から） | 実装済み | NFR-002・ADR 0001 |
-| S-04 | 公開前検証 C1（認証情報の形） | `tools/verify/`（`scripts/check.sh`・`scripts/build.sh`・BONUS 側から） | M1-3 で作る | FR-007・FR-015・NFR-001 |
-| S-05 | 公開前検証 C2（個人情報の形） | 同上 | M1-3 で作る | FR-008・FR-015・NFR-001 |
-| S-06 | 公開前検証 C3（拒否の一覧の語の照合） | 同上 | M1-3 で作る | FR-009・FR-015・NFR-002・ADR 0001 |
+| S-04 | 公開前検証 C1（認証情報の形） | `tools/verify/`（`scripts/check.sh`・`scripts/build.sh`・BONUS 側から） | 実装済み | FR-007・FR-015・NFR-001 |
+| S-05 | 公開前検証 C2（個人情報の形） | 同上 | 実装済み | FR-008・FR-015・NFR-001 |
+| S-06 | 公開前検証 C3（拒否の一覧の語の照合） | 同上 | 実装済み | FR-009・FR-015・NFR-002・ADR 0001 |
 | S-07 | 公開前検証 C4（内部の接続先とユーザー名を含む絶対パスの形） | 同上 | M1-3 で作る | FR-010・FR-015・NFR-005 |
 | S-08 | 公開前検証 C5（内部チケットの ID の形と本文の写し） | 同上 | M1-3 で作る | FR-011・FR-021・FR-015 |
 | S-09 | 公開前検証 C6（構成の細部の形） | 同上 | M1-3 で作る | FR-012・FR-026・FR-015 |
 | S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | M1-3 で作る | FR-013・FR-015・NFR-012 |
 | S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）を断る | 実装済み | FR-004・FR-014・FR-028 |
-| S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | M1-3 で作る | FR-009・NFR-002・ADR 0001・ADR 0008 |
+| S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | `tools/verify/` は実装済み、`scripts/build.sh` は PS-073 | FR-009・NFR-002・ADR 0001・ADR 0008 |
 | S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | M1-4 で作る | FR-021・NFR-004・ADR 0008 |
 | S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | M1-4 で作り、M1-7 で全体を確かめる | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |
 | S-15 | `content/` の外の点検（`CHECK_PR_BASE` があるとき、分かれ目からの差分に `content/` の外があれば失敗。分かれ目が求められなくても失敗） | `scripts/check.sh` | M1-6 で作る（渡す設定は G-030） | FR-032・ADR 0007 |
@@ -175,6 +175,8 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 
 固定の点検で決めないもの（マスターが決める。FR-016・OQ-005）:
 
+- C1 が通す範囲: 数字を含まない ASCII の値の代入（例 `password=abcdefgh`）。誤検知を避けて通す範囲で、
+  補う手段はマスターの確認（FR-016）。規則を広げるなら向かう M を付けて `.ai/gaps.md` に行を足す（`.ai/api.md` 3.2）
 - 拒否の一覧にない言い方の機密（C3 の外）
 - 構成の説明の抽象度（C6 の外。FR-026）
 - 成果の確認と誇張（C7 の外。NFR-012）
