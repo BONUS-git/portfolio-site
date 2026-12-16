@@ -267,3 +267,4 @@
 | PS-084 | なし | `.ai/tickets/PS-084-m1-env-check-tc.md` | 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける |
 | PS-085 | なし | `.ai/tickets/PS-085-m1-retros.md` | M1 開発中の失敗と再発防止を retros.md に書く |
 | PS-086 | なし | `.ai/tickets/PS-086-ps068-premise-g025.md` | PS-068 の前提 G-025 を解く |
+| PS-087 | なし | `.ai/tickets/PS-087-m1-retros-restore-overwrite.md` | retros.md の上書きされた節を戻し、上書きの失敗を記録する |
