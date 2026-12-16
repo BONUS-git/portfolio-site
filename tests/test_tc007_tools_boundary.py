@@ -55,6 +55,15 @@ class Tc007ToolsBoundary(unittest.TestCase):
             bad = imported_modules(f.read_text(encoding="utf-8")) & (FORBIDDEN | {"__import__"})
             self.assertEqual(bad, set(), str(f.relative_to(ROOT)))
 
+    def test_tc007_repo_scan_is_exempt_only_as_verify_script_entry(self):
+        """S-16 の repo_scan はレポジトリ全体を読む除外。ほかの tools/ のコードから import されない。"""
+        scan = ROOT / "tools" / "verify" / "repo_scan.py"
+        self.assertTrue(scan.is_file())
+        for f in sorted((ROOT / "tools").rglob("*.py")):
+            if f == scan:
+                continue
+            self.assertNotIn("repo_scan", f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)))
+
     def test_tc007_entry_opens_only_content_and_schema(self):
         tmp, cleanup = temp_content()
         self.addCleanup(cleanup)

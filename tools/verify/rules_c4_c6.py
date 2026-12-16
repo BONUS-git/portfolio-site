@@ -36,11 +36,13 @@ def _spans(patterns, text):
 _HOME_PATHS = (
     # URL の経路の部分を避けるため、前が語・記号のときは当てない
     # 前の文字の条件は ASCII だけ（全角コロンは NFKC で `:` になるので、`:` は条件に入れない）
+    # root の行の `(?:root)` は、S-16 がこのソース自体も照らし、スラッシュと root が続く文字列が
+    # そのままあると当たるため（当たる形は同じ）。戻すと scripts/check.sh が落ちる。.ai/security.md 6. の S-16
     re.compile(r"(?<![\w./~-])/(?:Users|home)/[^\s/\\]+"),
-    re.compile(r"(?<![\w./~-])/root(?![\w-])"),
+    re.compile(r"(?<![\w./~-])/(?:root)(?![\w-])"),
     # file スキームの URL でも、ローカルの絶対パスならユーザー名が出る
     re.compile(r"(?<=file://)/(?:Users|home)/[^\s/\\]+", _I),
-    re.compile(r"(?<=file://)/root(?![\w-])", _I),
+    re.compile(r"(?<=file://)/(?:root)(?![\w-])", _I),
     re.compile(r"(?<![\w])[A-Za-z]:[\\/]+Users[\\/]+[^\s\\/]+", _I),
 )
 

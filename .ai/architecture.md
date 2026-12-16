@@ -45,7 +45,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 - `scripts/build.sh`: 版の点検 → 公開前検証 → ページの生成（`dist/`）→ ビルドの結果の検査。どれかが失敗すれば `dist/` を
   消して失敗で終わる（FR-019）
 - `scripts/check.sh`（既存）: ① 版の点検（`.python-version`。`scripts/check-python-version.sh`。S-19）→ 今ある固定の点検
-  （文書の点検・S-01・S-02・S-17）→
+  （文書の点検・S-01・S-02・S-16・S-17。S-16 は `tools/verify/repo_scan.py` がレポジトリ全体に C1・C4 の絶対パスの規則をかける）→
   ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
