@@ -211,7 +211,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-030 db.md | M1 の全体（`.ai/db.md`） | なし | なし |
 | PS-031 async.md | M1 の全体（`.ai/async.md`） | なし | なし |
 | PS-032 security.md | M1 の全体（`.ai/security.md`） | なし | なし |
-| PS-033 レポジトリ全体の点検 S-16（G-038） | M1-3 の後（`scripts/check.sh` の点検） | PS-069・PS-070・PS-071（`tools/verify/` の入口と C1〜C4） | TC-046・TC-047 |
+| PS-033 レポジトリ全体の点検 S-16（G-038） | M1-3 の後（`scripts/check.sh` の点検） | PS-069・PS-070・PS-071・PS-089（`tools/verify/` の入口と C1〜C4、S-16 が呼ぶ関数の呼び方） | TC-046・TC-047 |
 | PS-034 features.md | M1・M2 の機能一覧（`.ai/features.md`） | なし | なし |
 | PS-035 段階の依存 | M1・M2 の段階の依存（この文書の 5.） | なし | なし |
 | PS-036 open-questions.md の区分と状態 | M1 の全体（`.ai/open-questions.md`） | なし | なし |
@@ -255,6 +255,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-085 M1 開発中の失敗と再発防止 | M1 の全体（`.ai/retros.md`） | なし | なし |
 | PS-086 PS-068 の前提 G-025 を解く | M1-2（F-02。.ai/gaps.md G-025・ADR 0008） | なし | なし |
 | PS-088 retros.md の上書きされた節を戻し、上書きと戻された変更を記録する | M1 の全体（`.ai/retros.md`） | なし | なし |
+| PS-089 G-052 S-16 が呼ぶ C1・C4 の関数を確かめて決める | M1-3 の後（`tools/verify/` の C1・C4 の呼び方） | PS-069・PS-070・PS-071 | TC-054 |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 

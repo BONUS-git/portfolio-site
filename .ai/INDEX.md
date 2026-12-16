@@ -150,6 +150,7 @@
 | C3（拒否の一覧の語）と `DENY_LIST_FILE` の受け取り | なし | `tools/verify/words.py` | コード（PS-070。S-06・S-12。`.ai/api.md` 3.2） |
 | C1〜C3 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/texts.py` | コード（PS-070。`.ai/api.md` 3.2） |
 | C1〜C3 と拒否の一覧の受け渡しのテスト | なし | `tests/test_tc008_credentials.py`・`tests/test_tc009_personal.py`・`tests/test_tc010_words.py`・`tests/test_tc011_list_file.py`・`tests/test_tc055_find_credentials.py` | テスト（TC-008〜TC-011・TC-055） |
+| C4 の関数 `find_home_paths` のテスト | なし | `tests/test_tc054_find_home_paths.py` | テスト（TC-054。PS-089） |
 | C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 が呼ぶ。`.ai/api.md` 3.2） |
 | C4〜C6 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/check_c4_c6.py` | コード（PS-071。`.ai/api.md` 3.2） |
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
