@@ -5,10 +5,10 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 1 件
-- チケット 88/97
+- チケット 88/98
 - TC 51/54
 - FR の TC 34/38
-- gaps のチケットなし 2
+- gaps のチケットなし 1
 - gaps の外待ち 8
 - CI はコンソールで
 - 今決める 0
@@ -129,6 +129,7 @@
 - PS-096 R-042 `content/updates.json` が追記だけであることの点検（open）
 - PS-097 G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる（open）
 - PS-098 G-059 mvp.md F-11 のスクリーンショットをマスターが確かめるものに移す（open）
+- PS-099 G-060 `og:image` のファイルの実在の点検を `--dist` に足す（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-001（M1）[外待ち] マスターの答えを待つ。暫定（架空のサンプルで枠だけ。会社名・顧客名・個人名・案件名の欄なし）で M1 の実装は進む。答えで変わるのは F-08 の欄・F-03 の検査・Developer の画面
@@ -178,4 +179,4 @@
 - G-056（M1）Overview の「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、PS-073 では出していない `[assumed]`。`development.json` の欄（`history`・`projects[].progress`）は PS-074 で決まった（`.ai/db.md` 3.1）ので、この 2 つを Overview に、PS-081 の前に足す（テンプレートと `tools/build/overview.py` に足し、TC-058 のテストを足す。足したら `.ai/design/compare.md` の Overview の行の「違い」を直す）。受け持つチケットは PS-092（前に要るもの PS-073・PS-074。PS-081 の前に要るもの。`.ai/roadmap.md` 4.）
 - G-057（M1）`assets/background.jpg`（背景の画像）は、PS-073 の作業ではテキストのファイルしか書けず、画像のバイトを写す手段がないので、まだ置いていない。ADR 0008 の決定（M1-4 で `assets/` に置く）は変えない。`assets/style.css` は `url("background.jpg")` で指し、画像がなければ背景は地の色（`--bg`）になるだけで生成と検査は通る。確かめたモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` を、バイトそのままで `assets/background.jpg` に写す（git の中では同じ blob）。受け持つチケットは PS-093（前に要るもの PS-073。PS-081 と PS-082 の前に要るもの。`.ai/roadmap.md` 4.。PS-082 の TC-041 は実在する `og:image` を求める。実在の点検は G-060）。画像を置いたら `.ai/design/compare.md` の「全ページに共通の違い」の背景の行を直す。マスターにしか決められないことはない
 - G-059（M1）`.ai/design/shots/` の 12 枚のスクリーンショット（6 ページ × PC・スマートフォン）。ジョブはブラウザを動かせず画像のバイトも書けないので撮れない（G-057 と同じ制約）。暫定 `[assumed]`: PS-081 は、生成した HTML と CSS の構造の比べを `.ai/design/compare.md` に書き、その形を TC-061 が `scripts/check.sh` で確かめる（「撮った」が `未（G-059）` の行を通す）。PS-092・PS-093・PS-095・PS-096 が done になり（比べの表の該当の行は PS-092・PS-093 が直す）、`.ai/design/shots/README.md` の手順で 12 枚を置く（M1-7 でマスターが撮る作業。生成した `dist/` をブラウザで開く）。置いたら PS-097 が `compare.md` の「撮った」を `済み` にし、`scripts/check.sh` の点検に `--require-shots` を足して TC-039（全行が実在する PNG を指す）を動かす。受け持つチケットは PS-097（前に要るもの PS-081。`.ai/roadmap.md` 4.）。PS-097 を done にするまで M1 の完了条件は満たさない。`.ai/mvp.md` F-11 はスクリーンショットを「ジョブが作るもの」に置いているので、`mvp.md` だけの変更で「マスターが確かめるもの」に移す。受け持つチケットは PS-098（前に要るものなし。`.ai/roadmap.md` 4.）
-- G-060（M1）TC-041 の「`og:image` が指すファイルが実在する」点検は、PS-082 では足していない `[assumed]`。画像 `assets/background.jpg`（G-057・PS-093）が、ジョブが画像のバイトを書けないためまだレポジトリにないので、今足すと `scripts/check.sh` がすべてのビルドで落ちる。PS-082 では、`og:image` の欄・同じホスト・`og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）の点検までを足した（`tools/verify/dist.py`）。PS-093 が done になったら、PS-082 が `dist.py` に「`og:image` の名前のファイルが `dist` にある」点検と、画像を消した出力で失敗するテスト（TC-041）を足し、PS-082 を `done` にする（PS-082 は PS-093 を前に要るものに持つ。`.ai/roadmap.md` 4.）。マスターにしか決められないことはない
+- G-060（M1）TC-041 の「`og:image` が指すファイルが実在する」点検は、PS-082 では足していない `[assumed]`。画像 `assets/background.jpg`（G-057・PS-093）が、ジョブが画像のバイトを書けないためまだレポジトリにないので、今足すと `scripts/check.sh` がすべてのビルドで落ちる。PS-082 では、`og:image` の欄・同じホスト・`og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）の点検までを足した（`tools/verify/dist.py`）。PS-093 が done になったら、PS-099 が `dist.py` に「`og:image` の名前のファイルが `dist` にある」点検と、画像を消した出力で失敗するテスト（TC-041）を足す（PS-099 は PS-093 を前に要るものに持つ。PS-082 は PS-099 を前に要るものに持ち、PS-099 が done になってから `done` にする。`.ai/roadmap.md` 4.）。マスターにしか決められないことはない
