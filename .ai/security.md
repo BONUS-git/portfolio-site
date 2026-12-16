@@ -161,7 +161,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-07 | 公開前検証 C4（内部の接続先とユーザー名を含む絶対パスの形） | 同上 | 実装済み | FR-010・FR-015・NFR-005 |
 | S-08 | 公開前検証 C5（内部チケットの ID の形と本文の写し） | 同上 | 実装済み | FR-011・FR-021・FR-015 |
 | S-09 | 公開前検証 C6（構成の細部の形） | 同上 | 実装済み | FR-012・FR-026・FR-015 |
-| S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | M1-3 で作る | FR-013・FR-015・NFR-012 |
+| S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | 実装済み: `tools/verify/check_c7.py`（TC-015） | FR-013・FR-015・NFR-012 |
 | S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）を断る | 実装済み | FR-004・FR-014・FR-028 |
 | S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | `tools/verify/` は実装済み、`scripts/build.sh` は PS-073 | FR-009・NFR-002・ADR 0001・ADR 0008 |
 | S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | M1-4 で作る | FR-021・NFR-004・ADR 0008 |

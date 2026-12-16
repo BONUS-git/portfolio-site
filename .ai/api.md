@@ -72,7 +72,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C6 は動く。C7 は PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -88,6 +88,7 @@ FR の表で指すための区分（3.4）。
   検査の対象でない入力のファイル。`content/` の中の読めないファイルは 1、下の項目）。理由: 呼ぶ側の台本が
   「データの直し」と「動かし方の直し」を分けられる。どちらも 0 でないので失敗として止まる
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist）にし、見つけた値は出さない。
+  行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
 - `python3 -m tools.verify content` は、引数がちょうど 1 つの `content` の場所でないとき（`-` で始まる引数・ディレクトリでない場所を含む）と、
   `schema/` がないとき終了の値 2 にする。`content/` の中の読めないファイル・JSON でないファイル・ない
@@ -129,6 +130,16 @@ FR の表で指すための区分（3.4）。
     点のないホストとポートの組 `db:5432`。時刻の `T09:00` は `t` + 数字で始まる名前を除いて通す）・設定ファイルの中身
     （`ENV_NAME=値`・INI の節の行・設定の言語のコードブロック・`port:`・`host:` などの構成のキーの YAML の行・`/etc/` の下のパス）・版の番号つきの構成
     （`名前/1.2.3`・`名前@1.2`・名前の次に 3 つの部分の版。`言語 A 3.12` のような 2 つの部分の版と `HTTP/1.1` は通す）
+- C7 は、`metrics.json` の各指標に C1〜C6 のあとにかける `[assumed]`（`tools/verify/check_c7.py`。規則の正本は `find_c7`。
+  当たった欄のパスの list だけを返す）。スキーマで落ちたファイルにも、`metrics.json` を読み直してかける。型が違うとき
+  （最上位が dict でない・`metrics` が list でない・要素が dict でない）は何も出さない（`スキーマ` の行が出る）:
+  - `definition`・`period` がない・文字列でない・空白だけ → その欄のパス（`$.metrics[i].definition`）
+  - `measurement` が `measured`・`estimated`・`manual`・`not-measured` 以外（ない・文字列でないを含む）→ `$.metrics[i].measurement`
+  - `not-measured` なのに `value` がある → `$.metrics[i].value`（値は出さない）
+  - `unit` だけの未計測と、`value` のない実測などは断らない（db.md: `value` は任意）。テストは TC-015
+- C1〜C7 のテストの一覧は `tests/verify-tests.tsv`（TC・項目・形・テストの名前）で、点検は `tests/check_test_list.py`（TC-018）。
+  一覧のテストが JUnit にない・failure・error・skipped、JUnit の `test_tc008`〜`test_tc015` のテストが一覧にない、
+  skipped が 1 件でもある、のどれでも終了の値 1
 - `DENY_LIST_FILE` が使えないときは、標準エラーに `DENY_LIST_FILE: 渡っていない`・`読めない`・`数える行がない` のどれか
   1 行だけを出して終了の値 2 にする（パスと一覧の中身は出さない）。数える行は、空でなく `#` で始まらない行
 - 同じ入力からは同じ `dist/` を作り、現在の時刻を読まない。最終更新日時は `updates.json` の `at` から作る。

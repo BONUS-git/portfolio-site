@@ -41,7 +41,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-015 | FR-013 | 単体 | C7: Metrics の値に定義・期間・測定区分のどれかがない、または未計測の値が実測として置かれていると、終了の値 1・項目 `C7` で失敗し、サンプルは通る | PS-072 |
 | TC-016 | FR-014 | 単体 | `python3 -m tools.verify content` がサンプルで終了の値 0、スキーマに合わないデータで終了の値 1・項目 `スキーマ`（`<ファイル>: <欄のパス>: スキーマ` の 1 行）で失敗する。読めない・JSON でない・ない入力も終了の値 1・項目 `スキーマ`。引数の誤り・スキーマの場所がないときは終了の値 2 | PS-069 |
 | TC-017 | FR-014 | 単体 | `metrics.json` の `id` の重なり・`overview.json` の `metric_highlights` の重なり・`metrics.json` にない ID を持つ `metric_highlights` で、終了の値 1・項目 `スキーマ` で失敗する（`.ai/api.md` 3.5）。重ならず `metrics.json` にある ID は通る | PS-069 |
-| TC-018 | FR-015 | 結合 | C1〜C7 のそれぞれに、失敗するテストと通るテストがテストの名前の `TC-008`〜`TC-015` つきである。`scripts/check.sh` がそれらを動かし、1 つでも落ちると失敗する。ネットワークを使わない | PS-072 |
+| TC-018 | FR-015 | 結合 | C1〜C7 のそれぞれに、失敗するテストと通るテストがテストの名前の `TC-008`〜`TC-015` つきである。`scripts/check.sh` がそれらを動かし、1 つでも落ちると失敗する。ネットワークを使わない。一覧は `tests/verify-tests.tsv`、点検は `tests/check_test_list.py`: 一覧のテストが JUnit にない・落ちた・skip、JUnit の TC-008〜TC-015 のテストが一覧にない、skip が 1 件でもある、のどれでも失敗する | PS-072 |
 | TC-019 | FR-016 | 文書 | `docs/bonus-update.md` に、マスターが取り込みの依頼の `content/` の差分で確かめる項目（C3 の拒否の一覧にない言い方・C6 の抽象度・C7 の成果の確認と誇張）と、確かめる範囲（暫定: すべての更新。OQ-005）の節がある | PS-080 |
 | TC-020 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、概要とコンセプト・稼働と開発の状況・主要な特徴・主要メトリクスの抜粋・各セクションへの導線（Development・Metrics・Architecture・Developer・更新履歴）が `overview.json` の値から出る。`<` を含む値が HTML のエスケープを通して出る | PS-073 |
 | TC-021 | FR-018 | 結合 | Overview のメトリクスの抜粋が、`metric_highlights` の ID で `metrics.json` から引いた値・測定区分・注記と同じである。未計測の指標は注記が出る。`metrics.json` の値を変えた一時のデータで、抜粋も同じに変わる | PS-073 |

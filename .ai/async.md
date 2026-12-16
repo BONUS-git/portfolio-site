@@ -149,7 +149,7 @@ FR-037（ビルドの結果の検査）
 - 順（`.ai/architecture.md` 2.1 と同じ。`[assumed]`）: ① 版の点検（`.python-version`）→
   今ある固定の点検（文書の点検・S-01・S-02・S-17）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ）→ ③ 公開前検証（偽の一覧）→
   ④ `mktemp -d` で作る一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
-  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml` と今あるシェルの
+  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml` と、その直後の一覧の点検 `python3 -m tests.check_test_list`（TC-018）と、今あるシェルの
   テスト）。どれかが失敗すれば、そこで 0 でない終了の値で終わる
 - 出力: 通れば `check: ok` と終了の値 0。失敗すれば理由の行（一覧の中身や見つけた値は出さない）と 0 でない終了の値
 - 書くもの: レポジトリの中に書くのは、`.gitignore` で除く `test-results/` の JUnit XML だけ（`[assumed]` 例外。理由: テストの
