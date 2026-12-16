@@ -6,6 +6,7 @@
 """
 from pathlib import Path
 
+from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import render_file
 
@@ -47,4 +48,5 @@ def build_developer(content_dir, templates_dir):
         stack=join(partial(templates_dir, "fact", label=s["category"], value=s["text"]) for s in data["stack"]),
         strengths=chips(data["strengths"]), interests=chips(data["interests"]),
     )
-    return layout(templates_dir, site, "developer.html", "Developer", status_state, main)
+    records = updates_view.load_records(content_dir, site)
+    return layout(templates_dir, site, "developer.html", "Developer", status_state, main, records)

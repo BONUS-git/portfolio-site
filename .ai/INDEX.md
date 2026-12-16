@@ -166,7 +166,7 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`updates.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
 
 ## ページの生成（ビルド）
 
@@ -191,7 +191,11 @@
 | Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
 | 生成のパッケージ | なし | `tools/build/__init__.py` | コード（空） |
 | サイトの殻の値（名前・説明・`base_url`・ナビと導線） | なし | `templates/site.json` | 設定（PS-073。G-029） |
-| ページの殻と Overview の本文のテンプレート | なし | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073） |
+| ページの殻（左と本文の下の「最近の更新」・足元の最終更新日時）と Overview の本文のテンプレート | `.ai/diagrams/usecase-site.md` | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073・PS-078） |
+| 更新の記録の読み込みと表示（新しい順・5 件・最終更新日時・section のリンク先） | なし | `tools/build/updates_view.py` | コード（PS-078。FR-029・FR-030。欄は `.ai/db.md` 3.2） |
+| 更新履歴（`updates.html`）の生成 | `.ai/diagrams/usecase-site.md` | `tools/build/updates.py` | コード（PS-078。モックは `.ai/design/mock/ac-timeline/updates.html`） |
+| 更新履歴の本文のテンプレートと部品（時刻・rail の 1 件・履歴の 1 件） | なし | `templates/updates.html`・`templates/partials/time.html`・`rail-item.html`・`update-item.html` | テンプレート（PS-078） |
+| 更新履歴の確かめ（並び・5 件・0 件・同じ時刻・同じ出力・エスケープ）と `verification` の確かめ（スキーマ・生成・札） | なし | `tests/test_tc033_updates_history.py`・`tests/test_tc034_updates_verification.py` | テスト（TC-033・TC-034。PS-078） |
 | Development の本文のテンプレートと部品（履歴の完了・課題と解決・次の予定・プロジェクト・0 件の文） | なし | `templates/development.html`・`templates/partials/timeline-done.html`・`timeline-issue.html`・`next-item.html`・`project.html`・`empty.html` | テンプレート（PS-074） |
 | Development の確かめ（項目と時系列の順・0／1／複数件・エスケープ・型と参照の失敗）・生データの形を断るテスト | なし | `tests/test_tc024_development.py`・`tests/test_tc025_development_raw_ticket.py` | テスト（TC-024・TC-025。PS-074） |
 | 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |

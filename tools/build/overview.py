@@ -6,7 +6,7 @@
 """
 from pathlib import Path
 
-from tools.build import markdown, metrics_view
+from tools.build import markdown, metrics_view, updates_view
 from tools.build.page import join as _join, layout, load_json as _load, load_site, partial as _partial
 from tools.build.render import BuildError, Markup, escape, render_file
 
@@ -51,7 +51,11 @@ def build_index(content_dir, templates_dir):
         if mid not in by_id:
             raise BuildError(overview_path, f"$.status.metrics[{i}]")
         status_tiles.append(_tile(templates_dir, by_id[mid]))
-    facts =_join(_partial(templates_dir, "fact", label=f["label"], value=f["value"]) for f in status["facts"])
+    records = updates_view.load_records(content_dir, site)
+    facts = _join([
+        *(_partial(templates_dir, "fact", label=f["label"], value=f["value"]) for f in status["facts"]),
+        _partial(templates_dir, "fact", label="最終更新", value=updates_view.last_time(templates_dir, records)),
+    ])
     features = _join(_partial(templates_dir, "feature", title=f["title"], text=f["text"]) for f in overview["features"])
     links = _join(
         _partial(templates_dir, "section-link", href=s["href"], label=s["label"], summary=s["summary"])
@@ -63,4 +67,4 @@ def build_index(content_dir, templates_dir):
         facts=facts, status_tiles=_join(status_tiles), tiles=_join(tiles), developer_name=developer["name"], developer_years=developer["years"],
         features=features, section_links=links,
     )
-    return layout(templates_dir, site, "index.html", "Overview", status["state"], main)
+    return layout(templates_dir, site, "index.html", "Overview", status["state"], main, records)

@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 from tools.build import architecture_diagram, markdown
+from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import BuildError, Markup, render_file
 
@@ -82,4 +83,5 @@ def build_architecture(content_dir, templates_dir):
         decisions=join(partial(templates_dir, "decision", title=d["title"], reason=d["reason"])
                        for d in data["decisions"]),
     )
-    return layout(templates_dir, site, "architecture.html", "Architecture", status_state, main)
+    records = updates_view.load_records(content_dir, site)
+    return layout(templates_dir, site, "architecture.html", "Architecture", status_state, main, records)
