@@ -28,17 +28,18 @@ class Tc022BuildScript(unittest.TestCase):
         self.assertTrue((dist / "development.html").is_file())
         self.assertTrue((dist / "metrics.html").is_file())
         self.assertTrue((dist / "architecture.html").is_file())
+        self.assertTrue((dist / "developer.html").is_file())
         self.assertTrue((dist / "style.css").is_file())
         self.assertFalse((dist / "old.html").exists(), "前の生成の残りが消えていない")
 
     def test_tc022_verify_failure_stops_before_generation(self):
         p = self.tree.root / "content" / "developer.json"
         v = load(p)
-        v["experience"][0] = "連絡先 " + FAKE_EMAIL + " まで"
+        v["strengths"][0] = "連絡先 " + FAKE_EMAIL + " まで"
         dump(p, v)
         code, err = self.tree.build()
         self._assert_failed_without_dist(code, err)
-        self.assertIn("developer.json: $.experience[0]: C2", err)
+        self.assertIn("developer.json: $.strengths[0]: C2", err)
         self.assertIn("build: 公開前検証", err)
         self.assertNotIn("build: ページの生成", err)
         self.assertNotIn(FAKE_EMAIL, err)

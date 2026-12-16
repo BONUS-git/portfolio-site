@@ -86,7 +86,7 @@ class Tc014Config(unittest.TestCase):
         for text in OK_TEXTS:
             with self.subTest(text=text):
                 v = load(p)
-                v["experience"][0] = text
+                v["strengths"][0] = text
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual((code, err), (0, ""))

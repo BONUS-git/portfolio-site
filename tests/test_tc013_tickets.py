@@ -41,11 +41,11 @@ class Tc013Tickets(unittest.TestCase):
         for name, fake in FAKE_IDS.items():
             with self.subTest(name=name):
                 v = load(p)
-                v["experience"][0] = "前置き " + fake + " 後ろ"
+                v["strengths"][0] = "前置き " + fake + " 後ろ"
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual(code, 1)
-                self.assertTrue(_has(err, "developer.json: $.experience[0]: C5"), err)
+                self.assertTrue(_has(err, "developer.json: $.strengths[0]: C5"), err)
                 self.assertNotIn(fake, err)
                 dump(p, original)
 
@@ -82,7 +82,7 @@ class Tc013Tickets(unittest.TestCase):
         for text in OK_TEXTS:
             with self.subTest(text=text):
                 v = load(p)
-                v["experience"][0] = text
+                v["strengths"][0] = text
                 dump(p, v)
                 code, err = run_verify(self.dir)
                 self.assertEqual((code, err), (0, ""))

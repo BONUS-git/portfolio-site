@@ -119,11 +119,17 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   - `safety`: `permissions`（権限）・`sandbox`（サンドボックス）・`audit_log`（監査ログ）の 3 つの文字列（3 つとも必須）
   - `decisions`: `{title, reason}`（設計判断と理由。1 件以上）
   - 内部のホスト名・ポート番号つきの接続先（C4・C6）は、どの欄でも公開前検証が断る（TC-030）
-- Developer の欄 `[assumed]`: `developer.json` は FR-027 の項目に合わせ、`name`（表示名）・`years`（経験年数）・
-  `skills`（経験領域）・`experience`（開発経験）・`phases`（担当工程）・`leadership`（推進とリードの経験）・
-  `strengths`（強みと関心）・`bonus_role`（BONUS での役割。1 つの文字列）に加え、FR-028 の 4 つの欄
-  `scope`（担当範囲）・`tech`（技術）・`scale`（規模）・`results`（成果）を持つ（`years`・`bonus_role` 以外は 1 件以上の文字列の配列）。
-  `name` は個人名の欄ではなく、表示名の欄（FR-027・OQ-002 の暫定「Developer A」）。会社名・顧客名・個人名・案件名の欄は持たない
+- Developer の欄 `[assumed]`（`schema/developer.schema.json`。すべての object が `additionalProperties: false`、文字列は 1〜200 字、配列は 1 件以上）:
+  `developer.json` は FR-027 の項目に合わせ、次の欄を必ず持つ。
+  - `name`（表示名の文字列）・`years`（経験年数。0 以上の整数）・`areas`（経験領域の文字列の配列）
+  - `bonus_role`: `{title, text}` の配列（BONUS での役割。1 件以上）
+  - `phases`: `{phase, years, summary}` の配列（担当工程。1 件以上。`years` は 0 以上の整数）
+  - `experience`: `{summary, scope, tech, scale, result}` の配列（開発経験。1 件以上。FR-028 の担当範囲・技術・規模・成果は 1 件ごとの欄で、すべて必須。
+    `summary` は取り組みの種類を書く欄で、案件名ではない）
+  - `leadership`: `{summary, scale, result}` の配列（推進とリードの経験。1 件以上）
+  - `stack`: `{category, text}` の配列（技術スタック。1 件以上。名前を伏せた役割の言葉で書く）
+  - `strengths`・`interests`: 文字列の配列（強みと関心。どちらも 1 件以上）
+  `name` は個人名の欄ではなく、表示名の欄（FR-027・OQ-002 の暫定「Developer A」）。会社名・顧客名・個人名・案件名・連絡先の欄は持たない（TC-032）
 - 指標の欄 `[assumed]`（FR-013・FR-022）: 各指標は `definition`（定義）・`method`（算出方法）・`period`（対象期間）・
   `source`（取得元）・`measurement`（`measured`＝実測・`estimated`＝推定・`manual`＝手動入力・`not-measured`＝未計測・
   `in-progress`＝計測中）・`note` を必ず持ち、`value`・`unit` は任意（未計測・計測中は値を持たない）。

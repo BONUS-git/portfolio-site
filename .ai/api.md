@@ -93,7 +93,7 @@ FR の表で指すための区分（3.4）。
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
-- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`architecture.html`・`style.css` を空でないファイルとして
+- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`architecture.html`・`developer.html`・`style.css` を空でないファイルとして
   持つことだけを確かめ、なければ `<dir>/<名前>: $: dist` の行を出して終了の値 1。`<dir>` がディレクトリでなければ 2。
   `DENY_LIST_FILE` は読まない。引数が `--dist` だけのときと、ほかの `-` で始まる引数は今までどおり 2。
   内部への接続先・外への読み込み・スクリプトの検査は PS-082 が足す `[assumed]`
@@ -103,6 +103,9 @@ FR の表で指すための区分（3.4）。
   本文のリンクが `https://` と同じサイトの相対のパス以外（`javascript:`・`http:`・`//`・`/`・`..`）、は生成の失敗にする `[assumed]`
   （S-13。TC-020・TC-057）。ページはすべてメモリで作ってから書く。`templates/`・`assets/` の場所はレポジトリの中に固定し、
   時刻とネットワークは読まない
+- `developer.html` の生成（`tools/build/developer.py`。FR-027・FR-028。TC-031）は、`developer.json`（表示名・年数・領域・役割・工程・開発経験・
+  リード・技術スタック・強みと関心）と `overview.json`（稼働の状態）から作る。並びはファイルの順。値はエスケープを通して埋める。
+  頭文字は表示名の最後の語の 1 文字目 `[assumed]`。連絡先の欄は出さない（OQ-002 の暫定）
 - `python3 -m tools.verify content` は、引数がちょうど 1 つの `content` の場所でないとき（`-` で始まる引数・ディレクトリでない場所を含む）と、
   `schema/` がないとき終了の値 2 にする。`content/` の中の読めないファイル・JSON でないファイル・ない
   ファイルは、使い方の誤りでなくデータの誤りなので、終了の値 1・項目 `スキーマ` にする `[assumed]`。
