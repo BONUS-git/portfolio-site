@@ -45,7 +45,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 - `scripts/build.sh`: 版の点検 → 公開前検証 → ページの生成（`dist/`）→ ビルドの結果の検査。どれかが失敗すれば `dist/` を
   消して失敗で終わる（FR-019）
 - `scripts/check.sh`（既存）: ① 版の点検（`.python-version`。`scripts/check-python-version.sh`。S-19）→ 今ある固定の点検
-  （文書の点検・S-01・S-02・S-16・S-17。S-16 は `tools/verify/repo_scan.py` がレポジトリ全体に C1・C4 の絶対パスの規則をかける）→
+  （文書の点検・S-01・S-02・S-16・S-17・S-22。S-22 は手順の文書の点検 `python3 -m tests.check_bonus_doc docs/bonus-update.md`（`tests/check_bonus_doc.py`。TC-038・TC-019）で、`CHECK_SELFTEST=0` でも飛ばさない。S-16 は `tools/verify/repo_scan.py` がレポジトリ全体に C1・C4 の絶対パスの規則をかける）→
   ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
@@ -78,7 +78,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | `content/` | 公開用データ（レポジトリには架空のサンプルだけ） | BONUS（作業の枝）とジョブ | 0008・0007 |
 | `schema/`・`tools/`・`templates/`・`assets/`・`scripts/` | 型・検査・生成・静的ファイル・入口 | ジョブ（BONUS は変えない） | 0008・0007 |
 | `tests/` | テスト（`test_*.py`）と偽の値のフィクスチャ（`tests/fixtures/`） | ジョブ | 0008・0001 |
-| `docs/bonus-update.md` | BONUS 側の手順（置き場・形・コミットの前の検査の動かし方・作業の枝と取り込みの依頼）`[assumed]` | ジョブ | 0007 |
+| `docs/bonus-update.md` | BONUS 側の手順（置き場・形・コミットの前の検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲）`[assumed]` | ジョブ | 0007 |
 | `.python-version` | `3.12` の 1 行 | ジョブ（版を変えるのは新しい ADR） | 0008 |
 | `dist/` | ビルドの結果。レポジトリに入れない（`.gitignore`）`[assumed]` | `scripts/build.sh` だけ | 0008 |
 | レポジトリの外 | 本物の拒否の一覧（BONUS の手元・保護した実行の場の秘密の値）・送る用の認証情報 | マスター | 0001・0007 |

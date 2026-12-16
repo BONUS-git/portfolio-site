@@ -76,7 +76,10 @@ class Tc011ListFile(unittest.TestCase):
         shutil.copy(ROOT / "tests" / "fixtures" / "environment.pass.md", repo / ".ai" / "environment.md")
         for rel in ("content", "schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / rel, repo / rel, ignore=shutil.ignore_patterns("__pycache__"))
-        home = self.tmp / "home"
+        shutil.copytree(ROOT / "docs", repo / "docs", ignore=shutil.ignore_patterns("__pycache__"))
+        for name in ("__init__.py", "check_bonus_doc.py"):  # S-22
+            shutil.copy(ROOT / "tests" / name, repo / "tests" / name)
+        home =self.tmp / "home"
         home.mkdir(exist_ok=True)
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k != "DENY_LIST_FILE"}
         env.update({

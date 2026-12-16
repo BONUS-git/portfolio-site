@@ -103,5 +103,5 @@ sequenceDiagram
   「`dist/` を作るのは `scripts/build.sh` だけ」を崩さずに、送るたびに生成と検査を確かめるため） `[assumed]`
 - マスターの差分の確認（FR-016・M1）と承認（FR-040・M2）を別の矢印にして最後に描き、主の枝・検証の 3・配信の参加者は
   描かない（M1 の範囲の外） `[assumed]`
-- `docs/bonus-update.md`（FR-033 の手順の文書）は M1-6 の実装のチケットで作る。図はそこに書く中身（置き場・形・コミットの
-  前の検査）を描く `[assumed]`
+- `docs/bonus-update.md`（FR-033 の手順の文書）に、図が描く中身（置き場・形・コミットの前の検査）と、作業の枝と取り込みの依頼・
+  マスターが確かめる項目と範囲を書く。節と必須の語は `scripts/check.sh` が `tests/check_bonus_doc.py` で確かめる `[assumed]`
