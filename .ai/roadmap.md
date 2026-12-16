@@ -212,7 +212,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-030 db.md | M1 の全体（`.ai/db.md`） | なし | なし |
 | PS-031 async.md | M1 の全体（`.ai/async.md`） | なし | なし |
 | PS-032 security.md | M1 の全体（`.ai/security.md`） | なし | なし |
-| PS-033 レポジトリ全体の点検 S-16（G-038） | M1-3 の後（`scripts/check.sh` の点検） | 「M1-3 公開前検証（F-03）」の受け入れ条件（`tools/verify/` の C1・C4） | TC-046・TC-047 |
+| PS-033 レポジトリ全体の点検 S-16（G-038） | M1-3 の後（`scripts/check.sh` の点検） | PS-069・PS-070・PS-071（`tools/verify/` の入口と C1〜C4） | TC-046・TC-047 |
 | PS-034 features.md | M1・M2 の機能一覧（`.ai/features.md`） | なし | なし |
 | PS-035 段階の依存 | M1・M2 の段階の依存（この文書の 5.） | なし | なし |
 | PS-036 open-questions.md の区分と状態 | M1 の全体（`.ai/open-questions.md`） | なし | なし |
@@ -253,6 +253,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-082 SEO・OGP と公開の境界 | M1-7（F-12・F-13） | PS-074・PS-075・PS-076・PS-077・PS-078・PS-079・PS-080 | TC-041・TC-042・TC-043 |
 | PS-083 継続運用の費用の見込み | M1-7（F-13） | PS-082 | TC-044・TC-045 |
 | PS-084 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける | M1 の全体（`tests/check-environment.test.sh`） | なし | TC-051・TC-052 |
+| PS-085 M1 開発中の失敗と再発防止 | M1 の全体（`.ai/retros.md`） | なし | なし |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
