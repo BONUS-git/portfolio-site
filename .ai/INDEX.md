@@ -230,3 +230,4 @@
 | PS-082 | なし | `.ai/tickets/PS-082-m1-7-seo-ogp-boundary.md` | M1-7 SEO・OGP と公開の境界 |
 | PS-083 | なし | `.ai/tickets/PS-083-m1-7-cost-estimate.md` | M1-7 継続運用の費用の見込み |
 | PS-084 | なし | `.ai/tickets/PS-084-m1-env-check-tc.md` | 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける |
+| PS-085 | なし | `.ai/tickets/PS-085-m1-retros.md` | M1 開発中の失敗と再発防止を retros.md に書く |
