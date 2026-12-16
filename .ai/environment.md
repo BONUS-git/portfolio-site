@@ -36,6 +36,8 @@ M1 の開発と検証の環境の計画を書く。書くのはスタックの�
 
 ## 3. ローカルでの生成と検証
 
+- 拒否の一覧の点検のテスト（`tests/check-deny-list.test.sh`）は、利用者の git の設定と `TMPDIR` を読まずに動き、結果を JUnit XML で
+  `test-results/` に書く。`test-results/` はレポジトリに入れない（`.gitignore`）
 - 確かめの入口は `sh scripts/check.sh` の 1 つ。ネットワークなし・環境変数なしで通る（`CLAUDE.md`・NFR-007）
 - ビルドの入口は `sh scripts/build.sh`（M1-4 で作る）。版の点検 → 公開前検証 → ページの生成（`dist/`）→ ビルドの結果の検査の順に
   動き、失敗すれば `dist/` を消して失敗で終わる（`.ai/architecture.md` 2.1）
