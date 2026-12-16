@@ -37,6 +37,12 @@ class _Result(unittest.TextTestResult):
         super().addError(test, err)
         self._add(test, "error", self._exc_info_to_string(err, test))
 
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is not None:  # subTest の失敗は親のテストの名前で JUnit に残す
+            state = "failure" if issubclass(err[0], test.failureException) else "error"
+            self._add(test, state, self._exc_info_to_string(err, test))
+
     def addSkip(self, test, reason):
         super().addSkip(test, reason)
         self._add(test, "skipped", reason)

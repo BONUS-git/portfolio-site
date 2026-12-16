@@ -96,7 +96,7 @@ env_err=$(awk '
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
 
-# ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C6 は動く。C7 は PS-072 が足す
+# ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C7 を動かす
 DENY_LIST_FILE="$fake_list" python3 -m tools.verify content
 
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
@@ -105,6 +105,8 @@ if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
     sh "$env_test"
     # ⑥ Python のテスト（結果は JUnit XML で test-results/ に）
     python3 -m tests.run_tests --junit test-results/unittest.xml
+    # C1〜C7 のテストの一覧の全部が動いたことの点検（TC-018。1 つ欠けても・skip があっても落ちる）
+    python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml
 fi
 
 echo "check: ok"

@@ -2,17 +2,16 @@
 
 動かし方: python3 -m tools.verify <content のディレクトリ>
 終了の値: 0 = すべて合う / 1 = 合わない・読めない / 2 = 使い方の誤り。
-失敗の出力は `<ファイル>: <欄のパス>: <項目>`（スキーマ・C1〜C6）の 1 件 1 行で、見つけた値は出さない。
+失敗の出力は `<ファイル>: <欄のパス>: <項目>`（スキーマ・C1〜C7）の 1 件 1 行で、見つけた値は出さない。
 スキーマの場所はレポジトリの `schema/` に固定する [assumed]。
 拒否の一覧は環境変数 `DENY_LIST_FILE` のファイルで受け取る。使えないときは `DENY_LIST_FILE: <理由>` の 1 行を出して
 終了の値 2（パスと一覧の中身は出さない）。
-C7 の検査は PS-072 が足す。
 """
 import os
 import sys
 from pathlib import Path
 
-from tools.verify import check_c4_c6, refs, schema, texts, words as words_mod
+from tools.verify import check_c4_c6, check_c7, refs, schema, texts, words as words_mod
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 USAGE = "使い方: python3 -m tools.verify <content>"
@@ -36,7 +35,25 @@ def run(content_dir, schema_dir, words):
         lines.extend(refs.check_metric_ids(content_dir, loaded["overview"], loaded["metrics"]))
     lines.extend(texts.check_texts(content_dir, loaded, words))
     lines.extend(check_c4_c6.check(content_dir, loaded))
-    return lines
+    lines.extend(check_c7.check(content_dir))
+    return sorted(lines, key=_line_key)
+
+
+ITEM_ORDER = [f"C{n}" for n in range(1, 8)] + ["スキーマ"]
+
+
+def _line_key(line):
+    """行の並び: ファイル → 欄のパス → 項目（C1〜C7・スキーマ）。パスの添字は数の大小で並べる。"""
+    parts = line.rsplit(": ", 2)
+    if len(parts) != 3:
+        return (line, (), len(ITEM_ORDER))
+    file_, path, item = parts
+    tokens = tuple(
+        (0, int(t), "") if t.isdigit() else (1, 0, t)
+        for t in path.replace("[", ".").replace("]", "").split(".")
+    )
+    rank = ITEM_ORDER.index(item) if item in ITEM_ORDER else len(ITEM_ORDER)
+    return (file_, tokens, rank)
 
 
 def main(argv, schema_dir=SCHEMA_DIR, environ=None):

@@ -48,7 +48,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   （文書の点検・S-01・S-02・S-17）→
   ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
-  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と今あるシェルの
+  ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
   テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
   「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
@@ -104,11 +104,11 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 処理系 | Python 3.12 系。生成・検査・テストを標準ライブラリだけで書き、外の依存を入れない | 0008 | NFR-007 | ADR の決定 |
 | 使う標準のモジュール | ADR が挙げる `json`・`re`・`html`・`pathlib`・`unittest` に、`string`・`os`・`sys`・`shutil`・`argparse` を足す | 0008 | NFR-007 | `[assumed]` ADR の決定は「標準ライブラリだけ・外の依存なし」で、挙げたモジュールは理由の例。足すものも標準ライブラリで、決定の範囲の中 |
 | 版の固定 | 根の `.python-version`（`3.12`）の 1 か所。`scripts/check.sh`・`scripts/build.sh` が版を比べ、違えば失敗 | 0008 | NFR-007 | ADR の決定 |
-| テスト | `unittest`。`tests/test_*.py` を `python3 -m tests.run_tests --junit test-results/unittest.xml`（台本 `tests/run_tests.py`。TC-053）で `scripts/check.sh` から動かす | 0008 | FR-015・NFR-007 | 枠は ADR の決定。置き場と動かし方は `[assumed]`: 既存のシェルのテストと同じ `tests/` に置けば、確かめの入り口が 1 つのまま |
+| テスト | `unittest`。`tests/test_*.py` を `python3 -m tests.run_tests --junit test-results/unittest.xml`（台本 `tests/run_tests.py`。TC-053）で `scripts/check.sh` から動かし、C1〜C7 のテストの一覧 `tests/verify-tests.tsv` の全部が動いたことを `tests/check_test_list.py`（TC-018）で確かめる | 0008 | FR-015・NFR-007 | 枠は ADR の決定。置き場と動かし方は `[assumed]`: 既存のシェルのテストと同じ `tests/` に置けば、確かめの入り口が 1 つのまま |
 | 公開用データの形 | 1 セクション 1 つの JSON と `content/text/*.md` | 0008 | FR-003 | `[assumed]` ADR は「JSON と Markdown」だけを決める。セクションごとに分けると、スキーマと画面が 1 対 1 になり、BONUS の差分もセクションごとに読める |
 | スキーマの書き方 | JSON Schema の小さな部分集合（`type`・`properties`・`required`・`items`・`enum`・`pattern`・`minItems`・`minLength`・`maxLength`・`additionalProperties: false`。注記用に `$schema`・`title`・`description` も受ける）を JSON で書く | 0008 | FR-004・FR-014 | `[assumed]` 広く知られた書き方なので BONUS 側も型を読める。全体を受ける検査器は外の依存になるので、要る部分だけにして自前の検査で足りる大きさにする |
 | スキーマの検査 | `tools/verify/` に自前で書く（上の部分集合だけ）。あわせて、ファイルをまたぐ ID の参照の点検（`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID）を書く | 0008 | FR-014・FR-017・FR-018 | `[assumed]` 外の依存を入れない（ADR の決定）ため。知らないキーワードがあれば失敗にし、黙って通さない。スキーマの部分集合ではファイルをまたぐ参照を書けない |
-| 公開前検証 C1〜C7 | 正規表現（`re`）と型の検査。各項目に偽の値で失敗するテストとサンプルが通るテスト | 0008・0001 | FR-007〜FR-013・FR-015 | ADR の決定。項目ごとの規則の細部は、C1〜C6 は `.ai/api.md` 3.2、C7 は PS-072 で決める |
+| 公開前検証 C1〜C7 | 正規表現（`re`）と型の検査。各項目に偽の値で失敗するテストとサンプルが通るテスト | 0008・0001 | FR-007〜FR-013・FR-015 | ADR の決定。項目ごとの規則の細部は、C1〜C7 とも `.ai/api.md` 3.2 |
 | 拒否の一覧の渡し方 | `DENY_LIST_FILE` でファイルのパスを渡す。公開前検証の入口 `python3 -m tools.verify content` と、それを呼ぶ `scripts/build.sh` で、公開のための実行かによらず、渡らないか読めなければ失敗（終了の値 2。入口と終了の値は `.ai/api.md` 3.2）。`scripts/check.sh` は外から値を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡し、環境変数なしで通る | 0001・0008 | FR-009・NFR-002 | 公開のための実行で失敗にするのは ADR の決定。公開のためでない実行でも必須にするのは `[assumed]`: 公開のための実行かを見分ける条件を持たなければ、取り違えで一覧なしに通ることがない。check.sh が自分で偽の一覧を渡すのは `[assumed]`: 秘書の CI は環境変数なしで check.sh を動かし、検証の 2 は偽の一覧で動く（ADR 0007） |
 | 検査の失敗の出力 | ファイル・欄のパス・検査の項目（C1〜C7・スキーマ）だけを出し、見つけた値は出さない | 0001・0007 | FR-007〜FR-013 | `[assumed]` 自動の実行のログは公開されうるので、秘密や拒否の語をログに写さない（既存の `scripts/check.sh` の拒否の一覧の点検と同じ扱い。ADR 0007 は一覧の中身をログに出さない） |
 | テンプレート | 標準の `string.Template`（`$名前`）で埋める。すべての値を `html.escape` に通し、生の HTML として出すのは生成の中で作った値（Markdown の変換の結果・SVG）だけで、それは別の型で区別する | 0008 | NFR-004 | エスケープは ADR の決定。`string.Template` と型での区別は `[assumed]`: 条件や繰り返しを持たない置き換えだけにすると、テンプレートに処理が入らず、繰り返しは Python 側で作る。型で区別すると、エスケープの漏れをテストで見つけられる |
