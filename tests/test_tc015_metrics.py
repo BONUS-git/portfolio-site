@@ -73,6 +73,46 @@ class Tc015Metrics(unittest.TestCase):
         code, err = run_verify(self.dir)
         self.assertEqual((code, err), (0, ""))
 
+    def test_tc015_in_progress_with_value_fails_with_c7(self):
+        self.assertEqual(load(self.path)["metrics"][4]["measurement"], "in-progress")
+        self._edit(lambda v: v["metrics"][4].update(value=98765))
+        code, err = run_verify(self.dir)
+        self.assertEqual(code, 1)
+        self.assertTrue(_has(err, "metrics.json: $.metrics[4].value: C7"), err)
+        self.assertNotIn("98765", err)
+
+    def test_tc015_no_value_measurement_with_trend_fails_with_c7(self):
+        trend = [{"label": "fake-a", "value": 1}, {"label": "fake-b", "value": 2}]
+        for index in (3, 4):  # 未計測・計測中
+            with self.subTest(index=index):
+                self._edit(lambda v, i=index: v["metrics"][i].update(trend=trend))
+                code, err = run_verify(self.dir)
+                self.assertEqual(code, 1)
+                self.assertTrue(_has(err, f"metrics.json: $.metrics[{index}].trend: C7"), err)
+                self._reset()
+
+    def test_tc015_in_progress_without_value_passes(self):
+        item = load(self.path)["metrics"][4]
+        self.assertEqual((item["measurement"], "value" in item, "trend" in item), ("in-progress", False, False))
+        code, err = run_verify(self.dir)
+        self.assertEqual((code, err), (0, ""))
+
+    def test_tc015_non_finite_value_or_trend_fails_with_c7(self):
+        cases = (
+            ("value", lambda m: m.update(value=float("inf")), "$.metrics[0].value"),
+            ("trend-nan", lambda m: m.update(trend=[{"label": "fake-a", "value": 1}, {"label": "fake-b", "value": float("nan")}]),
+             "$.metrics[0].trend[1].value"),
+            ("trend-inf", lambda m: m.update(trend=[{"label": "fake-a", "value": float("-inf")}, {"label": "fake-b", "value": 2}]),
+             "$.metrics[0].trend[0].value"),
+        )
+        for name, change, path in cases:
+            with self.subTest(case=name):
+                self._edit(lambda v, c=change: c(v["metrics"][0]))
+                code, err = run_verify(self.dir)
+                self.assertEqual(code, 1)
+                self.assertTrue(_has(err, f"metrics.json: {path}: C7"), err)
+                self._reset()
+
     def test_tc015_find_c7_ignores_wrong_types(self):
         for bad in (None, [], "x", 3, {"metrics": "x"}, {"metrics": None}, {"metrics": [1, "a", None, []]}):
             with self.subTest(bad=repr(bad)):

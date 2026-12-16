@@ -40,4 +40,8 @@ TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_unknown_measur
 TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_schema_line_comes_after_c7_on_same_field
 TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_not_measured_with_value_fails_with_c7
 TC-015	C7	通る	tests.test_tc015_metrics.Tc015Metrics.test_tc015_not_measured_without_value_passes
+TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_in_progress_with_value_fails_with_c7
+TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_no_value_measurement_with_trend_fails_with_c7
+TC-015	C7	通る	tests.test_tc015_metrics.Tc015Metrics.test_tc015_in_progress_without_value_passes
+TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_non_finite_value_or_trend_fails_with_c7
 TC-015	C7	失敗	tests.test_tc015_metrics.Tc015Metrics.test_tc015_find_c7_ignores_wrong_types

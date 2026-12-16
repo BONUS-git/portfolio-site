@@ -26,6 +26,7 @@ class Tc022BuildScript(unittest.TestCase):
         dist = self.tree.root / "dist"
         self.assertTrue((dist / "index.html").is_file())
         self.assertTrue((dist / "development.html").is_file())
+        self.assertTrue((dist / "metrics.html").is_file())
         self.assertTrue((dist / "style.css").is_file())
         self.assertFalse((dist / "old.html").exists(), "前の生成の残りが消えていない")
 

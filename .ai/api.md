@@ -93,7 +93,7 @@ FR の表で指すための区分（3.4）。
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
-- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`style.css` を空でないファイルとして
+- `python3 -m tools.verify --dist <dir>`（`tools/verify/dist.py`）は、`<dir>` が `index.html`・`development.html`・`metrics.html`・`style.css` を空でないファイルとして
   持つことだけを確かめ、なければ `<dir>/<名前>: $: dist` の行を出して終了の値 1。`<dir>` がディレクトリでなければ 2。
   `DENY_LIST_FILE` は読まない。引数が `--dist` だけのときと、ほかの `-` で始まる引数は今までどおり 2。
   内部への接続先・外への読み込み・スクリプトの検査は PS-082 が足す `[assumed]`
@@ -150,9 +150,14 @@ FR の表で指すための区分（3.4）。
   当たった欄のパスの list だけを返す）。スキーマで落ちたファイルにも、`metrics.json` を読み直してかける。型が違うとき
   （最上位が dict でない・`metrics` が list でない・要素が dict でない）は何も出さない（`スキーマ` の行が出る）:
   - `definition`・`period` がない・文字列でない・空白だけ → その欄のパス（`$.metrics[i].definition`）
-  - `measurement` が `measured`・`estimated`・`manual`・`not-measured` 以外（ない・文字列でないを含む）→ `$.metrics[i].measurement`
-  - `not-measured` なのに `value` がある → `$.metrics[i].value`（値は出さない）
+  - `measurement` が `measured`・`estimated`・`manual`・`not-measured`・`in-progress` 以外（ない・文字列でないを含む）→ `$.metrics[i].measurement`
+  - `not-measured`・`in-progress`（値を持たない区分）なのに `value` か `trend` がある → `$.metrics[i].value`・`$.metrics[i].trend`（値は出さない）
+  - `value`・`trend[].value` が有限でない数（Infinity・NaN・桁あふれ）→ `$.metrics[i].value`・`$.metrics[i].trend[j].value`。生成（`tools.build`）も同じ欄を 1 行で断り、トレースバックを出さない [assumed]
   - `unit` だけの未計測と、`value` のない実測などは断らない（db.md: `value` は任意）。テストは TC-015
+- `metrics.html` の生成（`tools/build/metrics.py`。FR-022〜FR-024・TC-026〜TC-028）: 値を持たない区分の指標が `value`・`trend` を持つとき
+  （C7 の二重の守り）と、`development-cost` が `not-measured` 以外・`value`・`trend` を持つとき（OQ-003・G-003 の暫定）は、
+  `<metrics.json>: $.metrics[i].<value|trend|measurement>: 生成` で断り（値は出さない）、`metrics.html` を作らない。
+  推移の図は `trend` を持つ値のある指標ごとに生成で SVG に書く（外への読み込みを持たない）
 - C1〜C7 のテストの一覧は `tests/verify-tests.tsv`（TC・項目・形・テストの名前）で、点検は `tests/check_test_list.py`（TC-018）。
   一覧のテストが JUnit にない・failure・error・skipped、JUnit の `test_tc008`〜`test_tc015` のテストが一覧にない、
   skipped が 1 件でもある、のどれでも終了の値 1
@@ -227,9 +232,9 @@ FR の表で指すための区分（3.4）。
 | FR-019 | 生成 | `scripts/build.sh` の順と、失敗で `dist/` を消すこと |
 | FR-020 | 生成 | Development を公開用データから時系列で作る |
 | FR-021 | 生成 | 生データの形を検査（C5）とスキーマで断る |
-| FR-022 | 生成 | Metrics の定義・期間・区分を出し、推移の図を SVG で作る |
-| FR-023 | 生成 | 未計測の値を注記として出す |
-| FR-024 | データ | 開発コストを「未計測」の値として公開用データに置く（OQ-003 の暫定） |
+| FR-022 | 生成 | Metrics の定義・分母と分子（算出方法）・期間・取得元・区分を出し、推移の図を SVG で作る |
+| FR-023 | 生成 | 未計測・計測中の値を注記として出す |
+| FR-024 | データ・生成 | 開発コストを「未計測」の値として公開用データに置き、生成は「未計測」以外を断る（OQ-003 の暫定） |
 | FR-025 | 生成 | Architecture を公開用データから作り、構成図を SVG で作る |
 | FR-026 | 生成 | 抽象度を検査（C4・C6）で守る |
 | FR-027 | 生成 | Developer を公開用データから作る |

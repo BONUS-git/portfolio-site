@@ -157,7 +157,7 @@
 | C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 の `tools/verify/repo_scan.py` が呼ぶ。`.ai/api.md` 3.2） |
 | C4〜C6 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/check_c4_c6.py` | コード（PS-071。`.ai/api.md` 3.2） |
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
-| C7（Metrics の定義・期間・測定区分・未計測の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |
+| C7（Metrics の定義・期間・測定区分・未計測と計測中の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |
 | C7 のテスト | なし | `tests/test_tc015_metrics.py` | テスト（TC-015） |
 | C1〜C7 のテストの一覧 | なし | `tests/verify-tests.tsv` | データ（TC-018。PS-072） |
 | テストの一覧の点検（`scripts/check.sh` ⑥） | なし | `tests/check_test_list.py` | コード（TC-018。PS-072） |
@@ -166,7 +166,7 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`metrics.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
 
 ## ページの生成（ビルド）
 
@@ -176,7 +176,10 @@
 | ページの生成の入口 `python3 -m tools.build content <出力先>` | なし | `tools/build/__main__.py` | コード（PS-073。`.ai/api.md` 3.2） |
 | テンプレートの値の埋め込み（HTML のエスケープ） | なし | `tools/build/render.py` | コード（PS-073。S-13） |
 | 本文の Markdown の変換（リンクの規則） | なし | `tools/build/markdown.py` | コード（PS-073。S-13） |
-| 指標 1 件の見せ方（Overview の抜粋と PS-075 の metrics.html が使う） | なし | `tools/build/metrics_view.py` | コード（PS-073） |
+| 指標 1 件の見せ方（Overview の抜粋と metrics.html が使う） | なし | `tools/build/metrics_view.py` | コード（PS-073・PS-075） |
+| Metrics（`metrics.html`）の生成と、推移の図（SVG・表） | なし | `tools/build/metrics.py`・`tools/build/metrics_chart.py` | コード（PS-075。FR-022〜FR-024。欄は `.ai/db.md` 3.1） |
+| Metrics の本文のテンプレートと部品（指標のカード・推移・測定上の制約） | なし | `templates/metrics.html`・`templates/partials/metric-card.html`・`trend.html`・`limit.html` | テンプレート（PS-075） |
+| Metrics の確かめ（項目と札・抜粋との一致・推移の SVG・未計測と計測中・開発コスト） | なし | `tests/test_tc026_metrics_page.py`・`tests/test_tc027_metrics_no_value.py`・`tests/test_tc028_development_cost.py` | テスト（TC-026〜TC-028。PS-075） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py` | コード（PS-073。FR-017〜FR-019） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
 | Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
@@ -195,7 +198,7 @@
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
 | Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
 | Development のサンプル | なし | `content/development.json` | 架空の公開用データ |
-| Metrics のサンプル | なし | `content/metrics.json` | 架空の公開用データ（開発コストは「未計測」） |
+| Metrics のサンプル | なし | `content/metrics.json` | 架空の公開用データ（開発コストは「未計測」。推移・計測中の指標・測定上の制約つき） |
 | Architecture のサンプル | なし | `content/architecture.json` | 架空の公開用データ |
 | Developer のサンプル | なし | `content/developer.json` | 架空の公開用データ |
 | 更新の記録のサンプル | なし | `content/updates.json` | 架空の公開用データ |
