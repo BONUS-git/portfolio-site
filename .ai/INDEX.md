@@ -349,3 +349,4 @@
 | PS-095 | なし | `.ai/tickets/PS-095-content-unknown-files.md` | R-041 `content/` の知らないファイルと記号リンクを断る |
 | PS-096 | なし | `.ai/tickets/PS-096-updates-append-only.md` | R-042 `content/updates.json` が追記だけであることの点検 |
 | PS-097 | なし | `.ai/tickets/PS-097-g059-compare-screenshots.md` | G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる |
+| PS-099 | なし | `.ai/tickets/PS-099-g060-og-image-exists.md` | G-060 `og:image` のファイルの実在の点検を `--dist` に足す |
