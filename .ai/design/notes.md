@@ -232,13 +232,28 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
 次のところだけ違える。
 
 - モックの印（`.mockbar`・`.mock-note`・`--mock-bg`・`--mock-text`）は出さない。生成したページはモックでないため
-- 「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、`development.json` に履歴と進捗の欄がないので出さない（G-056）。
-  PS-074 で欄が決まったあと、PS-081 の前に足す
+- 「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、まだ Overview に出さない（G-056）。
+  欄は PS-074 で `development.json` に決まったので、PS-092 が足す（PS-081 の前）
 - 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない。
   稼働の状態の欄だけが sidebar と facts に出る
 - 主要メトリクスの tile は、`metrics.json` に分子と分母の欄がないので、モックの「140 / 160 件」の代わりに期間と注記を出す。
   値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
-- まだないページ（Architecture・Development・Metrics・Developer・更新履歴）への導線は、PS-074〜PS-078 で埋まるまで、
-  リンクの先がない（`templates/site.json` の `sections` から作る）
+- まだないページ（Architecture・Metrics・Developer・更新履歴）への導線は、PS-075〜PS-078 で埋まるまで、
+  リンクの先がない（`templates/site.json` の `sections` から作る）。Development は PS-074 で作った
 - 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。画像の配置は G-057
 - ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
+
+### Development（`development.html`。PS-074）
+
+`tools/build/development.py` が生成する。モックは `mock/ac-timeline/development.html`。違えるところ:
+
+- 載せるプロジェクトは 1 件（「プロジェクト A」）。範囲は「このサイトだけ」の暫定（G-006・OQ-006）。
+  モックは情報の量を見せるため 3 件
+- プロジェクト名に「（このサイト）」の添え書きを出さない。名前は `development.json` の値だけを出す
+- 「最近の更新」の rail と最終更新の日時は PS-078 が作る（`updates.json` から）。このページでは出さない
+- 0 件のときの空の文（「…まだありません。」）はモックにない。プロジェクト・履歴・次の予定のそれぞれが 0 件で崩れないために足した
+- 履歴は日付の新しい順に並べ替えて出す（ファイルの順ではない）。同じ日はファイルの順
+- 稼働の状態の文字は `overview.json` の `status.state` から引く（モックの「稼働中」は固定の文字）
+- 次の予定の文は、モックの「公開用データの契約」を「公開用データの型」と言い換える（TC-006 の私生活の語を避ける）
+- 生成したページは、モックの `.mockbar`・`.mock-note` を出さない（上と同じ）
+- 背景の画像のパス・ナビの名前・導線の文字・サイトの説明は、Overview と同じ（上の節）

@@ -5,8 +5,9 @@ M: M1
 
 ## 目的
 
-`.ai/gaps.md` G-056。PS-073 の Overview は、`development.json` に履歴と進捗の欄がないので「いまの動き」（タイムライン）と
-プロジェクトの進捗の panel を出していない。PS-074 で `development.json` の欄が決まったあと、この 2 つを Overview に足す。
+`.ai/gaps.md` G-056。PS-073 の Overview は「いまの動き」（タイムライン）とプロジェクトの進捗の panel を出していない。
+`development.json` の欄（`history`・`projects[].progress`）は `.ai/db.md` 3.1 に決まっているので、そこから
+この 2 つの panel を Overview に足す。
 受け持つ TC は `.ai/tests/test-plan.md` の TC-058。
 
 ## 範囲
@@ -19,7 +20,7 @@ M: M1
 
 ## 依存
 
-- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（PS-074 で `development.json` の欄が決まっていること）
+- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`development.json` の欄は `.ai/db.md` 3.1 に決まっている）
 
 ## 受け入れ確認
 

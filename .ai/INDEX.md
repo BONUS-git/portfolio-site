@@ -147,7 +147,7 @@
 |---|---|---|---|
 | 型の検査（JSON Schema の部分集合。標準ライブラリだけ） | なし | `tools/verify/schema.py` | コード（入口から使う。`.ai/api.md` 3.2） |
 | 公開前検証の入口 `python3 -m tools.verify content` | なし | `tools/verify/__main__.py` | コード（PS-069。`.ai/api.md` 3.2） |
-| 本文のパス・指標の ID の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069。S-11） |
+| 本文のパス・指標の ID・`development.json` の中の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069・PS-074。S-11。`.ai/db.md` 3.1） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
 | C1（認証情報の形）・C2（個人情報の形）の規則 | なし | `tools/verify/rules.py` | コード（PS-070。S-04・S-05。`find_credentials` は PS-033 が呼ぶ。`.ai/api.md` 3.2） |
 | C3（拒否の一覧の語）と `DENY_LIST_FILE` の受け取り | なし | `tools/verify/words.py` | コード（PS-070。S-06・S-12。`.ai/api.md` 3.2） |
@@ -166,7 +166,7 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形） | なし | `tools/verify/dist.py` | コード（PS-073。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（最小の形。`index.html`・`development.html`・`style.css` を求める） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074。S-14。PS-082 が足す。`.ai/api.md` 3.2） |
 
 ## ページの生成（ビルド）
 
@@ -178,13 +178,17 @@
 | 本文の Markdown の変換（リンクの規則） | なし | `tools/build/markdown.py` | コード（PS-073。S-13） |
 | 指標 1 件の見せ方（Overview の抜粋と PS-075 の metrics.html が使う） | なし | `tools/build/metrics_view.py` | コード（PS-073） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py` | コード（PS-073。FR-017〜FR-019） |
+| ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
+| Development（`development.html`）の生成 | なし | `tools/build/development.py` | コード（PS-074。FR-020・FR-021。欄は `.ai/db.md` 3.1） |
 | 生成のパッケージ | なし | `tools/build/__init__.py` | コード（空） |
 | サイトの殻の値（名前・説明・`base_url`・ナビと導線） | なし | `templates/site.json` | 設定（PS-073。G-029） |
 | ページの殻と Overview の本文のテンプレート | なし | `templates/layout.html`・`templates/index.html` | テンプレート（PS-073） |
+| Development の本文のテンプレートと部品（履歴の完了・課題と解決・次の予定・プロジェクト・0 件の文） | なし | `templates/development.html`・`templates/partials/timeline-done.html`・`timeline-issue.html`・`next-item.html`・`project.html`・`empty.html` | テンプレート（PS-074） |
+| Development の確かめ（項目と時系列の順・0／1／複数件・エスケープ・型と参照の失敗）・生データの形を断るテスト | なし | `tests/test_tc024_development.py`・`tests/test_tc025_development_raw_ticket.py` | テスト（TC-024・TC-025。PS-074） |
 | 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |
 | 生成物にそのまま写す CSS（モックの `style.css` から印を除いたもの） | なし | `assets/style.css` | 静的ファイル（PS-073。`.ai/design/notes.md` 9.） |
 | Overview の確かめ・抜粋・ビルドの入口・一時の場所・拒否の一覧・エスケープのテスト | なし | `tests/test_tc020_overview.py`・`tests/test_tc021_metric_highlights.py`・`tests/test_tc022_build_script.py`・`tests/test_tc023_check_build_tmp.py`・`tests/test_tc050_build_list_file.py`・`tests/test_tc057_markdown_escape.py` | テスト（TC-020〜TC-023・TC-050・TC-057。PS-073） |
-| Development の型 | なし | `schema/development.schema.json` | 型 |
+| Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型 |
 | Developer の型 | なし | `schema/developer.schema.json` | 型 |
