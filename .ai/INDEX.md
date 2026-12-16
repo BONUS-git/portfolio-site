@@ -352,3 +352,4 @@
 | PS-096 | なし | `.ai/tickets/PS-096-updates-append-only.md` | R-042 `content/updates.json` が追記だけであることの点検 |
 | PS-097 | なし | `.ai/tickets/PS-097-g059-compare-screenshots.md` | G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる |
 | PS-099 | なし | `.ai/tickets/PS-099-g060-og-image-exists.md` | G-060 `og:image` のファイルの実在の点検を `--dist` に足す |
+| PS-100 | なし | `.ai/tickets/PS-100-m1-retros-failed-changes.md` | M1 で作られなかった変更 2 件を retros.md に記録する |
