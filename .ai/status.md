@@ -5,8 +5,8 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 1 件
-- チケット 81/92
-- TC 34/53
+- チケット 82/92
+- TC 36/53
 - FR の TC 34/38
 - gaps のチケットなし 1
 - gaps の外待ち 8
@@ -104,6 +104,7 @@
 - PS-073 M1-4 ビルドと Overview
 - PS-074 M1-5 Development
 - PS-075 M1-5 Metrics
+- PS-076 M1-5 Architecture
 - PS-084 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける
 - PS-085 M1 開発中の失敗と再発防止を retros.md に書く
 - PS-086 PS-068 の前提 G-025 を解く
@@ -113,7 +114,6 @@
 - PS-091 M1 の準備書 .ai/deploy/readiness.md を書く
 
 ## 未実装（M1 のチケットで done でない）
-- PS-076 M1-5 Architecture（open）
 - PS-077 M1-5 Developer（open）
 - PS-078 M1-6 更新履歴と最終更新日時（open）
 - PS-079 M1-6 content/ の外の点検（open）
