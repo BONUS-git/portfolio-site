@@ -62,7 +62,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-036 | FR-032 | 単体 | `CHECK_PR_BASE` の点検: 一時のレポジトリで、作業の枝の差分が `content/` の下だけなら通り、`content/` の外を 1 つでも含むと失敗する（出力はファイル名と項目だけ）。`CHECK_PR_BASE` が空・`-` で始まる・存在しない枝で、分かれ目が求められず失敗する | PS-079 |
 | TC-037 | FR-032 | 結合 | `CHECK_PR_BASE` がないときは `content/` の外の点検を動かさず、あるときは枝の名前によらず常に動く。`scripts/check.sh` の段の順が、版の点検のあと・公開前検証の前である（版の不一致と `content/` の外の変更が同時なら版の失敗が先、`content/` の外の変更と偽の認証情報が同時なら外の点検の失敗が先） | PS-079 |
 | TC-038 | FR-033 | 文書 | `docs/bonus-update.md` があり、置き場（`content/` の下だけ）・形（`schema/` と `content/updates.json` の追記）・検査の動かし方（`DENY_LIST_FILE`・`sh scripts/check.sh`）・作業の枝と取り込みの依頼の節がある。文書の中に実在のホスト名・認証情報・絶対パスがない（TC-046・TC-047 の点検が見る） | PS-080 |
-| TC-039 | FR-035 | 文書 | `.ai/design/compare.md` に、全ページ（Overview・Development・Metrics・Architecture・Developer・更新履歴）× PC・スマートフォンの幅の行があり、各行が `.ai/design/shots/` の実在するスクリーンショットを指す | PS-081 |
+| TC-039 | FR-035 | 文書 | `.ai/design/compare.md` に、全ページ（Overview・Development・Metrics・Architecture・Developer・更新履歴）× PC・スマートフォンの幅の行がちょうど 1 回ずつあり、各行が `.ai/design/shots/` の実在するスクリーンショット（先頭が PNG の印のファイル）を指す（「撮った」が全行 `済み`）。点検は `python3 -m tests.check_design --repo . --require-shots`。マスターが 12 枚を置いたあと、PS-097 が `scripts/check.sh` に入れる（撮るまでの形の点検は TC-061。G-059） | PS-097 |
 | TC-040 | FR-035 | 結合 | 生成した全ページに `<meta name="viewport"` があり、CSS に 3 段の幅の区切り（1080px 以上・640〜1079px・640px 未満）があり、幅 390px で 1 列になる定義がある。`aria-current="page"` と「本文へ」の飛び先が各ページにある | PS-081 |
 | TC-041 | FR-036 | 結合 | 生成した全ページに、空でないタイトル・説明・OGP（`og:title`・`og:description`・`og:image`）があり、`og:image` が同じサイトのファイルを指して実在する。`og:url` は `templates/site.json` の 1 か所の値（暫定は `https://example.invalid/`。G-029）から作られる。1 つ欠いた一時の出力で `--dist` の検査が失敗する | PS-082 |
 | TC-042 | FR-037 | 単体 | ビルドの結果の検査（`python3 -m tools.verify --dist <場所>`）が、内部のホスト名・プライベートのアドレス・内部 API の URL（偽の接続先）を混ぜた一時の出力で終了の値 1・項目 `dist` で失敗し、サンプルから作った出力は通る。`DENY_LIST_FILE` を読まない | PS-082 |
@@ -80,6 +80,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-054 | FR-010 | 部品 | C4 の関数 `tools.verify.rules_c4_c6.find_home_paths`（PS-033 から呼ぶ）が、`content/` の項目でないものを含むどの文字列でも、偽のユーザー名を含む絶対パスの形で当たった範囲 `(開始, 終了)` だけを返し（値は返さない）、URL の経路の中の `home` の段や相対パスのようなきれいな文字列では空を返す（`.ai/api.md` 3.2） | PS-089 |
 | TC-055 | FR-007 | 部品 | C1 の関数 `tools.verify.rules.find_credentials`（PS-033 から呼ぶ）が、偽の認証情報の形を含む文字列で当たった範囲 `(開始, 終了)` だけを返し、ふつうの文（`password: 必須` のような値のない形を含む）では空を返す（`.ai/api.md` 3.2） | PS-070 |
 | TC-057 | FR-017 | 部品 | テンプレートの値の埋め込み `tools/build/render.py` が、`Markup` でない値を HTML のエスケープ（引用符も）に通し、足りない値で `KeyError`（生成の失敗）になる。本文の変換 `tools/build/markdown.py` が、見出し・段落・箇条書き・強調・リンクを変換し、生の HTML をエスケープし、`javascript:`・`http:`・`//`・`/`・`..` のリンクを `MarkdownError`（生成の失敗。値は出さない）で断る（S-13。部品の TC は TC-056 を PS-090 が受け持つため TC-057） | PS-073 |
+| TC-061 | FR-035 | 部品 | `.ai/design/compare.md` の比べの表の形（TC-039 の部品。撮るまでの点検）: 全ページ × PC・スマートフォンの 12 行がちょうど 1 回ずつあり、各行のモックのパスが実在し、スクリーンショットの列が `shots/<slug>-<pc または sp>.png` の形で、「撮った」が `済み` か `未（G-059）` である。`済み` の行は実在する PNG を指す。行の欠け・重なり・名前の誤り・見出しの列の違い・実在しない `済み` で失敗する（`tests/check_design.py`。`scripts/check.sh` から動く） | PS-081 |
 | TC-058 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、「いまの動き」（タイムライン）とプロジェクトの進捗の panel が `development.json` の決まった欄の値から出る。`<` を含む値が HTML のエスケープを通して出る（欄は PS-074 で決まった。`.ai/db.md` 3.1。G-056） | PS-092 |
 
 ## TC を置かないもの

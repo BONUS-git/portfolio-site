@@ -15,6 +15,7 @@ M: M1
 - 作る: `templates/` の panel と `tools/build/overview.py` の読み込み（`development.json` の決まった欄から。値は必ずエスケープを通す）
 - 作る: TC-058 のテスト（「いまの動き」と進捗の panel。`<` を含む値のエスケープを含む）。TC-020 の文と受け持ち（PS-073）は変えない
 - 変える: `.ai/design/notes.md`（生成したページでモックと違えるところ）を今の状態に直す
+- 変える: `.ai/design/compare.md` の Overview の行（「違い」から「いまの動き」とプロジェクトの進捗の panel がまだないことを外す）
 - 変える: G-056 の理由に `残りはない` を書く
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・自動の実行の定義・外の依存
 
