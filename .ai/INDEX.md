@@ -280,3 +280,4 @@
 | PS-087 | なし | `.ai/tickets/PS-087-m1-retros-restore-overwrite.md` | retros.md の上書きされた節を戻し、上書きの失敗を記録する |
 | PS-088 | なし | `.ai/tickets/PS-088-m1-retros-restore-overwrite.md` | retros.md の上書きされた節を戻し、上書きと戻された変更を記録する |
 | PS-089 | なし | `.ai/tickets/PS-089-g052-verify-c1-c4-callable.md` | G-052 S-16 が呼ぶ C1・C4 の関数を確かめて決める |
+| PS-090 | なし | `.ai/tickets/PS-090-g053-c5-c6-false-positives.md` | G-053 M1-4 のビルドで C5・C6 の偽陽性を確かめて数えない語に足す |
