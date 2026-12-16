@@ -5,8 +5,8 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 1 件
-- チケット 79/92
-- TC 31/53
+- チケット 80/92
+- TC 32/53
 - FR の TC 34/38
 - gaps のチケットなし 1
 - gaps の外待ち 8
@@ -102,6 +102,7 @@
 - PS-071 M1-3 公開前検証: C4〜C6
 - PS-072 M1-3 公開前検証: C7 とテストの一覧
 - PS-073 M1-4 ビルドと Overview
+- PS-074 M1-5 Development
 - PS-084 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける
 - PS-085 M1 開発中の失敗と再発防止を retros.md に書く
 - PS-086 PS-068 の前提 G-025 を解く
@@ -111,7 +112,6 @@
 - PS-091 M1 の準備書 .ai/deploy/readiness.md を書く
 
 ## 未実装（M1 のチケットで done でない）
-- PS-074 M1-5 Development（open）
 - PS-075 M1-5 Metrics（open）
 - PS-076 M1-5 Architecture（open）
 - PS-077 M1-5 Developer（open）
@@ -170,5 +170,5 @@
 - G-053（M1）C5・C6（`tools/verify/rules_c4_c6.py`）は、規則の形に当たる普通の語（大文字の英字と数字の組、`名前 1.2.3` の形など）を断ることがある。段の名前（`M1-3`・`Q2-1`）と規格の名前は数えないようにしてあるが、ほかの語は本文を書く側が言い換える。`名前:数字（2〜5 桁）` の形（`ratio:10` など）も C6 が断る。通す範囲は、`host:port` の形のうち名前が `t` + 数字で始まるもの（時刻）と、構成のキー（`port` など）以外の YAML の行（言語のないコードブロックの `name: 値` など）。偽陽性が M1-4 のビルドで出たら、数えない語の一覧に足す（`[assumed]`。範囲外は FR-016 のマスターの確認が受ける）
 - G-052（M1）残りはない（PS-089）。PS-033（S-16。G-038）が呼ぶ C1・C4 の関数を確かめて決めた。C1 の規則は `tools/verify/rules.py` の関数 `find_credentials`（当たった範囲だけを返す）として置いてあり、PS-033 が呼べる（PS-070）。C4 の関数は `tools/verify/rules_c4_c6.py` の `find_home_paths`（ユーザー名を含む絶対パスの形。当たった範囲だけを返す）として置いてあり、PS-033 が呼べる（PS-071）。呼び方は `.ai/api.md` 3.2、部品の TC は C1 が TC-055・C4 が TC-054。PS-033 の前に要るものに PS-089 がある（`.ai/roadmap.md` 4.）
 - G-054（M2）デプロイのあとの監視と戻し方の細部（死活の見方・配信の置き場で前の版に戻す手順）とリージョン。暫定 `[assumed]`: リージョンはホスティングの既定のまま、処理の監視は置かず、戻すときは打ち消すコミットと `dist/` の配り直し（G-022）で行う。M2 を今の M にするときに G-015・G-042 と一緒に決め、`.ai/deploy/readiness.md` のリージョン・監視・戻し方の行を直す。M1 は止めない
-- G-056（M1）Overview の「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、`development.json` に履歴と進捗の欄がないので、PS-073 では出していない `[assumed]`。PS-074 で `development.json` の欄が決まったあと、PS-081 の前にこの 2 つを Overview に足す（テンプレートと `tools/build/overview.py` に足し、TC-058 のテストを足す）。受け持つチケットは PS-092（前に要るもの PS-073・PS-074。PS-081 の前に要るもの。`.ai/roadmap.md` 4.）
+- G-056（M1）Overview の「いまの動き」（タイムライン）とプロジェクトの進捗の panel は、PS-073 では出していない `[assumed]`。`development.json` の欄（`history`・`projects[].progress`）は PS-074 で決まった（`.ai/db.md` 3.1）ので、PS-081 の前にこの 2 つを Overview に足す（テンプレートと `tools/build/overview.py` に足し、TC-058 のテストを足す）。受け持つチケットは PS-092（前に要るもの PS-073・PS-074。PS-081 の前に要るもの。`.ai/roadmap.md` 4.）
 - G-057（M1）`assets/background.jpg`（背景の画像）は、PS-073 の作業ではテキストのファイルしか書けず、画像のバイトを写す手段がないので、まだ置いていない。ADR 0008 の決定（M1-4 で `assets/` に置く）は変えない。`assets/style.css` は `url("background.jpg")` で指し、画像がなければ背景は地の色（`--bg`）になるだけで生成と検査は通る。確かめたモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` を、バイトそのままで `assets/background.jpg` に写す（git の中では同じ blob）。受け持つチケットは PS-093（前に要るもの PS-073。PS-081 と PS-082 の前に要るもの。`.ai/roadmap.md` 4.。PS-082 の TC-041 は実在する `og:image` を求める）。マスターにしか決められないことはない
