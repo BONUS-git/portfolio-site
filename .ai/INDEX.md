@@ -115,6 +115,7 @@
 | 確かめの入り口と固定の点検（S-01・S-02・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03） |
 | 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18） |
+| M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039） |
 | 偽の拒否の一覧 | なし | `tests/fixtures/deny-list.fake.txt` | 偽のファイル（S-02。ADR 0001） |
 | 環境の計画の表の通る例 | なし | `tests/fixtures/environment.pass.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（データの行の列が足りない） | なし | `tests/fixtures/environment.short-columns.md` | 偽のファイル（S-18） |
@@ -212,3 +213,20 @@
 | PS-065 | なし | `.ai/tickets/PS-065-index-map-after-ps062.md` | 地図に PS-062 のあとに足された文書を載せ、切れたリンクを直す |
 | PS-066 | なし | `.ai/tickets/PS-066-index-map-verify-in-run.md` | 地図の漏れと切れをこの実行の中で照合して記録する |
 | PS-067 | なし | `.ai/tickets/PS-067-m1-test-plan.md` | M1 の FR ごとのテスト項目書を書く |
+| PS-068 | なし | `.ai/tickets/PS-068-m1-2-contract-python-schema-samples.md` | M1-2 公開用データの契約: 版の固定・型・サンプル |
+| PS-069 | なし | `.ai/tickets/PS-069-m1-3-verify-entry-schema-check.md` | M1-3 公開前検証: 入口とスキーマの検査 |
+| PS-070 | なし | `.ai/tickets/PS-070-m1-3-verify-c1-c3.md` | M1-3 公開前検証: C1〜C3 と拒否の一覧の受け渡し |
+| PS-071 | なし | `.ai/tickets/PS-071-m1-3-verify-c4-c6.md` | M1-3 公開前検証: C4〜C6 |
+| PS-072 | なし | `.ai/tickets/PS-072-m1-3-verify-c7-test-list.md` | M1-3 公開前検証: C7 とテストの一覧 |
+| PS-073 | なし | `.ai/tickets/PS-073-m1-4-build-overview.md` | M1-4 ビルドと Overview |
+| PS-074 | なし | `.ai/tickets/PS-074-m1-5-development.md` | M1-5 Development |
+| PS-075 | なし | `.ai/tickets/PS-075-m1-5-metrics.md` | M1-5 Metrics |
+| PS-076 | なし | `.ai/tickets/PS-076-m1-5-architecture.md` | M1-5 Architecture |
+| PS-077 | なし | `.ai/tickets/PS-077-m1-5-developer.md` | M1-5 Developer |
+| PS-078 | なし | `.ai/tickets/PS-078-m1-6-updates-history.md` | M1-6 更新履歴と最終更新日時 |
+| PS-079 | なし | `.ai/tickets/PS-079-m1-6-outside-content-check.md` | M1-6 content/ の外の点検 |
+| PS-080 | なし | `.ai/tickets/PS-080-m1-6-receive-flow-and-doc.md` | M1-6 更新の受け取りの一続きと BONUS 側の手順の文書 |
+| PS-081 | なし | `.ai/tickets/PS-081-m1-7-mock-compare.md` | M1-7 モックとの比べと M1-1 の点検 |
+| PS-082 | なし | `.ai/tickets/PS-082-m1-7-seo-ogp-boundary.md` | M1-7 SEO・OGP と公開の境界 |
+| PS-083 | なし | `.ai/tickets/PS-083-m1-7-cost-estimate.md` | M1-7 継続運用の費用の見込み |
+| PS-084 | なし | `.ai/tickets/PS-084-m1-env-check-tc.md` | 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける |

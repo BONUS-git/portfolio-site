@@ -26,9 +26,10 @@ git の作業ツリーの中にあると `rev-parse` が通ってしまう。テ
 
 ## 受け入れ確認
 
-- [ ] 外から全体の除外の設定（`*.csv`・`*.txt`・`*.json` を除外する `core.excludesFile`）を与えても、テストの結果が変わらない
-- [ ] `core.excludesFile` を設定せず、既定の全体の除外のファイル（`$XDG_CONFIG_HOME/git/ignore` と `$HOME/.config/git/ignore`）に
+- [ ] TC-048: 外から全体の除外の設定（`*.csv`・`*.txt`・`*.json` を除外する `core.excludesFile`）を与えても、テストの結果が変わらない
+- [ ] TC-048: `core.excludesFile` を設定せず、既定の全体の除外のファイル（`$XDG_CONFIG_HOME/git/ignore` と `$HOME/.config/git/ignore`）に
   同じ型を書いても、テストの結果が変わらない
-- [ ] `TMPDIR` を git の作業ツリーの中にしても、「git の作業ツリーでない」のケースを含めテストの結果が変わらない
+- [ ] TC-048: `TMPDIR` を git の作業ツリーの中にしても、「git の作業ツリーでない」のケースを含めテストの結果が変わらない
+- [ ] テストの名前（出力の行）に TC-048 が入っている
 - [ ] `.ai/gaps.md` G-040 の理由に `残りはない` がある
 - [ ] `sh scripts/check.sh` が通る
