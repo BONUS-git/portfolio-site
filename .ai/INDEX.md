@@ -142,7 +142,10 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 型の検査（JSON Schema の部分集合。標準ライブラリだけ） | なし | `tools/verify/schema.py` | コード（PS-069 が入口から使う。`.ai/api.md` 3.2） |
+| 型の検査（JSON Schema の部分集合。標準ライブラリだけ） | なし | `tools/verify/schema.py` | コード（入口から使う。`.ai/api.md` 3.2） |
+| 公開前検証の入口 `python3 -m tools.verify content` | なし | `tools/verify/__main__.py` | コード（PS-069。`.ai/api.md` 3.2） |
+| 本文のパス・指標の ID の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069。S-11） |
+| 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
 | 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |

@@ -1,13 +1,10 @@
 """公開用データの型の検査（標準ライブラリだけ。JSON Schema の小さな部分集合）。
 
-動かし方: python3 -m tools.verify.schema <content のディレクトリ> <schema のディレクトリ>
-終了の値: 0 = すべて合う / 1 = 合わない・読めない / 2 = 使い方の誤り。
-失敗の出力は `<ファイル>: <欄のパス>: スキーマ` の形で、見つけた値は出さない。
-PS-069 の入口（python3 -m tools.verify）が使う関数として置く [assumed]。
+入口は `python3 -m tools.verify <content>`（tools/verify/__main__.py）が使う。
+失敗の行は `<ファイル>: <欄のパス>: スキーマ` の形で、見つけた値は出さない。
 """
 import json
 import re
-import sys
 from pathlib import Path
 
 SECTIONS = ("overview", "development", "metrics", "architecture", "developer", "updates")
@@ -87,15 +84,3 @@ def check_dirs(content_dir, schema_dir):
     return lines
 
 
-def main(argv):
-    if len(argv) != 2:
-        print("使い方: python3 -m tools.verify.schema <content> <schema>", file=sys.stderr)
-        return 2
-    lines = check_dirs(argv[0], argv[1])
-    for line in lines:
-        print(line, file=sys.stderr)
-    return 1 if lines else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))

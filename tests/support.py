@@ -12,10 +12,11 @@ SCHEMA = ROOT / "schema"
 SECTIONS = ("overview", "development", "metrics", "architecture", "developer", "updates")
 
 
-def run_schema(content_dir, schema_dir=SCHEMA):
-    """tools.verify.schema を子のプロセスで動かす。(終了の値, 標準エラー) を返す。"""
+def run_verify(content_dir, extra_args=None):
+    """入口 tools.verify を子のプロセスで動かす。(終了の値, 標準エラー) を返す。"""
+    args = [str(content_dir)] if content_dir is not None else []
     p = subprocess.run(
-        [sys.executable, "-m", "tools.verify.schema", str(content_dir), str(schema_dir)],
+        [sys.executable, "-m", "tools.verify", *args, *(extra_args or [])],
         cwd=ROOT, capture_output=True, text=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"},
     )
     return p.returncode, p.stderr

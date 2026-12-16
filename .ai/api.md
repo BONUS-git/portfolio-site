@@ -72,7 +72,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（M1-2 の時点は暫定の `python3 -m tools.verify.schema content schema`。型にない欄・足りない欄は親の欄のパスを出す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 は PS-070〜PS-072 が足す）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査 → ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -84,10 +84,17 @@ FR の表で指すための区分（3.4）。
 - `scripts/check.sh` は外から `DENY_LIST_FILE` を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を
   `tools.verify content` に渡す。環境変数なしで `sh scripts/check.sh` を動かしても（秘書の CI・手元）通る。
   理由: 送るたびの実行（検証の 2）は偽の一覧で動かす決まり（ADR 0007）で、外の値に頼らずネットワークなしで通す（`CLAUDE.md`）
-- 終了の値は、0 が通る、1 が検査で見つけた、2 が使い方の誤り（引数・環境変数・読めないファイル）。理由: 呼ぶ側の台本が
+- 終了の値は、0 が通る、1 が検査で見つけた、2 が使い方の誤り（引数・環境変数・読めない `DENY_LIST_FILE` など、
+  検査の対象でない入力のファイル。`content/` の中の読めないファイルは 1、下の項目）。理由: 呼ぶ側の台本が
   「データの直し」と「動かし方の直し」を分けられる。どちらも 0 でないので失敗として止まる
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist）にし、見つけた値は出さない。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
+- `python3 -m tools.verify content` は、引数がちょうど 1 つの `content` の場所でないとき（`-` で始まる引数・ディレクトリでない場所を含む）と、
+  `schema/` がないとき終了の値 2 にする。`content/` の中の読めないファイル・JSON でないファイル・ない
+  ファイルは、使い方の誤りでなくデータの誤りなので、終了の値 1・項目 `スキーマ` にする `[assumed]`。
+  スキーマの場所はレポジトリの `schema/` に固定し、引数では受けない `[assumed]`
+  （使い方の文に引数の値を出さず、別の場所のスキーマで通すことを防ぐ）。
+  `content/text/` の外を指す本文のパス（`..`・絶対パス・URL・記号リンク）は、項目 `スキーマ` で断る（S-11）。
 - 同じ入力からは同じ `dist/` を作り、現在の時刻を読まない。最終更新日時は `updates.json` の `at` から作る。
   理由: 何度ビルドしても差が出ず、テストで出力を比べられる
 

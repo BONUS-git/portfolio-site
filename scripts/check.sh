@@ -96,8 +96,8 @@ env_err=$(awk '
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
 
-# ③ 公開用データの型の検査（暫定。PS-069 が入口 python3 -m tools.verify content に置き換える）
-python3 -m tools.verify.schema content schema
+# ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C7 は PS-070〜PS-072 が足す
+DENY_LIST_FILE="$fake_list" python3 -m tools.verify content
 
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
