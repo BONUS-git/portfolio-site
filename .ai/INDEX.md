@@ -114,7 +114,9 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-16・S-17。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
+| S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py` | テスト（TC-046・TC-047。PS-033） |
 | 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03。TC-048。結果は `test-results/tc-048-check-list.xml`） |
 | 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18） |
 | M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039） |
@@ -151,7 +153,7 @@
 | C1〜C3 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/texts.py` | コード（PS-070。`.ai/api.md` 3.2） |
 | C1〜C3 と拒否の一覧の受け渡しのテスト | なし | `tests/test_tc008_credentials.py`・`tests/test_tc009_personal.py`・`tests/test_tc010_words.py`・`tests/test_tc011_list_file.py`・`tests/test_tc055_find_credentials.py` | テスト（TC-008〜TC-011・TC-055） |
 | C4 の関数 `find_home_paths` のテスト | なし | `tests/test_tc054_find_home_paths.py` | テスト（TC-054。PS-089） |
-| C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 が呼ぶ。`.ai/api.md` 3.2） |
+| C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 の `tools/verify/repo_scan.py` が呼ぶ。`.ai/api.md` 3.2） |
 | C4〜C6 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/check_c4_c6.py` | コード（PS-071。`.ai/api.md` 3.2） |
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
 | C7（Metrics の定義・期間・測定区分・未計測の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |

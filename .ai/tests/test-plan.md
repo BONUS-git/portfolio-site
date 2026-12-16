@@ -30,7 +30,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-004 | FR-004 | 単体 | `schema/<セクション>.schema.json` が 6 つあり、`content/` の各 JSON が対応する型に合う（`sh scripts/check.sh` が確かめる）。`metrics.json` の指標は `id`（`^[a-z][a-z0-9-]*$`）を持ち、`overview.json` は `metric_highlights`（1 件以上）を持つ型である | PS-068 |
 | TC-005 | FR-004 | 単体 | 必須の欄がない・型が違う・型にない欄がある一時のデータで、スキーマの検査が失敗する（終了の値が 0 でない）。通る形も同じテストの中で確かめる | PS-068 |
 | TC-006 | FR-005 | 単体 | `content/` のサンプルの値が架空だけである: URL のホストは `example.invalid` だけで、プロジェクト名は「プロジェクト A」の形。メールアドレス・実在の人や団体の名前の欄がない。あわせて、私生活（お金・収入・給与・家族・健康・住まい・契約）の語・金額の形・名前の由来の語・絶対パスの形がサンプルの本文（JSON と `content/text/`）にない（固定の点検。点検が偽の文で当たる自己テストつき）（固定の点検） | PS-068 |
-| TC-007 | FR-006 | 単体 | `tools/` の Python が、ネットワークと DB の標準ライブラリ（`socket`・`urllib`・`http`・`ssl`・`sqlite3` など）を import せず、読む場所が `content/`・`schema/`・`templates/`・`assets/` だけである（import と開くパスを調べる固定のテスト）。`content/text/` の外を指すパス（`..`・絶対パス・URL）はスキーマの検査で断る | PS-069 |
+| TC-007 | FR-006 | 単体 | `tools/` の Python が、ネットワークと DB の標準ライブラリ（`socket`・`urllib`・`http`・`ssl`・`sqlite3` など）を import せず、読む場所が `content/`・`schema/`・`templates/`・`assets/` だけである（import と開くパスを調べる固定のテスト）。除外は S-16 の `tools.verify.repo_scan` だけ（確かめの台本 `check.sh` からだけ呼ばれ、レポジトリ全体を読む。ほかの `tools/` のコードから import されないことをテストで確かめる）。`content/text/` の外を指すパス（`..`・絶対パス・URL）はスキーマの検査で断る | PS-069 |
 | TC-008 | FR-007 | 単体 | C1: 認証情報の形（API キー・トークン・パスワード・秘密鍵。テストの中で組み立てた偽の値）を混ぜた一時のデータで `python3 -m tools.verify content` が終了の値 1・項目 `C1` で失敗し、サンプルは通る。失敗の行に値が出ない | PS-070 |
 | TC-009 | FR-008 | 単体 | C2: メールアドレス・電話番号の形（偽の値）を混ぜると終了の値 1・項目 `C2` で失敗し、サンプルは通る。失敗の行に値が出ない | PS-070 |
 | TC-010 | FR-009 | 単体 | C3: `tests/fixtures/deny-list.fake.txt` の語（`FAKE-` で始まる語）を混ぜると終了の値 1・項目 `C3` で失敗し、サンプルは通る。失敗の行に語が出ない | PS-070 |
@@ -69,15 +69,15 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-043 | FR-037 | 単体 | ビルドの結果の検査が、`<script`・外への読み込み（外の `src`・`href`・`@import`・`url()`）・許さない種類のファイル（HTML・CSS・画像以外）を混ぜた一時の出力で失敗する。内部システムへの着信接続を前提にする設定（受け口・転送の設定）のファイルがレポジトリにないことも固定の点検で確かめる | PS-082 |
 | TC-044 | FR-038 | 文書 | `.ai/deploy/readiness.md` に継続運用の費用の見込みの節があり、ホスティング・ドメイン・このレポジトリ側の自動の実行の環境のそれぞれの月額（または年額）と前提が書かれている | PS-083 |
 | TC-045 | FR-039 | 文書 | 費用の見込みが案 A（独自ドメインなし・年 0 円）の前提で書かれ、BONUS 側の更新の処理の費用を入れていない（その旨の 1 行がある）。実在のアカウント・ドメインの名前がない | PS-083 |
-| TC-046 | FR-007 | 部品 | PS-033 のレポジトリ全体の点検（S-16。`.ai/security.md` 6.）が、`content/` の外のファイルに認証情報の形（`FAKE-` で始まらない偽の値）を置いた一時のレポジトリで失敗し、置かない形で通る。失敗の出力にファイル名と項目だけがあり、見つけた値がない | PS-033 |
-| TC-047 | FR-010 | 部品 | S-16 が、ユーザー名を含む絶対パスの形を置いた一時のレポジトリで失敗し、`tests/fixtures/` の偽の値と `FAKE-`・`example.invalid` の語では失敗しない | PS-033 |
+| TC-046 | FR-007 | 部品 | PS-033 のレポジトリ全体の点検（S-16。`.ai/security.md` 6.）が、`content/` の外の追跡中・未追跡のファイルに認証情報の形（`FAKE-` で始まらない偽の値）を置いた一時のレポジトリで失敗し、置かない形と git が無視するファイルで通る。失敗の出力にファイル名と項目（`S-16: <パス>: C1`）だけがあり、見つけた値がない。ファイルの一覧が 0 件なら終了の値 2 で落ちる（`tests/test_tc046_repo_wide_credentials.py`） | PS-033 |
+| TC-047 | FR-010 | 部品 | S-16 が、ユーザー名を含む絶対パスの形（5 つの形・記号リンクの指す先・UTF-8 でないファイルの中）を置いた一時のレポジトリで失敗し（項目 `C4`）、`tests/fixtures/` の偽の値と、当たった範囲の中に語の頭の `FAKE-`・`example.invalid` がある値では失敗しない。範囲の外の `FAKE-` では免れない（`tests/test_tc047_repo_wide_home_paths.py`） | PS-033 |
 | TC-048 | FR-009 | 部品 | PS-037 の拒否の一覧の点検（`scripts/check.sh` の S-02）のテスト `tests/check-deny-list.test.sh` が、利用者の git の全体の除外の設定（`core.excludesFile`・既定の `git/ignore`）と `TMPDIR` の置き場によらず、通る形と失敗する形の結果が変わらない。与えた外の設定が本当に効くこと（対照）と、結果が `test-results/tc-048-check-list.xml`（JUnit XML）に書かれることも確かめる | PS-037 |
 | TC-049 | FR-015 | 部品 | PS-068 の版の点検が、`.python-version` が `3.12` の 1 行であることと、`python3` の版を Python のコードを動かす前に比べ、ないか違えば失敗し（一時の `.python-version` で `3.11` を与える）、一致すれば通ることを確かめる（NFR-007・ADR 0008） | PS-068 |
 | TC-050 | FR-009 | 結合 | `scripts/build.sh` の `DENY_LIST_FILE` の断る条件: 環境変数がない・空・存在しないパス・ディレクトリ・数える行のない一覧のそれぞれで、`scripts/build.sh` が終了の値 0 でなく、ページの生成に進まず、`dist/` が残らない。偽の一覧（`tests/fixtures/deny-list.fake.txt`）では公開前検証に渡る。失敗の出力に一覧の行の中身が出ない | PS-073 |
 | TC-051 | FR-015 | 部品 | 環境の計画の表の点検（S-17。`.ai/security.md` 6.）が、通る形の `.ai/environment.md` で通り、最後の節が「## マスターが用意するもの」でない・見出しの行が 5 列でない・データの行がない・列が足りない・場所が `ジョブ` か `CI` でない・確かめ方が `<道具> --version` でない・待つチケットの形が違う、のそれぞれで失敗する（NFR-007。いちばん近い FR を FR-015 とした `[assumed]`） | PS-084 |
 | TC-052 | FR-015 | 部品 | S-17 の自己テスト（S-18。`tests/check-environment.test.sh`）が `scripts/check.sh` から動き、`tests/fixtures/environment.*.md` の通る例と落ちる例の結果が、利用者の git の設定によらず変わらない（NFR-007） | PS-084 |
 | TC-053 | FR-015 | 部品 | Python のテストの台本 `tests/run_tests.py` が、通るテストで終了の値 0、落ちるテストで終了の値 1 になり、結果を JUnit XML に書く（`scripts/check.sh` が `test-results/` に出す）（NFR-007） | PS-068 |
-| TC-054 | FR-010 | 部品 | C4 の関数 `tools.verify.rules_c4_c6.find_home_paths`（PS-033 から呼ぶ）が、`content/` の項目でないものを含むどの文字列でも、偽のユーザー名を含む絶対パスの形で当たった範囲 `(開始, 終了)` だけを返し（値は返さない）、URL の経路の `/home/` や相対パスのようなきれいな文字列では空を返す（`.ai/api.md` 3.2） | PS-089 |
+| TC-054 | FR-010 | 部品 | C4 の関数 `tools.verify.rules_c4_c6.find_home_paths`（PS-033 から呼ぶ）が、`content/` の項目でないものを含むどの文字列でも、偽のユーザー名を含む絶対パスの形で当たった範囲 `(開始, 終了)` だけを返し（値は返さない）、URL の経路の中の `home` の段や相対パスのようなきれいな文字列では空を返す（`.ai/api.md` 3.2） | PS-089 |
 | TC-055 | FR-007 | 部品 | C1 の関数 `tools.verify.rules.find_credentials`（PS-033 から呼ぶ）が、偽の認証情報の形を含む文字列で当たった範囲 `(開始, 終了)` だけを返し、ふつうの文（`password: 必須` のような値のない形を含む）では空を返す（`.ai/api.md` 3.2） | PS-070 |
 
 ## TC を置かないもの

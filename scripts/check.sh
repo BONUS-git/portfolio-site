@@ -51,6 +51,16 @@ not_fake=$(grep -v -E '^(#|[[:space:]]*$)' "$fake_list" | grep -c -v '^FAKE-' ||
 [ "$not_fake" -eq 0 ] \
     || { echo "偽の拒否の一覧に FAKE- で始まらない行が $not_fake 行ある: $fake_list" >&2; exit 1; }
 
+# レポジトリ全体の点検（S-16。.ai/security.md 6.）。追跡中と無視されていない未追跡のファイルに、C1（認証情報の形）と
+# C4（ユーザー名を含む絶対パスの形）の規則をかける。一覧は一時のファイルを通して渡し、git の失敗が隠れないようにする。
+# 失敗のときはファイル名と項目（C1・C4）だけを出し、見つけた値は出さない（.ai/api.md 3.2）。tools/ からは git を呼ばない（TC-007）
+scan_list=$(mktemp)
+trap 'rm -f "$scan_list"' EXIT
+git ls-files -z --cached --others --exclude-standard > "$scan_list" \
+    || { echo "S-16: git ls-files が失敗した" >&2; exit 1; }
+python3 -m tools.verify.repo_scan "$scan_list" || { echo "S-16: レポジトリ全体の点検が失敗した" >&2; exit 1; }
+rm -f "$scan_list"
+
 # 環境の計画の表の点検（S-17。.ai/security.md 6.）。秘書は .ai/environment.md の最後の節の表を読んで、マスターに道具の
 # 用意を頼む（DLG-20）。表の形をここで確かめる。失敗のときはファイル名と項目（と行の番号）だけを出し、表の中身は出さない。
 env_doc=.ai/environment.md
