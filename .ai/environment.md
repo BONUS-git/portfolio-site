@@ -25,7 +25,7 @@ M1 の開発と検証の環境の計画を書く。書くのはスタックの�
 | 更新の方式 | 公開用データの更新はレポジトリへのコミット。公開前検証は BONUS の手元・送るたび・取り込みのあとの 3 か所で動く | ADR 0007 |
 | テスト | `unittest`（`tests/test_*.py`）と、既存のシェルのテスト（`tests/*.test.sh`）。どちらも `scripts/check.sh` から動かす | ADR 0008・`.ai/architecture.md` 3. |
 | シェル | 台本は POSIX の `sh` で書く | `[assumed]` |
-| 版管理 | `git`。`scripts/check.sh` の S-01 が `git rev-parse`・`git ls-files` を、S-16 が `git ls-files -z` を使い、M1-6 で作る S-15 が `git merge-base`・`git diff` を使う | `.ai/security.md` 6. |
+| 版管理 | `git`。`scripts/check.sh` の S-01 が `git rev-parse`・`git ls-files` を、S-16 が `git ls-files -z` を使い、S-15 が `git merge-base`・`git diff` を使う | `.ai/security.md` 6. |
 
 `[assumed]` の理由:
 
@@ -83,7 +83,7 @@ M1 では IaC のファイルを作らず、使わない（配信は M1 の外�
 |---|---|---|---|---|
 | `python3` | `3.12`（ADR 0008） | ジョブ | `python3 --version` | PS-068 |
 | `python3` | `3.12`（ADR 0008） | CI | `python3 --version` |  |
-| `git` | `2` `[assumed]`（`scripts/check.sh` が `git rev-parse`・`git ls-files` を使い、M1-6 で作る S-15 が `git merge-base` を使う） | ジョブ | `git --version` |  |
+| `git` | `2` `[assumed]`（`scripts/check.sh` が `git rev-parse`・`git ls-files` を使い、S-15 が `git merge-base` を使う） | ジョブ | `git --version` |  |
 | `git` | `2` `[assumed]`（同上） | CI | `git --version` |  |
 
 - 秘書はこの表を読んで、マスターに道具の用意を頼む（DLG-20）。行は道具と場所ごとに 1 行。場所は `ジョブ` か `CI`、
