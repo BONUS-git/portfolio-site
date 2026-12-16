@@ -98,7 +98,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   にあり、`status.metrics` の中と `metric_highlights` と重ならない）。
   理由: FR-017 は「公開用データから」概要・状況・特徴を出すので、
   状況と特徴の文字をテンプレートに固定で書かず、型に持たせる。測定区分のない数が Overview に出る抜け道を作らない。ナビの名前と導線の文字は `templates/site.json`（サイトの
-  殻の値）に置く。「いまの動き」とプロジェクトの進捗の panel は、次の Development の欄から出す（G-056）
+  殻の値）に置く。「いまの動き」（`history` の新しい順の先頭 4 件）とプロジェクトの進捗の panel（`projects`）は、次の Development の欄から出す
 - Development の欄 `[assumed]`（FR-020・FR-021）: `development.json` は `projects`・`history`・`next` の 3 つを必ず持つ（0 件でもよい）。
   - `projects`: `{name, summary, status, progress}`。`status` は `active`（開発中）か `done`（完了）、`progress` は 0〜100 の整数
   - `history`: 公開できる開発履歴の `{date, project, kind, title, resolution?}`。`date` は `YYYY-MM-DD`（暦にある日）、

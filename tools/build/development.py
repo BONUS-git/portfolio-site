@@ -25,6 +25,28 @@ def _section_body(templates_dir, key, items, wrap):
     return Markup(wrap % join(items))
 
 
+def timeline_items(templates_dir, path, dev, limit=None):
+    """履歴を日付の新しい順（同じ日はファイルの順）に並べた項目の一覧。`limit` があれば先頭からその件数。"""
+    items = []
+    ordered = sorted(enumerate(dev["history"]), key=lambda t: t[1]["date"], reverse=True)
+    for i, h in ordered[:limit]:
+        name = "timeline-done" if h["kind"] == "done" else "timeline-issue"
+        if h["kind"] == "issue" and "resolution" not in h:
+            raise BuildError(path, f"$.history[{i}]")
+        items.append(partial(
+            templates_dir, name, date=h["date"], project=h["project"], title=h["title"],
+            resolution=h.get("resolution", ""),
+        ))
+    return items
+
+
+def project_state(path, i, p):
+    """プロジェクトの状態の (css のクラス, 表示の文字)。知らない状態は BuildError。"""
+    if p["status"] not in STATE:
+        raise BuildError(path, f"$.projects[{i}].status")
+    return STATE[p["status"]]
+
+
 def build_development(content_dir, templates_dir):
     """development.html の文字列を返す。失敗は BuildError。"""
     content_dir = Path(content_dir)
@@ -37,15 +59,7 @@ def build_development(content_dir, templates_dir):
     for n in dev["next"]:
         next_by_project.setdefault(n["project"], n["text"])
 
-    history = []
-    for i, h in sorted(enumerate(dev["history"]), key=lambda t: t[1]["date"], reverse=True):
-        name = "timeline-done" if h["kind"] == "done" else "timeline-issue"
-        if h["kind"] == "issue" and "resolution" not in h:
-            raise BuildError(path, f"$.history[{i}]")
-        history.append(partial(
-            templates_dir, name, date=h["date"], project=h["project"], title=h["title"],
-            resolution=h.get("resolution", ""),
-        ))
+    history = timeline_items(templates_dir, path, dev)
 
     nexts = [
         partial(templates_dir, "next-item", when=n["when"], project=n["project"], text=n["text"])
@@ -54,9 +68,7 @@ def build_development(content_dir, templates_dir):
 
     projects = []
     for i, p in enumerate(dev["projects"]):
-        if p["status"] not in STATE:
-            raise BuildError(path, f"$.projects[{i}].status")
-        state_class, state_label = STATE[p["status"]]
+        state_class, state_label = project_state(path, i, p)
         progress = int(p["progress"])
         projects.append(partial(
             templates_dir, "project", name=p["name"], summary=p["summary"], state_class=state_class,
