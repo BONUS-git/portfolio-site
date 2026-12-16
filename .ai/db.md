@@ -115,8 +115,13 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   `scope`（担当範囲）・`tech`（技術）・`scale`（規模）・`results`（成果）を持つ（`years`・`bonus_role` 以外は 1 件以上の文字列の配列）。
   `name` は個人名の欄ではなく、表示名の欄（FR-027・OQ-002 の暫定「Developer A」）。会社名・顧客名・個人名・案件名の欄は持たない
 - 指標の欄 `[assumed]`（FR-013・FR-022）: 各指標は `definition`（定義）・`method`（算出方法）・`period`（対象期間）・
-  `source`（取得元）・`measurement`（`measured`＝実測・`estimated`＝推定・`manual`＝手動入力・`not-measured`＝未計測）・
-  `note` を必ず持ち、`value`・`unit` は任意（未計測は値を持たない）
+  `source`（取得元）・`measurement`（`measured`＝実測・`estimated`＝推定・`manual`＝手動入力・`not-measured`＝未計測・
+  `in-progress`＝計測中）・`note` を必ず持ち、`value`・`unit` は任意（未計測・計測中は値を持たない）。
+  分母と分子は数の欄を持たず、`method`（算出方法の文）を「分母と分子」として出す（FR-022）
+- 推移と制約の欄 `[assumed]`（FR-022・NFR-012）: 各指標は任意の `trend`（`{label, value}` の配列。2 件以上。`label` は 40 字まで）を
+  持てる。値を持たない区分（未計測・計測中）は `trend` も持てない（C7 が断る）。`metrics.json` の最上位は任意の
+  `limits`（測定上の制約の文の配列。1 文 200 字まで）を持てる。ページは `limits` の文のあとに、値のない指標ごとの 1 文を生成で足す。
+  開発コスト（`development-cost`）は、OQ-003 の答えまで `not-measured` 以外・`value`・`trend` を生成が断る（G-003 の暫定）
 - 指標の ID `[assumed]`: `metrics.json` の各指標は `id` を持つ。ファイルの中で一意で、形は `^[a-z][a-z0-9-]*$`。
   `overview.json` の `metric_highlights` は、抜粋する指標の `id` の配列（1 件以上・同じ ID を 2 度書かない）（2.）
 

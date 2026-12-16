@@ -8,7 +8,7 @@ from pathlib import Path
 from tests.support import CONTENT, build_pages, dump, load, run_build, run_verify, temp_content
 
 TILE = re.compile(r'<li class="tile" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
-CATEGORY_LABELS = {"measured": "実測", "estimated": "推定", "manual": "手動入力", "not-measured": "未計測"}
+CATEGORY_LABELS = {"measured": "実測", "estimated": "推定", "manual": "手動入力", "not-measured": "未計測", "in-progress": "計測中"}
 
 
 def tiles(page):
@@ -32,7 +32,7 @@ class Tc021MetricHighlights(unittest.TestCase):
                 self.assertIn(html.escape(m["period"]), tile)
                 self.assertIn(html.escape(m["note"]), tile)
                 self.assertIn(CATEGORY_LABELS[m["measurement"]], tile)
-                if m["measurement"] != "not-measured":
+                if m["measurement"] not in ("not-measured", "in-progress"):
                     self.assertIn(f'<span class="val">{m["value"]}<small>{html.escape(m["unit"])}</small></span>', tile)
 
     def test_tc021_not_measured_shows_label_and_note_without_a_number(self):

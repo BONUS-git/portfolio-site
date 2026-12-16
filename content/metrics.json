@@ -10,7 +10,15 @@
       "value": 12,
       "unit": "%",
       "measurement": "measured",
-      "note": "架空のサンプルの値です。"
+      "note": "架空のサンプルの値です。",
+      "trend": [
+        {"label": "2000-01 前半", "value": 8},
+        {"label": "2000-01 後半", "value": 6},
+        {"label": "2000-02 前半", "value": 9},
+        {"label": "2000-02 後半", "value": 11},
+        {"label": "2000-03 前半", "value": 10},
+        {"label": "2000-03 後半", "value": 12}
+      ]
     },
     {
       "id": "test-pass-rate",
@@ -45,6 +53,20 @@
       "source": "なし（架空）",
       "measurement": "not-measured",
       "note": "未計測です（架空）。"
+    },
+    {
+      "id": "intervention-density",
+      "label": "人の介入の密度（架空）",
+      "definition": "変更 1 件あたりに人が介入した回数（架空）",
+      "method": "介入の回数 ÷ 完了した変更の数（架空）",
+      "period": "架空の期間: 2000-03 から",
+      "source": "架空の記録 D",
+      "measurement": "in-progress",
+      "note": "計測を始めたところです（架空）。"
     }
+  ],
+  "limits": [
+    "期間が短く件数も少ないため、割合は期間ごとに大きく動きます（架空）。",
+    "変更の大きさをそろえていません。件数の比べは目安です（架空）。"
   ]
 }
