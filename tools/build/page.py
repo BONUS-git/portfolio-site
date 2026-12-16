@@ -36,9 +36,19 @@ def layout(templates_dir, site, current_href, page_title, status_state, main, re
         )
         for s in site["sections"]
     )
+    base_url, og_image = site["base_url"], site["og_image"]
+    if not (isinstance(base_url, str) and base_url.startswith("https://") and base_url.endswith("/")):
+        raise BuildError("templates/site.json", "$.base_url")
+    if not (isinstance(og_image, str) and og_image and not any(c in og_image for c in "/:") and ".." not in og_image):
+        raise BuildError("templates/site.json", "$.og_image")
+    # ページごとの説明: セクションの summary とサイトの説明をつなぐ [assumed]
+    summary = next((s["summary"] for s in site["sections"] if s["href"] == current_href), None)
+    description = f"{summary}。{site['description']}" if summary else site["description"]
+    og_url = base_url if current_href == "index.html" else base_url + current_href
     return render_file(
         Path(templates_dir) / "layout.html", "templates/layout.html",
-        title=f"{page_title} — {site['site_name']}", description=site["description"],
+        title=f"{page_title} — {site['site_name']}", description=description,
+        site_name=site["site_name"], og_url=og_url, og_image=base_url + og_image,
         nav=nav, status_state=status_state, main=main,
         last=updates_view.last_time(templates_dir, records), rail=updates_view.rail(templates_dir, records),
         foot_last=Markup("最終更新 %s（JST）・" % updates_view.last_time(templates_dir, records)) if records else Markup(""),
