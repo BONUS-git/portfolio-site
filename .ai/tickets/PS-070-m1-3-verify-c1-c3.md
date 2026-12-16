@@ -16,6 +16,7 @@ TC-008・TC-009・TC-010・TC-011。
 - 作る: `DENY_LIST_FILE` の受け取り。渡らない・空・読めない（存在しない・ディレクトリ）・数える行がないときは終了の値 2。
   `scripts/build.sh` が `tools.verify content` に渡す形は PS-073 が作る（`.ai/security.md` の断る条件のとおり。
   この変更では `tools.verify content` の入口で確かめる）。`scripts/check.sh` は外の `DENY_LIST_FILE` を受けず、偽の一覧を自分で渡す
+- C1 の規則は、PS-033（S-16。レポジトリ全体の点検）が同じ実装を呼ぶので、呼べる形（関数）で置く
 - 失敗の出力は項目とファイル名だけで、見つけた値と一覧の行の中身を出さない（ADR 0001・`.ai/api.md` 3.2）
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・自動の実行の定義・外の依存・本物の一覧（レポジトリの外）
 
@@ -31,5 +32,6 @@ TC-008・TC-009・TC-010・TC-011。
 - [ ] TC-011: `tools.verify content` の入口で、`DENY_LIST_FILE` が渡らない・空・存在しない・ディレクトリ・数える行がない、の
   それぞれで終了の値 2 になるテストがある。`scripts/check.sh` が外の値を受けず偽の一覧を渡すことと、失敗の出力に一覧の行の中身が
   出ないことも確かめる（`scripts/build.sh` 側は PS-073 の TC-050）
+- [ ] C1 の規則が、PS-033 から呼べる関数として `tools/verify/` に置かれている
 - [ ] 上のテストの名前に TC の番号が入っている
 - [ ] `sh scripts/check.sh` が通る
