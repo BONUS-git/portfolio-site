@@ -1,5 +1,5 @@
 # PS-084 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける
-状態: open
+状態: done
 M: M1
 種類: 実装
 
@@ -12,7 +12,8 @@ TC と結びつける。
 ## 範囲
 
 - 変える: `tests/check-environment.test.sh` のケース名（出力の行）に TC-051（S-17 の通る形・失敗する形）と TC-052（自己テストが
-  `scripts/check.sh` から動き、利用者の git の設定によらないこと）を入れる。点検の中身は変えない
+  `scripts/check.sh` から動き、利用者の git の設定によらないこと）を入れる。TC-052 のケース（`scripts/check.sh` から動くこと・外の設定の対照・外の設定つきの動かし直し）と、結果の JUnit XML の書き出し
+  （`test-results/tc-051-052-check-environment.xml`）を足す。点検の中身は変えない
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・自動の実行の定義・外の依存・`.ai/environment.md` の表
 
 ## 依存
@@ -21,7 +22,7 @@ TC と結びつける。
 
 ## 受け入れ確認
 
-- [ ] TC-051: 通る形と、`.ai/tests/test-plan.md` の TC-051 に書いた失敗する形のそれぞれが、TC-051 を名前に持つケースで確かめられている
-- [ ] TC-052: 自己テストが `scripts/check.sh` から動き、利用者の git の設定によらず結果が変わらないことが、TC-052 を名前に持つケースで確かめられている
-- [ ] 上のテストの名前に TC の番号が入っている
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-051: 通る形と、`.ai/tests/test-plan.md` の TC-051 に書いた失敗する形のそれぞれが、TC-051 を名前に持つケースで確かめられている
+- [x] TC-052: 自己テストが `scripts/check.sh` から動き、利用者の git の設定によらず結果が変わらないことが、TC-052 を名前に持つケースで確かめられている
+- [x] 上のテストの名前に TC の番号が入っている
+- [x] `sh scripts/check.sh` が通る
