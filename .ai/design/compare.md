@@ -3,7 +3,8 @@
 基準: `.ai/design/mock/ac-timeline/`（マスターが確かめたモック。`.ai/design/notes.md` 6. の合意）
 幅: PC は 1280px、スマートフォンは 390px `[assumed]`（`.ai/design/notes.md` 1. の見方と同じ）
 対象: `scripts/build.sh` が作る `dist/` の 6 ページ（`index.html`・`development.html`・`metrics.html`・`architecture.html`・
-`developer.html`・`updates.html`）。点検は `tests/check_design.py`（TC-061・TC-040。`scripts/check.sh` から動く。12 枚の実在 TC-039 は PS-097）
+`developer.html`・`updates.html`）。点検は `tests/check_design.py`（TC-061・TC-040・TC-065。`scripts/check.sh` から動く。TC-065 は 12 枚のどれも置かれていなければ TC-061 と同じ点検、
+1 枚でも置かれていれば 12 枚の実在と全行の `済み`（TC-039）を求める。`--require-shots` への替えは PS-097）
 
 ## 読み方
 
@@ -12,7 +13,8 @@
   「本文へ」・`aria-current="page"`・3 段の幅の区切り・390px で 1 列になる規則）
 - 見た目（面の並び・背景の画像の見え方・mask の境・文字の折り返し）は、ジョブがブラウザを動かせず画像を撮れないので確かめていない。
   マスターが `.ai/design/notes.md` 1. の見方で確かめるものに残す。スクリーンショットを撮る作業は G-059（M1）。
-  撮るまで「撮った」は `未（G-059）` で、撮ったら `済み` にする（`.ai/design/shots/README.md`）
+  撮るまで「撮った」は `未（G-059）` で、撮ったら `済み` にする。1 枚でも置くと TC-065 が全行の `済み` と 12 枚の実在を求めるので、
+  12 枚と全行の `済み` は同じコミットで置く（`.ai/design/shots/README.md` の手順 3.）
 - 「違い」は `.ai/design/notes.md` 9. のそのページの節の要点。9. にない違いが見つかったら、理由と一緒に 9. へ足す
 
 ## 全ページに共通の違い

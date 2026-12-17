@@ -49,7 +49,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   ② `content/` の外の点検と、続けて `content/updates.json` の追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`。直後にデザインの点検 `python3 -m tests.check_design --repo . --dist "$tmp/dist"`
-  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040。12 枚のスクリーンショットの実在 TC-039 は `--require-shots`。PS-097 が足す）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
+  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-065。呼び出しは `--require-shots-once-placed` 付きで、12 枚のスクリーンショットがどれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検。置かれたあと PS-097 が `--require-shots` に替える）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
   テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
   「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を

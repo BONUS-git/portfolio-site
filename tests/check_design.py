@@ -1,6 +1,6 @@
 """デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
 
-使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-background]
+使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots | --require-shots-once-placed] [--require-background]
 終了の値: 通れば 0、見つけたら 1、引数の誤り・読めないファイルは 2。
 出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
 
@@ -8,7 +8,10 @@
 - TC-002 `check_agreement`: notes.md に確かめ済みの状態と合意の節があり、compare.md の基準がモック ac-timeline を指す
 - TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
   （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
-- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。PS-097 から check.sh に入れる）
+- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。置かれたあと PS-097 が
+  `--require-shots-once-placed` を `--require-shots` に替えて check.sh に入れる）
+- TC-065 `shots_placed`・`--require-shots-once-placed`（部品。TC-039 の部品）: 12 枚のどれも置かれていなければ TC-061 と同じ点検、
+  1 枚でも置かれていれば TC-039 と同じ点検（記号リンクも置かれたものとして数える）
 - TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）
 - TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（置かれたあと PS-093 が check.sh に入れる）
 - TC-040 `check_pages`: 生成した全ページの viewport・本文へ・aria-current・3 段の幅の区切り・390px で 1 列の定義（--dist があるとき）
@@ -187,6 +190,13 @@ def check_compare(repo, require_shots=False):
     return problems
 
 
+def shots_placed(repo):
+    """12 個の名前のどれかが置かれていれば True（TC-065。記号リンクも置かれたものとして数える）。"""
+    shots = Path(repo) / ".ai" / "design" / "shots"
+    return any((shots / f"{slug}-{mark}.png").is_symlink() or (shots / f"{slug}-{mark}.png").exists()
+               for _, slug, _ in PAGES for _, mark in WIDTHS)
+
+
 def _read_bytes(path):
     try:
         return Path(path).read_bytes()
@@ -275,12 +285,15 @@ def main(argv):
     parser.add_argument("--repo", required=True)
     parser.add_argument("--dist")
     parser.add_argument("--require-shots", action="store_true")  # 12 枚の実在も求める（TC-039。PS-097 から）
+    # 1 枚でも置かれていれば 12 枚の実在を求める（TC-065。置かれるまでは TC-061 と同じ）
+    parser.add_argument("--require-shots-once-placed", action="store_true")
     parser.add_argument("--require-background", action="store_true")  # 背景の画像の実在も求める（TC-064。PS-093 の残りから）
     args = parser.parse_args(argv)  # 引数の誤りは終了の値 2
     if not Path(args.repo).is_dir() or (args.dist is not None and not Path(args.dist).is_dir()):
         print("デザインの点検: 場所が読めない", file=sys.stderr)
         return 2
-    problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, args.require_shots)
+    require_shots = args.require_shots or (args.require_shots_once_placed and shots_placed(args.repo))
+    problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, require_shots)
     problems += check_background(args.repo, args.require_background)
     if args.dist is not None:
         problems += check_pages(args.dist)
