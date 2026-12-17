@@ -19,6 +19,9 @@ def _text_path_ok(value, content_dir):
     parts = value.split("/")
     if ".." in parts or "" in parts or parts[0] != "text":
         return False
+    # 記号リンクの `text` と、記号リンクのファイルは読まない（外のファイルを開かない）
+    if (Path(content_dir) / "text").is_symlink() or (Path(content_dir) / value).is_symlink():
+        return False
     base = (Path(content_dir) / "text").resolve()
     try:
         target = (Path(content_dir) / value).resolve()
