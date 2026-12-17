@@ -168,6 +168,7 @@
 | 本文のパス・指標の ID・`development.json` の中の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069・PS-074。S-11。`.ai/db.md` 3.1） |
 | `content/` に置けるものの点検（知らないファイル・記号リンクを断る） | なし | `tools/verify/layout.py` | コード（PS-095。S-11。`.ai/api.md` 3.2） |
 | `content/` の知らないファイルと記号リンクのテスト | なし | `tests/test_tc059_content_unknown_files.py` | テスト（TC-059。PS-095） |
+| スキーマで落ちた JSON の C1〜C6 のテスト | なし | `tests/test_tc066_schema_failed_texts.py` | テスト（TC-066。PS-110） |
 | `content/updates.json` の追記だけの点検 S-23（`scripts/check.sh` の ②。分かれ目の記録の列が先頭に残る） | `.ai/diagrams/sequence-m1-update-receive.md` | `tools/verify/append_only.py` | コード（PS-096。S-23。`.ai/security.md` 6.） |
 | S-23 の通る形と失敗する形 | なし | `tests/test_tc060_updates_append_only.py` | テスト（TC-060・TC-062。PS-096） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
