@@ -377,3 +377,4 @@
 | PS-111 | なし | `.ai/tickets/PS-111-g063-repo-scan-non-utf8-names.md` | G-063 repo_scan が UTF-8 でない名前を点検から外さない |
 | PS-112 | なし | `.ai/tickets/PS-112-g027-confirm-adr0005-refs.md` | G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる |
 | PS-113 | なし | `.ai/tickets/PS-113-r059-master-work-requests.md` | R-059 M1 を閉じるマスターの作業をマスターへの依頼にする |
+| PS-114 | なし | `.ai/tickets/PS-114-g066-ticket-owner-line.md` | G-066 open のチケットの 5 行目に `担当:` の行を足す |
