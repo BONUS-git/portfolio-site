@@ -16,7 +16,7 @@ M: M1
 - 変える: `tests/test_tc041_ogp.py`（画像を消した一時の出力で終了の値 1・項目 `dist` になるテスト。名前に TC-041）
 - 変える: `.ai/gaps.md` G-060 の理由の担当を PS-099 にし、
   点検とテストを足したあと理由に `残りはない` を書く。受け入れ確認がすべて済めば `状態: done`
-- 変える: `.ai/roadmap.md` 4. の表の PS-099 の行（M1-7（F-12）・前に要るもの PS-093・TC-041）
+- 変える: `.ai/roadmap.md` 4. の表の PS-099 の行（行はある。前に要るものは変えない）
 - 変える（G-060 を「未実装」と書く記述を今の状態に直す）: `.ai/tests/test-plan.md` TC-041・`.ai/security.md` S-14・
   `.ai/api.md`・`.ai/architecture.md` の SEO・OGP の行・`.ai/INDEX.md` の `tools/verify/dist.py` の行・
   `tools/verify/dist.py` と `tests/test_tc041_ogp.py` の docstring
@@ -24,7 +24,7 @@ M: M1
 
 ## 依存
 
-- `.ai/gaps.md` G-060 の行が挙げる画像のチケット PS-093（G-057）が done（`assets/background.jpg` がレポジトリにある）
+- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`assets/background.jpg` がレポジトリにある）
 
 ## 受け入れ確認
 

@@ -19,8 +19,8 @@ M: M1
 - 変える: `.ai/INDEX.md` に `compare.md` と `shots/` の行
 - 変える: `.ai/gaps.md`（G-059 を足す）・`.ai/roadmap.md` 4. の PS-097 の行・`.ai/design/notes.md` 9.・
   `.ai/tests/test-plan.md` の TC-039・TC-061・`scripts/check.sh` の段を書く文書（`.ai/api.md`・`.ai/architecture.md`・`.ai/async.md`）
-- 順: PS-092・PS-093・PS-095・PS-096（M1-7 の全体の確かめより前に済ませる）は、`.ai/roadmap.md` 4. のこのチケットの行の
-  「前に要るもの」に入っている。比べの表の Overview の行と「全ページに共通の違い」は、PS-092・PS-093 がそれぞれの範囲で直す
+- 順: PS-092 は `.ai/roadmap.md` 4. のこのチケットの行の「前に要るもの」に入っている。PS-093・PS-095・PS-096 の
+  あとの確かめは 4. の表の PS-097・PS-101 の行で待つ。比べの表の Overview の行と「全ページに共通の違い」は、PS-092・PS-093 がそれぞれの範囲で直す
   （このチケットでは直さない）。スクリーンショットは撮れない（G-059）ので、PS-097 が受け持つ
 - 変えない: `.ai/mvp.md`・モック（`.ai/design/mock/`）・`.ai/status.md`・自動の実行の定義
 
