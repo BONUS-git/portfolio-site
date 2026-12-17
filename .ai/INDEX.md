@@ -371,3 +371,5 @@
 | PS-107 | なし | `.ai/tickets/PS-107-g015-confirm-publish-waits-m2.md` | G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる |
 | PS-108 | なし | `.ai/tickets/PS-108-r054-architecture-refs-step6.md` | R-054 architecture.md 2.1 の参照の数と⑥の順を実装にそろえる |
 | PS-109 | なし | `.ai/tickets/PS-109-r055-design-check-tc063.md` | R-055 ⑤ のデザインの点検の記述に TC-063 を足す |
+| PS-110 | なし | `.ai/tickets/PS-110-g062-schema-failed-json-c1-c6.md` | G-062 スキーマで落ちた JSON にも C1〜C6 をかける |
+| PS-111 | なし | `.ai/tickets/PS-111-g063-repo-scan-non-utf8-names.md` | G-063 repo_scan が UTF-8 でない名前を点検から外さない |
