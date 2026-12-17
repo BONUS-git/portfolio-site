@@ -1,5 +1,5 @@
 # PS-106 R-051 公開の作業の外待ち 4 行を M2 に向ける
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -25,6 +25,9 @@ ADR 0006 は G-009・G-013 の向かう M を「この ADR では変えない」
 - 変える: `.ai/` の文書の、F-10 の外待ちを指す「ADR 0006」の参照を 0009 にそろえる（`.ai/status.md` と `.ai/reviews/` は変えない）。
   `.ai/deploy/readiness.md` など、G-009 の向かう M を書く記述も同じ変更でそろえる
 - 変える: `.ai/INDEX.md` に ADR 0009 の行を足す
+- 変える: `.ai/roadmap.md` 4. の表に PS-106 の行を足す。G-051 の ADR 0006 の分（ADR 0005 の参照）は ADR 0009 で済むので、行を ADR 0007 の分にする
+- 置く: `.ai/mvp.md` の直し（ADR 0006 の参照を ADR 0009 に・F-13 の「デプロイのあと」の確かめを M2 と書く）は、確かめ済みの
+  `.ai/mvp.md` を変えずに `.ai/gaps.md` G-061（M2）の行に置く
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・0006 以外の ADR
 
 ## 依存
@@ -33,10 +36,11 @@ ADR 0006 は G-009・G-013 の向かう M を「この ADR では変えない」
 
 ## 受け入れ確認
 
-- [ ] G-009・G-013・G-029・G-030 の向かう M が M2 で、理由に「M1 は暫定（偽の一覧・example.invalid）で確かめた」がある
-- [ ] M1 に向かう `[外待ち]` の行が、G-001・G-002・G-005・G-006・G-057 だけである
-- [ ] ADR 0009 の状態が 1 行で、題が 40 字までで、決定が 1 つである。ADR 0006 の状態が `置き換え（→ 0009）` の 1 行である
-- [ ] `.ai/features.md` の FR-038 の行・`.ai/roadmap.md` 3.・G-042・G-054・`.ai/environment.md` の G-015 と G-009 の記述が、ADR 0009 と食い違わない
-- [ ] `.ai/roadmap.md` 3. と `.ai/deploy/readiness.md` の記述が gaps の行と食い違わない
-- [ ] `.ai/INDEX.md` に ADR 0009 の行がある
-- [ ] `sh scripts/check.sh` が通る
+- [x] G-009・G-013・G-029・G-030 の向かう M が M2 で、理由に「M1 は暫定（偽の一覧・example.invalid）で確かめた」がある
+- [x] M1 に向かう `[外待ち]` の行が、G-001・G-002・G-005・G-006・G-057 だけである
+- [x] ADR 0009 の状態が 1 行で、題が 40 字までで、決定が 1 つである。ADR 0006 の状態が `置き換え（→ 0009）` の 1 行である
+- [x] `.ai/features.md` の FR-038 の行・`.ai/roadmap.md` 3.・G-042・G-054・`.ai/environment.md` の G-015 と G-009 の記述が、ADR 0009 と食い違わない
+- [x] `.ai/roadmap.md` 3. と `.ai/deploy/readiness.md` の記述が gaps の行と食い違わない
+- [x] `.ai/INDEX.md` に ADR 0009 の行がある
+- [x] `.ai/mvp.md` の直しが `.ai/gaps.md` G-061 の行にある
+- [x] `sh scripts/check.sh` が通る
