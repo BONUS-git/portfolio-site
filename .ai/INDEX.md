@@ -367,3 +367,4 @@
 | PS-105 | なし | `.ai/tickets/PS-105-r050-test-plan-waiting-table.md` | R-050 test-plan の答えを待つ表が TC と FR の数えを崩さないようにする |
 | PS-106 | なし | `.ai/tickets/PS-106-r051-publish-waits-to-m2.md` | R-051 公開の作業の外待ち 4 行を M2 に向ける |
 | PS-106 | なし | `.ai/tickets/PS-106-r051-publish-waits-to-m2.md` | R-051 公開の作業の外待ち 4 行を M2 に向ける |
+| PS-107 | なし | `.ai/tickets/PS-107-g015-confirm-publish-waits-m2.md` | G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる |
