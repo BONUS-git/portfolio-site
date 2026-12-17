@@ -256,6 +256,7 @@
 | M1 のシーケンス図の設計のレビューの指摘 R-033〜R-038 | なし | `.ai/reviews/0010-m1-sequence-design-review.md`（読んだ範囲・確かめた結果・指摘） | 設計のレビュー（段階の手順 4・M1） |
 | 2026-12-16 の評価の指摘 R-039〜R-040 | なし | `.ai/reviews/0011-phase-evaluation-2026-12-16.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
 | M1 の実装のセキュリティの見直しの指摘 R-041〜R-045 | なし | `.ai/reviews/0012-m1-security-review.md`（読んだ範囲・`.ai/security.md` の項目ごとの表・指摘） | セキュリティの見直し（PS-094・M1） |
+| 2026-12-17 の点検の指摘 R-054〜R-058 | なし | `.ai/reviews/0014-code-review-2026-12-17.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 
 ## チケット
 
@@ -368,3 +369,5 @@
 | PS-106 | なし | `.ai/tickets/PS-106-r051-publish-waits-to-m2.md` | R-051 公開の作業の外待ち 4 行を M2 に向ける |
 | PS-106 | なし | `.ai/tickets/PS-106-r051-publish-waits-to-m2.md` | R-051 公開の作業の外待ち 4 行を M2 に向ける |
 | PS-107 | なし | `.ai/tickets/PS-107-g015-confirm-publish-waits-m2.md` | G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる |
+| PS-108 | なし | `.ai/tickets/PS-108-r054-architecture-refs-step6.md` | R-054 architecture.md 2.1 の参照の数と⑥の順を実装にそろえる |
+| PS-109 | なし | `.ai/tickets/PS-109-r055-design-check-tc063.md` | R-055 ⑤ のデザインの点検の記述に TC-063 を足す |
