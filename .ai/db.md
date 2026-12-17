@@ -221,21 +221,24 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 作る
 
-- 誰が: ジョブだけ（BONUS は変えない。ADR 0007）
-- どの処理で: 変更として書く。静的ファイルは確かめたモック ac-timeline の `style.css` と、マスターが用意した背景の画像
-  （OQ-008 の決定）が元
+- 誰が: テンプレート・サイトの設定・`assets/style.css` などのテキストのファイルと手順の文書はジョブだけ
+  （BONUS は変えない。ADR 0007）。背景の画像 `assets/background.jpg` はマスターだけ（ジョブは画像のバイトを写せない。
+  G-057 `[外待ち]`）
+- どの処理で: テキストのファイルは変更として書く。元は確かめたモック ac-timeline の `style.css`。背景の画像は、マスターが
+  確かめたモックの画像（`.ai/design/mock/master-images/20261211-948c3381-01.jpg`。OQ-008 の決定）をバイトそのままで
+  `assets/background.jpg` に写してコミットする（G-057。`[assumed]`）
 - どの形式で: `templates/*.html`（`string.Template`）・サイトの設定 `templates/site.json`（サイト名・説明・本番の URL・
   OGP の画像のパス。本番の URL は M1 では `https://example.invalid/`。G-029）・`assets/`（CSS と画像）・
   BONUS 側の手順 `docs/bonus-update.md`（Markdown）（`.ai/architecture.md` 2.3・3.）
 
 #### 保つ
 
-- 置き場所: レポジトリの `templates/`・`assets/`・`docs/`
+- 置き場所: レポジトリの `templates/`・`assets/`・`docs/`（背景の画像は `assets/background.jpg`。ADR 0008）
 - 版の扱い: git のコミットが版。本番の URL は、ホスティングの契約のあとに `templates/site.json` の 1 か所を直す（G-029）
 
 #### 消す
 
-- 消し方: ファイルや欄を消す変更で消す
+- 消し方: ファイルや欄を消す変更で消す。`assets/background.jpg` を消す・差し替えるのもマスター（ジョブは書き換えない。G-057）
 - git の履歴: 消したものも git の履歴に残る。中身はサイトの見た目と設定と手順だけで、拒否の一覧の語・個人情報・認証情報・
   実在の人や団体を入れない（NFR-001。手順の例の値は `example.invalid`・`FAKE-` で始まる語だけ）。背景の画像は公開して
   よいとマスターが決めた（OQ-008）

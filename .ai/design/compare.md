@@ -18,7 +18,7 @@
 ## 全ページに共通の違い
 
 - モックの印（`.mockbar`・`.mock-note`）は出さない。生成したページはモックでないため
-- 背景の画像 `assets/background.jpg` がまだない（G-057・PS-093）。ないあいだ背景は地の色（`--bg`）だけになる
+- 背景の画像 `assets/background.jpg` がまだない（G-057。マスターが置き、PS-093 が確かめる）。ないあいだ背景は地の色（`--bg`）だけになる
 - 殻（viewport の meta・「本文へ」・`id="main"`・上のバーと `<details>` のメニュー・サイドナビ・本文の下の最近の更新）は
   `templates/layout.html` から全ページに同じ形で出る
 

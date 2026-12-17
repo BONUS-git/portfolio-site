@@ -105,7 +105,7 @@ FR の表で指すための区分（3.4）。
     `<a href>` の外へのリンクは許す
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
-  - `og:image` が指すファイルの実在の点検は、画像（PS-093）が入ってから足す（G-060）
+  - `og:image` が指すファイルの実在の点検は、画像（G-057。マスターが置き、PS-093 が確かめる）のあと足す（G-060）
 - ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
   `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
   ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`

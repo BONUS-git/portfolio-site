@@ -352,7 +352,7 @@
 | PS-090 | なし | `.ai/tickets/PS-090-g053-c5-c6-false-positives.md` | G-053 M1-4 のビルドで C5・C6 の偽陽性を確かめて数えない語に足す |
 | PS-091 | なし | `.ai/tickets/PS-091-m1-deploy-readiness.md` | M1 の準備書 .ai/deploy/readiness.md を書く |
 | PS-092 | なし | `.ai/tickets/PS-092-g056-overview-motion-progress.md` | G-056 Overview の「いまの動き」とプロジェクトの進捗の panel |
-| PS-093 | なし | `.ai/tickets/PS-093-g057-background-image.md` | G-057 背景の画像 `assets/background.jpg` を置く |
+| PS-093 | なし | `.ai/tickets/PS-093-g057-background-image.md` | G-057 マスターが置いた背景の画像を確かめる |
 | PS-094 | なし | `.ai/tickets/PS-094-m1-security-review.md` | M1 の実装のセキュリティの見直し |
 | PS-095 | なし | `.ai/tickets/PS-095-content-unknown-files.md` | R-041 `content/` の知らないファイルと記号リンクを断る |
 | PS-096 | なし | `.ai/tickets/PS-096-updates-append-only.md` | R-042 `content/updates.json` が追記だけであることの点検 |
