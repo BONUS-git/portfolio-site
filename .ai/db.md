@@ -37,12 +37,12 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   理由: スキーマの検査は知らない欄（`additionalProperties: false`）と足りない欄で失敗する（`.ai/architecture.md` 3.）ので、
   型とデータがずれたコミットは検査で止まる。型の変更はジョブの変更で、BONUS は型を変えない（ADR 0007）ので、
   移し替えの処理（マイグレーション）を別に持たない
-- セクションをまたぐ参照 `[assumed]`: セクションの JSON どうしの参照は 1 つだけで、`overview.json` の `metric_highlights`
-  から `metrics.json` の指標の `id` への一方向。`overview.json` は抜粋する指標の ID だけを持ち、値・測定区分・注記を
+- セクションをまたぐ参照 `[assumed]`: セクションの JSON どうしの参照は 2 つで、`overview.json` の `metric_highlights`（抜粋）と
+  `status.metrics`（状況の指標）から `metrics.json` の指標の `id` への一方向。`overview.json` は指標の ID だけを持ち、値・測定区分・注記を
   写して持たない（FR-017・FR-018）。`tools.build` が ID で `metrics.json` から引き、Metrics のページと同じ値・測定区分・
-  注記で出す。理由: 値を 1 か所に置けば、抜粋と Metrics のページがずれず、ずれたときにどちらが正か決める処理が要らない。
+  注記で出す。理由: 値を 1 か所に置けば、抜粋・状況の指標と Metrics のページがずれず、ずれたときにどちらが正か決める処理が要らない。
   C7（測定区分と注記）も `metrics.json` だけを見れば足り、OQ-003 の答えで変わるのも `metrics.json` だけになる。
-  `metrics.json` にない ID と ID の重なりは公開前検証のスキーマの検査で断る（`.ai/api.md` 3.5）。ほかの参照は、同じセクションの中の
+  `metrics.json` にない ID と、`metric_highlights` の中・`status.metrics` の中の ID の重なり、`metric_highlights` と `status.metrics` の重なり（3.1 と同じ）は公開前検証のスキーマの検査で断る（`.ai/api.md` 3.5）。ほかの参照は、同じセクションの中の
   `content/text/*.md` へのパスだけ
 
 置き場のまとめ:

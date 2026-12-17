@@ -1,5 +1,5 @@
 # PS-108 R-054 architecture.md 2.1 の参照の数と⑥の順を実装にそろえる
-状態: open
+状態: done
 M: M2
 種類: 文書の更新
 
@@ -24,8 +24,8 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `.ai/architecture.md` 2.1 と `.ai/db.md` 2. の参照の記述に `metric_highlights` と `status.metrics` の両方があり、
+- [x] `.ai/architecture.md` 2.1 と `.ai/db.md` 2. の参照の記述に `metric_highlights` と `status.metrics` の両方があり、
   「1 つだけ」の記述がない
-- [ ] `.ai/architecture.md` 2.1 の ⑥ の順が、`scripts/check.sh` の `CHECK_SELFTEST` のブロックの順と同じ
-- [ ] この変更でコード・`scripts/check.sh`・`.ai/mvp.md` が変わっていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/architecture.md` 2.1 の ⑥ の順が、`scripts/check.sh` の `CHECK_SELFTEST` のブロックの順と同じ
+- [x] この変更でコード・`scripts/check.sh`・`.ai/mvp.md` が変わっていない
+- [x] `sh scripts/check.sh` が通る
