@@ -5,7 +5,7 @@
 """
 from pathlib import Path
 
-from tools.verify import rules, words as words_mod
+from tools.verify import layout, rules, words as words_mod
 
 
 def _strings(value, path="$"):
@@ -44,19 +44,13 @@ def check_texts(content_dir, loaded, words):
         for path, text in _strings(data):
             for item in _items(text, words):
                 add(f"{file}: {path}: {item}")
-    text_dir = content_dir / "text"
-    if text_dir.is_dir():
-        for file in sorted(text_dir.rglob("*")):
-            if file.is_symlink():
-                add(f"{file}: $: スキーマ")
-                continue
-            if not file.is_file():
-                continue
-            try:
-                text = file.read_text(encoding="utf-8")
-            except (OSError, ValueError):
-                add(f"{file}: $: スキーマ")
-                continue
-            for item in _items(text, words):
-                add(f"{file}: $: {item}")
+    # 置けない名前・記号リンクは layout.py が断る。ここでは読んでよいファイルだけ読む
+    for file in layout.text_files(content_dir / "text"):
+        try:
+            text = file.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            add(f"{file}: $: スキーマ")
+            continue
+        for item in _items(text, words):
+            add(f"{file}: $: {item}")
     return lines

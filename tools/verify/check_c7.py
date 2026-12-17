@@ -65,6 +65,8 @@ def _bad_number(v):
 def check(content_dir):
     """断る行の一覧を返す。読めないときはスキーマの側が行を出すので、何も返さない。"""
     path = Path(content_dir) / "metrics.json"
+    if path.is_symlink():
+        return []  # 記号リンクはたどらない（layout.py・schema.py が断る）
     try:
         data = refs.load_json(path)
     except (OSError, ValueError):

@@ -1,5 +1,5 @@
 # PS-095 R-041 `content/` の知らないファイルと記号リンクを断る
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 
@@ -25,9 +25,9 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `content/` の直下と `content/text/` の下に知らないファイルを置いた一時のデータで、`python3 -m tools.verify content` が終了の値 1・項目 `スキーマ` で失敗し、サンプルは通る
-- [ ] 記号リンクの JSON・記号リンクの本文で同じく失敗する
-- [ ] 失敗の出力にファイルの中身が出ない
-- [ ] TC-059 が `.ai/tests/test-plan.md` にあり、テストの名前に TC-059 を含む
-- [ ] `.ai/security.md` の S-11 と `.ai/api.md` 3.5 がそろっている
-- [ ] `sh scripts/check.sh` が通る
+- [x] `content/` の直下と `content/text/` の下に知らないファイルを置いた一時のデータで、`python3 -m tools.verify content` が終了の値 1・項目 `スキーマ` で失敗し、サンプルは通る
+- [x] 記号リンクの JSON・記号リンクの本文で同じく失敗する
+- [x] 失敗の出力にファイルの中身が出ない
+- [x] TC-059 が `.ai/tests/test-plan.md` にあり、テストの名前に TC-059 を含む
+- [x] `.ai/security.md` の S-11 と `.ai/api.md` 3.5 がそろっている
+- [x] `sh scripts/check.sh` が通る

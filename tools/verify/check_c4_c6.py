@@ -6,7 +6,7 @@ C1〜C3（`texts.py`）と同じ場所を見る: 6 つの JSON の文字列の�
 """
 from pathlib import Path
 
-from tools.verify import rules_c4_c6 as rules
+from tools.verify import layout, rules_c4_c6 as rules
 
 
 def _strings(value, path="$"):
@@ -46,15 +46,11 @@ def check(content_dir, loaded):
         for path, text in _strings(data):
             for item in _items(text):
                 add(f"{file}: {path}: {item}")
-    text_dir = content_dir / "text"
-    if text_dir.is_dir():
-        for file in sorted(text_dir.rglob("*")):
-            if file.is_symlink() or not file.is_file():
-                continue
-            try:
-                text = file.read_text(encoding="utf-8")
-            except (OSError, ValueError):
-                continue
-            for item in _items(text):
-                add(f"{file}: $: {item}")
+    for file in layout.text_files(content_dir / "text"):
+        try:
+            text = file.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            continue
+        for item in _items(text):
+            add(f"{file}: $: {item}")
     return lines

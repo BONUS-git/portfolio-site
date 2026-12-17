@@ -43,6 +43,8 @@ M1 の開発と検証の環境の計画を書く。書くのはスタックの�
   動き、失敗すれば `dist/` を消して失敗で終わる（`.ai/architecture.md` 2.1）
 - 拒否の一覧は、手元では偽の一覧 `tests/fixtures/deny-list.fake.txt` だけを使う。`scripts/check.sh` は自分で `DENY_LIST_FILE` に
   そのパスを渡す。本物の一覧は手元のレポジトリに置かない（ADR 0001）
+- `content/` に知らないファイルがあると公開前検証が失敗する（置けるのは 6 つの JSON と `content/text/*.md` だけ。`.ai/api.md` 3.2）。
+  `.gitignore` で無視される `.DS_Store` なども数えるので、消してから動かす
 - `dist/` はレポジトリに入れない（`.ai/architecture.md` 2.3）
 
 ## 4. CI の計画

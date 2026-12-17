@@ -12,7 +12,7 @@ import os
 import sys
 from pathlib import Path
 
-from tools.verify import check_c4_c6, check_c7, dist, refs, schema, texts, words as words_mod
+from tools.verify import check_c4_c6, check_c7, dist, layout, refs, schema, texts, words as words_mod
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 USAGE = "使い方: python3 -m tools.verify <content>"
@@ -21,11 +21,14 @@ USAGE = "使い方: python3 -m tools.verify <content>"
 def run(content_dir, schema_dir, words):
     """失敗の行の一覧を返す。"""
     content_dir = Path(content_dir)
-    lines = schema.check_dirs(content_dir, schema_dir)
+    if content_dir.is_symlink():
+        return layout.check_layout(content_dir)
+    lines = layout.check_layout(content_dir)
+    lines.extend(schema.check_dirs(content_dir, schema_dir))
     loaded = {}
     for name in schema.SECTIONS:
         path = content_dir / f"{name}.json"
-        if any(line.startswith(f"{path}:") for line in lines):
+        if any(line.startswith(f"{layout.clean(path)}:") for line in lines):
             continue
         try:
             loaded[name] = refs.load_json(path)
@@ -39,7 +42,7 @@ def run(content_dir, schema_dir, words):
     lines.extend(texts.check_texts(content_dir, loaded, words))
     lines.extend(check_c4_c6.check(content_dir, loaded))
     lines.extend(check_c7.check(content_dir))
-    return sorted(lines, key=_line_key)
+    return sorted(dict.fromkeys(lines), key=_line_key)
 
 
 ITEM_ORDER = [f"C{n}" for n in range(1, 8)] + ["スキーマ"]

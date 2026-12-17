@@ -75,6 +75,9 @@ def check_dirs(content_dir, schema_dir):
     for name in SECTIONS:
         cpath = Path(content_dir) / f"{name}.json"
         spath = Path(schema_dir) / f"{name}.schema.json"
+        if cpath.is_symlink():
+            lines.append(f"{cpath}: $: スキーマ")  # 記号リンクは読まない（layout.py も断る）
+            continue
         loaded = []
         for p in (cpath, spath):
             try:
