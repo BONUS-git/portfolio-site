@@ -2,6 +2,7 @@
 状態: open
 M: M2
 種類: 指摘の対応
+担当: ジョブ
 
 ## 目的
 `.ai/reviews/0015-phase-evaluation-2026-12-17.md` の R-059（E-040）への対応。PS-093・PS-097・PS-099・PS-101 は、
