@@ -8,7 +8,9 @@
   `<link>` の `href`・`@import`・絶対 URL の `url(`）・`<iframe`/`<object`/`<embed`/`<base`・内部への接続先（C4 の規則）がない
 - 全ページのタイトル・説明・OGP（`og:title`・`og:description`・`og:url`・`og:image`）があり、`og:url` と `og:image` は
   同じホストの `https://`、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png`（`..` なし）
-- `og:image` のファイルの実在は 画像（G-057。マスターが置き、PS-093 が確かめる）のあと足す（G-060）
+- `--require-og-image`（`check(require_og_image=True)`。TC-041）: 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が
+  普通のファイルである（ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行）。画像（G-057）が置かれたあと、
+  `scripts/check.sh` と `scripts/build.sh` の呼び出しに足す（G-060）
 """
 import os
 import re
@@ -72,21 +74,36 @@ def _text_bad(text):
     return bool(find_c4(text))
 
 
-def _ogp_bad(scan):
+def _og_image_name(scan):
+    """`og:image` の名前（`og:url` のフォルダから見た名前）。形が悪いときは None。"""
     if not scan.title.strip():
-        return True
+        return None
     if not scan.meta.get("description", "").strip():
-        return True
+        return None
     if any(not scan.meta.get(k, "").strip() for k in OGP_FIELDS):
-        return True
+        return None
     url, image = _HTTPS_URL.match(scan.meta["og:url"].strip()), _HTTPS_URL.match(scan.meta["og:image"].strip())
     if not url or not image or url.group("host").lower() != image.group("host").lower() or url.group("port") != image.group("port"):
-        return True
+        return None
     url_path, image_path = url.group("path") or "/", image.group("path") or "/"
     folder = url_path[: url_path.rfind("/") + 1]
     if ".." in image_path or not image_path.startswith(folder):
-        return True
-    return not _IMAGE_NAME.match(image_path[len(folder):])
+        return None
+    name = image_path[len(folder):]
+    return name if _IMAGE_NAME.match(name) else None
+
+
+def _ogp_bad(scan):
+    return _og_image_name(scan) is None
+
+
+def _og_image_path(page):
+    """HTML のページの `og:image` が指すファイルの場所。形が悪いとき・読めないときは None（形の失敗は別に出る）。"""
+    scan = _Scan()
+    scan.feed(page.read_text(encoding="utf-8", errors="replace"))
+    scan.close()
+    name = _og_image_name(scan)
+    return None if name is None else page.parent / name
 
 
 def _file_bad(path):
@@ -108,7 +125,8 @@ def _file_bad(path):
     return suffix == ".html" and _ogp_bad(scan)
 
 
-def check(dist_dir):
+def check(dist_dir, require_og_image=False):
+    """失敗の行の一覧。require_og_image=True（`--require-og-image`。G-060）は、`og:image` のファイルの実在も確かめる。"""
     root = Path(dist_dir)
     failed = set()
     for name in REQUIRED:
@@ -126,4 +144,11 @@ def check(dist_dir):
                     failed.add(str(p))
             except OSError:
                 failed.add(str(p))
+            if require_og_image and p.suffix.lower() == ".html" and not os.path.islink(p):
+                try:
+                    image = _og_image_path(p)
+                except OSError:
+                    continue
+                if image is not None and (os.path.islink(image) or not image.is_file()):
+                    failed.add(str(image))
     return [f"{p}: $: dist" for p in sorted(failed)]
