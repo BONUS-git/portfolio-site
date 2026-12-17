@@ -15,16 +15,13 @@ M: M1
   `metrics.json`・`architecture.json`・`developer.json`・`updates.json`）と `content/text/*.md` だけ。それ以外のファイルと、
   記号リンク（JSON 本体も含む）は項目 `スキーマ` で断る（出力は `<パス>: $: スキーマ` だけで、値は出さない）
 - テストは TC-059 で、`.ai/tests/test-plan.md` に行を足し、`scripts/check.sh` から動かす
-- `.ai/roadmap.md` 4. の表にこのチケットの行（TC-059）を足す。`.ai/security.md` の S-11 と `.ai/api.md` 3.5 の断る条件を同じ変更でそろえる
+- `.ai/security.md` の S-11 と `.ai/api.md` 3.5 の断る条件を同じ変更でそろえる
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・done のチケット・C1〜C7 の規則
 
 ## 依存
 
-なし（公開前検証 `tools/verify/` を作った PS-068〜PS-072 はすべて done）。
-
-`.ai/roadmap.md` 4. の表のこのチケットの行は、この実装の変更で足す（上の範囲）。足す行の「前に要るもの」は「なし」。
-M1-7 の全体の確かめ（PS-081・PS-082）より前に済ませる `[assumed]`: 同じ表の PS-081 の行の「前に要るもの」にこのチケットを
-入れる（重大の指摘なので、確かめる前に直す）。
+`.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（「なし」なので、すぐ取れる）。
+5. のとおり、M1 の残りの実装より先に取る。
 
 ## 受け入れ確認
 
