@@ -48,7 +48,7 @@ FR の表で指すための区分（3.4）。
 - しないこと: 内部 DB・内部 API の写しを置かない（FR-006）。生成物（`dist/`）を置かない
 - `[assumed]` の決めごと:
   - 文字の符号は UTF-8。理由: 標準ライブラリの `json` と `pathlib` の既定で読め、BONUS 側も同じ形で書ける
-  - セクションをまたぐ参照は 1 つだけ: `overview.json` の `metric_highlights`（抜粋する指標の ID の配列）と
+  - セクションをまたぐ参照は 2 つ: `overview.json` の `metric_highlights`（抜粋する指標の ID の配列）と
     `status.metrics`（状況に出す指標の ID の配列）から `metrics.json` の `id` へ。値・測定区分・注記は `metrics.json` から ID で引き、`overview.json` に写さない。
     理由と詳細は `.ai/db.md` 2.
   - `development.json` の中の参照は型で書けないので、`tools/verify/refs.py` が断る: プロジェクトの `name` の重なり・
@@ -76,7 +76,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（S-15）と `content/updates.json` の追記だけの点検（S-23。`python3 -m tools.verify.append_only <分かれ目の写し> <今のファイル>`。失敗は `S-23: content/updates.json: 追記だけ` の 1 行）（どちらも `CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査（直後にデザインの点検 `python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$tmp/dist"`。`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-065。12 枚のスクリーンショットは、どれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。置かれたあと PS-097 が `--require-shots` に替える。固定の点検で `CHECK_SELFTEST=0` でも飛ばさない。失敗は `デザインの点検が失敗した` と、`TC-0NN: <相対パス>: <項目>` の行だけ）→ ⑥ テスト（`python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）。最初の固定の点検の段（S-01・S-02・S-16・S-17 と同じ段。`CHECK_SELFTEST=0` でも飛ばさない）に S-22: `python3 -m tests.check_bonus_doc docs/bonus-update.md` が、手順の文書の節と必須の語・文書に認証情報・ホームの絶対パス・ホスト名・URL がないことを確かめる（TC-038・TC-019。失敗は `S-22: 手順の文書の点検が失敗した` と、文書のパスと項目の行だけ）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（S-15）と `content/updates.json` の追記だけの点検（S-23。`python3 -m tools.verify.append_only <分かれ目の写し> <今のファイル>`。失敗は `S-23: content/updates.json: 追記だけ` の 1 行）（どちらも `CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査（直後にデザインの点検 `python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$tmp/dist"`。`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-065。12 枚のスクリーンショットは、どれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。置かれたあと PS-097 が `--require-shots` に替える。固定の点検で `CHECK_SELFTEST=0` でも飛ばさない。失敗は `デザインの点検が失敗した` と、`TC-0NN: <相対パス>: <項目>` の行だけ）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）。最初の固定の点検の段（S-01・S-02・S-16・S-17 と同じ段。`CHECK_SELFTEST=0` でも飛ばさない）に S-22: `python3 -m tests.check_bonus_doc docs/bonus-update.md` が、手順の文書の節と必須の語・文書に認証情報・ホームの絶対パス・ホスト名・URL がないことを確かめる（TC-038・TC-019。失敗は `S-22: 手順の文書の点検が失敗した` と、文書のパスと項目の行だけ）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -231,7 +231,7 @@ FR の表で指すための区分（3.4）。
 | 境界 | 渡すもの | 向き | 断る条件 |
 |---|---|---|---|
 | BONUS → データ | 作業の枝へのコミット（`content/` の下だけ） | 一方向 | `content/` の外の変更（G-030 の点検）・検証の 2 の失敗 |
-| データ → 生成 | `content/`・`schema/`・`templates/site.json` のファイル | 一方向（生成はデータを書かない） | スキーマに合わない・C1〜C7・`content/` の知らないファイル・ディレクトリと記号リンク・`content/text/` の外を指すパス・`metrics.json` にない指標の ID と ID の重なり（`metrics.json` の `id` の重なり・`metric_highlights` の重なり） |
+| データ → 生成 | `content/`・`schema/`・`templates/site.json` のファイル | 一方向（生成はデータを書かない） | スキーマに合わない・C1〜C7・`content/` の知らないファイル・ディレクトリと記号リンク・`content/text/` の外を指すパス・`metrics.json` にない指標の ID と ID の重なり（`metrics.json` の `id` の重なり・`metric_highlights` の中と `status.metrics` の中の重なり・`metric_highlights` と `status.metrics` の重なり） |
 | 外 → 生成 | `DENY_LIST_FILE` のパス | 一方向 | 渡らない・読めない |
 | 自動の実行の定義 → 点検 | `CHECK_PR_BASE` | 一方向 | 空・`-` で始まる・枝の名前の形でない・枝がない・分かれ目が求められない（G-030） |
 | 生成 → `dist/` | HTML・CSS・画像 | 一方向 | ビルドの結果の検査の失敗（`dist/` を消す） |

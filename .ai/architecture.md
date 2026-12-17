@@ -26,7 +26,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 
 | 部品 | 置き場 | 中の形 | FR | ADR |
 |---|---|---|---|---|
-| 公開用データ | `content/` | 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から相対のパスで指す）`[assumed]`。セクションをまたぐ参照は `overview.json` の `metric_highlights` から `metrics.json` の `id` への 1 つだけ（`.ai/db.md` 2.） | FR-003・FR-005・FR-006 | 0008 |
+| 公開用データ | `content/` | 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から相対のパスで指す）`[assumed]`。セクションをまたぐ参照は 2 つで、`overview.json` の `metric_highlights`（抜粋する指標の ID の配列）と `status.metrics`（状況に出す指標の ID の配列）から `metrics.json` の `id` へ（`.ai/db.md` 2.） | FR-003・FR-005・FR-006 | 0008 |
 | スキーマ | `schema/` | 公開用データの JSON 1 つに 1 つの型（`schema/<セクション>.schema.json`）`[assumed]` | FR-004 | 0008 |
 | 公開前検証 | `tools/verify/` | C1〜C7 の検査とスキーマの検査（抜粋の ID の参照の点検を含む）。入口は `python3 -m tools.verify content`（ビルドの結果の検査は `--dist dist`）`[assumed]` | FR-007〜FR-015 | 0008・0001・0007 |
 | ページの生成 | `tools/build/`・`templates/` | 6 画面のテンプレート（`templates/*.html`）・部分のテンプレート（ナビ・最近の更新）・サイトの設定 `templates/site.json`・Markdown の部分集合の変換・インラインの SVG の生成 | FR-017〜FR-030・FR-036 | 0008 |
@@ -49,8 +49,8 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   ② `content/` の外の点検と、続けて `content/updates.json` の追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`。直後にデザインの点検 `python3 -m tests.check_design --repo . --dist "$tmp/dist"`
-  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-065。呼び出しは `--require-shots-once-placed` 付きで、12 枚のスクリーンショットがどれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検。置かれたあと PS-097 が `--require-shots` に替える）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）と、その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）と、今あるシェルの
-  テスト。結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
+  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-065。呼び出しは `--require-shots-once-placed` 付きで、12 枚のスクリーンショットがどれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検。置かれたあと PS-097 が `--require-shots` に替える）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）→ その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）。
+  結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
   「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build.sh だけ」を崩さずに、送るたびに生成と検査を
   確かめられる。版の点検を最初に置くのは、ADR 0008 が Python のコードを動かす前と決めているため
