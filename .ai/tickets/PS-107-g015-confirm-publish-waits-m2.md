@@ -1,5 +1,5 @@
 # PS-107 G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる
-状態: open
+状態: done
 M: M1
 種類: 持ち越しの整理
 
@@ -16,6 +16,8 @@ PS-106 で理由に `残りはない` を書いた。PS-106 の題は G-015 を�
 - 確かめる: `.ai/features.md`・`.ai/roadmap.md`・`.ai/environment.md`・`.ai/deploy/readiness.md` に、G-015 を
   「これから決める」とする記述（「G-015 の ADR と一緒に決める」など）がない
 - 変える（食い違いが見つかったとき）: 上の文書の食い違う記述を ADR 0009 にそろえる
+- 変える: `.ai/architecture.md` 3. の G-030 の記述を M2（ADR 0009）にする
+- 変える: `.ai/roadmap.md` 4. の表に PS-107 の行を足す
 - 変えない: `.ai/gaps.md` の G-015 の行・`.ai/mvp.md`・`.ai/status.md`・ADR
 
 ## 依存
@@ -24,9 +26,10 @@ PS-106 で理由に `残りはない` を書いた。PS-106 の題は G-015 を�
 
 ## 受け入れ確認
 
-- [ ] `.ai/gaps.md` G-015 の理由に `残りはない` があり、G-009 の向かう M が M2 である
-- [ ] ADR 0009 の状態が `採用`、ADR 0006 の状態が `置き換え（→ 0009）` で、どちらも 1 行である
-- [ ] `.ai/features.md`・`.ai/roadmap.md`・`.ai/environment.md`・`.ai/deploy/readiness.md` に、G-015 を未決とする記述がない
-- [ ] この変更で `.ai/gaps.md` の G-015 の行・`.ai/mvp.md`・ADR が変わっていない
-- [ ] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/gaps.md` G-015 の理由に `残りはない` があり、G-009 の向かう M が M2 である
+- [x] ADR 0009 の状態が `採用`、ADR 0006 の状態が `置き換え（→ 0009）` で、どちらも 1 行である
+- [x] `.ai/features.md`・`.ai/roadmap.md`・`.ai/environment.md`・`.ai/deploy/readiness.md` に、G-015 を未決とする記述がない
+- [x] この変更で `.ai/gaps.md` の G-015 の行・`.ai/mvp.md`・ADR が変わっていない
+- [x] 変えたファイルに、利用者のホームを指す絶対パスが含まれない（`grep -e '/Use''rs/' -e '/ho''me/'` が 0 件）
+- [x] `.ai/architecture.md` 3.「`content/` の外の点検」の G-030 の外待ちが M2（ADR 0009）と書かれている
+- [x] `sh scripts/check.sh` が通る
