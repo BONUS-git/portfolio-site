@@ -171,6 +171,8 @@ python3 -m tools.build content "$build_tmp/dist" || { echo "ページの生成�
 python3 -m tools.verify --dist "$build_tmp/dist" || { echo "ビルドの結果の検査が失敗した" >&2; exit 1; }
 # デザインの点検（TC-001・TC-002・TC-061・TC-040）。モックと合意の記述・比べの表の形・生成したページの幅の定義。
 # 12 枚のスクリーンショットの実在（TC-039。--require-shots）は、マスターが置いたあと PS-097 が足す（G-059）。
+# 背景の画像（TC-063）: assets/background.jpg があればモックの画像とバイトが同じ。--require-background（TC-064）は、
+# マスターが置いたあと PS-093 が足す（G-057）。
 # 固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは相対パスと項目だけを出す
 python3 -m tests.check_design --repo . --dist "$build_tmp/dist" || { echo "デザインの点検が失敗した" >&2; exit 1; }
 rm -rf "$build_tmp"

@@ -1,6 +1,6 @@
 """デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
 
-使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots]
+使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-background]
 終了の値: 通れば 0、見つけたら 1、引数の誤り・読めないファイルは 2。
 出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
 
@@ -9,6 +9,8 @@
 - TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
   （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
 - TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。PS-097 から check.sh に入れる）
+- TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）
+- TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（置かれたあと PS-093 が check.sh に入れる）
 - TC-040 `check_pages`: 生成した全ページの viewport・本文へ・aria-current・3 段の幅の区切り・390px で 1 列の定義（--dist があるとき）
 """
 import argparse
@@ -20,6 +22,8 @@ MOCK_DIR = ".ai/design/mock/ac-timeline"
 MOCK_REF = f"`{MOCK_DIR}/`"
 NOTES = ".ai/design/notes.md"
 COMPARE = ".ai/design/compare.md"
+BACKGROUND = "assets/background.jpg"
+BACKGROUND_SOURCE = ".ai/design/mock/master-images/20261211-948c3381-01.jpg"
 MOCK_FILES = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "style.css")
 
 # (ページ, 目印の名前, 生成したページ)。目印の名前はスクリーンショットの名前に使う
@@ -190,6 +194,32 @@ def _read_bytes(path):
         return None
 
 
+def check_background(repo, require=False):
+    """背景の画像の点検。問題の行の list。バイトの中身も大きさも出さない。
+
+    require=False（TC-063。部品）: `assets/background.jpg` があれば、モックの画像とバイトが同じこと。ないときは通す。
+    require=True（TC-064）: 上に加えて、ないときも失敗にする（`--require-background`。置かれたあと PS-093 が check.sh に入れる）。
+    """
+    repo = Path(repo)
+    tc = "TC-064" if require else "TC-063"
+    source = _read_bytes(repo / BACKGROUND_SOURCE)
+    if source is None:
+        return [f"{tc}: {BACKGROUND_SOURCE}: ファイルがない"]
+    target = repo / BACKGROUND
+    if not target.is_symlink() and not target.exists():
+        return [f"{tc}: {BACKGROUND}: ファイルがない"] if require else []
+    if target.is_symlink():  # git の中で同じ blob を求めるため、記号リンクは断る [assumed]
+        return [f"{tc}: {BACKGROUND}: 記号リンク"]
+    if not target.is_file():
+        return [f"{tc}: {BACKGROUND}: ファイルでない"]
+    data = _read_bytes(target)
+    if data is None:
+        return [f"{tc}: {BACKGROUND}: ファイルでない"]
+    if data != source:
+        return [f"{tc}: {BACKGROUND}: モックの画像とバイトが違う"]
+    return []
+
+
 def _media_blocks(css):
     """[(幅, 塊の中身)]。波括弧の対応で塊の終わりを求める。"""
     blocks = []
@@ -245,11 +275,13 @@ def main(argv):
     parser.add_argument("--repo", required=True)
     parser.add_argument("--dist")
     parser.add_argument("--require-shots", action="store_true")  # 12 枚の実在も求める（TC-039。PS-097 から）
+    parser.add_argument("--require-background", action="store_true")  # 背景の画像の実在も求める（TC-064。PS-093 の残りから）
     args = parser.parse_args(argv)  # 引数の誤りは終了の値 2
     if not Path(args.repo).is_dir() or (args.dist is not None and not Path(args.dist).is_dir()):
         print("デザインの点検: 場所が読めない", file=sys.stderr)
         return 2
     problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, args.require_shots)
+    problems += check_background(args.repo, args.require_background)
     if args.dist is not None:
         problems += check_pages(args.dist)
     for p in problems:
