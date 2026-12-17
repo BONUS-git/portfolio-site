@@ -73,7 +73,7 @@
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
 | デプロイに要るサーバーの側の 9 項目の状態と根拠（実際の値は書かない） | なし | `.ai/deploy/readiness.md`（読み方・準備の表・費用の見込み・費用の前提） | デプロイの準備書（確かめた M: M1） |
-| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-22 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
+| 守るデータの種類・個人情報と実在の人・団体を載せない守り・認証と権限・秘密の値の名前・モデレーションの有無・公開と変更の関門の固定の点検 S-01〜S-23 | `.ai/diagrams/component-site.md` | `.ai/security.md`（1. 守るもの・2. 個人情報と実在の人・団体を載せない守り・3. 認証と権限・4. 秘密の値・5. モデレーション・6. 判断を LLM の裁量にしない方針・7. あとで決めるもの） | セキュリティ設計 |
 
 ## 決めたこと（ADR）
 
@@ -112,7 +112,7 @@
 | 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039・ADR 0008・0006・0007・確かめた M: M1） |
 | 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039・ADR 0008・0007・0001・0006・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0008・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-030〜FR-033・FR-037・ADR 0007・0006・0001・0008・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0007・0006・0001・0008・確かめた M: M1） |
 
 ## 運用の手順
 
@@ -124,7 +124,7 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・デザインの点検。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-002・TC-061・TC-040・TC-039。PS-081・PS-097） |
 | デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py` | テスト（TC-001・TC-002・TC-061・TC-039・TC-040。PS-081・PS-097） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
@@ -167,6 +167,8 @@
 | 本文のパス・指標の ID・`development.json` の中の参照の検査 | なし | `tools/verify/refs.py` | コード（PS-069・PS-074。S-11。`.ai/db.md` 3.1） |
 | `content/` に置けるものの点検（知らないファイル・記号リンクを断る） | なし | `tools/verify/layout.py` | コード（PS-095。S-11。`.ai/api.md` 3.2） |
 | `content/` の知らないファイルと記号リンクのテスト | なし | `tests/test_tc059_content_unknown_files.py` | テスト（TC-059。PS-095） |
+| `content/updates.json` の追記だけの点検 S-23（`scripts/check.sh` の ②。分かれ目の記録の列が先頭に残る） | `.ai/diagrams/sequence-m1-update-receive.md` | `tools/verify/append_only.py` | コード（PS-096。S-23。`.ai/security.md` 6.） |
+| S-23 の通る形と失敗する形 | なし | `tests/test_tc060_updates_append_only.py` | テスト（TC-060・TC-062。PS-096） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
 | C1（認証情報の形）・C2（個人情報の形）の規則 | なし | `tools/verify/rules.py` | コード（PS-070。S-04・S-05。`find_credentials` は PS-033 が呼ぶ。`.ai/api.md` 3.2） |
 | C3（拒否の一覧の語）と `DENY_LIST_FILE` の受け取り | なし | `tools/verify/words.py` | コード（PS-070。S-06・S-12。`.ai/api.md` 3.2） |

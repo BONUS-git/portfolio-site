@@ -31,7 +31,7 @@ M1 のサイトで、人が画面を開く操作の外で動く処理（出来�
 |---|---|---|---|---|
 | 公開前検証（モデレーション） | 3.1 | FR-007〜FR-014 | 3.2・3.3 からの呼び出し | M1 |
 | ビルド | 3.2 | FR-019・FR-029・FR-031・FR-037 | 手元とテストでの実行 | M1 |
-| 送るたびの実行（検証の 2） | 3.3 | FR-015・FR-032 | 送り・取り込みの依頼 | M1 |
+| 送るたびの実行（検証の 2） | 3.3 | FR-015・FR-029・FR-032 | 送り・取り込みの依頼 | M1 |
 | 取り込みのあとの実行と配信（検証の 3） | なし | FR-031 | 主の枝への取り込み | M2（G-022・G-035） |
 | BONUS 側の収集・生成・送り（検証の 1） | なし | FR-034・FR-040 | BONUS の作業の区切り | M2・このレポジトリの外（G-008・G-031・G-036） |
 | 拒否の一覧を変えたときの照合し直し | なし | FR-009 | 本物の一覧の変更 | M2（G-037） |
@@ -147,7 +147,7 @@ FR-037（ビルドの結果の検査）
   渡す。外から受けない）・`CHECK_PR_BASE`（あるときだけ）と、その枝との分かれ目（`git merge-base`）・`.python-version`・
   `content/`・`schema/`・`templates/`・`assets/`
 - 順（`.ai/architecture.md` 2.1 と同じ。`[assumed]`）: ① 版の点検（`.python-version`）→
-  今ある固定の点検（文書の点検・S-01・S-02・S-16・S-17・S-22。S-22 は手順の文書の点検 `python3 -m tests.check_bonus_doc docs/bonus-update.md`（TC-038・TC-019）で、`CHECK_SELFTEST=0` でも飛ばさない）→ ② `content/` の外の点検（`CHECK_PR_BASE` があるときだけ）→ ③ 公開前検証（偽の一覧）→
+  今ある固定の点検（文書の点検・S-01・S-02・S-16・S-17・S-22。S-22 は手順の文書の点検 `python3 -m tests.check_bonus_doc docs/bonus-update.md`（TC-038・TC-019）で、`CHECK_SELFTEST=0` でも飛ばさない）→ ② `content/` の外の点検（S-15）と、続けて追記だけの点検（S-23。分かれ目の `content/updates.json` の記録の列が今の列の先頭に順も中身もそのまま残っていること。TC-060）（どちらも `CHECK_PR_BASE` があるときだけ）→ ③ 公開前検証（偽の一覧）→
   ④ `mktemp -d` で作る一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`。直後にデザインの点検 `python3 -m tests.check_design --repo . --dist "$tmp/dist"`（TC-001・TC-002・TC-061・TC-040。TC-039 は PS-097 が `--require-shots` で足す）。`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（`python3 -m tests.run_tests --junit test-results/unittest.xml` と、その直後の一覧の点検 `python3 -m tests.check_test_list`（TC-018）と、今あるシェルの
   テスト）。どれかが失敗すれば、そこで 0 でない終了の値で終わる

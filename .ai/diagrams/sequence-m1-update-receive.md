@@ -1,6 +1,6 @@
 # シーケンス図 — M1 の更新の受け取り
 
-- FR: FR-015, FR-016, FR-030, FR-031, FR-032, FR-033, FR-037
+- FR: FR-015, FR-016, FR-029, FR-030, FR-031, FR-032, FR-033, FR-037
 - ADR: 0007, 0006, 0001, 0008
 - 確かめた M: M1
 
@@ -39,8 +39,12 @@ sequenceDiagram
         else content/ の下だけ
             check->>check: 次の検査へ進む
         end
+        check->>work: 分かれ目の content/updates.json の記録の列が、今の列の先頭に順も中身も残っているか確かめる（S-23。分かれ目にファイルがなければ通る）
+        alt 書き換え・並べ替え・削除・読めない・配列でない・記号リンク
+            check-->>sender: 失敗の 1 行（項目だけ。記録の中身は出さない）と 0 でない終了の値
+        end
     else CHECK_PR_BASE がない
-        check->>check: content/ の外の点検を動かさない
+        check->>check: content/ の外の点検（S-15）と追記だけの点検（S-23）を動かさない
     end
     check->>verify: 偽の一覧を DENY_LIST_FILE に渡して content を確かめる
     verify->>verify: C1〜C7 とスキーマの検査（読むだけ）
@@ -82,7 +86,7 @@ sequenceDiagram
   `CHECK_PR_BASE` があるときに枝の名前によらず動き、分かれ目が求められなければ失敗にする（G-030）
 - 公開前検証の結果はコミットと `DENY_LIST_FILE`・`CHECK_PR_BASE` だけで決まり、レポジトリの中に書かない
   （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0001）
-- `scripts/check.sh` の段は、版の点検 → `content/` の外の点検（`CHECK_PR_BASE` があるとき）→ 公開前検証 → 一時の場所へのページの
+- `scripts/check.sh` の段は、版の点検 → `content/` の外の点検と追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるとき）→ 公開前検証 → 一時の場所へのページの
   生成 → その場所へのビルドの結果の検査 → テストの順（`.ai/async.md` 3.3・`.ai/architecture.md` 2.1）。生成の先は
   レポジトリの外の一時の場所で、`dist/` を作らず、レポジトリの中に書かない
 - 送る者は `content/` の変更と同じコミットで `content/updates.json` に 1 件（`at`・`section`・`summary`・`verification: passed`）を足す（FR-030・`.ai/db.md` 3.2）。`verification` は送る者が書く印で、`scripts/check.sh`（検証の 2）は同じ検査を独立に動かし、印に頼らない（`.ai/architecture.md` 3.「更新の記録」）
