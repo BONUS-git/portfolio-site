@@ -8,7 +8,7 @@
   `<link>` の `href`・`@import`・絶対 URL の `url(`）・`<iframe`/`<object`/`<embed`/`<base`・内部への接続先（C4 の規則）がない
 - 全ページのタイトル・説明・OGP（`og:title`・`og:description`・`og:url`・`og:image`）があり、`og:url` と `og:image` は
   同じホストの `https://`、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png`（`..` なし）
-- `og:image` のファイルの実在は PS-093 の画像が入ってから足す（G-060）
+- `og:image` のファイルの実在は 画像（G-057。マスターが置き、PS-093 が確かめる）のあと足す（G-060）
 """
 import os
 import re
