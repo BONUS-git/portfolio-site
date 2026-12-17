@@ -30,7 +30,7 @@ M: M1
 
 - [ ] `python3 -m tools.verify --dist` が、`og:image` の名前のファイルが `dist` にないとき終了の値 1・項目 `dist` で失敗し、
       サンプルのビルドの出力では通る
-- [ ] `tests/test_tc041_ogp.py` に、ビルドの一時の出力から `background.jpg` を消すと失敗するテストがあり、名前に TC-041 が入っている
+- [x] `tests/test_tc041_ogp.py` に、ビルドの一時の出力から `background.jpg` を消すと失敗するテストがあり、名前に TC-041 が入っている
 - [ ] `.ai/gaps.md` G-060 の理由の担当が PS-099 で、`残りはない` がある
-- [ ] `.ai/roadmap.md` 4. の表に PS-099 の行がある
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/roadmap.md` 4. の表に PS-099 の行がある
+- [x] `sh scripts/check.sh` が通る

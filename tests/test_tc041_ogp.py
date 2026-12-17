@@ -1,5 +1,6 @@
 """TC-041: 生成した全ページのタイトル・説明・OGP と、`--dist` の検査が 1 つ欠いた出力で失敗すること。
-`og:image` のファイルの実在の点検は、画像（G-057。マスターが置き、PS-093 が確かめる）のあと足す（G-060）。"""
+`--require-og-image` は `og:image` のファイルの実在も確かめる（偽のバイトを置いた一時の出力で確かめる）。
+`check.sh` と `build.sh` の呼び出しへの組み込みは、画像（G-057。マスターが置き、PS-093 が確かめる）のあと（G-060）。"""
 import re
 import shutil
 import subprocess
@@ -8,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, TempBuildTree, build_pages, run_dist
+from tests.support import CONTENT, ROOT, TempBuildTree, build_pages, run_dist
 
 PAGES = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "updates.html")
 FIELDS = ("og:title", "og:description", "og:url", "og:image")
@@ -78,6 +79,51 @@ class Tc041Ogp(unittest.TestCase):
                 self._edit("index.html", r'(<meta property="og:image" content=")[^"]*', rf"\g<1>{image}")
                 self._fails_only("index.html")
                 shutil.copy(self.built / "index.html", self.dist / "index.html")
+
+    def _run_required(self, *extra):
+        p = subprocess.run([sys.executable, "-m", "tools.verify", "--dist", str(self.dist), *extra],
+                           cwd=ROOT, capture_output=True, text=True,
+                           env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
+        return p.returncode, p.stderr
+
+    def _place_image(self):
+        (self.dist / "background.jpg").write_bytes(b"FAKE-JPEG-0001")
+
+    def test_tc041_required_image_present_passes(self):
+        self._place_image()
+        self.assertEqual(self._run_required("--require-og-image"), (0, ""))
+
+    def test_tc041_required_image_removed_fails(self):
+        self._place_image()
+        (self.dist / "background.jpg").unlink()
+        code, err = self._run_required("--require-og-image")
+        self.assertEqual(code, 1)
+        self.assertEqual(err.strip().splitlines(), [f"{self.dist / 'background.jpg'}: $: dist"])
+
+    def test_tc041_required_image_as_directory_or_symlink_fails(self):
+        target = self.dist / "background.jpg"
+        target.mkdir()
+        code, err = self._run_required("--require-og-image")
+        self.assertEqual(code, 1)
+        self.assertIn(f"{target}: $: dist", err.splitlines())
+        target.rmdir()
+        real = self.dist / "real.png"
+        real.write_bytes(b"FAKE-PNG-0001")
+        target.symlink_to(real)
+        code, err = self._run_required("--require-og-image")
+        self.assertEqual(code, 1)
+        self.assertIn(f"{target}: $: dist", err.splitlines())
+
+    def test_tc041_without_flag_missing_image_still_passes(self):
+        self.assertFalse((self.dist / "background.jpg").exists())
+        self.assertEqual(self._run_required(), (0, ""))
+
+    def test_tc041_other_args_are_usage_errors(self):
+        self.assertEqual(self._run_required("--other")[0], 2)
+        p = subprocess.run([sys.executable, "-m", "tools.verify", "--dist", "--require-og-image"],
+                           cwd=ROOT, capture_output=True, text=True,
+                           env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
+        self.assertEqual(p.returncode, 2)
 
     def test_tc041_bad_base_url_or_image_name_stops_the_build(self):
         for rel, old, new in (

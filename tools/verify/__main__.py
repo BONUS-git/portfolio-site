@@ -2,6 +2,7 @@
 
 動かし方: python3 -m tools.verify <content のディレクトリ>
         python3 -m tools.verify --dist <ビルドの結果のディレクトリ>（拒否の一覧は読まない。tools/verify/dist.py）
+        python3 -m tools.verify --dist <ビルドの結果のディレクトリ> --require-og-image（`og:image` のファイルの実在も確かめる。TC-041）
 終了の値: 0 = すべて合う / 1 = 合わない・読めない / 2 = 使い方の誤り。
 失敗の出力は `<ファイル>: <欄のパス>: <項目>`（スキーマ・C1〜C7）の 1 件 1 行で、見つけた値は出さない。
 スキーマの場所はレポジトリの `schema/` に固定する [assumed]。
@@ -62,12 +63,12 @@ def _line_key(line):
     return (file_, tokens, rank)
 
 
-def main_dist(dist_dir):
-    """`--dist <dir>`: ビルドの結果の検査（最小の形）。拒否の一覧は読まない。"""
+def main_dist(dist_dir, require_og_image=False):
+    """`--dist <dir> [--require-og-image]`: ビルドの結果の検査（最小の形）。拒否の一覧は読まない。"""
     if not Path(dist_dir).is_dir():
         print(USAGE, file=sys.stderr)
         return 2
-    lines = dist.check(dist_dir)
+    lines = dist.check(dist_dir, require_og_image=require_og_image)
     for line in lines:
         print(line, file=sys.stderr)
     return 1 if lines else 0
@@ -76,6 +77,8 @@ def main_dist(dist_dir):
 def main(argv, schema_dir=SCHEMA_DIR, environ=None):
     if len(argv) == 2 and argv[0] == "--dist" and not argv[1].startswith("-"):
         return main_dist(argv[1])
+    if len(argv) == 3 and argv[0] == "--dist" and not argv[1].startswith("-") and argv[2] == "--require-og-image":
+        return main_dist(argv[1], require_og_image=True)
     if len(argv) != 1 or argv[0].startswith("-"):
         print(USAGE, file=sys.stderr)
         return 2
