@@ -21,7 +21,8 @@
   - `section`: 変えた節（`overview`・`development`・`metrics`・`architecture`・`developer` のどれか）
   - `summary`: 1〜200 字の要約
   - `verification`: `passed`（公開前検証を通ったときだけ）
-- 既にある記録は書き換えない・消さない（追記だけ）
+- 既にある記録は書き換えない・消さない・順を変えない（追記だけ）。`CHECK_PR_BASE` を渡した `sh scripts/check.sh` の S-23 が、
+  取り込み先の枝との分かれ目の記録が先頭にそのまま残っていることを確かめ、守らないと失敗する
 
 追記する 1 件の例（架空）:
 

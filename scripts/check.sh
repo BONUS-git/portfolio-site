@@ -10,7 +10,9 @@ export PYTHONDONTWRITEBYTECODE=1
 scan_list=""
 pr_list=""
 build_tmp=""
+updates_base=""
 cleanup() {
+    [ -z "$updates_base" ] || rm -f "$updates_base"
     [ -z "$scan_list" ] || rm -f "$scan_list"
     [ -z "$pr_list" ] || rm -f "$pr_list"
     [ -z "$build_tmp" ] || rm -rf "$build_tmp"
@@ -124,7 +126,8 @@ python3 -m tests.check_bonus_doc docs/bonus-update.md || { echo "S-22: 手順の
 
 # ② `content/` の外の点検（S-15。FR-032・ADR 0007）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
 # 常に動く。分かれ目（git merge-base）から HEAD のコミットまでの差分に content/ の外があれば失敗にする。分かれ目が求められなくても失敗。
-# 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）
+# 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）。
+# S-15 のあとに S-23（content/updates.json は追記だけ）を同じ条件で動かす
 if [ -n "${CHECK_PR_BASE+set}" ]; then
     case "$CHECK_PR_BASE" in
         '') echo "S-15: CHECK_PR_BASE: 空" >&2; exit 1 ;;
@@ -146,6 +149,16 @@ if [ -n "${CHECK_PR_BASE+set}" ]; then
     if [ -n "$outside" ]; then
         printf '%s\n' "$outside" | while IFS= read -r p; do printf 'S-15: %s: content/ の外\n' "$p" >&2; done
         exit 1
+    fi
+    # S-23（FR-029・FR-030）: 分かれ目の content/updates.json の記録の列が、今の列の先頭に順も中身も残っている（追記だけ）。
+    # 分かれ目にファイルがなければ通る。失敗のときは 1 行だけで、記録の中身は出さない。M1 は例外を置かない（G-032）
+    if git cat-file -e "$pr_fork:content/updates.json" 2>/dev/null; then
+        updates_base=$(mktemp)
+        git cat-file blob "$pr_fork:content/updates.json" > "$updates_base" 2>/dev/null \
+            || { echo "S-23: content/updates.json: 追記だけ" >&2; exit 1; }
+        python3 -m tools.verify.append_only "$updates_base" content/updates.json || exit 1
+        rm -f "$updates_base"
+        updates_base=""
     fi
 fi
 
