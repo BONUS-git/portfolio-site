@@ -258,6 +258,7 @@
 | 2026-12-16 の評価の指摘 R-039〜R-040 | なし | `.ai/reviews/0011-phase-evaluation-2026-12-16.md`（観点ごとの所見・指摘） | 秘書の段階の評価（設計のレビュー・M1） |
 | M1 の実装のセキュリティの見直しの指摘 R-041〜R-045 | なし | `.ai/reviews/0012-m1-security-review.md`（読んだ範囲・`.ai/security.md` の項目ごとの表・指摘） | セキュリティの見直し（PS-094・M1） |
 | 2026-12-17 の点検の指摘 R-054〜R-058 | なし | `.ai/reviews/0014-code-review-2026-12-17.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
+| 2026-12-17 の評価の指摘 R-059〜R-060 | なし | `.ai/reviews/0015-phase-evaluation-2026-12-17.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 
 ## チケット
 
@@ -375,3 +376,4 @@
 | PS-110 | なし | `.ai/tickets/PS-110-g062-schema-failed-json-c1-c6.md` | G-062 スキーマで落ちた JSON にも C1〜C6 をかける |
 | PS-111 | なし | `.ai/tickets/PS-111-g063-repo-scan-non-utf8-names.md` | G-063 repo_scan が UTF-8 でない名前を点検から外さない |
 | PS-112 | なし | `.ai/tickets/PS-112-g027-confirm-adr0005-refs.md` | G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる |
+| PS-113 | なし | `.ai/tickets/PS-113-r059-master-work-requests.md` | R-059 M1 を閉じるマスターの作業をマスターへの依頼にする |
