@@ -23,6 +23,8 @@ class Tc039CompareShots(unittest.TestCase):
         shutil.copy(ROOT / ".ai/design/notes.md", self.repo / ".ai/design/notes.md")
         text = (ROOT / COMPARE).read_text(encoding="utf-8")
         self.done = text.replace("未（G-059）", "済み")
+        (self.repo / check_design.BACKGROUND_SOURCE).parent.mkdir(parents=True)  # TC-063 の点検がモックの画像を読む
+        (self.repo / check_design.BACKGROUND_SOURCE).write_bytes(b"FAKE-JPEG-0001")
         self.shots = self.repo / ".ai/design/shots"
         self.shots.mkdir(parents=True)
         for _, slug, _ in check_design.PAGES:

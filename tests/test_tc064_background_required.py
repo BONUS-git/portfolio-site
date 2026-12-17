@@ -1,0 +1,54 @@
+"""TC-064: --require-background のとき、assets/background.jpg が実在し、モックの画像とバイトが同じ。
+置かれるまで（G-057）は本物のレポジトリは通らない。偽のバイトだけを一時の場所に置いて確かめる。"""
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from tests import check_design
+from tests.support import ROOT
+from tests.test_tc061_compare_shape import run_cli
+
+COMPARE = ".ai/design/compare.md"
+MOCK = ".ai/design/mock/ac-timeline"
+SOURCE = check_design.BACKGROUND_SOURCE
+TARGET = check_design.BACKGROUND
+FAKE = b"FAKE-JPEG-0001"
+
+
+class Tc064BackgroundRequired(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        shutil.copytree(ROOT / MOCK, self.repo / MOCK)
+        shutil.copy(ROOT / ".ai/design/notes.md", self.repo / ".ai/design/notes.md")
+        shutil.copy(ROOT / COMPARE, self.repo / COMPARE)
+        (self.repo / SOURCE).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / SOURCE).write_bytes(FAKE)
+        (self.repo / "assets").mkdir()
+        self.target = self.repo / TARGET
+
+    def test_tc064_absent_fails_when_required(self):
+        self.assertEqual(check_design.check_background(self.repo, require=True), [f"TC-064: {TARGET}: ファイルがない"])
+
+    def test_tc064_different_bytes_fail_when_required(self):
+        self.target.write_bytes(b"FAKE-JPEG-0002")
+        self.assertEqual(check_design.check_background(self.repo, require=True),
+                         [f"TC-064: {TARGET}: モックの画像とバイトが違う"])
+
+    def test_tc064_same_bytes_pass_when_required(self):
+        self.target.write_bytes(FAKE)
+        self.assertEqual(check_design.check_background(self.repo, require=True), [])
+
+    def test_tc064_cli_exit_values(self):
+        code, out, err = run_cli("--repo", str(self.repo), "--require-background")
+        self.assertEqual((code, out), (1, ""))
+        self.assertIn(f"TC-064: {TARGET}: ファイルがない", err)
+        self.target.write_bytes(FAKE)
+        self.assertEqual(run_cli("--repo", str(self.repo), "--require-background"), (0, "", ""))
+        self.assertEqual(run_cli("--repo", str(self.repo)), (0, "", ""))
+
+
+if __name__ == "__main__":
+    unittest.main()
