@@ -355,3 +355,9 @@
 | PS-097 | なし | `.ai/tickets/PS-097-g059-compare-screenshots.md` | G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる |
 | PS-099 | なし | `.ai/tickets/PS-099-g060-og-image-exists.md` | G-060 `og:image` のファイルの実在の点検を `--dist` に足す |
 | PS-100 | なし | `.ai/tickets/PS-100-m1-retros-failed-changes.md` | M1 で作られなかった変更 2 件を retros.md に記録する |
+| PS-101 | なし | `.ai/tickets/PS-101-r046-recheck-compare-boundary.md` | R-046 背景の画像と content/ の守りのあとで比べと公開の境界を確かめ直す |
+| PS-102 | なし | `.ai/tickets/PS-102-r047-security-tickets-first.md` | R-047 セキュリティの重大・中のチケットを M1 の残りの実装より先にする |
+| PS-103 | なし | `.ai/tickets/PS-103-r048-issue-ps098-next.md` | R-048 PS-098 を次の変更として出す |
+| PS-104 | なし | `.ai/tickets/PS-104-r049-background-image-path.md` | R-049 背景の画像を置く道を 1 つに決める |
+| PS-105 | なし | `.ai/tickets/PS-105-r050-test-plan-waiting-table.md` | R-050 test-plan の答えを待つ表が TC と FR の数えを崩さないようにする |
+| PS-106 | なし | `.ai/tickets/PS-106-r051-publish-waits-to-m2.md` | R-051 公開の作業の外待ち 4 行を M2 に向ける |
