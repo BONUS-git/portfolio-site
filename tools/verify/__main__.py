@@ -24,26 +24,53 @@ def run(content_dir, schema_dir, words):
     content_dir = Path(content_dir)
     if content_dir.is_symlink():
         return layout.check_layout(content_dir)
-    lines = layout.check_layout(content_dir)
-    lines.extend(schema.check_dirs(content_dir, schema_dir))
-    loaded = {}
+    layout_lines = layout.check_layout(content_dir)
+    schema_lines = schema.check_dirs(content_dir, schema_dir)
+    lines = layout_lines + schema_lines
+    # scanned: JSON として読めたもの（C1〜C6 をかける。スキーマで落ちたものも含む）
+    # loaded: そのうちスキーマの行も出ていないもの（参照の点検。型の誤ったデータで動かさない [assumed]）
+    # 外すもの: 読めない JSON・記号リンク・layout が断ったもの
+    loaded, scanned = {}, {}
     for name in schema.SECTIONS:
         path = content_dir / f"{name}.json"
-        if any(line.startswith(f"{layout.clean(path)}:") for line in lines):
+        if path.is_symlink() or any(line.startswith(f"{layout.clean(path)}:") for line in layout_lines):
             continue
         try:
-            loaded[name] = refs.load_json(path)
-        except (OSError, ValueError):
+            data = refs.load_json(path)
+        except (OSError, ValueError, RecursionError):
             lines.append(f"{path}: $: スキーマ")
+            continue
+        if _too_deep(data):
+            lines.append(f"{path}: $: スキーマ")
+            continue
+        scanned[name] = data
+        if not any(line.startswith(f"{path}:") for line in schema_lines):
+            loaded[name] = data
     lines.extend(refs.check_text_paths(content_dir, loaded))
     if "overview" in loaded and "metrics" in loaded:
         lines.extend(refs.check_metric_ids(content_dir, loaded["overview"], loaded["metrics"]))
     if "development" in loaded:
         lines.extend(refs.check_development(content_dir, loaded["development"]))
-    lines.extend(texts.check_texts(content_dir, loaded, words))
-    lines.extend(check_c4_c6.check(content_dir, loaded))
+    lines.extend(texts.check_texts(content_dir, scanned, words))
+    lines.extend(check_c4_c6.check(content_dir, scanned, words))
     lines.extend(check_c7.check(content_dir))
     return sorted(dict.fromkeys(lines), key=_line_key)
+
+
+MAX_DEPTH = 100  # 入れ子の深さの上限。超えるものは読めない JSON と同じに扱う（再帰で落ちないため）[assumed]
+
+
+def _too_deep(data):
+    """入れ子が MAX_DEPTH を超えるか（明示のスタックで数え、再帰を使わない）。"""
+    stack = [(data, 1)]
+    while stack:
+        value, depth = stack.pop()
+        if isinstance(value, (dict, list)):
+            if depth > MAX_DEPTH:
+                return True
+            children = value.values() if isinstance(value, dict) else value
+            stack.extend((child, depth + 1) for child in children)
+    return False
 
 
 ITEM_ORDER = [f"C{n}" for n in range(1, 8)] + ["スキーマ"]

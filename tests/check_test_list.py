@@ -5,11 +5,11 @@
 
 一覧は、タブ区切りの `TC`・`項目`・`形`（失敗 か 通る）・`テスト`（tests.<module>.<Class>.<method>）。
 点検すること:
-- 行の形と、TC と項目の対応（TC-008→C1 … TC-015→C7）
+- 行の形と、TC と項目の対応（TC-008→C1 … TC-015→C7・TC-066→C1）
 - メソッド名に `tcNNN` が入っている（TC の番号と同じ）。同じテストの行が重ならない
-- TC-008〜TC-015 のすべてに行がある。C1〜C7 のすべてに `失敗` と `通る` の行がある
+- TC-008〜TC-015・TC-066 のすべてに行がある。C1〜C7 のすべてに `失敗` と `通る` の行がある
 - 一覧のテストが JUnit にあり、failure・error・skipped でない
-- JUnit にある test_tc008〜test_tc015 のテストが一覧にある [assumed]
+- JUnit にある test_tc008〜test_tc015・test_tc066 のテストが一覧にある [assumed]
 - JUnit に skipped が 1 件もない [assumed]
 """
 import argparse
@@ -22,6 +22,7 @@ HEADER = ["TC", "項目", "形", "テスト"]
 TC_ITEM = {
     "TC-008": "C1", "TC-009": "C2", "TC-010": "C3", "TC-011": "C3",
     "TC-012": "C4", "TC-013": "C5", "TC-014": "C6", "TC-015": "C7",
+    "TC-066": "C1",
 }
 ITEMS = ("C1", "C2", "C3", "C4", "C5", "C6", "C7")
 FORMS = ("失敗", "通る")
@@ -109,7 +110,7 @@ def check(list_path, junit_path):
     listed = {r[4] for r in rows}
     for name in sorted(states):
         m = COVERED_RE.match(name)
-        if m and 8 <= int(m.group(1)) <= 15 and name not in listed:
+        if m and f"TC-{m.group(1)}" in TC_ITEM and name not in listed:
             problems.append(f"{name}: 一覧にない")
     if skipped:
         problems.append(f"JUnit に skipped が {skipped} 件ある")

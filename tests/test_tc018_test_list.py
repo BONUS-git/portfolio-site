@@ -55,11 +55,11 @@ class Tc018TestList(unittest.TestCase):
             with self.subTest(name=name):
                 suite = loader.loadTestsFromName(name)
                 self.assertEqual([t.id() for t in suite], [name])
-        # TC-008〜TC-015 のファイルの全メソッドが一覧にある
+        # TC-008〜TC-015・TC-066 のファイルの全メソッドが一覧にある
         listed = set(self.names)
         for path in sorted((ROOT / "tests").glob("test_tc0*.py")):
             m = re.match(r"test_tc(\d{3})_", path.name)
-            if not m or not 8 <= int(m.group(1)) <= 15:
+            if not m or f"TC-{m.group(1)}" not in ctl.TC_ITEM:
                 continue
             module = f"tests.{path.stem}"
             for method in re.findall(r"^    def (test_\w+)\(", path.read_text(encoding="utf-8"), re.M):

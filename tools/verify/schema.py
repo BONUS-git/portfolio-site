@@ -82,7 +82,7 @@ def check_dirs(content_dir, schema_dir):
         for p in (cpath, spath):
             try:
                 loaded.append(json.loads(p.read_text(encoding="utf-8")))
-            except (OSError, ValueError):
+            except (OSError, ValueError, RecursionError):  # 深すぎる入れ子も読めない JSON と同じ
                 lines.append(f"{p}: $: スキーマ")
                 loaded.append(None)
         if None in loaded:
