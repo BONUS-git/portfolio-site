@@ -17,10 +17,13 @@
 
 1. `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt sh scripts/build.sh` で `dist/` を作る
 2. `dist/` の各ページをブラウザで開き、上の幅で撮る（スマートフォンはブラウザの端末の表示）
-3. 画像をこのディレクトリに置き、`compare.md` の「撮った」を `未（G-059）` から `済み` に直す
+3. 画像をこのディレクトリに置き、`compare.md` の「撮った」を `未（G-059）` から `済み` に直す。
+   12 枚と全行の `済み` は同じコミットで置く（1 枚でも置くと、`scripts/check.sh` の点検が全行の `済み` と実在を求めるため）
 
 ## 点検
 
-`tests/check_design.py` の TC-061 が、「撮った」が `済み` の行のファイルが実在し、先頭が PNG の印であることを確かめる。
-12 枚を置いたら、PS-097 が全行の `済み` と TC-039（`--require-shots`。全行が実在する PNG）を `scripts/check.sh` に入れる。
+`scripts/check.sh` は `tests/check_design.py` を `--require-shots-once-placed`（TC-065）で動かす。12 枚のどれも置かれていなければ
+TC-061 と同じ点検（「撮った」が `済み` の行のファイルが実在し、先頭が PNG の印であること。`未（G-059）` の行は通す）、
+1 枚でも置かれていれば TC-039 と同じ点検（全行が `済み` で、実在する PNG を指す）になる。
+12 枚を置いたあと、PS-097 が呼び出しを `--require-shots`（TC-039）に替える。
 撮るのは `.ai/gaps.md` G-059 の作業（マスターが M1-7 で置く）。
