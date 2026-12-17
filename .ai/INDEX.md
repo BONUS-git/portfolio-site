@@ -373,3 +373,4 @@
 | PS-109 | なし | `.ai/tickets/PS-109-r055-design-check-tc063.md` | R-055 ⑤ のデザインの点検の記述に TC-063 を足す |
 | PS-110 | なし | `.ai/tickets/PS-110-g062-schema-failed-json-c1-c6.md` | G-062 スキーマで落ちた JSON にも C1〜C6 をかける |
 | PS-111 | なし | `.ai/tickets/PS-111-g063-repo-scan-non-utf8-names.md` | G-063 repo_scan が UTF-8 でない名前を点検から外さない |
+| PS-112 | なし | `.ai/tickets/PS-112-g027-confirm-adr0005-refs.md` | G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる |
