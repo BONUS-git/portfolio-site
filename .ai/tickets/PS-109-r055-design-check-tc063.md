@@ -1,5 +1,5 @@
 # PS-109 R-055 ⑤ のデザインの点検の記述に TC-063 を足す
-状態: open
+状態: done
 M: M2
 種類: 文書の更新
 
@@ -11,8 +11,9 @@ M: M2
 ## 範囲
 
 - 変える: `.ai/api.md` 3.2 の入口の表と `.ai/architecture.md` 2.1 の ⑤。TC の並びを「TC-001・TC-002・TC-061・TC-040・
-  TC-063」にする
-- 変える: 同じ 2 か所に「`--require-background`（TC-064）は PS-093 が足す」を、`--require-shots` と同じ形で書く
+  TC-063・TC-065」にする
+- 変える: `.ai/async.md` 3.3 の ⑤（architecture.md 2.1 と同じ順を書いているため、同じ直し）
+- 変える: 同じ 3 か所に「`--require-background`（TC-064）は PS-093 が足す」を、`--require-shots` と同じ形で書く
 - 変えない: コード・`scripts/check.sh`・`.ai/tests/test-plan.md`・`.ai/mvp.md`・`.ai/status.md`
 
 ## 依存
@@ -21,7 +22,7 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `.ai/api.md` 3.2 と `.ai/architecture.md` 2.1 の ⑤ に TC-063 がある
-- [ ] 同じ 2 か所に「`--require-background`（TC-064）は PS-093 が足す」の記述がある
-- [ ] この変更でコード・`scripts/check.sh`・`.ai/tests/test-plan.md`・`.ai/mvp.md` が変わっていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/api.md` 3.2 と `.ai/architecture.md` 2.1 の ⑤ に TC-063 がある
+- [x] 同じ 2 か所に「`--require-background`（TC-064）は PS-093 が足す」の記述がある
+- [x] この変更でコード・`scripts/check.sh`・`.ai/tests/test-plan.md`・`.ai/mvp.md` が変わっていない
+- [x] `sh scripts/check.sh` が通る
