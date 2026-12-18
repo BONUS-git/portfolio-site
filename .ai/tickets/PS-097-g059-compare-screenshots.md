@@ -35,7 +35,7 @@ PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるように�
 
 - 前に要るもの: 頭の `依存:` の行（ID だけが正本。AUT-86。済んでいるかは各チケットの `状態:`）
 - 写す・撮る作業が済んでいる: 置く場所のファイルがレポジトリにある。ないときは、このチケットのジョブが作業ディレクトリの直下に `.secretary-moves.json` を書き、秘書が確かめて写す・撮る。形は `{"copy": [{"from": "<レポジトリの中の元のパス>", "to": "<置く場所>"}], "shoot": [{"page": "<slug>", "width": <幅>, "height": <高さ>, "to": "<置く場所>"}]}`（画像は `copy`、スクリーンショットは `shoot`。要らない方の鍵は書かない） `[assumed]`
-  - このチケットの中身: `shoot` が 12 件。6 つのページを PC 1280×800 とスマートフォン 390×844 で撮り、`.ai/design/shots/<slug>-<pc|sp>.png` に置く。値は `.ai/design/shots/README.md` と同じ（G-059）
+  - このチケットの中身: `build` が 1 つと `shoot` が 12 件（AUT-92）。`build` は `{"command": ["sh", "-c", "DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt sh scripts/build-site.sh && mv dist .secretary-build"]}`（秘書が撮る前に閉じた環境で作り、撮ったあと `.secretary-build/` を消す。出力はその場所に置く決まり）。`shoot` の `page` は slug でなく `.secretary-build/` の中のファイル（`.secretary-build/index.html` など。生成の出力の名前を `tools/build` で確かめて書く）。6 つのページを PC 1280×800 とスマートフォン 390×844 で撮り、`.ai/design/shots/<slug>-<pc|sp>.png` に置く。値は `.ai/design/shots/README.md` と同じ（G-059）
 
 ## 受け入れ確認
 
