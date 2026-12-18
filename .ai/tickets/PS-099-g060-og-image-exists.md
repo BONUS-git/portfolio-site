@@ -2,7 +2,7 @@
 状態: open
 M: M1
 種類: 実装
-担当: 秘書
+担当: ジョブ
 
 ## 目的
 
@@ -25,7 +25,9 @@ M: M1
 
 ## 依存
 
-- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`assets/background.jpg` がレポジトリにある。画像の依頼は PS-122）
+- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`assets/background.jpg` がレポジトリにある。置く道は PS-093 の `copy`。PS-122 は依頼の記録で、前に要るものに入れない）
+- 写す・撮る作業が済んでいる: 置く場所のファイルがレポジトリにある。ないときは、このチケットのジョブが作業ディレクトリの直下に `.secretary-moves.json` を書き、秘書が確かめて写す・撮る。形は `{"copy": [{"from": "<レポジトリの中の元のパス>", "to": "<置く場所>"}], "shoot": [{"page": "<slug>", "width": <幅>, "height": <高さ>, "to": "<置く場所>"}]}`（画像は `copy`、スクリーンショットは `shoot`。要らない方の鍵は書かない） `[assumed]`
+  - このチケットの中身: PS-093 と同じ `copy` の 1 件（`.ai/design/mock/master-images/20261211-948c3381-01.jpg` → `assets/background.jpg`）。PS-093 が done なら済んでいる
 
 ## 受け入れ確認
 
