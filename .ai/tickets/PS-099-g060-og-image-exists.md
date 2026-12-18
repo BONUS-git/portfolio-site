@@ -25,7 +25,7 @@ M: M1
 
 ## 依存
 
-- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`assets/background.jpg` がレポジトリにある）
+- `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done（`assets/background.jpg` がレポジトリにある。画像の依頼は PS-122）
 
 ## 受け入れ確認
 

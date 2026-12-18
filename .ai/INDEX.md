@@ -107,7 +107,7 @@
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
 | マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
 | 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。TC-061・TC-039） |
-| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場（PS-081。撮る作業は G-059。PS-097） |
+| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場（PS-081。撮る作業は G-059。依頼は PS-123。PS-097） |
 
 ## 図
 
@@ -390,3 +390,5 @@
 | PS-119 | なし | `.ai/tickets/PS-119-r062-g067-owner-wording.md` | R-062 置く・撮るの書き方をそろえる |
 | PS-120 | なし | `.ai/tickets/PS-120-r063-retros-reverts-20261217.md` | R-063 Revert 2 件を retros に足す |
 | PS-121 | なし | `.ai/tickets/PS-121-ci-red-develop.md` | develop の CI を緑に戻す |
+| PS-122 | なし | `.ai/tickets/PS-122-g057-background-image-request.md` | G-057 背景の画像の依頼（マスター） |
+| PS-123 | なし | `.ai/tickets/PS-123-g059-screenshots-request.md` | G-059 スクリーンショット 12 枚の依頼（マスター） |

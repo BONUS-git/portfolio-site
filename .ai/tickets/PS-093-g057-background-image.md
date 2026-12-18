@@ -7,8 +7,8 @@ M: M1
 ## 目的
 
 `.ai/gaps.md` G-057。ADR 0008 は背景の画像を `assets/` に置くと決めている。ジョブは画像のバイトを写せないので、
-秘書が写す（`.secretary-moves.json` の `copy`。PS-104 の「置くのはマスター」は、秘書が写せるようになる前の前提）。マスターが確かめたモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` を、
-バイトそのままで `assets/background.jpg` に写すことと、そのあとの確かめを、このチケットが受け持つ。
+画像の依頼 PS-122 で、マスターがモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` と同じバイトの画像を返し、
+返された画像を秘書が `assets/background.jpg` に置く。このチケットは、置かれたあとの確かめと残りの 4 つを受け持つ（画像を置くのは PS-122）。
 画像がない間に `scripts/check.sh` へ「ないときは失敗」を入れるとすべてのビルドが落ちるので、2 つに分ける
 （TC-061 と TC-039 の前例）。
 
@@ -24,19 +24,19 @@ M: M1
 
 画像を置く部分（G-057）:
 
-- 秘書に写させる: `.secretary-moves.json` の `copy` に `[".ai/design/mock/master-images/20261211-948c3381-01.jpg", "assets/background.jpg"]`
+- 画像そのものは PS-122 の依頼で置かれる（このチケットは置かない）
 - 変える: `tests/test_tc041_ogp.py`（生成の出力に画像がないことを前提にしたテスト。`assets/background.jpg` が置かれると
   生成の出力にも入るので、画像がない場合を確かめるテストは、一時の出力から画像を消してから確かめる形に直す）
 
 - 変える: `scripts/check.sh` の `python3 -m tests.check_design` の呼び出しに `--require-background` を足す
 - 変える: `.ai/design/compare.md` の「全ページに共通の違い」から背景の項を外す。`.ai/INDEX.md` に `assets/background.jpg` の行を足す。
   G-057 の理由に `残りはない` を書き、このチケットを `done` にする
-- 変えない: `assets/background.jpg` の中身（秘書がモックの画像を写すだけ。ジョブは作らず、書き換えない）・`.ai/mvp.md`・`.ai/status.md`・モック・ADR・`assets/style.css`
+- 変えない: `assets/background.jpg` の中身（PS-122 で置かれた画像。ジョブは作らず、書き換えない）・`.ai/mvp.md`・`.ai/status.md`・モック・ADR・`assets/style.css`
 
 ## 依存
 
 - 画像なしで進む部分: なし
-- 置かれたあとの部分: `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done であること（画像は同じ変更で秘書が写す。G-057）
+- 置かれたあとの部分: `.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done であること（背景の画像は画像の依頼 PS-122。G-057）
 
 ## 受け入れ確認
 
