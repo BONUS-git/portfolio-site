@@ -1,3 +1,5 @@
+import contextlib
+import io
 import re
 import shutil
 import tempfile
@@ -137,7 +139,10 @@ class Tc018TestList(unittest.TestCase):
         bad = self.tmp / "bad.xml"
         bad.write_text("<not-xml", encoding="utf-8")
         self.assertTrue(ctl.check(lst, bad))
-        self.assertEqual(ctl.main(["--list", str(lst), "--junit", str(bad)]), 1)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(ctl.main(["--list", str(lst), "--junit", str(bad)]), 1)
+        self.assertIn("JUnit が読めない", err.getvalue())
 
 
 if __name__ == "__main__":

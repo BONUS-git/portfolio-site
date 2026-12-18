@@ -15,7 +15,7 @@
 
 ## 手順
 
-1. `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt sh scripts/build.sh` で `dist/` を作る
+1. `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt sh scripts/build-site.sh` で `dist/` を作る
 2. `dist/` の各ページをブラウザで開き、上の幅で撮る（スマートフォンはブラウザの端末の表示）
 3. 画像をこのディレクトリに置き、`compare.md` の「撮った」を `未（G-059）` から `済み` に直す。
    12 枚と全行の `済み` は同じコミットで置く（1 枚でも置くと、`scripts/check.sh` の点検が全行の `済み` と実在を求めるため）

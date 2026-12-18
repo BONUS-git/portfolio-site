@@ -3,6 +3,7 @@
 # どれかが落ちたら終了の値 0 でなく、出力先 dist/ を残さない。
 # 拒否の一覧は環境変数 DENY_LIST_FILE（レポジトリの外のファイル）で受け、そのまま公開前検証に渡す。
 # ない・空・使えない一覧では、公開前検証が断るので、ページの生成には進まない。一覧のパスと中身は出さない。
+# 名前は build.sh にしない: push のたびの CI は build.sh があると macOS で一覧なしに動かすため（ADR 0011）。
 set -eu
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1

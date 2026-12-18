@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 
 from tests.support import dump, load, run_verify, temp_content
@@ -54,7 +56,10 @@ class Tc005SchemaFailures(unittest.TestCase):
 
     def test_tc005_bad_usage_exits_2(self):
         from tools.verify import __main__ as entry
-        self.assertEqual(entry.main([]), 2)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(entry.main([]), 2)
+        self.assertEqual(err.getvalue(), entry.USAGE + "\n")
 
     def test_tc005_unknown_schema_keyword_fails(self):
         from tools.verify.schema import validate
