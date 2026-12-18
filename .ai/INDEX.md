@@ -40,7 +40,7 @@
 | M1 で作るもの・入れないもの | `.ai/diagrams/usecase-site.md` | `.ai/mvp.md`（中心の体験・M1 に入れる機能 F-01〜F-13・入れない機能） | MVP の定義 |
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
-| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-040・NFR-001〜NFR-015） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-041・NFR-001〜NFR-015） |
 | F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
@@ -68,7 +68,7 @@
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
 | M1 の部品・データの流れ・置き場と技術選定（各項目の根拠の ADR・`[assumed]` の既定と理由） | `.ai/diagrams/component-site.md` | `.ai/architecture.md`（1. 前提・2. 構成・3. 技術選定・4. あとで決めるもの） | システムアーキテクチャと技術選定 |
-| 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-040 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
+| 外に開く API の有無・データ／生成／定時・バッチの層の責務と境界の入出力・FR-001〜FR-041 を受け持つ層 | `.ai/diagrams/component-site.md` | `.ai/api.md`（2. 外に開く API・3. 層ごとの責務・4. FR と受け持つ層） | API 設計方針 |
 | DB サーバーを持たない理由と置き場・データの種類ごとの作る・保つ・消す（受け持つ FR・git の履歴の扱い） | `.ai/diagrams/component-site.md` | `.ai/db.md`（2. DB サーバーを持たない・3. データの種類ごとのライフサイクル・4. あとで決めるもの） | DB 設計方針とデータのライフサイクル |
 | 出来事で動く処理（公開前検証・ビルド・送るたびの実行）ごとの FR・きっかけ・入出力・冪等性・失敗とやり直し・時刻で動く処理を置かない理由 | `.ai/diagrams/component-site.md` | `.ai/async.md`（2. 処理の一覧と置かない処理・3. 処理ごとの設計・4. あとで決めるもの） | 非同期処理の設計 |
 | 開発・検証環境のスタックと版の固定・手元と CI での検証・IaC の設計（適用しない）・マスターが用意する道具と確かめ方 | なし | `.ai/environment.md`（1. 前提・2. スタック・3. ローカルでの生成と検証・4. CI の計画・5. IaC の設計・マスターが用意するもの） | 開発・検証環境の構築計画 |
@@ -87,6 +87,7 @@
 | 置き換えた前の更新の方式の決定（OQ-007 の暫定と ADR 0002 を参照していた版） | なし | `.ai/adr/0004-update-by-commit-to-repo.md` | ADR 0004 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0007）） |
 | 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0008-static-site-python-stdlib.md`（決定の端末・部品・技術） | ADR 0008 Web の静的サイトを Python 3.12 の標準ライブラリで作る |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
+| Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0010-developer-contact-https-links-only.md`（決定・影響） | ADR 0010 Developer の連絡先は https のリンクだけにする |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
 | BONUS からの更新の方式・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0007-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0007 公開用データの更新はレポジトリへのコミットで行う |
 
@@ -110,8 +111,8 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039・ADR 0008・0009・0007・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039・ADR 0008・0007・0001・0009・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0008・0009・0007・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0008・0007・0001・0009・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0008・0001・確かめた M: M1） |
 | 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0007・0009・0001・0008・確かめた M: M1） |
 
@@ -138,7 +139,7 @@
 | 更新の受け取りの一続き（通る更新は履歴と最終更新日時に出る・通らない更新は反映されず `dist/` が残らない） | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc035_receive_flow.py` | テスト（TC-035。PS-080） |
 | 拒否の一覧の点検の通る形と失敗する形 | なし | `tests/check-deny-list.test.sh` | テスト（S-03。TC-048。結果は `test-results/tc-048-check-list.xml`） |
 | 環境の計画の表の点検の通る形と失敗する形 | なし | `tests/check-environment.test.sh` | テスト（S-18。TC-051・TC-052。結果は test-results/tc-051-052-check-environment.xml） |
-| M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039） |
+| M1 の FR ごとのテスト項目（TC）と受け持つチケット | なし | `.ai/tests/test-plan.md`（テスト項目・TC を置かないもの・マスターの答えで変わる TC） | テスト項目書（FR-001〜FR-033, FR-035〜FR-039, FR-041） |
 | 偽の拒否の一覧 | なし | `tests/fixtures/deny-list.fake.txt` | 偽のファイル（S-02。ADR 0001） |
 | 環境の計画の表の通る例 | なし | `tests/fixtures/environment.pass.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（データの行の列が足りない） | なし | `tests/fixtures/environment.short-columns.md` | 偽のファイル（S-18） |
@@ -378,3 +379,6 @@
 | PS-112 | なし | `.ai/tickets/PS-112-g027-confirm-adr0005-refs.md` | G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる |
 | PS-113 | なし | `.ai/tickets/PS-113-r059-master-work-requests.md` | R-059 M1 を閉じるマスターの作業をマスターへの依頼にする |
 | PS-114 | なし | `.ai/tickets/PS-114-g066-ticket-owner-line.md` | G-066 open のチケットの 5 行目に `担当:` の行を足す |
+| PS-115 | なし | `.ai/tickets/PS-115-reflect-oq-001-002-005-006.md` | OQ-001・OQ-002・OQ-005・OQ-006 の答えの反映 |
+| PS-116 | なし | `.ai/tickets/PS-116-g002-developer-contacts.md` | G-002 Developer の連絡先の欄（ADR 0010） |
+| PS-117 | なし | `.ai/tickets/PS-117-g005-bonus-update-review-scope.md` | G-005 `docs/bonus-update.md` の確認の範囲の文 |

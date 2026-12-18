@@ -1,6 +1,6 @@
 # テスト項目書（test-plan）
 
-M1 の FR（`.ai/roadmap.md`「1. M の一覧」の `- M1:` の行。FR-001〜FR-033, FR-035〜FR-039）のそれぞれに、TC を 1 つ以上置く。
+M1 の FR（`.ai/roadmap.md`「1. M の一覧」の `- M1:` の行。FR-001〜FR-033, FR-035〜FR-039, FR-041）のそれぞれに、TC を 1 つ以上置く。
 どの TC も、ネットワークなしで `sh scripts/check.sh` から確かめられる観点だけを書く。FR の中身は `.ai/requirements.md`、
 FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md` 2.・4.。
 
@@ -42,7 +42,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-016 | FR-014 | 単体 | `python3 -m tools.verify content` がサンプルで終了の値 0、スキーマに合わないデータで終了の値 1・項目 `スキーマ`（`<ファイル>: <欄のパス>: スキーマ` の 1 行）で失敗する。読めない・JSON でない・ない入力も終了の値 1・項目 `スキーマ`。引数の誤り・スキーマの場所がないときは終了の値 2 | PS-069 |
 | TC-017 | FR-014 | 単体 | `metrics.json` の `id` の重なり・`overview.json` の `metric_highlights` の重なり・`metrics.json` にない ID を持つ `metric_highlights` で、終了の値 1・項目 `スキーマ` で失敗する（`.ai/api.md` 3.5）。重ならず `metrics.json` にある ID は通る | PS-069 |
 | TC-018 | FR-015 | 結合 | C1〜C7 のそれぞれに、失敗するテストと通るテストがテストの名前の `TC-008`〜`TC-015`・`TC-066` つきである。`scripts/check.sh` がそれらを動かし、1 つでも落ちると失敗する。ネットワークを使わない。一覧は `tests/verify-tests.tsv`、点検は `tests/check_test_list.py`: 一覧のテストが JUnit にない・落ちた・skip、JUnit の TC-008〜TC-015・TC-066 のテストが一覧にない、skip が 1 件でもある、のどれでも失敗する | PS-072 |
-| TC-019 | FR-016 | 文書 | `docs/bonus-update.md` に、マスターが取り込みの依頼の `content/` の差分で確かめる項目（C3 の拒否の一覧にない言い方・C6 の抽象度・C7 の成果の確認と誇張）と、確かめる範囲（暫定: すべての更新。OQ-005）の節がある | PS-080 |
+| TC-019 | FR-016 | 文書 | `docs/bonus-update.md` に、マスターが取り込みの依頼の `content/` の差分で確かめる項目（C3 の拒否の一覧にない言い方・C6 の抽象度・C7 の成果の確認と誇張）と、確かめる範囲（すべての更新を、取り込みの承認で確かめる。OQ-005 の決定）の節がある | PS-080 |
 | TC-020 | FR-017 | 結合 | 一時の場所へ生成した `index.html` に、概要とコンセプト・稼働と開発の状況・主要な特徴・主要メトリクスの抜粋・各セクションへの導線（Development・Metrics・Architecture・Developer・更新履歴）が、出どころの値から出る（概要・コンセプト・状況・特徴・抜粋の ID は `overview.json`、抜粋の値は `metrics.json`、Developer の入口は `developer.json`、ナビと導線は `templates/site.json`）。`<` を含む値が HTML のエスケープを通して出る | PS-073 |
 | TC-021 | FR-018 | 結合 | Overview のメトリクスの抜粋と状況の指標（`status.metrics`）が、`metric_highlights` の ID で `metrics.json` から引いた値・測定区分・注記と同じである。未計測の指標は注記が出る。`metrics.json` の値を変えた一時のデータで、抜粋も同じに変わる | PS-073 |
 | TC-022 | FR-019 | 結合 | `scripts/build.sh` が版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査の順に動き、通れば `dist/index.html` を作る。公開前検証を落とす一時のデータ・ビルドの結果の検査を落とす入力・版の不一致・`DENY_LIST_FILE` なしのどれでも終了の値が 0 でなく、`dist/` が残らない | PS-073 |
@@ -54,8 +54,8 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-028 | FR-024 | 結合 | 開発コストの指標が「未計測」の注記だけで、金額が出ない（暫定。OQ-003・G-003）。開発コストに「未計測」以外の区分・値・推移を置いた一時のデータは、生成が失敗して `dist/` を残さない。テストは `tests/test_tc028_development_cost.py` | PS-075 |
 | TC-029 | FR-025 | 結合 | `architecture.html` に、システム全体の構成・各コンポーネントの役割・使用技術・自律実行と人の承認の境界・安全設計（権限・サンドボックス・監査ログ）・設計判断と理由が出る。構成図の SVG（横長と縦長の 2 つ）が外への読み込みを持たず、箱の数が「内部 1 ＋公開の側の件数」と同じ。公開の側の箱は 1〜4 件で通り、5 件は生成が `$.flow.public` で失敗する。値は HTML のエスケープを通して出る。`safety.audit_log` がない一時のデータは型の検査で失敗する。箱の題が 10 字、添え書きが 14 字を超える一時のデータも型の検査で失敗する（`$.flow.internal.title`・`$.flow.internal.sub`）。テストは `tests/test_tc029_architecture_page.py` | PS-076 |
 | TC-030 | FR-026 | 結合 | C4・C6 の偽の値（内部のホスト名・ポート番号つきの接続先）を `architecture.json` に混ぜると、ビルドが失敗し `dist/` が残らない。サンプルの `architecture.html` に外部の製品名の語（固定の一覧で数える）が出ない。「固定の一覧」は `tools/build/architecture.py` の `ALLOWED_WORDS`（`BONUS`・`CI`・`JSON`・`Markdown`・`SVG` などの一般の語）で、これにない 2 文字以上のラテン文字の語（リンク先の URL は除く）を `foreign_words()` が数える。実在の製品名の一覧は持たず、偽の語（`FAKE-` で始まるもの）が見つかること、偽の語を `architecture.json` の各欄・要約の本文に入れると生成が欄のパスだけで失敗し `dist/` が残らないことで確かめる。テストは `tests/test_tc030_architecture_abstraction.py` | PS-076 |
-| TC-031 | FR-027 | 結合 | `developer.html` に、経験年数・経験領域・担当工程・開発経験・技術スタック・推進とリードの経験・強みと関心・BONUS での役割の枠が、架空のサンプルで出る。表示名は暫定の「Developer A」で、連絡先の欄が出ない（OQ-001・OQ-002）。枠は表示名・年数・領域の枠と、h2 の 7 つ（BONUS での役割・担当工程・開発経験・推進とリードの経験・技術スタック・強み・関心）。値は HTML のエスケープを通して出る。`interests` がない・`phases[0].years` が文字列の一時のデータは型の検査で失敗する（`$`・`$.phases[0].years`）。テストは `tests/test_tc031_developer_page.py` | PS-077 |
-| TC-032 | FR-028 | 単体 | `schema/developer.schema.json` が会社名・顧客名・個人名・具体的な案件名の欄を持たず、担当範囲・技術・規模・成果の欄を持つ。型にない欄（会社名の欄）を足した一時のデータで失敗する。型の欄名に `company`・`employer`・`client`・`customer`・`person`・`project`・`case`・`contact`・`mail`・`phone` を含むものがなく（`name` は頂の表示名の 1 件だけ）、すべての object が `additionalProperties: false` で、`experience` の 1 件に `scope`・`tech`・`scale`・`result` がすべて必須であることを確かめる。偽の値 `FAKE-会社X` の `company` 欄を頂（`$`）と `experience[0]` に足すと失敗し、値は出ない。テストは `tests/test_tc032_developer_schema.py` | PS-077 |
+| TC-031 | FR-027 | 結合 | `developer.html` に、経験年数・経験領域・担当工程・開発経験・技術スタック・推進とリードの経験・強みと関心・BONUS での役割の枠が、架空のサンプルで出る。表示名（ハンドル名。サンプルは架空の「Developer A」）と、連絡先（`https://` のリンク。架空の `https://example.invalid/contact`）の枠が出て、`mailto:`・`tel:` のリンクは出ない（OQ-001・OQ-002 の決定・ADR 0010）。枠は表示名・連絡先・年数・領域の枠と、h2 の 7 つ（BONUS での役割・担当工程・開発経験・推進とリードの経験・技術スタック・強み・関心）。値は HTML のエスケープを通して出る。`interests` がない・`phases[0].years` が文字列の一時のデータは型の検査で失敗する（`$`・`$.phases[0].years`）。テストは `tests/test_tc031_developer_page.py` | PS-077・PS-116 |
+| TC-032 | FR-028 | 単体 | `schema/developer.schema.json` が会社名・顧客名・個人名・具体的な案件名の欄を持たず、担当範囲・技術・規模・成果の欄を持つ。型にない欄（会社名の欄）を足した一時のデータで失敗する。型の欄名に `company`・`employer`・`client`・`customer`・`person`・`project`・`case`・`mail`・`phone` を含むものがなく（`name` は頂の表示名の 1 件だけ。`contacts` は頂の連絡先の 1 件だけ）、すべての object が `additionalProperties: false` で、`experience` の 1 件に `scope`・`tech`・`scale`・`result` がすべて必須であることを確かめる。偽の値 `FAKE-会社X` の `company` 欄を頂（`$`）と `experience[0]` に足すと失敗し、値は出ない。テストは `tests/test_tc032_developer_schema.py` | PS-077・PS-116 |
 | TC-033 | FR-029 | 結合 | `updates.json` の `at` から、最終更新日時（最も新しい `at`）と `updates.html` の更新履歴（新しい順の全件）と、各ページの「最近の更新」（新しい 5 件）が出る。0 件・5 件未満・6 件以上の一時のデータで確かめ、現在の時刻を読まず、同じ入力から同じ出力になる。同じ `at` はファイルの後ろの記録が先。テストは `tests/test_tc033_updates_history.py` | PS-078 |
 | TC-034 | FR-030 | 単体 | `updates.json` の各記録が `verification: passed` を持つ。持たない・`passed` 以外の記録はスキーマで失敗する。`updates.html` の各記録に公開前検証を通った札が出る。生成だけを動かしても `verification` が `passed` でない記録で失敗する。テストは `tests/test_tc034_updates_verification.py` | PS-078 |
 | TC-035 | FR-031 | 結合 | 契約に合う架空の更新データを置いた一時の `content/` で、公開前検証 → ページの生成 → 更新履歴への記録まで一続きに通り、`updates.html` に新しい記録が出て最終更新日時が変わる。検証を通らない更新データ（偽の認証情報の形）の一時の `content/` では `scripts/build.sh` が失敗し、更新履歴に出ず `dist/` が残らない | PS-080 |
@@ -90,6 +90,7 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-064 | FR-035 | 文書 | `assets/background.jpg` が実在し、モックの画像とバイトが同じ。点検は `python3 -m tests.check_design --repo . --require-background`。マスターが画像を置いたあと、PS-093 が `scripts/check.sh` に入れる（置かれるまでの形の点検は TC-063。G-057）。ないとき・違うときの失敗は `tests/test_tc064_background_required.py` が確かめる | PS-093 |
 | TC-065 | FR-035 | 部品 | 12 枚のスクリーンショット（TC-039 の部品。置かれるまでの点検）: `python3 -m tests.check_design --repo . --require-shots-once-placed` は、`.ai/design/shots/<slug>-<pc または sp>.png` の 12 個の名前のどれも置かれていなければ TC-061 と同じ点検（通る）、1 枚でも置かれていれば TC-039 と同じ点検（全行が `済み` で実在する PNG）になる。記号リンクも置かれたものとして数える。1 枚だけ置いて残りが未・置いたのに行が `未`・置いたあとに 1 枚欠ける、で失敗する（`tests/check_design.py` の `shots_placed`。`scripts/check.sh` から動く）。置かれたあと、PS-097 が `--require-shots` に替える（G-059）`[assumed]` | PS-097 |
 | TC-066 | FR-014 | 部品 | スキーマで落ちた JSON の C1〜C6（TC-008・TC-012 の部品）: 1 つの欄がスキーマの上限を超え、同じファイルに C1 の形の偽の値があると、`$.name: スキーマ` と `$.strengths[0]: C1` の両方の行が出る（値は出ない）。C4 の形の値でも `C4` の行が出る。外すものは、読めない JSON・入れ子が深すぎる JSON（深さ 100 超。1500 段でも Python の再帰の上限を超える 200000 段でも `Traceback` が出ず、`$: スキーマ` だけで終了の値が 1）（どちらも `$: スキーマ` だけ）。型にないキーは、キーの名前を欄のパスに出さない（親のパスで出し、キーに C1 の偽の値や改行があっても値も偽の行も出ない）・記号リンク・`layout.py` が断ったファイル（`extra.json: $: スキーマ` だけ）で、C1〜C6 の行・値・`Traceback` が出ない（`tools/verify/__main__.py` の `run()`。`scripts/check.sh` から動く） | PS-110 |
+| TC-068 | FR-041 | 単体 | Developer の連絡先 `contacts`（ADR 0010）: 架空の `https://example.invalid/contact` の 1 件は通る。`url` が `mailto:`・`tel:`・`http:`・`javascript:` で始まる一時のデータはスキーマで失敗する（`$.contacts[0].url`）。`label` にメールの形（偽の `FAKE-` のアドレス）を入れると C2 で失敗する（C2 の規則は変えない）。`contacts` がない・0 件の一時のデータも失敗する（`$`・`$.contacts`）。失敗の出力に値を出さない。テストは `tests/test_tc068_developer_contacts.py` | PS-116 |
 
 ## TC を置かないもの
 
@@ -106,8 +107,5 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 
 | G | OQ | TC | 暫定 | 変わる箇所 |
 |---|---|---|---|---|
-| G-006 | OQ-006 | TC-024 | このサイトだけ。型はプロジェクトの一覧 | プロジェクトの件数 |
 | G-003 | OQ-003 | TC-028 | 金額を載せず「未計測」の注記だけ | 金額の欄（M2） |
-| G-001・G-002 | OQ-001・OQ-002 | TC-031・TC-032 | 枠だけ・表示名「Developer A」・連絡先なし | 欄と表示名 |
-| G-005 | OQ-005 | TC-019 | すべての更新をマスターが確かめる | 確かめる範囲の節 |
-| G-002・G-029 | OQ-002 | TC-041 | 表示名「Developer A」・`og:url` は `https://example.invalid/` | OGP の値（`og:url` は M2 のホスティングの契約のあと） |
+| G-029 | OQ-017 | TC-041 | `og:url` は `https://example.invalid/` | OGP の値（`og:url` は M2 のホスティングの契約のあと） |

@@ -12,7 +12,7 @@ M1 のサイトで、データをどこに置き、誰がどの処理で作り�
 - ADR 0007（更新はレポジトリへのコミット。公開用 API は作らない。公開前検証を動かす 3 か所・送る用の認証情報の範囲）
 - ADR 0001（本物の拒否の一覧はレポジトリの外。レポジトリには偽の一覧だけ）・ADR 0009（公開の作業の外待ちを M2 に向ける）
 - `.ai/architecture.md`（2.3 置き場・3. 技術選定）・`.ai/api.md`（2. 外に開く API・3.1 データ・3.2 生成の処理）
-- `.ai/requirements.md`（FR-001〜FR-040・NFR-001〜NFR-015）
+- `.ai/requirements.md`（FR-001〜FR-041・NFR-001〜NFR-015）
 - 書き方: 外部のサービスや製品は役割の名前で書く（OQ-004 の決定）。例の値は架空のもの（`example.invalid`・
   `FAKE-` で始まる語）だけを使う
 
@@ -88,7 +88,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   UTF-8（`.ai/architecture.md` 2.1・`.ai/api.md` 3.1）。会社名・顧客名・個人名・案件名の欄を型に持たない（FR-028）
 - サンプルの中身（FR-005）: M1 のサンプルは、システムの役割・機能・開発の進め方だけを、架空で本物と見分けのつく値
   （`example.invalid`・「プロジェクト A」・12・1234 など）で書く。私生活（お金・収入・給与・家族・健康・住まい・契約）・金額・
-  名前の由来・実名・勤務先・連絡先・アカウントの ID・絶対パスを書かない（TC-006・S-20 が確かめる）
+  名前の由来・実名・勤務先・本物の連絡先・アカウントの ID・絶対パスを書かない（連絡先は `https://example.invalid/` の架空のリンクだけ。TC-006・S-20 が確かめる）
 - Overview の欄 `[assumed]`（FR-017）: `overview.json` は `title`・`tagline`・`concept_text`（`content/text/` の Markdown のパス）・
   `status`（稼働と開発の状況。`state`＝稼働の状態の文字列、`facts`＝1 件以上の `{label, value}`、`metrics`＝状況に出す
   指標の `id` の配列）・`features`（主な特徴。1 件以上の `{title, text}`）・`metric_highlights` を持つ。
@@ -121,7 +121,9 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   - 内部のホスト名・ポート番号つきの接続先（C4・C6）は、どの欄でも公開前検証が断る（TC-030）
 - Developer の欄 `[assumed]`（`schema/developer.schema.json`。すべての object が `additionalProperties: false`、文字列は 1〜200 字、配列は 1 件以上）:
   `developer.json` は FR-027 の項目に合わせ、次の欄を必ず持つ。
-  - `name`（表示名の文字列）・`years`（経験年数。0 以上の整数）・`areas`（経験領域の文字列の配列）
+  - `name`（表示名の文字列。ハンドル名）・`years`（経験年数。0 以上の整数）・`areas`（経験領域の文字列の配列）
+  - `contacts`: `{label, url}` の配列（連絡先。1 件以上。`url` は `^https://` で始まる形だけで、メール・電話・`mailto:`・`tel:` は
+    型が断る。FR-041・ADR 0010。M1 のサンプルは `https://example.invalid/contact`）
   - `bonus_role`: `{title, text}` の配列（BONUS での役割。1 件以上）
   - `phases`: `{phase, years, summary}` の配列（担当工程。1 件以上。`years` は 0 以上の整数）
   - `experience`: `{summary, scope, tech, scale, result}` の配列（開発経験。1 件以上。FR-028 の担当範囲・技術・規模・成果は 1 件ごとの欄で、すべて必須。
@@ -129,7 +131,8 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   - `leadership`: `{summary, scale, result}` の配列（推進とリードの経験。1 件以上）
   - `stack`: `{category, text}` の配列（技術スタック。1 件以上。名前を伏せた役割の言葉で書く）
   - `strengths`・`interests`: 文字列の配列（強みと関心。どちらも 1 件以上）
-  `name` は個人名の欄ではなく、表示名の欄（FR-027・OQ-002 の暫定「Developer A」）。会社名・顧客名・個人名・案件名・連絡先の欄は持たない（TC-032）
+  `name` は個人名の欄ではなく、ハンドル名の表示名の欄（FR-027・OQ-002 の決定。M1 のサンプルは架空の「Developer A」）。会社名・顧客名・個人名・案件名の欄は
+  持たない。連絡先は `contacts` の 1 つだけ（TC-032・TC-068）
 - 指標の欄 `[assumed]`（FR-013・FR-022）: 各指標は `definition`（定義）・`method`（算出方法）・`period`（対象期間）・
   `source`（取得元）・`measurement`（`measured`＝実測・`estimated`＝推定・`manual`＝手動入力・`not-measured`＝未計測・
   `in-progress`＝計測中）・`note` を必ず持ち、`value`・`unit` は任意（未計測・計測中は値を持たない）。
@@ -375,7 +378,7 @@ M1 の外の細部と外の作業を待つものは ADR にせず、`.ai/gaps.md
 - 載せてはいけない値が git の履歴に入ったときの扱い（公開されたものとして扱う・認証情報の失効・履歴を書き換えるか。OQ-010）: M2（G-032）
 - 取り込んだあと・断ったあとの作業の枝の後片づけ: M2（G-033）
 - `content/updates.json` の件数の上限と古い記録の扱い: M2（G-034）
-- 確認の前に作業の枝の `content/` が読めてよいか（OQ-005）: M2（G-021）
+- 確認の前に作業の枝の `content/` が読めてよいか（OQ-005 の決定の確かめる場は取り込みの承認）: M2（G-021）
 - 取り込みのあとの実行・保護した実行の場・主の枝の保護: M2（G-022）
 - 取り込みのあとの実行と配信の冪等性とやり直し: M2（G-035）
 - BONUS 側の送り直しで更新の記録を 2 件にしないこと: M2・このレポジトリの外（G-036）

@@ -38,5 +38,5 @@
 | Architecture | スマートフォン | `.ai/design/mock/ac-timeline/architecture.html` | `architecture.html` | shots/architecture-sp.png | 未（G-059） | 上のバーとメニュー、rail が本文の下。639px 以下で横の図を隠して縦の図（`.arch-narrow`）に替え、`.bound` は 1 列 | PC と同じ |
 | Developer | PC | `.ai/design/mock/ac-timeline/developer.html` | `developer.html` | shots/developer-pc.png | 未（G-059） | サイドナビと rail の構造は Overview と同じ。`.profile` は横並び、`.two`（強みと関心）は 2 列 | 開発経験の 1 件に「技術」の行を足す。技術スタックの添え書きは役割の名前の文。頭文字は表示名から作る |
 | Developer | スマートフォン | `.ai/design/mock/ac-timeline/developer.html` | `developer.html` | shots/developer-sp.png | 未（G-059） | 上のバーとメニュー、rail が本文の下。639px 以下で `.profile` は縦並び、`.two` と `.stack` の行は 1 列 | PC と同じ |
-| 更新履歴 | PC | `.ai/design/mock/ac-timeline/updates.html` | `updates.html` | shots/updates-pc.png | 未（G-059） | サイドナビと rail の構造は Overview と同じ。更新の縦のタイムライン | 「マスター確認済み」の札と導入の文は出さない（OQ-005）。`datetime` は時差つき。件数はサンプルの 5 件。rail の下のリンクは「更新履歴を見る」 |
+| 更新履歴 | PC | `.ai/design/mock/ac-timeline/updates.html` | `updates.html` | shots/updates-pc.png | 未（G-059） | サイドナビと rail の構造は Overview と同じ。更新の縦のタイムライン | 「マスター確認済み」の札と導入の文は出さない（OQ-005 の決定。G-068）。`datetime` は時差つき。件数はサンプルの 5 件。rail の下のリンクは「更新履歴を見る」 |
 | 更新履歴 | スマートフォン | `.ai/design/mock/ac-timeline/updates.html` | `updates.html` | shots/updates-sp.png | 未（G-059） | 上のバーとメニュー、rail が本文の下。タイムラインは本文の幅いっぱいの 1 列 | PC と同じ |
