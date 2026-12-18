@@ -1,4 +1,4 @@
-"""scripts/build.sh の DENY_LIST_FILE の断る条件（TC-050）。"""
+"""scripts/build-site.sh の DENY_LIST_FILE の断る条件（TC-050）。"""
 import unittest
 
 from tests.support import TempBuildTree

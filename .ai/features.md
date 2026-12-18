@@ -19,7 +19,7 @@
 | F-01 | デザインのモックと合意 | FR-001・FR-002 | M1 | 合意までは技術の選定と本実装に進まない（ブリーフ 7.2）ので、流れのいちばん前に要る。区別: `[explicit]` FR-001・FR-002 |
 | F-02 | 公開用データの契約 | FR-003・FR-004・FR-005・FR-006 | M1 | サイトが読むのは公開用データだけで、ほかのすべての F がこの型に依存する。区別: `[explicit]` FR-003・FR-006／`[inferred]` FR-004・FR-005 |
 | F-03 | 公開前検証 | FR-007〜FR-016 | M1 | 検証を通らないデータを公開しないことが構想の安全の前提で、ビルドの前に要る。区別: `[explicit]` FR-007〜FR-013・FR-016／`[inferred]` FR-014・FR-015 |
-| F-04 | Overview | FR-017・FR-018・FR-019 | M1 | 閲覧者の入口で、ビルドの流れ（`scripts/build.sh`）もここで通す。区別: `[explicit]` FR-017／`[inferred]` FR-018・FR-019 |
+| F-04 | Overview | FR-017・FR-018・FR-019 | M1 | 閲覧者の入口で、ビルドの流れ（`scripts/build-site.sh`）もここで通す。区別: `[explicit]` FR-017／`[inferred]` FR-018・FR-019 |
 | F-05 | Development | FR-020・FR-021 | M1 | 主要セクション。BONUS が何を開発してきたかを伝える。区別: `[explicit]` FR-020・FR-021 |
 | F-06 | Metrics | FR-022・FR-023・FR-024 | M1 | 主要セクション。実績値を定義・期間・測定区分と一緒に示す。区別: `[explicit]` FR-022・FR-023／`[assumed]` FR-024 |
 | F-07 | Architecture | FR-025・FR-026 | M1 | 主要セクション。構成と安全設計を公開してよい抽象度で示す。区別: `[explicit]` FR-025・FR-026 |

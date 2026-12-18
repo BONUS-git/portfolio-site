@@ -5,7 +5,7 @@
 出力先が空でない既存の場所）。
 失敗の出力は `<ファイル>: <欄のパス>: 生成` の 1 件 1 行で、値は出さない。
 `templates/`・`assets/` の場所はレポジトリの中に固定する [assumed]。現在の時刻とネットワークは読まない。
-データは公開前検証（tools.verify）を通ったあとのものとして読む（scripts/build.sh が順を守る）。
+データは公開前検証（tools.verify）を通ったあとのものとして読む（scripts/build-site.sh が順を守る）。
 """
 import shutil
 import sys

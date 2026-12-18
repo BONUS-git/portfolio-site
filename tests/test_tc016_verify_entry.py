@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 from pathlib import Path
 
@@ -65,8 +67,14 @@ class Tc016VerifyEntry(unittest.TestCase):
 
     def test_tc016_missing_schema_dir_exits_2(self):
         from tools.verify import __main__ as entry
-        self.assertEqual(entry.main([str(CONTENT)], schema_dir=self.dir / "fake-no-schema"), 2)
-        self.assertEqual(entry.main([], schema_dir=self.dir), 2)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(entry.main([str(CONTENT)], schema_dir=self.dir / "fake-no-schema"), 2)
+        self.assertEqual(err.getvalue(), entry.USAGE + "\n")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(entry.main([], schema_dir=self.dir), 2)
+        self.assertEqual(err.getvalue(), entry.USAGE + "\n")
 
 
 if __name__ == "__main__":

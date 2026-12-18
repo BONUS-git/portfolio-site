@@ -1,6 +1,6 @@
 """TC-041: 生成した全ページのタイトル・説明・OGP と、`--dist` の検査が 1 つ欠いた出力で失敗すること。
 `--require-og-image` は `og:image` のファイルの実在も確かめる（偽のバイトを置いた一時の出力で確かめる）。
-`check.sh` と `build.sh` の呼び出しへの組み込みは、画像（G-057。マスターが置き、PS-093 が確かめる）のあと（G-060）。"""
+`check.sh` と `build-site.sh` の呼び出しへの組み込みは、画像（G-057。マスターが置き、PS-093 が確かめる）のあと（G-060）。"""
 import re
 import shutil
 import subprocess
@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from tests.support import CONTENT, ROOT, TempBuildTree, build_pages, run_dist
+from tools.build.__main__ import generate
 
 PAGES = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "updates.html")
 FIELDS = ("og:title", "og:description", "og:url", "og:image")
@@ -26,6 +27,12 @@ class Tc041Ogp(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dist = Path(tmp.name) / "dist"
         shutil.copytree(self.built, self.dist)
+        self._drop_built_image()
+
+    def _drop_built_image(self):
+        # 出力の画像は assets/ の状態で変わる（背景の画像が置かれると生成が出力へ写す）。
+        # 各テストは画像のない出力から始め、要るテストだけ偽のバイトを置く。
+        (self.dist / "background.jpg").unlink(missing_ok=True)
 
     def _edit(self, name, pattern, repl):
         path = self.dist / name
@@ -117,6 +124,28 @@ class Tc041Ogp(unittest.TestCase):
     def test_tc041_without_flag_missing_image_still_passes(self):
         self.assertFalse((self.dist / "background.jpg").exists())
         self.assertEqual(self._run_required(), (0, ""))
+
+    def test_tc041_missing_image_cases_hold_when_assets_has_image(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        assets = Path(tmp.name) / "assets"
+        assets.mkdir()
+        shutil.copy(ROOT / "assets" / "style.css", assets / "style.css")
+        (assets / "background.jpg").write_bytes(b"FAKE-JPEG-0002")
+        out = Path(tmp.name) / "out"
+        generate(CONTENT, out, assets_dir=assets)
+        self.assertTrue((out / "background.jpg").exists())
+        shutil.rmtree(self.dist)
+        shutil.copytree(out, self.dist)
+        self._drop_built_image()
+        self.assertFalse((self.dist / "background.jpg").exists())
+        self.assertEqual(self._run_required(), (0, ""))
+        target = self.dist / "background.jpg"
+        target.mkdir()
+        target.rmdir()
+        code, err = self._run_required("--require-og-image")
+        self.assertEqual(code, 1)
+        self.assertEqual(err.strip().splitlines(), [f"{target}: $: dist"])
 
     def test_tc041_other_args_are_usage_errors(self):
         self.assertEqual(self._run_required("--other")[0], 2)

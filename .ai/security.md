@@ -8,8 +8,8 @@ M1 の外の細部は書かず `.ai/gaps.md` の行に置く。構成と置き�
 ## 前提
 
 - 状態が `採用` の ADR だけに拠る: 0001（拒否の一覧はレポジトリの外）・0009（公開の作業の外待ちを M2 に向ける）・
-  0007（更新はレポジトリへのコミット。送る用の認証情報の範囲・公開前検証を動かす 3 か所）・0008（Web の静的サイトを
-  Python 3.12 の標準ライブラリで作る）。ADR 0002・0003・0004・0005・0006 は `置き換え（→ 0005）`・`置き換え（→ 0006）`・`置き換え（→ 0007）`・`置き換え（→ 0008）`・`置き換え（→ 0009）` なので 0009・0007・0008 を引く
+  0007（更新はレポジトリへのコミット。送る用の認証情報の範囲・公開前検証を動かす 3 か所）・0011（Web の静的サイトを
+  Python 3.12 の標準ライブラリで作る）。ADR 0002・0003・0004・0005・0006・0008 は `置き換え（→ 0005）`・`置き換え（→ 0006）`・`置き換え（→ 0007）`・`置き換え（→ 0008）`・`置き換え（→ 0009）`・`置き換え（→ 0011）` なので 0009・0007・0011 を引く
 - `.ai/requirements.md`（FR-001〜FR-041・NFR-001〜NFR-015）・`.ai/architecture.md`（2.3 置き場・3. 技術選定）・
   `.ai/api.md`（2. 外に開く API）・`.ai/db.md`（置き場のまとめ・3. ライフサイクル）・`.ai/async.md`（3. 処理ごとの設計）
 - 構想の守りの原文はブリーフ「6.1 明確な非スコープ」「6.2 セキュリティ原則」「9.2 MVPでは対象外」と、
@@ -28,8 +28,8 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | 公開用データ | `content/` | 誰でも（作業の枝も、取り込みの前から） | 載せてはいけない値（下の表）を入れない。変えるのは BONUS（作業の枝）とジョブだけ | FR-006〜FR-014・FR-028・FR-032・NFR-001・ADR 0007 |
 | 更新の記録 | `content/updates.json` | 誰でも | `summary` に載せてはいけない値を入れない。追記だけで書き換えない（S-23） | FR-029・FR-030・NFR-001・ADR 0007 |
 | スキーマ | `schema/` | 誰でも | 変えるのはジョブだけ（BONUS は変えない）。知らない欄を通さない | FR-004・FR-014・ADR 0007 |
-| テンプレート・サイトの設定・静的ファイル・手順の文書 | `templates/`・`assets/`・`docs/bonus-update.md` | 誰でも | 変えるのはジョブだけ。内部の接続先・外への読み込み・スクリプトを入れない | FR-033・FR-036・NFR-004・NFR-005・ADR 0008 |
-| ビルドの結果 | `dist/`（作業の場だけ。レポジトリに入れない） | 配信のあとは誰でも | 公開前検証とビルドの結果の検査を通ったものだけを公開に使う | FR-019・FR-037・NFR-004・NFR-013・ADR 0008 |
+| テンプレート・サイトの設定・静的ファイル・手順の文書 | `templates/`・`assets/`・`docs/bonus-update.md` | 誰でも | 変えるのはジョブだけ。内部の接続先・外への読み込み・スクリプトを入れない | FR-033・FR-036・NFR-004・NFR-005・ADR 0011 |
+| ビルドの結果 | `dist/`（作業の場だけ。レポジトリに入れない） | 配信のあとは誰でも | 公開前検証とビルドの結果の検査を通ったものだけを公開に使う | FR-019・FR-037・NFR-004・NFR-013・ADR 0011 |
 | 拒否の一覧 | 偽: `tests/fixtures/deny-list.fake.txt`・本物: レポジトリの外 | 偽: 誰でも・本物: マスター・BONUS（手元）・保護した実行の場の実行 | 本物をレポジトリに入れない。中身をログに出さない | FR-009・NFR-002・ADR 0001・ADR 0007 |
 | テストの偽の値 | `tests/` | 誰でも | 本物と見分けのつく架空の値だけにする | FR-015・NFR-001・ADR 0001 |
 | 送る用の認証情報 | レポジトリの外 | マスターと BONUS だけ | レポジトリに置かない。最小権限・期限つき・失効できる | NFR-010・NFR-014・ADR 0007 |
@@ -75,14 +75,14 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 
 - 閲覧者の認証はない: 公開サイトは静的配信で、ユーザー登録・ログイン・DB・CMS を持たない（NFR-003・NFR-013・ブリーフ 6.2・
   9.2）。閲覧のときにサーバー側の処理がなく、スクリプトも使わない（NFR-004）。そのため、閲覧者が書き込める受け口・
-  管理画面・BONUS を操作する機能がない（`.ai/api.md` 2.・NFR-005・ブリーフ 6.1・ADR 0008）
+  管理画面・BONUS を操作する機能がない（`.ai/api.md` 2.・NFR-005・ブリーフ 6.1・ADR 0011）
 - 更新できるのは、このレポジトリへのコミットだけ（ADR 0007・FR-032）。公開用 API と書き込みの API は作らない。
   公開されるのは、主の枝に取り込まれ、検査を通ったものだけ（FR-019・FR-031）
 
 | 誰が | 変えてよい範囲 | 入り方 | 止めるもの | FR・NFR・ADR |
 |---|---|---|---|---|
 | BONUS | `content/` の下だけ | 専用の作業の枝 `bonus/update-<YYYYMMDD-HHMM>` へのコミットと取り込みの依頼。主の枝へはマスターの承認で入る | 送る用の認証情報の権限（自動の実行の定義を書けない）・主の枝の保護・`content/` の外の点検（S-15） | FR-032・FR-040・NFR-014・ADR 0007 |
-| ジョブ | `content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/`・`tests/`・`docs/`・`.ai/`（変えないファイルは `CLAUDE.md` の「変えないもの」） | 変更を秘書の見直しにかけ、秘書がマージする | `sh scripts/check.sh`（6.）と秘書の見直し | NFR-007・ADR 0008 |
+| ジョブ | `content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/`・`tests/`・`docs/`・`.ai/`（変えないファイルは `CLAUDE.md` の「変えないもの」） | 変更を秘書の見直しにかけ、秘書がマージする | `sh scripts/check.sh`（6.）と秘書の見直し | NFR-007・ADR 0011 |
 | マスター | すべて（設定・保護・秘密の値の置き場を含む） | 取り込みの承認・設定の作業 | なし（承認する者） | FR-016・FR-032・ADR 0007 |
 
 - 送る用の認証情報は BONUS 専用の 1 つで、対象はこのレポジトリだけ、許すのは作業の枝への送りと取り込みの依頼の作成だけ、
@@ -112,7 +112,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 
 | 名前 | 中身 | FR・NFR・ADR |
 |---|---|---|
-| `DENY_LIST_FILE` | 拒否の一覧のファイルのパス（中身ではない）。`scripts/check.sh` は偽の一覧のパスを自分で渡す。本物の一覧のときは一時のファイルのパスで、実行の終わりにファイルを消す。消すのは一覧を運ぶ自動の実行の定義（取り込みのあとの実行。G-013・G-022）で、`scripts/build.sh` は渡されたファイルを消さない | FR-009・NFR-002・ADR 0001・ADR 0008・ADR 0007 |
+| `DENY_LIST_FILE` | 拒否の一覧のファイルのパス（中身ではない）。`scripts/check.sh` は偽の一覧のパスを自分で渡す。本物の一覧のときは一時のファイルのパスで、実行の終わりにファイルを消す。消すのは一覧を運ぶ自動の実行の定義（取り込みのあとの実行。G-013・G-022）で、`scripts/build-site.sh` は渡されたファイルを消さない | FR-009・NFR-002・ADR 0001・ADR 0011・ADR 0007 |
 | `CHECK_PR_BASE` | 取り込み先の枝の名前 | FR-032・ADR 0007 |
 
 - 自動の実行の環境の秘密の値の置き場で付ける名前（登録の名前）は、この文書では決めない `[assumed]`。理由: 登録は自動の実行の
@@ -161,7 +161,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-01 | 拒否の一覧の置き場の点検（拒否の一覧の形のファイルが偽の一覧のほかにない） | `scripts/check.sh` | 実装済み | NFR-002・ADR 0001 |
 | S-02 | 偽の拒否の一覧の点検（数える行が 1 行以上で、すべて `FAKE-` で始まる） | `scripts/check.sh` | 実装済み | NFR-002・ADR 0001 |
 | S-03 | 拒否の一覧の点検の自己テスト（S-01・S-02 の通る形と失敗する形。利用者の git の設定と `TMPDIR` によらない（TC-048）） | `tests/check-deny-list.test.sh`（`scripts/check.sh` から） | 実装済み | NFR-002・ADR 0001 |
-| S-04 | 公開前検証 C1（認証情報の形） | `tools/verify/`（`scripts/check.sh`・`scripts/build.sh`・BONUS 側から） | 実装済み | FR-007・FR-015・NFR-001 |
+| S-04 | 公開前検証 C1（認証情報の形） | `tools/verify/`（`scripts/check.sh`・`scripts/build-site.sh`・BONUS 側から） | 実装済み | FR-007・FR-015・NFR-001 |
 | S-05 | 公開前検証 C2（個人情報の形） | 同上 | 実装済み | FR-008・FR-015・NFR-001 |
 | S-06 | 公開前検証 C3（拒否の一覧の語の照合） | 同上 | 実装済み | FR-009・FR-015・NFR-002・ADR 0001 |
 | S-07 | 公開前検証 C4（内部の接続先とユーザー名を含む絶対パスの形） | 同上 | 実装済み | FR-010・FR-015・NFR-005 |
@@ -169,14 +169,14 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-09 | 公開前検証 C6（構成の細部の形） | 同上 | 実装済み | FR-012・FR-026・FR-015 |
 | S-10 | 公開前検証 C7（Metrics の定義・期間・測定区分と未計測の扱い） | 同上 | 実装済み: `tools/verify/check_c7.py`（TC-015。値を持たない区分＝未計測・計測中が `value`・`trend` を持つと断る）。生成も同じ組を断り、開発コストを「未計測」以外にしない（`tools/build/metrics.py`。TC-027・TC-028） | FR-013・FR-015・NFR-012 |
 | S-11 | スキーマの検査（知らない欄・足りない欄・知らないキーワード・`metrics.json` にない指標の ID・ID の重なりで失敗） | `tools/verify/`（入口 `python3 -m tools.verify content`。`scripts/check.sh` の ③）。知らない欄・足りない欄・知らないキーワード（TC-005）、ID の重なりと `metrics.json` にない ID（TC-017）、`content/text/` の外を指す本文のパス（TC-007）、`development.json` の中の参照（プロジェクト名の重なり・`project` の参照・`resolution` の有無・暦にない日付。TC-024）を断る。`content/` に置けるのは 6 つの JSON と `content/text/*.md`（`.` で始まらない通常のファイル）だけで、知らないファイル・ディレクトリ・記号リンク（JSON 本体・本文・`content/text`・`content/`）は項目 `スキーマ` で断る（中身は読まず出さない。TC-059。`tools/verify/layout.py`） | 実装済み | FR-003・FR-004・FR-014・FR-020・FR-021・FR-028 |
-| S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build.sh` | 実装済み（`tools/verify/` と `scripts/build.sh`。TC-050） | FR-009・NFR-002・ADR 0001・ADR 0008 |
-| S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | 実装済み（`tools/build/render.py`・`markdown.py`。TC-020・TC-057） | FR-021・NFR-004・ADR 0008 |
-| S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | `--dist` は、生成物（6 ページと `style.css`）があること・拡張子・スクリプト・外への読み込み・内部の接続先（C4 の規則）・各ページの OGP の欄と形を確かめる。欄・形の点検は実装した（PS-082。TC-041〜TC-043）。`og:image` のファイルの実在の点検は、通常の `--dist` の呼び出しではまだ動かない（G-060）。`--require-og-image` を付けたときだけ動く（PS-099。TC-041。画像が置かれたあとに `check.sh`・`build.sh` の呼び出しに足す。G-060） | FR-037・NFR-004・NFR-005・NFR-013・ADR 0008 |
+| S-12 | `DENY_LIST_FILE` の受け渡しの点検（渡らないか読めなければ終了の値 2） | `tools/verify/`・`scripts/build-site.sh` | 実装済み（`tools/verify/` と `scripts/build-site.sh`。TC-050） | FR-009・NFR-002・ADR 0001・ADR 0011 |
+| S-13 | Markdown のリンクの規則（`https:` と同じサイトの相対のパスだけ）と、すべての値の HTML のエスケープ | `tools/build/` とそのテスト | 実装済み（`tools/build/render.py`・`markdown.py`。TC-020・TC-057） | FR-021・NFR-004・ADR 0011 |
+| S-14 | ビルドの結果の検査（拡張子・スクリプト・外への読み込み・内部の接続先） | `tools/verify/`（`--dist`。`scripts/build-site.sh` から `dist/` に、`scripts/check.sh` から一時の場所に） | `--dist` は、生成物（6 ページと `style.css`）があること・拡張子・スクリプト・外への読み込み・内部の接続先（C4 の規則）・各ページの OGP の欄と形を確かめる。欄・形の点検は実装した（PS-082。TC-041〜TC-043）。`og:image` のファイルの実在の点検は、通常の `--dist` の呼び出しではまだ動かない（G-060）。`--require-og-image` を付けたときだけ動く（PS-099。TC-041。画像が置かれたあとに `check.sh`・`build-site.sh` の呼び出しに足す。G-060） | FR-037・NFR-004・NFR-005・NFR-013・ADR 0011 |
 | S-15 | `content/` の外の点検（`CHECK_PR_BASE` があるとき、分かれ目からの差分に `content/` の外があれば失敗。分かれ目が求められなくても失敗。枝は `refs/remotes/origin/<名前>`、なければ `refs/heads/<名前>` で解き、`--no-renames` で差分を取り、出力はパスと項目だけ） | `scripts/check.sh` | 実装済み（TC-036・TC-037。渡す設定は G-030） | FR-032・ADR 0007 |
 | S-16 | レポジトリ全体の点検（追跡中と無視されていない未追跡のファイルに、C1 と C4 の絶対パスの規則をかける）。入口 `python3 -m tools.verify.repo_scan <一覧>`（`scripts/check.sh` が `git ls-files -z --cached --others --exclude-standard` で作った一覧を渡す。`tools/` からは git を呼ばない）。`repo_scan` は生成の処理ではなく確かめの台本（`check.sh`）からだけ呼ばれ、レポジトリ全体を読む。FR-006 の「`tools/` が読む場所」の決まり（TC-007）の除外で、TC-007 のテストが、ほかの `tools/` のコードから import されないことと、ネットワーク・DB のライブラリを import しないことを確かめる。規則は写さず `find_credentials`・`find_home_paths` を呼ぶ。`tests/fixtures/` の下と、当たった範囲の中に語の頭の `FAKE-`・`example.invalid` があるものは数えない（範囲の外へは広げない）`[assumed]`。読めないファイルは飛ばさず、UTF-8 でないものは置き換えて読み、記号リンクは指す先の文字列を照らす `[assumed]`。受け口・転送の設定のファイルの名前（`nginx.conf`・`.htaccess`・`_redirects`・`compose.yml`・`*.ovpn` など。`tools/verify/repo_scan.py` の `_INBOUND_CONFIG_NAMES`）が一覧にあれば、内部システムへの着信接続を前提にするものとして `S-16: <パス>: 受け口` を出す（FR-037。TC-043）`[assumed]`。失敗のときは `S-16: <パス>: C1\|C4\|受け口` だけを出す（値・行番号・位置は出さない）。終了の値は 0 当たりなし・1 当たりあり・2 一覧が読めない・引数の誤り・一覧が 0 件。S-16 は `tests/fixtures/` の外のすべてのファイルを照らすので、規則のソース・文書・テストにも、ホームの絶対パスや認証情報の形をそのまま書けない（規則の正規表現は `/(?:root)` のように当たる形を変えずに書き分け、文書は形を言葉で説明し、テストは実行時に値を組み立てる）。TC-046・TC-047 | `scripts/check.sh` | 実装済み（G-038・PS-033） | NFR-001・FR-007・FR-010 |
 | S-17 | 環境の計画の表の点検（`.ai/environment.md` があり、最後の `## ` の節が「## マスターが用意するもの」で、その表の見出しの行が決まった 5 列、データの行が 1 行以上でどれも 5 列、場所が `ジョブ` か `CI`、確かめ方が `` `<道具> --version` ``、待つチケットが `PS-NNN` か空） | `scripts/check.sh` | 実装済み | DLG-20・`.ai/environment.md` |
 | S-18 | 環境の計画の表の点検の自己テスト（S-17 の通る形と失敗する形。利用者の git の設定によらない（TC-051・TC-052）） | `tests/check-environment.test.sh`（`scripts/check.sh` から） | 実装済み | DLG-20・`.ai/environment.md` |
-| S-19 | 処理系の版の点検（`.python-version` の主.副と `python3` の版を、Python のコードを動かす前に比べ、ファイルがない・形が違う・版が違うで失敗。TC-049） | `scripts/check-python-version.sh`（`scripts/check.sh` の最初） | 実装済み | NFR-007・ADR 0008 |
+| S-19 | 処理系の版の点検（`.python-version` の主.副と `python3` の版を、Python のコードを動かす前に比べ、ファイルがない・形が違う・版が違うで失敗。TC-049） | `scripts/check-python-version.sh`（`scripts/check.sh` の最初） | 実装済み | NFR-007・ADR 0011 |
 | S-20 | サンプルの本文の点検（私生活の語・金額の形・名前の由来の語・絶対パスの形が `content/` にない。点検が偽の文で当たる自己テストつき。TC-006） | `tests/test_tc006_fictitious.py`（`scripts/check.sh` から） | 実装済み | FR-005・FR-028・NFR-001 |
 | S-21 | 製品名の語の点検（`architecture.json` のすべての文字列と要約の本文に、固定の一覧 `ALLOWED_WORDS` にないラテン文字の語があれば生成が欄のパスだけで断る。実在の製品名の一覧は持たず、偽の語で確かめる。OQ-004） | `tools/build/architecture.py`（`foreign_words`。TC-030。`scripts/check.sh` から） | 実装済み（PS-076） | FR-026・OQ-004 |
 | S-22 | BONUS 側の手順の文書の点検（`docs/bonus-update.md` に決まった節の見出しと必須の語があり、認証情報の形・ホームの絶対パス・内部のホスト名・URL がない。失敗のときは文書のパスと項目だけを出し、値は出さない） | `tests/check_bonus_doc.py`（`scripts/check.sh` の固定の点検の段。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-080。TC-038・TC-019） | FR-033・FR-016・NFR-001 |
