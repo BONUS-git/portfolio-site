@@ -1,6 +1,6 @@
 # コンポーネント図 — ポートフォリオサイト
 
-- FR: FR-001〜FR-033, FR-035〜FR-039（M1。`.ai/mvp.md` の F-01〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
+- FR: FR-001〜FR-033, FR-035〜FR-039, FR-041（M1。`.ai/mvp.md` の F-01〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
 - ADR: 0008, 0007, 0001, 0009
 - 確かめた M: M1
 

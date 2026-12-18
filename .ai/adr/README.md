@@ -30,3 +30,4 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0007](0007-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 採用 |
 | [0008](0008-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 採用 |
 | [0009](0009-publish-external-waits-to-m2.md) | 公開の作業の外待ちを M2 に向ける | 採用 |
+| [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 採用 |
