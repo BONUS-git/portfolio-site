@@ -260,6 +260,7 @@
 | M1 の実装のセキュリティの見直しの指摘 R-041〜R-045 | なし | `.ai/reviews/0012-m1-security-review.md`（読んだ範囲・`.ai/security.md` の項目ごとの表・指摘） | セキュリティの見直し（PS-094・M1） |
 | 2026-12-17 の点検の指摘 R-054〜R-058 | なし | `.ai/reviews/0014-code-review-2026-12-17.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 | 2026-12-17 の評価の指摘 R-059〜R-060 | なし | `.ai/reviews/0015-phase-evaluation-2026-12-17.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
+| 2026-12-18 の評価の指摘 R-061〜R-064 | なし | `.ai/reviews/0016-phase-evaluation-2026-12-18.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 
 ## チケット
 
@@ -382,3 +383,6 @@
 | PS-115 | なし | `.ai/tickets/PS-115-reflect-oq-001-002-005-006.md` | OQ-001・OQ-002・OQ-005・OQ-006 の答えの反映 |
 | PS-116 | なし | `.ai/tickets/PS-116-g002-developer-contacts.md` | G-002 Developer の連絡先の欄（ADR 0010） |
 | PS-117 | なし | `.ai/tickets/PS-117-g005-bonus-update-review-scope.md` | G-005 `docs/bonus-update.md` の確認の範囲の文 |
+| PS-118 | なし | `.ai/tickets/PS-118-r061-image-tickets-owner-job.md` | R-061 画像のチケットの担当をジョブに戻す |
+| PS-119 | なし | `.ai/tickets/PS-119-r062-g067-owner-wording.md` | R-062 置く・撮るの書き方をそろえる |
+| PS-120 | なし | `.ai/tickets/PS-120-r063-retros-reverts-20261217.md` | R-063 Revert 2 件を retros に足す |
