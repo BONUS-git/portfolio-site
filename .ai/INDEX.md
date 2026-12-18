@@ -392,3 +392,4 @@
 | PS-121 | なし | `.ai/tickets/PS-121-ci-red-develop.md` | develop の CI を緑に戻す |
 | PS-122 | なし | `.ai/tickets/PS-122-g057-background-image-request.md` | G-057 背景の画像の依頼（秘書） |
 | PS-123 | なし | `.ai/tickets/PS-123-g059-screenshots-request.md` | G-059 スクリーンショット 12 枚の依頼（秘書） |
+| PS-124 | なし | `.ai/tickets/PS-124-ci-build-stage.md` | CI の build の段を確かめとして動かす |

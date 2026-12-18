@@ -301,6 +301,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-116 G-002 Developer の連絡先の欄 | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
 | PS-117 G-005 `docs/bonus-update.md` の確認の範囲の文 | M1-6（F-10。`docs/bonus-update.md`） | PS-080 | なし |
 | PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0011・`tests/`） | なし | TC-069 |
+| PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0011） | PS-121 | TC-050・TC-069 |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
