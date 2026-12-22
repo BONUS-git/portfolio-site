@@ -397,3 +397,4 @@
 | PS-124 | なし | `.ai/tickets/PS-124-ci-build-stage.md` | CI の build の段を確かめとして動かす |
 | PS-125 | なし | `.ai/tickets/PS-125-r065-check-design-exit-docstring.md` | R-065 check_design の終了の値の説明を実装に合わせる |
 | PS-126 | PS-124 | `.ai/tickets/PS-126-r066-ci-build-stage-not-skipped.md` | R-066 CI を入口の名前の変更で飛ばして緑にした |
+| PS-127 | なし | `.ai/tickets/PS-127-readme-upkeep.md` | README を今に合わせる（M1） |
