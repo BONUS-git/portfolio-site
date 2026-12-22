@@ -1,6 +1,5 @@
 """TC-041: 生成した全ページのタイトル・説明・OGP と、`--dist` の検査が 1 つ欠いた出力で失敗すること。
-`--require-og-image` は `og:image` のファイルの実在も確かめる（偽のバイトを置いた一時の出力で確かめる）。
-`check.sh` と `build-site.sh` の呼び出しへの組み込みは PS-099（G-060）。"""
+`--dist` は `og:image` のファイルの実在も確かめる（G-060。画像を消した・偽のバイトを置いた一時の出力で確かめる）。"""
 import re
 import shutil
 import subprocess
@@ -27,12 +26,6 @@ class Tc041Ogp(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dist = Path(tmp.name) / "dist"
         shutil.copytree(self.built, self.dist)
-        self._drop_built_image()
-
-    def _drop_built_image(self):
-        # 出力の画像は assets/ の状態で変わる（背景の画像が置かれると生成が出力へ写す）。
-        # 各テストは画像のない出力から始め、要るテストだけ偽のバイトを置く。
-        (self.dist / "background.jpg").unlink(missing_ok=True)
 
     def _edit(self, name, pattern, repl):
         path = self.dist / name
@@ -93,39 +86,32 @@ class Tc041Ogp(unittest.TestCase):
                            env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
         return p.returncode, p.stderr
 
-    def _place_image(self):
-        (self.dist / "background.jpg").write_bytes(b"FAKE-JPEG-0001")
+    def test_tc041_built_image_present_passes(self):
+        self.assertTrue((self.dist / "background.jpg").is_file())
+        self.assertEqual(self._run_required(), (0, ""))
 
-    def test_tc041_required_image_present_passes(self):
-        self._place_image()
-        self.assertEqual(self._run_required("--require-og-image"), (0, ""))
-
-    def test_tc041_required_image_removed_fails(self):
-        self._place_image()
+    def test_tc041_removed_image_fails(self):
         (self.dist / "background.jpg").unlink()
-        code, err = self._run_required("--require-og-image")
+        code, err = self._run_required()
         self.assertEqual(code, 1)
         self.assertEqual(err.strip().splitlines(), [f"{self.dist / 'background.jpg'}: $: dist"])
 
-    def test_tc041_required_image_as_directory_or_symlink_fails(self):
+    def test_tc041_image_as_directory_or_symlink_fails(self):
         target = self.dist / "background.jpg"
+        target.unlink()
         target.mkdir()
-        code, err = self._run_required("--require-og-image")
+        code, err = self._run_required()
         self.assertEqual(code, 1)
         self.assertIn(f"{target}: $: dist", err.splitlines())
         target.rmdir()
         real = self.dist / "real.png"
         real.write_bytes(b"FAKE-PNG-0001")
         target.symlink_to(real)
-        code, err = self._run_required("--require-og-image")
+        code, err = self._run_required()
         self.assertEqual(code, 1)
         self.assertIn(f"{target}: $: dist", err.splitlines())
 
-    def test_tc041_without_flag_missing_image_still_passes(self):
-        self.assertFalse((self.dist / "background.jpg").exists())
-        self.assertEqual(self._run_required(), (0, ""))
-
-    def test_tc041_missing_image_cases_hold_when_assets_has_image(self):
+    def test_tc041_removed_image_fails_with_fake_assets_image(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         assets = Path(tmp.name) / "assets"
@@ -137,18 +123,16 @@ class Tc041Ogp(unittest.TestCase):
         self.assertTrue((out / "background.jpg").exists())
         shutil.rmtree(self.dist)
         shutil.copytree(out, self.dist)
-        self._drop_built_image()
-        self.assertFalse((self.dist / "background.jpg").exists())
         self.assertEqual(self._run_required(), (0, ""))
         target = self.dist / "background.jpg"
-        target.mkdir()
-        target.rmdir()
-        code, err = self._run_required("--require-og-image")
+        target.unlink()
+        code, err = self._run_required()
         self.assertEqual(code, 1)
         self.assertEqual(err.strip().splitlines(), [f"{target}: $: dist"])
 
     def test_tc041_other_args_are_usage_errors(self):
         self.assertEqual(self._run_required("--other")[0], 2)
+        self.assertEqual(self._run_required("--require-og-image")[0], 2)
         p = subprocess.run([sys.executable, "-m", "tools.verify", "--dist", "--require-og-image"],
                            cwd=ROOT, capture_output=True, text=True,
                            env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
