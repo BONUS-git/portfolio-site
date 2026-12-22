@@ -264,6 +264,7 @@
 | 2026-12-17 の点検の指摘 R-054〜R-058 | なし | `.ai/reviews/0014-code-review-2026-12-17.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 | 2026-12-17 の評価の指摘 R-059〜R-060 | なし | `.ai/reviews/0015-phase-evaluation-2026-12-17.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 | 2026-12-18 の評価の指摘 R-061〜R-064 | なし | `.ai/reviews/0016-phase-evaluation-2026-12-18.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
+| 2026-12-22 の点検の指摘 R-065 | なし | `.ai/reviews/0017-code-review-2026-12-22.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 
 ## チケット
 
@@ -393,3 +394,4 @@
 | PS-122 | なし | `.ai/tickets/PS-122-g057-background-image-request.md` | G-057 背景の画像の依頼（秘書） |
 | PS-123 | なし | `.ai/tickets/PS-123-g059-screenshots-request.md` | G-059 スクリーンショット 12 枚の依頼（秘書） |
 | PS-124 | なし | `.ai/tickets/PS-124-ci-build-stage.md` | CI の build の段を確かめとして動かす |
+| PS-125 | なし | `.ai/tickets/PS-125-r065-check-design-exit-docstring.md` | R-065 check_design の終了の値の説明を実装に合わせる |
