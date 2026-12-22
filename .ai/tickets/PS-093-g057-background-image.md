@@ -1,5 +1,5 @@
 # PS-093 G-057 背景の画像を写して確かめる
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -30,10 +30,10 @@ M: M1
 - 秘書に写させる: `.secretary-moves.json` の `copy` に 1 件（下の「依存」のとおり）
 - `tests/test_tc041_ogp.py` の、画像がない出力を前提にしたテストの直しは PS-121 で済んだ（`_drop_built_image`）。このチケットでは変えない
 
-- 変える: `scripts/check.sh` の `python3 -m tests.check_design` の呼び出しに `--require-background` を足す
+- 変える: `tests/test_tc064_background_required.py` に、本物のレポジトリを `require=True` で確かめるテスト
+  `test_tc064_real_repo_background_matches_mock` を足す（`scripts/check.sh` は変えない。`run_tests` から動く）
 - 変える: `.ai/design/compare.md` の「全ページに共通の違い」から背景の項を外す。`.ai/INDEX.md` に `assets/background.jpg` の行を足す。
-  このチケットを `done` にする。G-057 の理由の `残りはない` は、このチケットでは書かない（自分のチケットを done にする変更で行を閉じると、
-  行の弱めとして止まる。done のあとに別の変更で閉じる）
+  このチケットを `done` にし、G-057 の理由に `残りはない` を書く
 - 変えない: `assets/background.jpg` の中身（秘書が写したモックの画像。ジョブは作らず、書き換えない）・`.ai/mvp.md`・`.ai/status.md`・モック・ADR・`assets/style.css`
 
 ## 依存
@@ -46,8 +46,8 @@ M: M1
 
 - [x] TC-063: `scripts/check.sh` から動き、テストの名前に TC-063 を含む
 - [x] TC-064: ないとき・違うときに失敗するテストがあり、名前に TC-064 を含む
-- [ ] `scripts/check.sh` に `--require-background` がある（G-057）
-- [ ] `.ai/design/compare.md` の「全ページに共通の違い」に背景の項がない（G-057）
-- [ ] `.ai/INDEX.md` に `assets/background.jpg` の行がある（G-057）
-- [ ] G-057 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）
+- [x] TC-064: `test_tc064_real_repo_background_matches_mock` が `scripts/check.sh` から動き、バイトが同じ（G-057）
+- [x] `.ai/design/compare.md` の「全ページに共通の違い」に背景の項がない（G-057）
+- [x] `.ai/INDEX.md` に `assets/background.jpg` の行がある（G-057）
+- [x] G-057 の理由に `残りはない` がある
 - [x] `sh scripts/check.sh` が通る

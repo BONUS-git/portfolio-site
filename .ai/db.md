@@ -225,11 +225,11 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 #### 作る
 
 - 誰が: テンプレート・サイトの設定・`assets/style.css` などのテキストのファイルと手順の文書はジョブだけ
-  （BONUS は変えない。ADR 0007）。背景の画像 `assets/background.jpg` はマスターだけ（ジョブは画像のバイトを写せない。
-  G-057 `[外待ち]`）
-- どの処理で: テキストのファイルは変更として書く。元は確かめたモック ac-timeline の `style.css`。背景の画像は、マスターが
+  （BONUS は変えない。ADR 0007）。背景の画像 `assets/background.jpg` は、ジョブが `.secretary-moves.json` の
+  `copy` に書き、秘書が写す（ジョブは画像のバイトを作らない。G-057）
+- どの処理で: テキストのファイルは変更として書く。元は確かめたモック ac-timeline の `style.css`。背景の画像は、
   確かめたモックの画像（`.ai/design/mock/master-images/20261211-948c3381-01.jpg`。OQ-008 の決定）をバイトそのままで
-  `assets/background.jpg` に写してコミットする（G-057。`[assumed]`）
+  `assets/background.jpg` に秘書が写す（G-057。`[assumed]`）
 - どの形式で: `templates/*.html`（`string.Template`）・サイトの設定 `templates/site.json`（サイト名・説明・本番の URL・
   OGP の画像のパス。本番の URL は M1 では `https://example.invalid/`。G-029）・`assets/`（CSS と画像）・
   BONUS 側の手順 `docs/bonus-update.md`（Markdown）（`.ai/architecture.md` 2.3・3.）
@@ -241,7 +241,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 消す
 
-- 消し方: ファイルや欄を消す変更で消す。`assets/background.jpg` を消す・差し替えるのもマスター（ジョブは書き換えない。G-057）
+- 消し方: ファイルや欄を消す変更で消す。`assets/background.jpg` を差し替えるのは、ジョブが `copy` に書いて秘書がする（ジョブは書き換えない。G-057）
 - git の履歴: 消したものも git の履歴に残る。中身はサイトの見た目と設定と手順だけで、拒否の一覧の語・個人情報・認証情報・
   実在の人や団体を入れない（NFR-001。手順の例の値は `example.invalid`・`FAKE-` で始まる語だけ）。背景の画像は公開して
   よいとマスターが決めた（OQ-008）

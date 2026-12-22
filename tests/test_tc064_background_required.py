@@ -1,5 +1,5 @@
 """TC-064: --require-background のとき、assets/background.jpg が実在し、モックの画像とバイトが同じ。
-置かれるまで（G-057）は本物のレポジトリは通らない。偽のバイトだけを一時の場所に置いて確かめる。"""
+偽のバイトを一時の場所に置いて確かめるほか、本物のレポジトリも確かめる。"""
 import shutil
 import tempfile
 import unittest
@@ -40,6 +40,9 @@ class Tc064BackgroundRequired(unittest.TestCase):
     def test_tc064_same_bytes_pass_when_required(self):
         self.target.write_bytes(FAKE)
         self.assertEqual(check_design.check_background(self.repo, require=True), [])
+
+    def test_tc064_real_repo_background_matches_mock(self):
+        self.assertEqual(check_design.check_background(ROOT, require=True), [])
 
     def test_tc064_cli_exit_values(self):
         code, out, err = run_cli("--repo", str(self.repo), "--require-background")
