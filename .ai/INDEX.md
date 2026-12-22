@@ -403,3 +403,4 @@
 | PS-126 | PS-124 | `.ai/tickets/PS-126-r066-ci-build-stage-not-skipped.md` | R-066 CI を入口の名前の変更で飛ばして緑にした |
 | PS-127 | なし | `.ai/tickets/PS-127-readme-upkeep.md` | README を今に合わせる（M1） |
 | PS-128 | PS-124 | `.ai/tickets/PS-128-g070-ci-build-stage-result.md` | G-070 CI の macOS の build の段の結果を確かめる |
+| PS-129 | なし | `.ai/tickets/PS-129-develop-validation.md` | develop で検証が落ちる: sh scripts/check.sh |
