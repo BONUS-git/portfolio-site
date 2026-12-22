@@ -1,5 +1,5 @@
 # PS-129 Python の版を 3.14 に上げる
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 担当: ジョブ
@@ -17,4 +17,4 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `.python-version` が 3.14 で、プロジェクトの検証（`sh scripts/check.sh`）が通る
+- [x] `.python-version` が 3.14 で、プロジェクトの検証（`sh scripts/check.sh`）が通る

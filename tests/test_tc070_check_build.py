@@ -1,4 +1,4 @@
-"""TC-070: scripts/build.sh（ビルドの確かめ。ADR 0012）。偽の一覧で本物の入口を一時の木で動かし、出力を捨てる。
+"""TC-070: scripts/build.sh（ビルドの確かめ。ADR 0013）。偽の一覧で本物の入口を一時の木で動かし、出力を捨てる。
 処理系の探し方（PATH → RUNNER_TOOL_CACHE → CI のときだけ brew）と、合うものがなければ版の点検で落ちることを確かめる。"""
 import stat
 import sys

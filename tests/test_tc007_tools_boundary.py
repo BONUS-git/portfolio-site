@@ -28,6 +28,18 @@ def imported_modules(source):
     return found
 
 
+def _stdlib_prefixes():
+    """動いている処理系自身の前置きと、その記号リンクを辿った実体の道（標準ライブラリの置き場）。"""
+    found = []
+    for p in (sys.prefix, sys.base_prefix, sys.exec_prefix):
+        for q in (p, os.path.realpath(p)):
+            if q not in found:
+                found.append(q)
+    return tuple(found)
+
+
+STDLIB_PREFIXES = _stdlib_prefixes()
+
 AUDIT_RUNNER = """
 import sys
 events = []
@@ -76,7 +88,7 @@ class Tc007ToolsBoundary(unittest.TestCase):
                 continue  # 自分のコードの読み込み（import）
             if any(full.startswith(a) for a in allowed):
                 continue
-            if full.startswith(sys.prefix) or full.startswith(sys.base_prefix) or full.startswith(sys.exec_prefix):
+            if full.startswith(STDLIB_PREFIXES):
                 continue  # 標準ライブラリの読み込み
             self.fail(f"想定外の場所を開いた: {full}")
         self.assertFalse([l for l in p.stdout.splitlines() if l.startswith("socket.")])
@@ -124,7 +136,7 @@ class Tc007ToolsBoundary(unittest.TestCase):
                 continue  # 自分のコードの読み込み（import）
             if any(full.startswith(a) for a in allowed):
                 continue
-            if full.startswith(sys.prefix) or full.startswith(sys.base_prefix) or full.startswith(sys.exec_prefix):
+            if full.startswith(STDLIB_PREFIXES):
                 continue  # 標準ライブラリの読み込み
             self.fail(f"想定外の場所を開いた: {full}")
         self.assertFalse([l for l in p.stdout.splitlines() if l.startswith("socket.")])
