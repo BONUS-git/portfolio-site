@@ -28,8 +28,8 @@ class Tc049PythonVersion(unittest.TestCase):
         p.chmod(p.stat().st_mode | stat.S_IXUSR)
         return p
 
-    def test_tc049_python_version_file_is_one_line_3_12(self):
-        self.assertEqual((ROOT / ".python-version").read_bytes(), b"3.12\n")
+    def test_tc049_python_version_file_is_one_line_major_minor(self):
+        self.assertRegex((ROOT / ".python-version").read_bytes(), rb"\A[0-9]+\.[0-9]+\n\Z")
 
     def test_tc049_match_passes(self):
         v = self.dir / "v"

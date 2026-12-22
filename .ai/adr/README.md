@@ -32,4 +32,5 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0009](0009-publish-external-waits-to-m2.md) | 公開の作業の外待ちを M2 に向ける | 採用 |
 | [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 採用 |
 | [0011](0011-static-site-python-stdlib-build-site.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0012） |
-| [0012](0012-static-site-python-stdlib-check-build.md) | 静的サイトの Python 3.12 構成とビルドの確かめ | 採用 |
+| [0012](0012-static-site-python-stdlib-check-build.md) | 静的サイトの Python 3.12 構成とビルドの確かめ | 置き換え（→ 0013） |
+| [0013](0013-static-site-python-3-14-check-build.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |

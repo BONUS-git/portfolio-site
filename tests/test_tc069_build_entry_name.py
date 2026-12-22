@@ -1,5 +1,5 @@
 """TC-069: ビルドの入口の形（TC-050・TC-070 の部品）。本物の入口 `scripts/build-site.sh` と、確認の環境の決まった形が
-macOS で動かす確かめの入口 `scripts/build.sh`（ADR 0012）が、どちらも通常のファイルで、確かめの入口は一覧を
+macOS で動かす確かめの入口 `scripts/build.sh`（ADR 0013）が、どちらも通常のファイルで、確かめの入口は一覧を
 偽の一覧で渡して本物の入口を指す。"""
 import unittest
 
