@@ -406,3 +406,4 @@
 | PS-127 | なし | `.ai/tickets/PS-127-readme-upkeep.md` | README を今に合わせる（M1） |
 | PS-128 | PS-124 | `.ai/tickets/PS-128-g070-ci-build-stage-result.md` | G-070 CI の macOS の build の段の結果を確かめる |
 | PS-129 | なし | `.ai/tickets/PS-129-python-3-14-python-version.md` | Python の版を 3.14 に上げる |
+| PS-130 | なし | `.ai/tickets/PS-130-g071-check-sh-background-comment.md` | G-071 check.sh の背景の画像のコメントを今の状態に直す |
