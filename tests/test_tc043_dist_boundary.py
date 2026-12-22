@@ -1,12 +1,13 @@
 """TC-043: `--dist` の検査が、`<script`・外への読み込み・許さない種類のファイルを混ぜた出力で失敗すること。
 受け口・転送の設定のファイルがレポジトリにないことの点検（S-16）も、一時のレポジトリで確かめる。"""
+import filecmp
 import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, TempRepo, build_pages, run_dist
+from tests.support import CONTENT, ROOT, TempRepo, build_pages, run_dist, run_verify
 
 BAD_HTML = (
     "<script>var a = 1;</script>",
@@ -42,6 +43,35 @@ class Tc043DistBoundary(unittest.TestCase):
 
     def test_tc043_sample_output_passes(self):
         self.assertEqual(run_dist(self.dist), (0, ""))
+
+    def test_tc043_built_output_is_exactly_pages_css_and_background(self):
+        files = sorted(p.name for p in self.built.rglob("*"))
+        self.assertEqual(len(files), 8, files)
+        self.assertTrue(all((self.built / n).is_file() for n in files))
+        self.assertIn("style.css", files)
+        self.assertIn("background.jpg", files)
+        self.assertEqual(len([n for n in files if n.endswith(".html")]), 6)
+        self.assertTrue(filecmp.cmp(self.built / "background.jpg", ROOT / "assets" / "background.jpg", shallow=False))
+        for page in self.built.glob("*.html"):
+            with self.subTest(page=page.name):
+                self.assertRegex(page.read_text(encoding="utf-8"),
+                                 r'og:image"[^>]*background\.jpg"|background\.jpg"[^>]*og:image')
+
+    def test_tc043_unknown_content_file_never_reaches_output(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        content = Path(tmp.name) / "content"
+        shutil.copytree(CONTENT, content)
+        marker = "FAKE-PS101-MARKER"
+        (content / "notes.txt").write_text(marker + "\n", encoding="utf-8")
+        self.assertEqual(run_verify(content)[0], 1)
+        out, cleanup = build_pages(content)
+        self.addCleanup(cleanup)
+        files = sorted(p.name for p in out.rglob("*"))
+        self.assertEqual(files, sorted(p.name for p in self.built.rglob("*")))
+        self.assertEqual(len(files), 8)
+        for p in out.iterdir():
+            self.assertNotIn(marker.encode(), p.read_bytes(), p.name)
 
     def test_tc043_each_bad_html_fails(self):
         page = self.dist / "metrics.html"

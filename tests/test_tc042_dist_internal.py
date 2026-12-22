@@ -34,6 +34,11 @@ class Tc042DistInternal(unittest.TestCase):
     def test_tc042_sample_output_passes(self):
         self.assertEqual(run_dist(self.dist), (0, ""))
 
+    def test_tc042_sample_output_with_background_passes(self):
+        bg = self.dist / "background.jpg"
+        self.assertTrue(bg.is_file() and not bg.is_symlink())
+        self.assertEqual(run_dist(self.dist), (0, ""))
+
     def test_tc042_each_fake_internal_address_fails_without_printing_it(self):
         page = self.dist / "index.html"
         original = page.read_text(encoding="utf-8")
