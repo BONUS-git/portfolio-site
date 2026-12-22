@@ -105,9 +105,8 @@ FR の表で指すための区分（3.4）。
     `<a href>` の外へのリンクは許す
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
-  - `python3 -m tools.verify --dist <dir> --require-og-image`（3 つの引数の形だけ。ほかは 2）は、上に加えて、各 HTML の `og:image` が指す
-    ファイル（そのページのフォルダの下の名前）が普通のファイルであることを確かめる。ない・ディレクトリ・記号リンクは
-    `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。`scripts/check.sh`・`scripts/build-site.sh` の呼び出しへの組み込みは PS-099（G-060）
+  - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
+    `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。`--dist <dir>` の 2 つの引数の形だけ（ほかは終了の値 2）
 - ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
   `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
   ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`

@@ -18,7 +18,6 @@ M: M1
 - 変える: `scripts/check.sh` の上のコメントの 2 行だけ（「背景の画像（TC-063）: assets/background.jpg があればモックの
   画像とバイトが同じ。TC-064（画像があること）は run_tests の test_tc064_real_repo_background_matches_mock が確かめる」の形）。
   コマンドの行・引数・順は変えない。`scripts/check.sh` の変更なので、マスターの承認を待つ（CLAUDE.md の「確かめを足す」）
-- PS-099 が `--require-og-image` を check.sh に足す変更と同じときに出してよい（先に出たほうでコメントを直す）
 - 変える: `.ai/gaps.md` G-071 の理由の受け持ちを PS-130 にする（`残りはない` は書かない。done のあと秘書が書く。AUT-87）
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・`tests/`・`tests/check_design.py`・`.github/workflows/check.yml`・`standards/`
 
