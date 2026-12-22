@@ -1,10 +1,10 @@
 # コンポーネント図 — ポートフォリオサイト
 
 - FR: FR-001〜FR-033, FR-035〜FR-039, FR-041（M1。`.ai/mvp.md` の F-01〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
-- ADR: 0011, 0007, 0001, 0009
+- ADR: 0012, 0007, 0001, 0009
 - 確かめた M: M1
 
-ADR 0011 の 6 つの部品と置き場、ADR 0007 の更新の経路（BONUS → 作業の枝 → 取り込み → 自動の実行の環境のビルド →
+ADR 0012 の 6 つの部品と置き場、ADR 0007 の更新の経路（BONUS → 作業の枝 → 取り込み → 自動の実行の環境のビルド →
 配信）と公開前検証を動かす 3 か所、ADR 0001 の拒否の一覧の受け渡しを描く。太い矢印（`==>`）が公開用データの一方向の
 流れ（公開用データ → 公開前検証 → ページの生成 → `dist/` → ビルドの結果の検査 → 配信）。
 
@@ -20,7 +20,7 @@ flowchart LR
         work["作業の枝 bonus/update-YYYYMMDD-HHMM<br/>変えてよいのは content/ の下だけ"]
         req["取り込みの依頼"]
         mainBr["主の枝（保護。直接のコミットなし）"]
-        subgraph parts["部品 ADR 0011"]
+        subgraph parts["部品 ADR 0012"]
             content[("公開用データ content/<br/>F-02")]
             schema[("スキーマ schema/<br/>F-02")]
             verify["公開前検証 tools/verify/<br/>C1〜C7 とスキーマ F-03"]
@@ -35,6 +35,7 @@ flowchart LR
     subgraph ci["自動の実行の環境"]
         run2["検証の 2 送るたび<br/>scripts/check.sh"]
         run3["検証の 3 取り込みのあと<br/>scripts/build-site.sh"]
+        macBuild["macOS の build の段 ADR 0012<br/>scripts/build.sh<br/>偽の一覧で一時の木に build-site.sh を動かし捨てる"]
         secret[("保護した実行の場の秘密の値<br/>本物の拒否の一覧")]
     end
 
@@ -65,6 +66,9 @@ flowchart LR
     req -.->|"送るたびに動く"| run2
     fake -.->|"DENY_LIST_FILE"| run2
     run2 -.->|"検査とテストを動かす"| verify
+    run2 -.->|"通ったあと macOS で"| macBuild
+    fake -.->|"DENY_LIST_FILE"| macBuild
+    macBuild -.->|"一時の木で検証・生成・検査を動かす。dist/ は作らない"| verify
     mainBr -.->|"取り込みのあとに動く M2"| run3
     secret -.->|"一時のファイルを DENY_LIST_FILE で渡す"| run3
     run3 -.->|"検証・生成・検査を順に動かす"| verify
@@ -77,7 +81,7 @@ flowchart LR
 - 公開前検証（`tools/verify/`）は同じ検査を 3 か所で動かす: 検証の 1（BONUS 側・コミットの前・本物の一覧）、
   検証の 2（送るたび・`scripts/check.sh`・偽の一覧）、検証の 3（取り込みのあと・`scripts/build-site.sh`・本物の一覧）（ADR 0007）
 - 拒否の一覧はファイルのパスを `DENY_LIST_FILE` で渡す。本物の一覧はレポジトリの外（BONUS の手元と、主の枝への取り込みの
-  あとの実行だけが読める保護した実行の場の秘密の値）にあり、レポジトリには偽の一覧だけがある（ADR 0001・0011・0007）。
+  あとの実行だけが読める保護した実行の場の秘密の値）にあり、レポジトリには偽の一覧だけがある（ADR 0001・0012・0007）。
   公開のための実行で本物の一覧が渡らないか読めなければ、検査を通さず失敗にし、`dist/` を公開に使わない
 - 送る用の認証情報が届くのは作業の枝への送りと取り込みの依頼の作成まで。主の枝・自動の実行の定義・`scripts/`・`tools/` は
   変えられない（ADR 0007）
@@ -85,25 +89,26 @@ flowchart LR
   G-008・G-022）。M1 で確かめるのは受け取り側（FR-031〜FR-033）まで
 - 検証の 3 の実行の設定・保護した実行の場・主の枝の保護・配信は M2 の作業（ADR 0009・0007、`.ai/gaps.md` G-022）。
   M1 でジョブが作るのは部品と `scripts/check.sh`（検証の 2）まで
-- 置き場の名前（`content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/build-site.sh`）は ADR 0011 の `[assumed]` で、
-  まだレポジトリにない（最初の実装のチケットで作る）
+- 置き場の名前（`content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/build-site.sh`・`scripts/build.sh`）は ADR 0012 の `[assumed]` で、
+  レポジトリにある。`scripts/build.sh` は確かめの入口で、CI の macOS の build の段が動かす（ADR 0012）
 
 ## 部品と F と ADR
 
 | 部品 | 置き場 | F | ADR |
 |---|---|---|---|
-| 公開用データ | `content/` | F-02 | 0011 |
-| スキーマ | `schema/` | F-02 | 0011 |
-| 公開前検証 | `tools/verify/` | F-03 | 0011・0001・0007 |
-| ページの生成 | `tools/build/`・`templates/` | F-04〜F-09・F-12 | 0011 |
-| 静的ファイル | `assets/` | F-01・F-11 | 0011 |
-| ビルドの結果の検査 | `tools/verify/` の中 | F-13 | 0011 |
+| 公開用データ | `content/` | F-02 | 0012 |
+| スキーマ | `schema/` | F-02 | 0012 |
+| 公開前検証 | `tools/verify/` | F-03 | 0012・0001・0007 |
+| ページの生成 | `tools/build/`・`templates/` | F-04〜F-09・F-12 | 0012 |
+| 静的ファイル | `assets/` | F-01・F-11 | 0012 |
+| ビルドの結果の検査 | `tools/verify/` の中 | F-13 | 0012 |
+| ビルドの確かめ（macOS の build の段） | `scripts/build.sh` | F-13 | 0012 |
 | 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ | F-10（受け取りの点検は FR-032・M1。送りと承認は FR-040・M2・G-008・G-022） | 0007・0009 |
 | 検証の 2・検証の 3 | 自動の実行の環境 | F-03・F-10・F-13 | 0007 |
-| 配信 | 静的ホスティング（役割の名前） | F-13 | 0011・0007 |
+| 配信 | 静的ホスティング（役割の名前） | F-13 | 0012・0007 |
 
 ## 図で自分で決めた細部
 
 - 主の枝から `content/` への矢印は「取り込んだ公開用データが部品の入力になる」ことを表し、別の写しの処理を意味しない `[assumed]`
-- 検証の 2・3 からの点線は、ADR 0011 の入口の台本が動かす先の代表として公開前検証だけに引き、生成と検査への線は省く `[assumed]`
-- 静的ファイルは生成を通さず `dist/` に写す線で描く（ADR 0011「そのまま `dist/` に写す」） `[assumed]`
+- 検証の 2・3 と macOS の build の段からの点線は、ADR 0012 の入口の台本が動かす先の代表として公開前検証だけに引き、生成と検査への線は省く `[assumed]`
+- 静的ファイルは生成を通さず `dist/` に写す線で描く（ADR 0012「そのまま `dist/` に写す」） `[assumed]`

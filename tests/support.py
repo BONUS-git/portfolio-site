@@ -170,7 +170,7 @@ def build_pages(content_dir):
 
 
 class TempBuildTree:
-    """scripts/build-site.sh が動く最小の一時のレポジトリ（git なし）。TC-022・TC-050 が使う。"""
+    """scripts/build-site.sh・scripts/build.sh が動く最小の一時のレポジトリ（git なし）。TC-022・TC-050・TC-070 が使う。"""
 
     def __init__(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="ps073-"))
@@ -178,7 +178,7 @@ class TempBuildTree:
         r = self.root
         (r / "scripts").mkdir(parents=True)
         (r / "tests" / "fixtures").mkdir(parents=True)
-        for name in ("scripts/build-site.sh", "scripts/check-python-version.sh", ".python-version"):
+        for name in ("scripts/build-site.sh", "scripts/build.sh", "scripts/check-python-version.sh", ".python-version"):
             shutil.copy(ROOT / name, r / name)
         for name in ("content", "schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / name, r / name, ignore=shutil.ignore_patterns("__pycache__"))
@@ -197,6 +197,11 @@ class TempBuildTree:
             deny_list = self.fake_list
         p = subprocess.run(["sh", "scripts/build-site.sh"], cwd=self.root, capture_output=True, text=True,
                            env=_plain_env(deny_list))
+        return p.returncode, p.stderr
+
+    def check_build(self, env):
+        """sh scripts/build.sh を env（明示。外の環境は引き継がない）で動かす。(終了の値, 標準エラー) を返す。"""
+        p = subprocess.run(["sh", "scripts/build.sh"], cwd=self.root, capture_output=True, text=True, env=env)
         return p.returncode, p.stderr
 
     def cleanup(self):
