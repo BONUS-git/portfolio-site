@@ -7,12 +7,12 @@ M1 のサイトで、データをどこに置き、誰がどの処理で作り�
 
 ## 1. 前提
 
-- ADR 0005（Web の静的サイトを Python 3.12 の標準ライブラリで作る）。ADR 0002 は `置き換え（→ 0005）` なので、
-  その決定（外の依存のない生成で作る静的サイト・部品と置き場）は ADR 0005 に引き継がれたものとして 0005 を引く
+- ADR 0011（Web の静的サイトを Python 3.12 の標準ライブラリで作る）。ADR 0002・0005・0008 は `置き換え（→ 0005）`・
+  `置き換え（→ 0008）`・`置き換え（→ 0011）` なので、その決定（外の依存のない生成で作る静的サイト・部品と置き場）は ADR 0011 に引き継がれたものとして 0011 を引く
 - ADR 0007（更新はレポジトリへのコミット。公開用 API は作らない。公開前検証を動かす 3 か所・送る用の認証情報の範囲）
-- ADR 0001（本物の拒否の一覧はレポジトリの外。レポジトリには偽の一覧だけ）・ADR 0006（F-10 の外待ちを M1 の完了にかけない）
+- ADR 0001（本物の拒否の一覧はレポジトリの外。レポジトリには偽の一覧だけ）・ADR 0009（公開の作業の外待ちを M2 に向ける）
 - `.ai/architecture.md`（2.3 置き場・3. 技術選定）・`.ai/api.md`（2. 外に開く API・3.1 データ・3.2 生成の処理）
-- `.ai/requirements.md`（FR-001〜FR-040・NFR-001〜NFR-015）
+- `.ai/requirements.md`（FR-001〜FR-041・NFR-001〜NFR-015）
 - 書き方: 外部のサービスや製品は役割の名前で書く（OQ-004 の決定）。例の値は架空のもの（`example.invalid`・
   `FAKE-` で始まる語）だけを使う
 
@@ -22,7 +22,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 - 理由:
   - 公開サイトは静的配信で、DB・CMS を持たない（NFR-003。構想にある）
-  - 閲覧のときにサーバー側の処理がなく、ビルドのときにだけ HTML を作る（ADR 0005・NFR-013）。閲覧の経路に
+  - 閲覧のときにサーバー側の処理がなく、ビルドのときにだけ HTML を作る（ADR 0011・NFR-013）。閲覧の経路に
     データを読み書きする処理がないので、DB に問い合わせる者がいない
   - 更新はレポジトリへのコミットで行い、書き込みの API を持たない（ADR 0007）。書き込みの受け口がないので、
     書き込みを受けて保つ DB も要らない
@@ -37,12 +37,12 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   理由: スキーマの検査は知らない欄（`additionalProperties: false`）と足りない欄で失敗する（`.ai/architecture.md` 3.）ので、
   型とデータがずれたコミットは検査で止まる。型の変更はジョブの変更で、BONUS は型を変えない（ADR 0007）ので、
   移し替えの処理（マイグレーション）を別に持たない
-- セクションをまたぐ参照 `[assumed]`: セクションの JSON どうしの参照は 1 つだけで、`overview.json` の `metric_highlights`
-  から `metrics.json` の指標の `id` への一方向。`overview.json` は抜粋する指標の ID だけを持ち、値・測定区分・注記を
+- セクションをまたぐ参照 `[assumed]`: セクションの JSON どうしの参照は 2 つで、`overview.json` の `metric_highlights`（抜粋）と
+  `status.metrics`（状況の指標）から `metrics.json` の指標の `id` への一方向。`overview.json` は指標の ID だけを持ち、値・測定区分・注記を
   写して持たない（FR-017・FR-018）。`tools.build` が ID で `metrics.json` から引き、Metrics のページと同じ値・測定区分・
-  注記で出す。理由: 値を 1 か所に置けば、抜粋と Metrics のページがずれず、ずれたときにどちらが正か決める処理が要らない。
+  注記で出す。理由: 値を 1 か所に置けば、抜粋・状況の指標と Metrics のページがずれず、ずれたときにどちらが正か決める処理が要らない。
   C7（測定区分と注記）も `metrics.json` だけを見れば足り、OQ-003 の答えで変わるのも `metrics.json` だけになる。
-  `metrics.json` にない ID と ID の重なりは公開前検証のスキーマの検査で断る（`.ai/api.md` 3.5）。ほかの参照は、同じセクションの中の
+  `metrics.json` にない ID と、`metric_highlights` の中・`status.metrics` の中の ID の重なり、`metric_highlights` と `status.metrics` の重なり（3.1 と同じ）は公開前検証のスキーマの検査で断る（`.ai/api.md` 3.5）。ほかの参照は、同じセクションの中の
   `content/text/*.md` へのパスだけ
 
 置き場のまとめ:
@@ -53,7 +53,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 | 更新の記録 | `content/updates.json`（レポジトリ） | BONUS（作業の枝）とジョブ | 入る | 3.2 |
 | スキーマ | `schema/`（レポジトリ） | ジョブ | 入る | 3.3 |
 | テンプレート・サイトの設定・静的ファイル・手順の文書 | `templates/`・`assets/`・`docs/bonus-update.md`（レポジトリ） | ジョブ | 入る | 3.4 |
-| ビルドの結果 | `dist/`（作業の場だけ。`.gitignore`） | `scripts/build.sh` | 入らない | 3.5 |
+| ビルドの結果 | `dist/`（作業の場だけ。`.gitignore`） | `scripts/build-site.sh` | 入らない | 3.5 |
 | 拒否の一覧 | 偽: `tests/fixtures/deny-list.fake.txt`（レポジトリ）・本物: レポジトリの外 | 偽: ジョブ・本物: マスター | 偽だけ入る | 3.6 |
 | テストの偽の値 | `tests/`（レポジトリ） | ジョブ | 入る | 3.7 |
 | 送る用の認証情報 | レポジトリの外 | マスター | 入らない | 3.8 |
@@ -81,11 +81,66 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 #### 作る
 
 - 誰が: M1 はジョブが架空のサンプルを作る（FR-005）。M2 からは BONUS が作業の枝 `bonus/update-<YYYYMMDD-HHMM>` へ
-  コミットして送る（FR-032・ADR 0007・ADR 0006。BONUS 側の収集と生成は G-008）
+  コミットして送る（FR-032・ADR 0007・ADR 0009。BONUS 側の収集と生成は G-008）
 - どの処理で: ジョブは変更として書き、BONUS はコミットの前に検証の 1 を通したものだけを送る（ADR 0007）
 - どの形式で: 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・
   `developer.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から `content/text/` の中の相対のパスで指す）。
   UTF-8（`.ai/architecture.md` 2.1・`.ai/api.md` 3.1）。会社名・顧客名・個人名・案件名の欄を型に持たない（FR-028）
+- サンプルの中身（FR-005）: M1 のサンプルは、システムの役割・機能・開発の進め方だけを、架空で本物と見分けのつく値
+  （`example.invalid`・「プロジェクト A」・12・1234 など）で書く。私生活（お金・収入・給与・家族・健康・住まい・契約）・金額・
+  名前の由来・実名・勤務先・本物の連絡先・アカウントの ID・絶対パスを書かない（連絡先は `https://example.invalid/` の架空のリンクだけ。TC-006・S-20 が確かめる）
+- Overview の欄 `[assumed]`（FR-017）: `overview.json` は `title`・`tagline`・`concept_text`（`content/text/` の Markdown のパス）・
+  `status`（稼働と開発の状況。`state`＝稼働の状態の文字列、`facts`＝1 件以上の `{label, value}`、`metrics`＝状況に出す
+  指標の `id` の配列）・`features`（主な特徴。1 件以上の `{title, text}`）・`metric_highlights` を持つ。
+  数の値は `metrics.json` から ID で引き、`overview.json` に写さない（2.）。`facts` は数でない状態の文字だけを持ち、
+  `label`・`value` に数字（0〜9・全角）を書けない（型の `pattern` が断る。TC-021）。数で表す項目は `status.metrics`
+  に指標の ID で書く（`metric_highlights` と同じく、ビルドが測定区分・期間・注記つきの tile で出す。ID は `metrics.json`
+  にあり、`status.metrics` の中と `metric_highlights` と重ならない）。
+  理由: FR-017 は「公開用データから」概要・状況・特徴を出すので、
+  状況と特徴の文字をテンプレートに固定で書かず、型に持たせる。測定区分のない数が Overview に出る抜け道を作らない。ナビの名前と導線の文字は `templates/site.json`（サイトの
+  殻の値）に置く。「いまの動き」（`history` の新しい順の先頭 4 件）とプロジェクトの進捗の panel（`projects`）は、次の Development の欄から出す
+- Development の欄 `[assumed]`（FR-020・FR-021）: `development.json` は `projects`・`history`・`next` の 3 つを必ず持つ（0 件でもよい）。
+  - `projects`: `{name, summary, status, progress}`。`status` は `active`（開発中）か `done`（完了）、`progress` は 0〜100 の整数
+  - `history`: 公開できる開発履歴の `{date, project, kind, title, resolution?}`。`date` は `YYYY-MM-DD`（暦にある日）、
+    `kind` は `done`（完了）か `issue`（課題と解決）。`resolution` は `issue` だけが持ち、`done` は持たない。
+    ページには日付の新しい順で出す（同じ日はファイルの順）
+  - `next`: `{when, project, text}`。ページにはファイルの順で出す。プロジェクトごとの「次の予定」は、そのプロジェクトの最初の 1 件
+  - `history`・`next` の `project` は `projects` の `name` を指す。`name` は重ならない（型で書けない決まりは
+    `tools/verify/refs.py` の `check_development` が断る）
+  - 内部チケットの生データの形（ID・本文そのまま）の欄は型に持たない。どの階層も `additionalProperties: false` で、
+    文字列の値は C5 が見る（FR-021・TC-025）。稼働の状態は `overview.json` の `status.state` から引く
+- Architecture の欄 `[assumed]`（FR-025・FR-026）: `architecture.json` は `summary_text`（`content/text/` の Markdown のパス。構成図の下に出す）・
+  `flow`・`components`・`technologies`・`boundary`・`safety`・`decisions` を必ず持つ。
+  - `flow`: `internal`（内部の箱 1 つ）と `public`（公開の側の箱。1 件以上で、図に描けるのは 4 件まで。5 件以上は型が持たない上限なので生成が断る）。
+    箱は `{title, sub}`（題は 10 字まで、添え書きは 14 字まで）。矢印は内部 → 公開の側の先頭 → … → 最後の一方向
+  - `components`: `{role, description}`（役割の名前と説明。1 件以上）
+  - `technologies`: 使用技術を役割の名前で書いた文字列の配列（1 件以上）。製品名は書かない（生成の語の点検が断る。`.ai/api.md` 3.2）
+  - `boundary`: `autonomous`（自律で行う）と `human`（人が承認する）の文字列の配列（どちらも 1 件以上）
+  - `safety`: `permissions`（権限）・`sandbox`（サンドボックス）・`audit_log`（監査ログ）の 3 つの文字列（3 つとも必須）
+  - `decisions`: `{title, reason}`（設計判断と理由。1 件以上）
+  - 内部のホスト名・ポート番号つきの接続先（C4・C6）は、どの欄でも公開前検証が断る（TC-030）
+- Developer の欄 `[assumed]`（`schema/developer.schema.json`。すべての object が `additionalProperties: false`、文字列は 1〜200 字、配列は 1 件以上）:
+  `developer.json` は FR-027 の項目に合わせ、次の欄を必ず持つ。
+  - `name`（表示名の文字列。ハンドル名）・`years`（経験年数。0 以上の整数）・`areas`（経験領域の文字列の配列）
+  - `contacts`: `{label, url}` の配列（連絡先。1 件以上。`url` は `^https://` で始まる形だけで、メール・電話・`mailto:`・`tel:` は
+    型が断る。FR-041・ADR 0010。M1 のサンプルは `https://example.invalid/contact`）
+  - `bonus_role`: `{title, text}` の配列（BONUS での役割。1 件以上）
+  - `phases`: `{phase, years, summary}` の配列（担当工程。1 件以上。`years` は 0 以上の整数）
+  - `experience`: `{summary, scope, tech, scale, result}` の配列（開発経験。1 件以上。FR-028 の担当範囲・技術・規模・成果は 1 件ごとの欄で、すべて必須。
+    `summary` は取り組みの種類を書く欄で、案件名ではない）
+  - `leadership`: `{summary, scale, result}` の配列（推進とリードの経験。1 件以上）
+  - `stack`: `{category, text}` の配列（技術スタック。1 件以上。名前を伏せた役割の言葉で書く）
+  - `strengths`・`interests`: 文字列の配列（強みと関心。どちらも 1 件以上）
+  `name` は個人名の欄ではなく、ハンドル名の表示名の欄（FR-027・OQ-002 の決定。M1 のサンプルは架空の「Developer A」）。会社名・顧客名・個人名・案件名の欄は
+  持たない。連絡先は `contacts` の 1 つだけ（TC-032・TC-068）
+- 指標の欄 `[assumed]`（FR-013・FR-022）: 各指標は `definition`（定義）・`method`（算出方法）・`period`（対象期間）・
+  `source`（取得元）・`measurement`（`measured`＝実測・`estimated`＝推定・`manual`＝手動入力・`not-measured`＝未計測・
+  `in-progress`＝計測中）・`note` を必ず持ち、`value`・`unit` は任意（未計測・計測中は値を持たない）。
+  分母と分子は数の欄を持たず、`method`（算出方法の文）を「分母と分子」として出す（FR-022）
+- 推移と制約の欄 `[assumed]`（FR-022・NFR-012）: 各指標は任意の `trend`（`{label, value}` の配列。2 件以上。`label` は 40 字まで）を
+  持てる。値を持たない区分（未計測・計測中）は `trend` も持てない（C7 が断る）。`metrics.json` の最上位は任意の
+  `limits`（測定上の制約の文の配列。1 文 200 字まで）を持てる。ページは `limits` の文のあとに、値のない指標ごとの 1 文を生成で足す。
+  開発コスト（`development-cost`）は、OQ-003 の答えまで `not-measured` 以外・`value`・`trend` を生成が断る（G-003 の暫定）
 - 指標の ID `[assumed]`: `metrics.json` の各指標は `id` を持つ。ファイルの中で一意で、形は `^[a-z][a-z0-9-]*$`。
   `overview.json` の `metric_highlights` は、抜粋する指標の `id` の配列（1 件以上・同じ ID を 2 度書かない）（2.）
 
@@ -116,14 +171,19 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   `[assumed]`。理由: 記録と記録した変更が同じ版になり、片方だけが取り込まれることがない
 - どの処理で: BONUS は検証の 1 を通したあとに書く（`verification` を `passed` にする）。検証の 2・3 が同じ検査を独立に
   動かすので、自己申告だけには頼らない（`.ai/architecture.md` 3.「更新の記録」）
-- どの形式で: JSON の配列。1 件は `at`（ISO 8601、`+09:00` つき）・`summary`（公開用の要約）・`verification`
-  （`passed` だけを許す）（`.ai/architecture.md` 3.）
+- どの形式で: JSON の配列。1 件は `at`（ISO 8601、`+09:00` つき）・`section`（`overview`・`development`・`metrics`・
+  `architecture`・`developer` のどれか）・`summary`（公開用の要約）・`verification`（`passed` だけを許す）
+  （`.ai/architecture.md` 3.）。`[assumed]` `section` を足す理由: どのセクションの更新かを更新履歴に出せるようにする
 
 #### 保つ
 
 - 置き場所: レポジトリの `content/updates.json`
-- 版の扱い: 末尾への追記だけにし、既にある記録を書き換えない（`.ai/api.md` 3.1）。最終更新日時は `at` のいちばん新しい
+- 版の扱い: 末尾への追記だけにし、既にある記録を書き換えない（`.ai/api.md` 3.1）。`scripts/check.sh` の S-23 が、`CHECK_PR_BASE` があるとき、分かれ目の記録の列が
+  今の列の先頭に順も中身もそのまま残っていること（書き換え・並べ替え・削除・先頭への追加を断る）を確かめる。
+  1 件の比べは空白とキーの順の違いを同じとみなす。M1 は例外を置かない（G-032。TC-060）。最終更新日時は `at` のいちばん新しい
   値から作り、生成の処理は現在の時刻を読まない（`.ai/api.md` 3.2）
+- 並び: 表示は `at` の新しい順。同じ `at` はファイルの後ろの記録を先にする `[assumed]`（追記の順が新しいため）。
+  「最近の更新」は先頭の 5 件、0 件のときは「まだ更新はありません。」を出す
 - 件数の上限: M1 では置かない。上限と古い記録の扱いは M2 の暫定（G-034）
 - 送り直し: BONUS が同じ作業の区切りを送り直しても、同じ更新の記録を 2 件足さない。M2 の暫定（G-036）
 
@@ -164,21 +224,24 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 作る
 
-- 誰が: ジョブだけ（BONUS は変えない。ADR 0007）
-- どの処理で: 変更として書く。静的ファイルは確かめたモック ac-timeline の `style.css` と、マスターが用意した背景の画像
-  （OQ-008 の決定）が元
+- 誰が: テンプレート・サイトの設定・`assets/style.css` などのテキストのファイルと手順の文書はジョブだけ
+  （BONUS は変えない。ADR 0007）。背景の画像 `assets/background.jpg` はマスターだけ（ジョブは画像のバイトを写せない。
+  G-057 `[外待ち]`）
+- どの処理で: テキストのファイルは変更として書く。元は確かめたモック ac-timeline の `style.css`。背景の画像は、マスターが
+  確かめたモックの画像（`.ai/design/mock/master-images/20261211-948c3381-01.jpg`。OQ-008 の決定）をバイトそのままで
+  `assets/background.jpg` に写してコミットする（G-057。`[assumed]`）
 - どの形式で: `templates/*.html`（`string.Template`）・サイトの設定 `templates/site.json`（サイト名・説明・本番の URL・
   OGP の画像のパス。本番の URL は M1 では `https://example.invalid/`。G-029）・`assets/`（CSS と画像）・
   BONUS 側の手順 `docs/bonus-update.md`（Markdown）（`.ai/architecture.md` 2.3・3.）
 
 #### 保つ
 
-- 置き場所: レポジトリの `templates/`・`assets/`・`docs/`
+- 置き場所: レポジトリの `templates/`・`assets/`・`docs/`（背景の画像は `assets/background.jpg`。ADR 0011）
 - 版の扱い: git のコミットが版。本番の URL は、ホスティングの契約のあとに `templates/site.json` の 1 か所を直す（G-029）
 
 #### 消す
 
-- 消し方: ファイルや欄を消す変更で消す
+- 消し方: ファイルや欄を消す変更で消す。`assets/background.jpg` を消す・差し替えるのもマスター（ジョブは書き換えない。G-057）
 - git の履歴: 消したものも git の履歴に残る。中身はサイトの見た目と設定と手順だけで、拒否の一覧の語・個人情報・認証情報・
   実在の人や団体を入れない（NFR-001。手順の例の値は `example.invalid`・`FAKE-` で始まる語だけ）。背景の画像は公開して
   よいとマスターが決めた（OQ-008）
@@ -189,7 +252,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 作る
 
-- 誰が: `scripts/build.sh` だけ（`.ai/architecture.md` 2.3）
+- 誰が: `scripts/build-site.sh` だけ（`.ai/architecture.md` 2.3）
 - どの処理で: 版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査の順（FR-019）。同じ入力からは同じ `dist/` を作る
   （`.ai/api.md` 3.2）
 - どの形式で: HTML・CSS・画像だけ（NFR-013・FR-037）
@@ -202,7 +265,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 消す
 
-- 消し方: `scripts/build.sh` が始めに `dist/` を空にし、どこかで失敗するか止める合図（EXIT・INT・TERM）で終われば
+- 消し方: `scripts/build-site.sh` が始めに `dist/` を空にし、どこかで失敗するか止める合図（EXIT・INT・TERM）で終われば
   `dist/` を消して失敗で終わる（FR-019）。強制終了では半分の `dist/` が残りうるので、使う側は終了の値が 0 のときだけ
   使い、残ったものは次の実行が始めに空にする（`.ai/async.md` 3.2）。配信の写しは、次の配信で置き換わる（G-035）
 - git の履歴: コミットしないので git の履歴に残らない。ただし配信した写しは閲覧者や外の写しに残りうるので、
@@ -264,7 +327,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 
 #### 作る
 
-- 誰が: マスターが発行する（M2。ADR 0006・0007・G-008）
+- 誰が: マスターが発行する（M2。ADR 0009・0007・G-008）
 - どの処理で: 版管理の置き場の機能で、BONUS 専用の 1 つを発行する。範囲はこのレポジトリだけ・作業の枝への送りと
   取り込みの依頼の作成だけ（ADR 0007・NFR-010・NFR-014）
 - どの形式で: 版管理の置き場が発行する値。レポジトリに置かない
@@ -315,7 +378,7 @@ M1 の外の細部と外の作業を待つものは ADR にせず、`.ai/gaps.md
 - 載せてはいけない値が git の履歴に入ったときの扱い（公開されたものとして扱う・認証情報の失効・履歴を書き換えるか。OQ-010）: M2（G-032）
 - 取り込んだあと・断ったあとの作業の枝の後片づけ: M2（G-033）
 - `content/updates.json` の件数の上限と古い記録の扱い: M2（G-034）
-- 確認の前に作業の枝の `content/` が読めてよいか（OQ-005）: M2（G-021）
+- 確認の前に作業の枝の `content/` が読めてよいか（OQ-005 の決定の確かめる場は取り込みの承認）: M2（G-021）
 - 取り込みのあとの実行・保護した実行の場・主の枝の保護: M2（G-022）
 - 取り込みのあとの実行と配信の冪等性とやり直し: M2（G-035）
 - BONUS 側の送り直しで更新の記録を 2 件にしないこと: M2・このレポジトリの外（G-036）

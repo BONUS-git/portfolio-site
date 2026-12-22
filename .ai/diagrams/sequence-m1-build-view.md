@@ -1,7 +1,7 @@
 # シーケンス図 — M1 のビルドと閲覧
 
 - FR: FR-006, FR-007〜FR-014, FR-017, FR-018, FR-019, FR-020, FR-022, FR-023, FR-025, FR-027, FR-029, FR-031, FR-036, FR-037
-- ADR: 0005, 0001
+- ADR: 0011, 0001
 - 確かめた M: M1
 
 M1 の主な流れ（`.ai/mvp.md` の「最初に通す流れ」: 公開用データ → 公開前検証 → ビルド → Overview → 各セクション →
@@ -13,7 +13,7 @@ M1 の主な流れ（`.ai/mvp.md` の「最初に通す流れ」: 公開用デ�
 sequenceDiagram
     autonumber
     actor job as ジョブ（手元とテスト）
-    participant build as scripts/build.sh
+    participant build as scripts/build-site.sh
     participant verify as tools.verify
     participant gen as tools.build
     participant dist as dist/
@@ -70,7 +70,7 @@ sequenceDiagram
 ## 読み方
 
 - 失敗の分かれは 4 つ（版がないか違う・検証で見つけた・使い方の誤り・ビルドの結果の検査で見つけた）で、どれも `dist/` を
-  消して 0 でない終了の値で終わる（FR-019・ADR 0005・`.ai/async.md` 3.2）
+  消して 0 でない終了の値で終わる（FR-019・ADR 0011・`.ai/async.md` 3.2）
 - 公開前検証は読むだけで、失敗の行に見つけた値と一覧の中身を出さない（`.ai/async.md` 3.1）。拒否の一覧はファイルのパスを
   `DENY_LIST_FILE` で受け取り、M1 のジョブとテストは偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡す（ADR 0001）
 - 同じコミットと同じ一覧からは、何度動かしても同じ `dist/` になる（現在の時刻を読まない。`.ai/async.md` 3.2）
@@ -79,7 +79,7 @@ sequenceDiagram
 
 ## 図で自分で決めた細部
 
-- 版の点検は `scripts/build.sh` 自身の段として描き、`tools.verify` の外に置く（ADR 0005「Python のコードを動かす前に比べる」） `[assumed]`
+- 版の点検は `scripts/build-site.sh` 自身の段として描き、`tools.verify` の外に置く（ADR 0011「Python のコードを動かす前に比べる」） `[assumed]`
 - 「始めに空にする」と「失敗のときに消す」をどちらも `dist/` への矢印で描き、`trap` で受ける止める合図の分かれは
   省く（`.ai/async.md` 3.2 にある） `[assumed]`
 - ページの生成の中の段（データを読む・エスケープ・日時・書く・写す）は、受け持つ FR が見分けられる粒度で自分への矢印に

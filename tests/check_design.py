@@ -1,0 +1,306 @@
+"""デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
+
+使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots | --require-shots-once-placed] [--require-background]
+終了の値: 通れば 0、見つけたら 1、引数の誤り・読めないファイルは 2。
+出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
+
+- TC-001 `check_mock`: モックの 5 画面と style.css があり空でなく、ダークテーマの記述がある
+- TC-002 `check_agreement`: notes.md に確かめ済みの状態と合意の節があり、compare.md の基準がモック ac-timeline を指す
+- TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
+  （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
+- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。置かれたあと PS-097 が
+  `--require-shots-once-placed` を `--require-shots` に替えて check.sh に入れる）
+- TC-065 `shots_placed`・`--require-shots-once-placed`（部品。TC-039 の部品）: 12 枚のどれも置かれていなければ TC-061 と同じ点検、
+  1 枚でも置かれていれば TC-039 と同じ点検（記号リンクも置かれたものとして数える）
+- TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）
+- TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（置かれたあと PS-093 が check.sh に入れる）
+- TC-040 `check_pages`: 生成した全ページの viewport・本文へ・aria-current・3 段の幅の区切り・390px で 1 列の定義（--dist があるとき）
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+MOCK_DIR = ".ai/design/mock/ac-timeline"
+MOCK_REF = f"`{MOCK_DIR}/`"
+NOTES = ".ai/design/notes.md"
+COMPARE = ".ai/design/compare.md"
+BACKGROUND = "assets/background.jpg"
+BACKGROUND_SOURCE = ".ai/design/mock/master-images/20261211-948c3381-01.jpg"
+MOCK_FILES = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "style.css")
+
+# (ページ, 目印の名前, 生成したページ)。目印の名前はスクリーンショットの名前に使う
+PAGES = (
+    ("Overview", "overview", "index.html"),
+    ("Development", "development", "development.html"),
+    ("Metrics", "metrics", "metrics.html"),
+    ("Architecture", "architecture", "architecture.html"),
+    ("Developer", "developer", "developer.html"),
+    ("更新履歴", "updates", "updates.html"),
+)
+WIDTHS = (("PC", "pc"), ("スマートフォン", "sp"))
+HEADER = ("ページ", "幅", "モック", "生成したページ", "スクリーンショット", "撮った", "ジョブが確かめたこと", "違い")
+DONE = "済み"
+PENDING = "未（G-059）"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+_MEDIA = re.compile(r"@media\s*\(\s*max-width:\s*(\d+)px\s*\)\s*\{")
+_ONE_COL = r"\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)"
+
+
+def _read(path):
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
+def _sections(text):
+    """{見出しの行: [本文の文字列, ...]}。コードの囲みの中の `## ` は見出しに数えない。"""
+    found, current, fence = {}, None, False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and line.startswith("## "):
+            current = line.rstrip()
+            found.setdefault(current, []).append([])
+            continue
+        if current is not None:
+            found[current][-1].append(line)
+    return {k: ["\n".join(b) for b in v] for k, v in found.items()}
+
+
+def check_mock(repo):
+    """TC-001。問題の行の list。"""
+    repo = Path(repo)
+    problems = []
+    for name in MOCK_FILES:
+        rel = f"{MOCK_DIR}/{name}"
+        text = _read(repo / rel)
+        if text is None:
+            problems.append(f"TC-001: {rel}: ファイルがない")
+        elif not text.strip():
+            problems.append(f"TC-001: {rel}: 空")
+        elif name == "style.css" and "color-scheme: dark" not in text:
+            problems.append(f"TC-001: {rel}: ダークテーマの記述がない")
+    notes = _read(repo / NOTES)
+    if notes is None:
+        problems.append(f"TC-001: {NOTES}: ファイルがない")
+    elif "ダーク" not in notes:
+        problems.append(f"TC-001: {NOTES}: ダークテーマの記述がない")
+    return problems
+
+
+def check_agreement(repo):
+    """TC-002。問題の行の list。"""
+    repo = Path(repo)
+    problems = []
+    notes = _read(repo / NOTES)
+    if notes is None:
+        problems.append(f"TC-002: {NOTES}: ファイルがない")
+    else:
+        if not any(line.startswith("状態: 確かめ済み") for line in notes.splitlines()):
+            problems.append(f"TC-002: {NOTES}: 状態の行がない")
+        bodies = _sections(notes).get("## 6. 合意した見た目の選択", [])
+        if len(bodies) != 1:
+            problems.append(f"TC-002: {NOTES}: 合意の節がちょうど 1 つでない")
+        elif "合意" not in bodies[0]:
+            problems.append(f"TC-002: {NOTES}: 合意の記述がない")
+    compare = _read(repo / COMPARE)
+    if compare is None:
+        problems.append(f"TC-002: {COMPARE}: ファイルがない")
+    else:
+        lines = [x for x in compare.splitlines() if x.startswith("基準:")]
+        if len(lines) != 1:
+            problems.append(f"TC-002: {COMPARE}: 基準の行がちょうど 1 つでない")
+        elif MOCK_REF not in lines[0]:
+            problems.append(f"TC-002: {COMPARE}: 基準が ac-timeline を指さない")
+        elif not (repo / MOCK_DIR).is_dir():
+            problems.append(f"TC-002: {COMPARE}: 基準のモックが実在しない")
+    return problems
+
+
+def _cells(line):
+    line = line.strip()
+    if line.startswith("|"):
+        line = line[1:]
+    if line.endswith("|"):
+        line = line[:-1]
+    return [c.strip() for c in line.split("|")]
+
+
+def check_compare(repo, require_shots=False):
+    """比べの表の点検。問題の行の list。
+
+    require_shots=False（TC-061。部品）: 表の形と、「撮った」が済みの行の PNG を確かめ、未（G-059）の行を通す。
+    require_shots=True（TC-039）: 上に加えて、全行が実在する PNG を指す（未の行は失敗）。
+    """
+    repo = Path(repo)
+    tc = "TC-039" if require_shots else "TC-061"
+    text = _read(repo / COMPARE)
+    if text is None:
+        return [f"{tc}: {COMPARE}: ファイルがない"]
+    bodies = _sections(text).get("## 比べ", [])
+    if len(bodies) != 1:
+        return [f"{tc}: {COMPARE}: 比べの節がちょうど 1 つでない"]
+    table = [x for x in bodies[0].splitlines() if x.lstrip().startswith("|")]
+    if len(table) < 2 or tuple(_cells(table[0])) != HEADER:
+        return [f"{tc}: {COMPARE}: 表の見出しが決まった列でない"]
+    problems, seen = [], {}
+    for line in table[2:]:
+        cells = _cells(line)
+        if len(cells) != len(HEADER):
+            problems.append(f"{tc}: {COMPARE}: 行の列の数が違う")
+            continue
+        page, width, mock, gen, shot, taken = cells[:6]
+        known = [p for p in PAGES if p[0] == page]
+        wid = [w for w in WIDTHS if w[0] == width]
+        if not known or not wid:
+            problems.append(f"{tc}: {COMPARE}: 知らないページか幅の行がある")
+            continue
+        _, slug, gen_file = known[0]
+        key = (page, width)
+        seen[key] = seen.get(key, 0) + 1
+        label = f"{page}・{width}"
+        if mock.strip("`") != f"{MOCK_DIR}/{gen_file}" or not (repo / mock.strip("`")).is_file():
+            problems.append(f"{tc}: {COMPARE}: {label}: モックのパスが違うか実在しない")
+        if gen.strip("`") != gen_file:
+            problems.append(f"{tc}: {COMPARE}: {label}: 生成したページの名前が違う")
+        shot_path = shot.strip("`")
+        if shot_path != f"shots/{slug}-{wid[0][1]}.png":
+            problems.append(f"{tc}: {COMPARE}: {label}: スクリーンショットの名前が違う")
+        elif taken == DONE:
+            data = _read_bytes(repo / ".ai" / "design" / shot_path)
+            if data is None:
+                problems.append(f"{tc}: {COMPARE}: {label}: スクリーンショットが実在しない")
+            elif not data.startswith(PNG_MAGIC):
+                problems.append(f"{tc}: {COMPARE}: {label}: スクリーンショットが PNG でない")
+        elif taken == PENDING:
+            if require_shots:
+                problems.append(f"{tc}: {COMPARE}: {label}: スクリーンショットが未")
+        else:
+            problems.append(f"{tc}: {COMPARE}: {label}: 「撮った」の値が違う")
+    for page, _, _ in PAGES:
+        for width, _ in WIDTHS:
+            n = seen.get((page, width), 0)
+            if n == 0:
+                problems.append(f"{tc}: {COMPARE}: {page}・{width}: 行が欠けている")
+            elif n > 1:
+                problems.append(f"{tc}: {COMPARE}: {page}・{width}: 行が重なっている")
+    return problems
+
+
+def shots_placed(repo):
+    """12 個の名前のどれかが置かれていれば True（TC-065。記号リンクも置かれたものとして数える）。"""
+    shots = Path(repo) / ".ai" / "design" / "shots"
+    return any((shots / f"{slug}-{mark}.png").is_symlink() or (shots / f"{slug}-{mark}.png").exists()
+               for _, slug, _ in PAGES for _, mark in WIDTHS)
+
+
+def _read_bytes(path):
+    try:
+        return Path(path).read_bytes()
+    except OSError:
+        return None
+
+
+def check_background(repo, require=False):
+    """背景の画像の点検。問題の行の list。バイトの中身も大きさも出さない。
+
+    require=False（TC-063。部品）: `assets/background.jpg` があれば、モックの画像とバイトが同じこと。ないときは通す。
+    require=True（TC-064）: 上に加えて、ないときも失敗にする（`--require-background`。置かれたあと PS-093 が check.sh に入れる）。
+    """
+    repo = Path(repo)
+    tc = "TC-064" if require else "TC-063"
+    source = _read_bytes(repo / BACKGROUND_SOURCE)
+    if source is None:
+        return [f"{tc}: {BACKGROUND_SOURCE}: ファイルがない"]
+    target = repo / BACKGROUND
+    if not target.is_symlink() and not target.exists():
+        return [f"{tc}: {BACKGROUND}: ファイルがない"] if require else []
+    if target.is_symlink():  # git の中で同じ blob を求めるため、記号リンクは断る [assumed]
+        return [f"{tc}: {BACKGROUND}: 記号リンク"]
+    if not target.is_file():
+        return [f"{tc}: {BACKGROUND}: ファイルでない"]
+    data = _read_bytes(target)
+    if data is None:
+        return [f"{tc}: {BACKGROUND}: ファイルでない"]
+    if data != source:
+        return [f"{tc}: {BACKGROUND}: モックの画像とバイトが違う"]
+    return []
+
+
+def _media_blocks(css):
+    """[(幅, 塊の中身)]。波括弧の対応で塊の終わりを求める。"""
+    blocks = []
+    for m in _MEDIA.finditer(css):
+        depth, i = 1, m.end()
+        while i < len(css) and depth:
+            depth += {"{": 1, "}": -1}.get(css[i], 0)
+            i += 1
+        blocks.append((int(m.group(1)), css[m.end():i - 1]))
+    return blocks
+
+
+def check_pages(dist):
+    """TC-040。生成した出力先を見る。問題の行の list。"""
+    dist = Path(dist)
+    problems = []
+    for _, _, name in PAGES:
+        rel = f"dist/{name}"
+        html = _read(dist / name)
+        if html is None:
+            problems.append(f"TC-040: {rel}: ファイルがない")
+            continue
+        if not re.search(r'<meta name="viewport" content="[^"]*width=device-width', html):
+            problems.append(f"TC-040: {rel}: viewport の meta がない")
+        if '<a class="skip" href="#main">本文へ</a>' not in html:
+            problems.append(f"TC-040: {rel}: 本文への飛び先のリンクがない")
+        if 'id="main"' not in html:
+            problems.append(f"TC-040: {rel}: 本文への飛び先がない")
+        hrefs = re.findall(r'<a href="([^"]*)" aria-current="page"', html)
+        if not hrefs or html.count('aria-current="page"') != len(hrefs):
+            problems.append(f"TC-040: {rel}: aria-current がない")
+        elif any(h != name for h in hrefs):
+            problems.append(f"TC-040: {rel}: aria-current が別のページを指す")
+    css = _read(dist / "style.css")
+    if css is None:
+        return problems + ["TC-040: dist/style.css: ファイルがない"]
+    blocks = _media_blocks(css)
+    if sorted(w for w, _ in blocks) != [639, 1079]:
+        problems.append("TC-040: dist/style.css: 幅の区切りが 1079px と 639px の 2 つでない")
+        return problems
+    body = dict(blocks)
+    if not re.search(r"\.side\s*\{\s*display:\s*none;\s*\}", body[1079]):
+        problems.append("TC-040: dist/style.css: 1079px 以下でサイドナビを隠す規則がない")
+    if not re.search(r"\.dash\s*" + _ONE_COL, body[639]):
+        problems.append("TC-040: dist/style.css: 639px 以下で .dash が 1 列の規則がない")
+    if not re.search(r"\.features,\s*\.bound,\s*\.two\s*" + _ONE_COL, body[639]):
+        problems.append("TC-040: dist/style.css: 639px 以下で特徴・境界・2 段が 1 列の規則がない")
+    return problems
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(prog="python3 -m tests.check_design")
+    parser.add_argument("--repo", required=True)
+    parser.add_argument("--dist")
+    parser.add_argument("--require-shots", action="store_true")  # 12 枚の実在も求める（TC-039。PS-097 から）
+    # 1 枚でも置かれていれば 12 枚の実在を求める（TC-065。置かれるまでは TC-061 と同じ）
+    parser.add_argument("--require-shots-once-placed", action="store_true")
+    parser.add_argument("--require-background", action="store_true")  # 背景の画像の実在も求める（TC-064。PS-093 の残りから）
+    args = parser.parse_args(argv)  # 引数の誤りは終了の値 2
+    if not Path(args.repo).is_dir() or (args.dist is not None and not Path(args.dist).is_dir()):
+        print("デザインの点検: 場所が読めない", file=sys.stderr)
+        return 2
+    require_shots = args.require_shots or (args.require_shots_once_placed and shots_placed(args.repo))
+    problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, require_shots)
+    problems += check_background(args.repo, args.require_background)
+    if args.dist is not None:
+        problems += check_pages(args.dist)
+    for p in problems:
+        print(p, file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

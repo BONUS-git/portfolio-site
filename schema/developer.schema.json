@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "required": ["name", "years", "areas", "bonus_role", "phases", "experience", "leadership", "stack", "strengths", "interests"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "years": {"type": "integer", "minimum": 0},
+    "areas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "bonus_role": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {"type": "string", "minLength": 1, "maxLength": 200},
+          "text": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["phase", "years", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "phase": {"type": "string", "minLength": 1, "maxLength": 200},
+          "years": {"type": "integer", "minimum": 0},
+          "summary": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["summary", "scope", "tech", "scale", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "summary": {"type": "string", "minLength": 1, "maxLength": 200},
+          "scope": {"type": "string", "minLength": 1, "maxLength": 200},
+          "tech": {"type": "string", "minLength": 1, "maxLength": 200},
+          "scale": {"type": "string", "minLength": 1, "maxLength": 200},
+          "result": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "leadership": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["summary", "scale", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "summary": {"type": "string", "minLength": 1, "maxLength": 200},
+          "scale": {"type": "string", "minLength": 1, "maxLength": 200},
+          "result": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "stack": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {"type": "string", "minLength": 1, "maxLength": 200},
+          "text": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "interests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    }
+  }
+}

@@ -25,6 +25,10 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0002](0002-static-web-site-architecture.md) | Web の静的サイトを外の依存のない生成で作る | 置き換え（→ 0005） |
 | [0003](0003-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 置き換え（→ 0006） |
 | [0004](0004-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 置き換え（→ 0007） |
-| [0005](0005-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 採用 |
-| [0006](0006-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 採用 |
+| [0005](0005-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0008） |
+| [0006](0006-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 置き換え（→ 0009） |
 | [0007](0007-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 採用 |
+| [0008](0008-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0011） |
+| [0009](0009-publish-external-waits-to-m2.md) | 公開の作業の外待ちを M2 に向ける | 採用 |
+| [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 採用 |
+| [0011](0011-static-site-python-stdlib-build-site.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 採用 |

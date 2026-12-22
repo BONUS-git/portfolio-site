@@ -3,6 +3,25 @@
 # ネットワークなしで動くこと。コードとテストが増えたら、ここから動かす。
 set -eu
 cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+
+# 後始末は 1 か所にまとめる: S-16 の一覧の一時のファイルと、④ の一時の出力先（dist/ は作らない。TC-023）。
+# 終了でも中断でも消す
+scan_list=""
+pr_list=""
+build_tmp=""
+updates_base=""
+cleanup() {
+    [ -z "$updates_base" ] || rm -f "$updates_base"
+    [ -z "$scan_list" ] || rm -f "$scan_list"
+    [ -z "$pr_list" ] || rm -f "$pr_list"
+    [ -z "$build_tmp" ] || rm -rf "$build_tmp"
+}
+trap cleanup EXIT
+trap 'exit 1' INT TERM
+
+# ① 版の点検（S-19・ADR 0008）: Python のコードを動かす前に、python3 の版を .python-version と比べる
+sh scripts/check-python-version.sh
 
 test -s .ai/brief.md
 test -s LICENSE
@@ -46,6 +65,15 @@ counted=$(grep -c -v -E '^(#|[[:space:]]*$)' "$fake_list" || true)
 not_fake=$(grep -v -E '^(#|[[:space:]]*$)' "$fake_list" | grep -c -v '^FAKE-' || true)
 [ "$not_fake" -eq 0 ] \
     || { echo "偽の拒否の一覧に FAKE- で始まらない行が $not_fake 行ある: $fake_list" >&2; exit 1; }
+
+# レポジトリ全体の点検（S-16。.ai/security.md 6.）。追跡中と無視されていない未追跡のファイルに、C1（認証情報の形）と
+# C4（ユーザー名を含む絶対パスの形）の規則をかける。一覧は一時のファイルを通して渡し、git の失敗が隠れないようにする。
+# 失敗のときはファイル名と項目（C1・C4）だけを出し、見つけた値は出さない（.ai/api.md 3.2）。tools/ からは git を呼ばない（TC-007）
+scan_list=$(mktemp)
+git ls-files -z --cached --others --exclude-standard > "$scan_list" \
+    || { echo "S-16: git ls-files が失敗した" >&2; exit 1; }
+python3 -m tools.verify.repo_scan "$scan_list" || { echo "S-16: レポジトリ全体の点検が失敗した" >&2; exit 1; }
+rm -f "$scan_list"
 
 # 環境の計画の表の点検（S-17。.ai/security.md 6.）。秘書は .ai/environment.md の最後の節の表を読んで、マスターに道具の
 # 用意を頼む（DLG-20）。表の形をここで確かめる。失敗のときはファイル名と項目（と行の番号）だけを出し、表の中身は出さない。
@@ -92,10 +120,73 @@ env_err=$(awk '
 ' "$env_doc")
 [ -z "$env_err" ] || { echo "環境の計画の表の点検: $env_doc: $env_err" >&2; exit 1; }
 
+# BONUS 側の手順の文書の点検（S-22。TC-038・TC-019）。節の見出しと必須の語があり、文書に認証情報・ホームの絶対パス・
+# ホスト名・URL がない。固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは文書のパスと項目だけを出す
+python3 -m tests.check_bonus_doc docs/bonus-update.md || { echo "S-22: 手順の文書の点検が失敗した" >&2; exit 1; }
+
+# ② `content/` の外の点検（S-15。FR-032・ADR 0007）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
+# 常に動く。分かれ目（git merge-base）から HEAD のコミットまでの差分に content/ の外があれば失敗にする。分かれ目が求められなくても失敗。
+# 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）。
+# S-15 のあとに S-23（content/updates.json は追記だけ）を同じ条件で動かす
+if [ -n "${CHECK_PR_BASE+set}" ]; then
+    case "$CHECK_PR_BASE" in
+        '') echo "S-15: CHECK_PR_BASE: 空" >&2; exit 1 ;;
+        -*) echo "S-15: CHECK_PR_BASE: - で始まる" >&2; exit 1 ;;
+    esac
+    git check-ref-format "refs/heads/$CHECK_PR_BASE" >/dev/null 2>&1 \
+        || { echo "S-15: CHECK_PR_BASE: 枝の名前の形でない" >&2; exit 1; }
+    pr_base=""
+    for ref in "refs/remotes/origin/$CHECK_PR_BASE" "refs/heads/$CHECK_PR_BASE"; do
+        if git rev-parse --verify --quiet "$ref^{commit}" >/dev/null 2>&1; then pr_base=$ref; break; fi
+    done
+    [ -n "$pr_base" ] || { echo "S-15: 取り込み先の枝がない（分かれ目が求められない）" >&2; exit 1; }
+    pr_fork=$(git merge-base "$pr_base" HEAD 2>/dev/null) || { echo "S-15: 分かれ目が求められない" >&2; exit 1; }
+    pr_list=$(mktemp)
+    git diff --no-renames --name-only -z "$pr_fork" HEAD -- > "$pr_list" || { echo "S-15: git diff が失敗した" >&2; exit 1; }
+    outside=$(tr '\0' '\n' < "$pr_list" | grep -v '^content/' || true)
+    rm -f "$pr_list"
+    pr_list=""
+    if [ -n "$outside" ]; then
+        printf '%s\n' "$outside" | while IFS= read -r p; do printf 'S-15: %s: content/ の外\n' "$p" >&2; done
+        exit 1
+    fi
+    # S-23（FR-029・FR-030）: 分かれ目の content/updates.json の記録の列が、今の列の先頭に順も中身も残っている（追記だけ）。
+    # 分かれ目にファイルがなければ通る。失敗のときは 1 行だけで、記録の中身は出さない。M1 は例外を置かない（G-032）
+    if git cat-file -e "$pr_fork:content/updates.json" 2>/dev/null; then
+        updates_base=$(mktemp)
+        git cat-file blob "$pr_fork:content/updates.json" > "$updates_base" 2>/dev/null \
+            || { echo "S-23: content/updates.json: 追記だけ" >&2; exit 1; }
+        python3 -m tools.verify.append_only "$updates_base" content/updates.json || exit 1
+        rm -f "$updates_base"
+        updates_base=""
+    fi
+fi
+
+# ③ 公開前検証（S-11）。外の DENY_LIST_FILE は受けず、偽の一覧を自分で渡す（.ai/api.md 3.2）。C1〜C7 を動かす
+DENY_LIST_FILE="$fake_list" python3 -m tools.verify content
+
+# ④ ページの生成と ⑤ ビルドの結果の検査（TC-023）。dist/ は作らず、一時の場所に生成して検査し、終わったら消す
+build_tmp=$(mktemp -d)
+python3 -m tools.build content "$build_tmp/dist" || { echo "ページの生成が失敗した" >&2; exit 1; }
+python3 -m tools.verify --dist "$build_tmp/dist" || { echo "ビルドの結果の検査が失敗した" >&2; exit 1; }
+# デザインの点検（TC-001・TC-002・TC-061・TC-040）。モックと合意の記述・比べの表の形・生成したページの幅の定義。
+# 12 枚のスクリーンショット: --require-shots-once-placed（TC-065）は、どれも置かれていなければ TC-061 と同じ、
+# 1 枚でも置かれていれば全行の実在（TC-039）を求める。マスターが置いたあと PS-097 が --require-shots に替える（G-059）。
+# 背景の画像（TC-063）: assets/background.jpg があればモックの画像とバイトが同じ。--require-background（TC-064）は、
+# マスターが置いたあと PS-093 が足す（G-057）。
+# 固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは相対パスと項目だけを出す
+python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$build_tmp/dist" || { echo "デザインの点検が失敗した" >&2; exit 1; }
+rm -rf "$build_tmp"
+build_tmp=""
+
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
     sh "$list_test"
     sh "$env_test"
+    # ⑥ Python のテスト（結果は JUnit XML で test-results/ に）
+    python3 -m tests.run_tests --junit test-results/unittest.xml
+    # C1〜C7 のテストの一覧の全部が動いたことの点検（TC-018。1 つ欠けても・skip があっても落ちる）
+    python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml
 fi
 
 echo "check: ok"

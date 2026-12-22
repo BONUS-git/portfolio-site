@@ -234,8 +234,11 @@ F ごとに出どころ・依存・受け入れ条件を書く。
 - 受け入れ条件
   - ジョブが作るもの
     - 各ページについて、確かめたモック（`.ai/design/mock/ac-timeline/`）と実装の画面を PC とスマートフォンの幅で比べ、
-      `.ai/design/compare.md` に残す。スクリーンショットは `.ai/design/shots/` に置く
+      `.ai/design/compare.md` に残す
+    - 比べのスクリーンショットの撮り方と置き場（`.ai/design/shots/README.md`）と、置かれたスクリーンショットの点検
   - マスターが確かめるもの
+    - 12 枚のスクリーンショット（6 ページ × PC・スマートフォン）を `.ai/design/shots/README.md` の手順で撮り、
+      `.ai/design/shots/` に置く
     - 合意した表示方針（F-01）と大きな乖離がない
 
 ### F-12 — 基本的な SEO・OGP

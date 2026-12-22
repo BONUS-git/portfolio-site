@@ -1,0 +1,14 @@
+{
+  "site_name": "B.O.N.U.S. Portfolio",
+  "description": "B.O.N.U.S. の活動・能力・開発実績と、開発者の経歴を紹介するポートフォリオ（架空のサンプル）。",
+  "base_url": "https://example.invalid/",
+  "og_image": "background.jpg",
+  "sections": [
+    {"href": "index.html", "label": "Overview", "summary": "概要・状況・主な特徴・主要メトリクス"},
+    {"href": "architecture.html", "label": "Architecture", "summary": "構成・役割・承認の境界・安全設計"},
+    {"href": "development.html", "label": "Development", "summary": "プロジェクトと開発の時系列"},
+    {"href": "metrics.html", "label": "Metrics", "summary": "定義と測定区分つきの指標"},
+    {"href": "developer.html", "label": "Developer", "summary": "開発者の経験と BONUS での役割"},
+    {"href": "updates.html", "label": "更新履歴", "summary": "公開用データの更新の記録"}
+  ]
+}
