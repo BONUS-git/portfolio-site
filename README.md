@@ -7,7 +7,7 @@ B.O.N.U.S.（Built On Newly Unlocked Salary）の活動・能力・開発実績�
 AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)）から企画・設計・実装を進めている。
 設計と計画は [.ai/](.ai/README.md) にある。仕様書が正本で、決定は会話ではなく文書に残す。
 
-- 形: ビルドのときにだけ HTML を作る静的なサイト。生成と検査は Python 3.12 の標準ライブラリだけで行う（[ADR 0011](.ai/adr/0011-static-site-python-stdlib-build-site.md)、`.ai/environment.md` 2.）
+- 形: ビルドのときにだけ HTML を作る静的なサイト。生成と検査は Python 3.12 の標準ライブラリだけで行う（[ADR 0012](.ai/adr/0012-static-site-python-stdlib-check-build.md)、`.ai/environment.md` 2.）
 - ページ: Overview・Architecture・Development・Metrics・Developer・更新履歴の 6 つ（`templates/site.json`）
 - 入口: 設計と計画の地図は `.ai/INDEX.md`
 
@@ -30,6 +30,7 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
   - 一覧がない・空・使えないときは、公開前検証で断る
   - 手元で試すだけなら、偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡せる
   - 本物の一覧はレポジトリに置かない（[ADR 0001](.ai/adr/0001-deny-list-outside-repo.md)）
+- ビルドの確かめ: `sh scripts/build.sh`。偽の一覧で一時の木にビルドして捨てる（`dist/` は作らない。CI の macOS の段が動かす。[ADR 0012](.ai/adr/0012-static-site-python-stdlib-check-build.md)）
 - 注意:
   - `content/` に知らないファイル（`.DS_Store` も含む）があると、公開前検証が落ちる
   - `dist/` と `test-results/` はレポジトリに入れない（`.gitignore`）
@@ -45,7 +46,7 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
 | `assets/` | CSS |
 | `tools/verify/` | 公開前検証とビルドの結果の検査 |
 | `tools/build/` | ページの生成 |
-| `scripts/` | `check.sh`・`build-site.sh`・`check-python-version.sh` |
+| `scripts/` | `check.sh`・`build-site.sh`・`build.sh`（ビルドの確かめ。CI の macOS の段が動かす）・`check-python-version.sh` |
 | `tests/` | テスト（偽のファイルは `tests/fixtures/`） |
 | `docs/` | 運用の手順（`docs/bonus-update.md`） |
 | `.ai/` | 設計と計画（入口は `.ai/INDEX.md`） |
