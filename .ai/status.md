@@ -5,10 +5,10 @@
 - 段階: 実装
 - 今の M: M1
 - 点検 2 件
-- チケット 112/117
+- チケット 112/118
 - TC 68/69
 - FR の TC 39/39
-- gaps のチケットなし 2
+- gaps のチケットなし 1
 - CI はコンソールで
 - 今決める 0
 
@@ -147,6 +147,7 @@
 - PS-101 R-046 背景の画像と content/ の守りのあとで、比べと公開の境界を確かめ直す（open）
 - PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない（open）
 - PS-128 G-070 CI の macOS の build の段の結果を確かめる（open）
+- PS-130 G-071 check.sh の背景の画像のコメントを今の状態に直す（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-002（M1）Developer の連絡先の欄（ADR 0010。OQ-002 の決定）。`developer.json` に `contacts`（`{label, url}` の配列で 1 件以上。`url` は `^https://`）を足し、表示名はハンドル名の欄として扱う。受け持つチケットは PS-116（`schema/developer.schema.json`・`content/developer.json`・テンプレート・`tools/build/developer.py`・TC-031・TC-032・TC-068）。C2 の規則は変えない。著作権者の表記（`LICENSE`・`README.md`。変えるのはマスターだけ）をサイトと `.ai/` の文書に写さない扱い（R-006）は変えない
