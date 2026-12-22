@@ -1,6 +1,6 @@
 """TC-041: 生成した全ページのタイトル・説明・OGP と、`--dist` の検査が 1 つ欠いた出力で失敗すること。
 `--require-og-image` は `og:image` のファイルの実在も確かめる（偽のバイトを置いた一時の出力で確かめる）。
-`check.sh` と `build-site.sh` の呼び出しへの組み込みは、画像（G-057。マスターが置き、PS-093 が確かめる）のあと（G-060）。"""
+`check.sh` と `build-site.sh` の呼び出しへの組み込みは PS-099（G-060）。"""
 import re
 import shutil
 import subprocess

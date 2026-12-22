@@ -220,7 +220,7 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   右寄りの左を向いた横顔、目の位置を中心にした緑の光の輪と同心円、中心から放射する線と回路の線、緑とシアンの英数字の絵）。マスターがモックにそのまま使ってよいとした。
   背景にこの画像をそのまま使い、サイトの配色をこの画像から決めた
 - 背景の画像の出どころと使ってよい範囲（`.ai/open-questions.md` OQ-008 の決定、2026-12-13）: マスターが画像の生成 AI で
-  作った画像。公開レポジトリに置いたままにし、本番のサイトの背景にも使う（本番では、マスターがバイトそのままで `assets/background.jpg` に置く。ADR 0008・G-057）
+  作った画像。公開レポジトリに置いたままにし、本番のサイトの背景にも使う（本番では、秘書がバイトそのままで `assets/background.jpg` に写した。ADR 0008・G-057）
 - W3C, Web Content Accessibility Guidelines (WCAG) 2.2 — 1.4.3 コントラスト（最低限）、1.4.10 リフロー、1.4.11 非テキストのコントラスト。
   コントラスト比は WCAG の相対輝度の定義で計算した
 - MDN Web Docs — `color-scheme`、`prefers-reduced-motion`、`<details>` 要素、`background-size: cover`
@@ -241,7 +241,7 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
 - ナビと導線は `templates/site.json` の `sections` から作る。リンクの先はすべて生成する
   （Development は PS-074、Metrics は PS-075、Architecture は PS-076、Developer は PS-077、更新履歴は PS-078）
-- 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。マスターがバイトそのままで `assets/background.jpg` に置く（G-057）
+- 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。秘書がバイトそのままで `assets/background.jpg` に写した（G-057）
 - ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
 
 ### Development（`development.html`。PS-074）

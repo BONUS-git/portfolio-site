@@ -235,6 +235,7 @@
 | Development の確かめ（項目と時系列の順・0／1／複数件・エスケープ・型と参照の失敗）・生データの形を断るテスト | なし | `tests/test_tc024_development.py`・`tests/test_tc025_development_raw_ticket.py` | テスト（TC-024・TC-025。PS-074） |
 | 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |
 | 生成物にそのまま写す CSS（モックの `style.css` から印を除いたもの） | なし | `assets/style.css` | 静的ファイル（PS-073。`.ai/design/notes.md` 9.） |
+| 背景の画像（確かめたモックの画像をバイトそのままで写したもの） | なし | `assets/background.jpg` | 静的ファイル（PS-093。G-057。TC-063・TC-064） |
 | Overview の確かめ・抜粋・ビルドの入口・一時の場所・拒否の一覧・エスケープのテスト | なし | `tests/test_tc020_overview.py`・`tests/test_tc021_metric_highlights.py`・`tests/test_tc022_build_script.py`・`tests/test_tc023_check_build_tmp.py`・`tests/test_tc050_build_list_file.py`・`tests/test_tc057_markdown_escape.py` | テスト（TC-020〜TC-023・TC-050・TC-057。PS-073） |
 | Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
