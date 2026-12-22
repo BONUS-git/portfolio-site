@@ -4,8 +4,8 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 2 件
-- チケット 113/118
+- 点検 1 件
+- チケット 114/118
 - TC 68/69
 - FR の TC 39/39
 - gaps のチケットなし 1
@@ -126,6 +126,7 @@
 - PS-098 G-059 mvp.md F-11 のスクリーンショットをマスターが確かめるものに移す
 - PS-099 G-060 `og:image` のファイルの実在の点検を `--dist` に足す
 - PS-100 M1 で作られなかった変更 2 件を retros.md に記録する
+- PS-101 R-046 背景の画像と content/ の守りのあとで、比べと公開の境界を確かめ直す
 - PS-102 R-047 セキュリティの重大・中のチケットを M1 の残りの実装より先にする
 - PS-103 R-048 PS-098 を次の変更として出す
 - PS-104 R-049 背景の画像を置く道を 1 つに決める
@@ -144,7 +145,6 @@
 
 ## 未実装（M1 のチケットで done でない）
 - PS-097 G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる（open）
-- PS-101 R-046 背景の画像と content/ の守りのあとで、比べと公開の境界を確かめ直す（open）
 - PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない（open）
 - PS-128 G-070 CI の macOS の build の段の結果を確かめる（open）
 - PS-130 G-071 check.sh の背景の画像のコメントを今の状態に直す（open）
@@ -194,7 +194,7 @@
 - G-054（M2）デプロイのあとの監視と戻し方の細部（死活の見方・配信の置き場で前の版に戻す手順）とリージョン。暫定 `[assumed]`: リージョンはホスティングの既定のまま、処理の監視は置かず、戻すときは打ち消すコミットと `dist/` の配り直し（G-022）で行う。M2 を今の M にするときに G-042 と一緒に決め、`.ai/deploy/readiness.md` のリージョン・監視・戻し方の行を直す。M1 は止めない
 - G-056（M1）残りはない（PS-092）。Overview は「いまの動き」（`history` の新しい順の先頭 4 件）とプロジェクトの進捗の panel（`projects` の全件）を `development.json` から出し、TC-058 のテストがある。モックとの違いは `.ai/design/notes.md` 9. と `.ai/design/compare.md`
 - G-057（M1）残りはない（PS-093）。`assets/background.jpg`（背景の画像）は、PS-093 のジョブが `.secretary-moves.json` の `copy` に書き、秘書がモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` をバイトそのままで写した（git の中では同じ blob）。ADR 0011 の決定（M1-4 で `assets/` に置く）は変えない。`assets/style.css` は `url("background.jpg")` で指す。部品の点検 TC-063（`tests/check_design.py` の `check_background`。あればモックの画像とバイトが同じ、ないときは通す）と、ないときも失敗にする TC-064（`test_tc064_real_repo_background_matches_mock` が本物のレポジトリを `require=True` で確かめる）は、`scripts/check.sh` の `run_tests` から動く。PS-099（`--dist` の `og:image` の実在の点検。G-060）・PS-101 が続く。マスターにしか決められないことはない
-- G-059（M1）残りは PS-097（open）。`.ai/mvp.md` F-11 の直しは PS-098（done）で済み。`.ai/design/shots/` の 12 枚のスクリーンショット（6 ページ × PC・スマートフォン）。ジョブはブラウザを動かせず画像のバイトも書けないので撮れない（G-057 と同じ制約）。暫定 `[assumed]`: PS-081 は、生成した HTML と CSS の構造の比べを `.ai/design/compare.md` に書き、その形を TC-061 が `scripts/check.sh` で確かめる（「撮った」が `未（G-059）` の行を通す）。PS-092・PS-093・PS-095・PS-096・PS-116 が done になり（比べの表の該当の行は PS-092・PS-093・PS-116 が直す）、`.ai/design/shots/README.md` の手順で 12 枚を置く（M1-7 で PS-097 のジョブが `.secretary-moves.json` の `shoot` に書き、秘書が撮る。PS-123 は取り下げた。生成した `dist/` をブラウザで開く）。画像なしで進む部分は済み: `scripts/check.sh` は `--require-shots-once-placed`（TC-065）で動き、12 枚のどれも置かれていなければ TC-061 と同じ、1 枚でも置かれていれば全行の `済み` と実在（TC-039 と同じ点検）を求める（12 枚と全行の `済み` は同じコミットで置く）。置かれたあとの残り: PS-097 が `compare.md` の「撮った」の全行 `済み` を確かめ、呼び出しを `--require-shots` に替え、この行の理由に `残りはない` を書き、チケットを done にする。受け持つチケットは PS-097（前に要るものは `.ai/roadmap.md` 4. の PS-097 の行。PS-116 が Developer の画面を変えるので、PS-116 が done になってから撮る）。PS-097 を done にするまで M1 の完了条件は満たさない。`.ai/mvp.md` F-11 は、比べを `.ai/design/compare.md` に残すことをジョブが作るものに、12 枚を撮って置くことをマスターが確かめるものに置く（PS-098）
+- G-059（M1）残りは PS-097（open）。`.ai/mvp.md` F-11 の直しは PS-098（done）で済み。`.ai/design/shots/` の 12 枚のスクリーンショット（6 ページ × PC・スマートフォン）。ジョブはブラウザを動かせず画像のバイトも書けないので撮れない（G-057 と同じ制約）。暫定 `[assumed]`: PS-081 は、生成した HTML と CSS の構造の比べを `.ai/design/compare.md` に書き、その形を TC-061 が `scripts/check.sh` で確かめる（「撮った」が `未（G-059）` の行を通す）。前に要るものは `.ai/roadmap.md` 4. の PS-097 の行で、`.ai/design/shots/README.md` の手順で 12 枚を置く（M1-7 で PS-097 のジョブが `.secretary-moves.json` の `shoot` に書き、秘書が撮る。PS-123 は取り下げた。生成した `dist/` をブラウザで開く）。画像なしで進む部分は済み: `scripts/check.sh` は `--require-shots-once-placed`（TC-065）で動き、12 枚のどれも置かれていなければ TC-061 と同じ、1 枚でも置かれていれば全行の `済み` と実在（TC-039 と同じ点検）を求める（12 枚と全行の `済み` は同じコミットで置く）。置かれたあとの残り: PS-097 が `compare.md` の「撮った」の全行 `済み` を確かめ、呼び出しを `--require-shots` に替え、この行の理由に `残りはない` を書き、チケットを done にする。受け持つチケットは PS-097（前に要るものは `.ai/roadmap.md` 4. の PS-097 の行）。PS-097 を done にするまで M1 の完了条件は満たさない。`.ai/mvp.md` F-11 は、比べを `.ai/design/compare.md` に残すことをジョブが作るものに、12 枚を撮って置くことをマスターが確かめるものに置く（PS-098）
 - G-060（M1）残りはない（PS-099）。TC-041 の「`og:image` が指すファイルが実在する」点検は、PS-082 が `og:image` の欄・同じホスト・`og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）まで足し、PS-099 が `tools/verify/dist.py` の `--dist <dir>` でいつも動くようにした（「`og:image` の名前のファイルが `dist` にある」点検。ない・ディレクトリ・記号リンクは項目 `dist` で失敗）。呼び出し側（`scripts/check.sh`・`scripts/build-site.sh`）は `--dist` をそのまま呼ぶので変えていない。画像を消した一時の出力で失敗するテスト（TC-041。偽のバイトの画像でも確かめる）を `tests/test_tc041_ogp.py` に足した。画像 `assets/background.jpg`（G-057・PS-093）はレポジトリに置かれている。マスターにしか決められないことはない
 - G-062（M1）残りはない（PS-110）。公開前検証の入口（`tools/verify/__main__.py` の run()）は、JSON として読めたファイルに、スキーマで落ちていても C1〜C6 をかける（外すのは、読めないファイル・Python の再帰の上限を超えるファイル・入れ子が深さ 100 を超えるファイル・記号リンク・layout で断ったものだけ。型にないキーの名前は欄のパスに出さず親のパスで出す。C7 と同じ扱い。`.ai/api.md` 3.2）。参照の点検はスキーマの行が出ていないファイルだけにかける `[assumed]`。部品の TC は TC-066
 - G-063（M1）`tools/verify/repo_scan.py` は git の一覧を `decode(errors="replace")` で文字列にするため、UTF-8 でない名前のファイルは置き換えた名前で `os.path.lexists` が偽になり、「消された追跡中のファイル」として C1・C4 の点検（S-16）から黙って外れる。失敗の行の名前を `layout.clean` に通さないので、改行を含む名前で偽の行も作れる。FR-007・FR-010・NFR-001 にかかる。暫定 `[assumed]`: 一覧をバイトで受けて `os.fsdecode` で開き、出すパスは `layout.clean` に通す。テストは、どの環境でも飛ばさない形にする（git の一覧の `-z` のバイト列に、ファイルの仕組みを通さず UTF-8 でない名前を入れ、`repo_scan` の読み込みを差し替えて確かめる。skip は 0 件）。部品の TC（TC-067）を足し、`.ai/security.md` 6. の S-16 に名前の扱いを書く。受け持つチケットは PS-111
