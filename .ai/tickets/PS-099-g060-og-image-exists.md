@@ -4,7 +4,7 @@ M: M1
 種類: 実装
 担当: ジョブ
 親: なし
-依存: PS-093, PS-095, PS-096
+依存: PS-095, PS-096
 
 ## 目的
 
@@ -23,13 +23,14 @@ M: M1
 - 変える（G-060 を「未実装」と書く記述を今の状態に直す）: `.ai/tests/test-plan.md` TC-041・`.ai/security.md` S-14・
   `.ai/api.md`・`.ai/architecture.md` の SEO・OGP の行・`.ai/INDEX.md` の `tools/verify/dist.py` の行・
   `tools/verify/dist.py` と `tests/test_tc041_ogp.py` の docstring
-- 変えない: `.ai/mvp.md`・`.ai/status.md`・`assets/`・`templates/`・自動の実行の定義・外の依存
+- 変える（秘書が写す）: `assets/background.jpg`（まだなければ。下の「依存」の `copy`）
+- 変えない: `.ai/mvp.md`・`.ai/status.md`・`assets/` のほかのファイル・`templates/`・自動の実行の定義・外の依存
 
 ## 依存
 
 - 前に要るもの: 頭の `依存:` の行（ID だけが正本。AUT-86。済んでいるかは各チケットの `状態:`）
 - 写す・撮る作業が済んでいる: 置く場所のファイルがレポジトリにある。ないときは、このチケットのジョブが作業ディレクトリの直下に `.secretary-moves.json` を書き、秘書が確かめて写す・撮る。形は `{"copy": [{"from": "<レポジトリの中の元のパス>", "to": "<置く場所>"}], "shoot": [{"page": "<slug>", "width": <幅>, "height": <高さ>, "to": "<置く場所>"}]}`（画像は `copy`、スクリーンショットは `shoot`。要らない方の鍵は書かない） `[assumed]`
-  - このチケットの中身: PS-093 と同じ `copy` の 1 件（`.ai/design/mock/master-images/20261211-948c3381-01.jpg` → `assets/background.jpg`）。PS-093 が done なら済んでいる
+  - このチケットの中身: PS-093 と同じ `copy` の 1 件（`.ai/design/mock/master-images/20261211-948c3381-01.jpg` → `assets/background.jpg`）。PS-093 を待たない: `assets/background.jpg` がまだなければ、このチケットのジョブが `copy` に書き、秘書が写す（マスターの作業はない）
 
 ## 受け入れ確認
 

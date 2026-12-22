@@ -4,13 +4,14 @@ M: M1
 種類: 実装
 担当: ジョブ
 親: なし
-依存: PS-081, PS-093, PS-095, PS-096, PS-098, PS-101, PS-116
+依存: PS-081, PS-095, PS-096, PS-098
 
 ## 目的
 
-`.ai/gaps.md` G-059 の中身。ジョブはスクリーンショットを撮れないので、PS-081 のあとにマスターが 12 枚（6 ページ × PC・
-スマートフォン）を `.ai/design/shots/` に置く（M1-7 でマスターが確かめるものに入れる作業）。置かれたあと、全行が実在する
-PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるようにする。
+`.ai/gaps.md` G-059 の中身。ジョブはスクリーンショットを撮れないので、このチケットのジョブが `.secretary-moves.json` の
+`build` と `shoot` に書き、秘書が 12 枚（6 ページ × PC・スマートフォン）を撮って `.ai/design/shots/` に置く（AUT-79・AUT-92）。
+マスターは置かない（マスターの作業はない）。同じ変更で、全行が実在する PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるようにする。
+背景の画像（PS-093）や、比べの確かめ直し（PS-101）は待たない。撮ったときの画面で比べを書き、あとの変更で撮り直す。
 
 ## 範囲
 
@@ -23,13 +24,14 @@ PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるように�
   テスト `tests/test_tc065_shots_once_placed.py`
 - 変える: `.ai/tests/test-plan.md`・`.ai/roadmap.md` 4.・`.ai/design/shots/README.md`・`.ai/gaps.md`・`.ai/INDEX.md`
 
-マスターが 12 枚を置いたあと（G-059）:
+秘書が 12 枚を撮る部分（G-059。このチケットのジョブの中で）:
 
-- 変える: `.ai/design/compare.md` の「撮った」を全行 `済み` にする（12 枚と同じコミットで置くなら、マスターの変更に含まれる）。
+- 変える: `.secretary-moves.json` に下の `build` と `shoot` の 12 件を書く（秘書が撮って置く）
+- 変える: `.ai/design/compare.md` の「撮った」を全行 `済み` にする（12 枚と同じ変更）。
   `scripts/check.sh` の `--require-shots-once-placed` を `--require-shots`（TC-039）に替える
 - 変える: `.ai/design/shots/README.md` の点検の節を今の状態に直す
 - 変える: このチケットを `done` にする（G-059 の行は秘書が閉じる）
-- 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・画像そのもの（マスターが置く）
+- 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・画像そのもの（秘書が撮って置く）
 
 ## 依存
 
