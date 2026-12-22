@@ -49,5 +49,5 @@ M: M1
 - [ ] `scripts/check.sh` に `--require-background` がある（G-057）
 - [ ] `.ai/design/compare.md` の「全ページに共通の違い」に背景の項がない（G-057）
 - [ ] `.ai/INDEX.md` に `assets/background.jpg` の行がある（G-057）
-- [ ] `.ai/gaps.md` の G-057 の理由に `残りはない` がある（G-057）
+- [ ] G-057 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）
 - [x] `sh scripts/check.sh` が通る

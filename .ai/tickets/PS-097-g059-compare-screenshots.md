@@ -28,7 +28,7 @@ PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるように�
 - 変える: `.ai/design/compare.md` の「撮った」を全行 `済み` にする（12 枚と同じコミットで置くなら、マスターの変更に含まれる）。
   `scripts/check.sh` の `--require-shots-once-placed` を `--require-shots`（TC-039）に替える
 - 変える: `.ai/design/shots/README.md` の点検の節を今の状態に直す
-- 変える: `.ai/gaps.md` G-059 の理由の頭を `残りはない（PS-098・PS-097）` にする。このチケットを `done` にする
+- 変える: このチケットを `done` にする（G-059 の行は秘書が閉じる）
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・画像そのもの（マスターが置く）
 
 ## 依存
@@ -43,4 +43,4 @@ PNG を指すこと（TC-039）を `scripts/check.sh` で確かめるように�
 - [x] 12 枚のうち 1 枚を欠いた一時のデータで点検が失敗するテストがあり、名前に TC-039 を含む
 - [x] `sh scripts/check.sh` が通る
 - [ ] TC-039: `compare.md` の全 12 行の「撮った」が `済み` で、`scripts/check.sh` の点検が `--require-shots` で全行の実在する PNG を確かめる（G-059）
-- [ ] G-059 の理由に `残りはない` がある（G-059）
+- [ ] G-059 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）

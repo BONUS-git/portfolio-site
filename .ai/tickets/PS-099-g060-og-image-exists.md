@@ -18,7 +18,7 @@ M: M1
   失敗の行は項目 `dist` とファイル名だけで、値を出さない。`DENY_LIST_FILE` を読まない）
 - 変える: `tests/test_tc041_ogp.py`（画像を消した一時の出力で終了の値 1・項目 `dist` になるテスト。名前に TC-041）
 - 変える: `.ai/gaps.md` G-060 の理由の担当を PS-099 にし、
-  点検とテストを足したあと理由に `残りはない` を書く。受け入れ確認がすべて済めば `状態: done`
+  点検とテストを足す（G-060 の `残りはない` は書かない。done のあと秘書が書く。AUT-87）。受け入れ確認がすべて済めば `状態: done`
 - 変える: `.ai/roadmap.md` 4. の表の PS-099 の行（行はある。前に要るものは変えない）
 - 変える（G-060 を「未実装」と書く記述を今の状態に直す）: `.ai/tests/test-plan.md` TC-041・`.ai/security.md` S-14・
   `.ai/api.md`・`.ai/architecture.md` の SEO・OGP の行・`.ai/INDEX.md` の `tools/verify/dist.py` の行・
@@ -36,6 +36,6 @@ M: M1
 - [ ] `python3 -m tools.verify --dist` が、`og:image` の名前のファイルが `dist` にないとき終了の値 1・項目 `dist` で失敗し、
       サンプルのビルドの出力では通る
 - [x] `tests/test_tc041_ogp.py` に、ビルドの一時の出力から `background.jpg` を消すと失敗するテストがあり、名前に TC-041 が入っている
-- [ ] `.ai/gaps.md` G-060 の理由の担当が PS-099 で、`残りはない` がある
+- [ ] G-060 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）
 - [x] `.ai/roadmap.md` 4. の表に PS-099 の行がある
 - [x] `sh scripts/check.sh` が通る
