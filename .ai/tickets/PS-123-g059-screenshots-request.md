@@ -34,7 +34,7 @@ M: M1
 
 ## 依存
 `.ai/roadmap.md` 4. の PS-097 の行の「置かれたあとの部分」の前に要るものが done であること
-（PS-116 が Developer の画面を変えるので、done になってから撮る。撮るのは PS-097 の `shoot`）。
+（PS-131 が Developer の画面を変えるので、done になってから撮る。撮るのは PS-097 の `shoot`）。
 
 ## 受け入れ確認
 - [ ] 上の一覧の 12 枚の PNG が `.ai/design/shots/` にある

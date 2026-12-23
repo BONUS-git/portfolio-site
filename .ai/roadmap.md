@@ -100,7 +100,7 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
       `.ai/mvp.md` F-05〜F-08 のジョブが作るもののとおりに生成される
     - 各ページが M1-4 と同じ流れ（公開前検証 → 生成 → ビルドの結果の検査）を通る
     - `dist/developer.html` が、ハンドル名の表示名と `https://` のリンクの連絡先（FR-041・ADR 0010）を、架空のサンプルで出す
-      （G-002・PS-116）。メール・電話の形は出ない
+      （G-002・PS-131）。メール・電話の形は出ない
   - マスターが確かめるもの: `.ai/mvp.md` F-05〜F-08 のマスターが確かめるもの（本物の中身は M2 の G-001・G-006。
     暫定は G-003）
 
@@ -300,10 +300,11 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない | M1-3（F-03。S-16・tools/verify/repo_scan.py） | なし | TC-067 |
 | PS-112 G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる | M1 の全体（`.ai/gaps.md` G-027・ADR 0005・ADR 0013） | なし | なし |
 | PS-115 OQ-001・OQ-002・OQ-005・OQ-006 の答えの反映 | M1 の全体（`.ai/open-questions.md`・ADR 0010・`.ai/requirements.md` FR-041） | なし | なし |
-| PS-116 G-002 Developer の連絡先の欄 | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
+| PS-116 G-002 Developer の連絡先の欄（取り下げ。PS-131 で切り直した） | M1-5（F-08） | PS-077 | なし |
 | PS-117 G-005 `docs/bonus-update.md` の確認の範囲の文 | M1-6（F-10。`docs/bonus-update.md`） | PS-080 | なし |
 | PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0013・`tests/`） | なし | TC-069 |
 | PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0013） | PS-121 | TC-050・TC-069・TC-070 |
+| PS-131 R-068 G-002 Developer の連絡先の欄を実装する | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 

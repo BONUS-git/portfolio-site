@@ -4,7 +4,7 @@ from tests.support import CONTENT, dump, load, run_verify, temp_content
 
 SCHEMA = CONTENT.parent / "schema" / "developer.schema.json"
 # 型に置かない欄名（FR-028: 会社名・顧客名・個人名・具体的な案件名・連絡先）。`name` は表示名の欄なので数えない
-FORBIDDEN = ("company", "employer", "client", "customer", "person", "project", "case", "contact", "mail", "phone")
+FORBIDDEN = ("company", "employer", "client", "customer", "person", "project", "case", "mail", "phone")
 FAKE = "FAKE-会社X"
 
 
@@ -33,6 +33,12 @@ class Tc032DeveloperSchema(unittest.TestCase):
         # `name` は頂の表示名の欄だけ（個人名の欄を入れ子に足さない）
         self.assertEqual(names.count("name"), 1)
         self.assertIn("name", self.schema["properties"])
+
+    def test_tc032_contacts_is_a_single_top_level_field(self):
+        # 連絡先は頂の `contacts` の 1 件だけ（入れ子に足さない）。https のリンクだけ（ADR 0010）
+        self.assertIn("contacts", self.schema["properties"])
+        self.assertEqual(_field_names(self.schema).count("contacts"), 1)
+        self.assertEqual(sorted(self.schema["properties"]["contacts"]["items"]["properties"]), ["label", "url"])
 
     def test_tc032_every_object_rejects_unknown_fields(self):
         objs = list(_objects(self.schema))

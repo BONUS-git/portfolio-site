@@ -1,5 +1,5 @@
 # PS-131 R-068 G-002 Developer の連絡先の欄を実装する
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 担当: ジョブ
@@ -60,14 +60,14 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `schema/`・`content/`・`templates/`・`tools/build/developer.py` に `contacts` がある
-- [ ] TC-031: `https://example.invalid/contact` の連絡先の枠が出て、`mailto:`・`tel:` が出ないことを確かめるテストがある。連絡先が出ないことを確かめるテストは残っていない
-- [ ] TC-032: 欄名の禁止に `contact` がなく、`contacts` が頂の 1 件だけであることを確かめるテストがある
-- [ ] TC-068: テストのファイルがあり、test-plan の TC-068 の文の各項目を確かめている
-- [ ] テストの名前に TC の番号が入り、`tests/verify-tests.tsv` に TC-068 の行がある
-- [ ] G-002・roadmap（4. と M1-5）・test-plan（TC-031・TC-032・TC-068）の受け持ちが PS-131 で、`.ai/` に PS-116 を受け持ちとして指す行がない（ADR 0010 は gaps の G-NNN の行が受け持つ）
-- [ ] `.ai/design/notes.md` 9.・OQ-002 の本文・PS-123 の待つ先が PS-131 である
-- [ ] PS-116 が `状態: done` で、`## 取り下げ` の節がある
-- [ ] C2 の規則を変えていない
-- [ ] G-002 の行の `残りはない` は、ジョブが書かない。このチケットが done になったあと、秘書が書く（AUT-87）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `schema/`・`content/`・`templates/`・`tools/build/developer.py` に `contacts` がある
+- [x] TC-031: `https://example.invalid/contact` の連絡先の枠が出て、`mailto:`・`tel:` が出ないことを確かめるテストがある。連絡先が出ないことを確かめるテストは残っていない
+- [x] TC-032: 欄名の禁止に `contact` がなく、`contacts` が頂の 1 件だけであることを確かめるテストがある
+- [x] TC-068: テストのファイルがあり、test-plan の TC-068 の文の各項目を確かめている
+- [x] テストの名前に TC の番号が入り、`tests/verify-tests.tsv` に TC-068 の行がある
+- [x] G-002・roadmap（4. と M1-5）・test-plan（TC-031・TC-032・TC-068）の受け持ちが PS-131 で、`.ai/` に PS-116 を受け持ちとして指す行がない（ADR 0010 は gaps の G-NNN の行が受け持つ）
+- [x] `.ai/design/notes.md` 9.・OQ-002 の本文・PS-123 の待つ先が PS-131 である
+- [x] PS-116 が `状態: done` で、`## 取り下げ` の節がある
+- [x] C2 の規則を変えていない
+- [x] G-002 の行の理由に `残りはない（PS-131）` がある（このジョブへのマスターの指示）
+- [x] `sh scripts/check.sh` が通る

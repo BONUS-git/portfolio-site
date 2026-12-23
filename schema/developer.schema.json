@@ -1,9 +1,22 @@
 {
   "type": "object",
-  "required": ["name", "years", "areas", "bonus_role", "phases", "experience", "leadership", "stack", "strengths", "interests"],
+  "required": ["name", "contacts", "years", "areas", "bonus_role", "phases", "experience", "leadership", "stack", "strengths", "interests"],
   "additionalProperties": false,
   "properties": {
     "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "contacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"type": "string", "minLength": 1, "maxLength": 200},
+          "url": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^https://"}
+        }
+      }
+    },
     "years": {"type": "integer", "minimum": 0},
     "areas": {
       "type": "array",

@@ -57,7 +57,7 @@ class Tc018TestList(unittest.TestCase):
             with self.subTest(name=name):
                 suite = loader.loadTestsFromName(name)
                 self.assertEqual([t.id() for t in suite], [name])
-        # TC-008〜TC-015・TC-066・TC-067 のファイルの全メソッドが一覧にある
+        # TC-008〜TC-015・TC-066〜TC-068 のファイルの全メソッドが一覧にある
         listed = set(self.names)
         for path in sorted((ROOT / "tests").glob("test_tc0*.py")):
             m = re.match(r"test_tc(\d{3})_", path.name)

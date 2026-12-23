@@ -1,5 +1,6 @@
 {
   "name": "Developer A",
+  "contacts": [{"label": "連絡用のページ", "url": "https://example.invalid/contact"}],
   "years": 12,
   "areas": ["Web アプリケーション", "API", "バッチ", "データベース", "開発の自動化"],
   "bonus_role": [
