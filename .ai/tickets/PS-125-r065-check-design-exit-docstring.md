@@ -1,5 +1,5 @@
 # PS-125 R-065 check_design の終了の値の説明が実装と違う
-状態: open
+状態: done
 M: M2
 種類: 文書の更新
 担当: ジョブ
@@ -27,7 +27,7 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] docstring の終了の値の行に「読めないファイルは 2」の記述がなく、2 は引数の誤りと `--repo`/`--dist` がディレクトリでないときだと書いてある
-- [ ] 使い方の行に `--require-shots | --require-shots-once-placed` の `|` がなく、両方を渡したときに `--require-shots` が勝つと書いてある
-- [ ] この変更で、docstring の外・`scripts/check.sh`・テスト・`.ai/mvp.md` が変わっていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] docstring の終了の値の行に「読めないファイルは 2」の記述がなく、2 は引数の誤りと `--repo`/`--dist` がディレクトリでないときだと書いてある
+- [x] 使い方の行に `--require-shots | --require-shots-once-placed` の `|` がなく、両方を渡したときに `--require-shots` が勝つと書いてある
+- [x] この変更で、docstring の外・`scripts/check.sh`・テスト・`.ai/mvp.md` が変わっていない
+- [x] `sh scripts/check.sh` が通る
