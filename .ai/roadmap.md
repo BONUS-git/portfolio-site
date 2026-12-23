@@ -294,6 +294,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-106 R-051 公開の作業の外待ち 4 行を M2 に向ける | M1 の全体（`.ai/gaps.md` G-009・G-013・G-029・G-030・ADR 0009） | なし | なし |
 | PS-107 G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる | M1 の全体（`.ai/gaps.md` G-015・ADR 0009・`.ai/architecture.md` 3.） | なし | なし |
 | PS-110 G-062 スキーマで落ちた JSON にも C1〜C6 をかける | M1-3（F-03。`tools/verify/__main__.py`・`.ai/api.md` 3.2） | なし | TC-066 |
+| PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない | M1-3（F-03。S-16・tools/verify/repo_scan.py） | なし | TC-067 |
 | PS-112 G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる | M1 の全体（`.ai/gaps.md` G-027・ADR 0005・ADR 0013） | なし | なし |
 | PS-115 OQ-001・OQ-002・OQ-005・OQ-006 の答えの反映 | M1 の全体（`.ai/open-questions.md`・ADR 0010・`.ai/requirements.md` FR-041） | なし | なし |
 | PS-116 G-002 Developer の連絡先の欄 | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
