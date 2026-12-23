@@ -4,11 +4,11 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 1 件
-- チケット 114/118
+- 点検 0
+- チケット 114/119
 - TC 68/69
 - FR の TC 39/39
-- gaps のチケットなし 1
+- gaps のチケットなし 0
 - CI はコンソールで
 - 今決める 0
 
@@ -21,7 +21,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -148,6 +148,7 @@
 - PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない（open）
 - PS-128 G-070 CI の macOS の build の段の結果を確かめる（open）
 - PS-130 G-071 check.sh の背景の画像のコメントを今の状態に直す（open）
+- PS-131 R-068 G-002 Developer の連絡先の欄を実装する（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-002（M1）Developer の連絡先の欄（ADR 0010。OQ-002 の決定）。`developer.json` に `contacts`（`{label, url}` の配列で 1 件以上。`url` は `^https://`）を足し、表示名はハンドル名の欄として扱う。受け持つチケットは PS-116（`schema/developer.schema.json`・`content/developer.json`・テンプレート・`tools/build/developer.py`・TC-031・TC-032・TC-068）。C2 の規則は変えない。著作権者の表記（`LICENSE`・`README.md`。変えるのはマスターだけ）をサイトと `.ai/` の文書に写さない扱い（R-006）は変えない
