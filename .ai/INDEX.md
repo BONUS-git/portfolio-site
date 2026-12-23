@@ -412,3 +412,31 @@
 | PS-130 | なし | `.ai/tickets/PS-130-g071-check-sh-background-comment.md` | G-071 check.sh の背景の画像のコメントを今の状態に直す |
 | PS-131 | なし | `.ai/tickets/PS-131-r068-g002-developer-contacts.md` | R-068 G-002 Developer の連絡先の欄を実装する |
 | PS-132 | なし | `.ai/tickets/PS-132-m1-retros-20261223.md` | M1 2026-12-23 の作られなかった変更を retros.md に記録する |
+| PS-133 | なし | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コスト（金額）を公開するかを OQ-003 で聞く |
+| PS-134 | なし | `.ai/tickets/PS-134-g006-bonus-collect-scope.md` | G-006 BONUS が集める範囲（Development の一覧）を書く |
+| PS-135 | なし | `.ai/tickets/PS-135-g018-mock-check.md` | G-018 モックの点検を scripts/checks/ に足す |
+| PS-136 | なし | `.ai/tickets/PS-136-g020-ps001-m-line.md` | G-020 PS-001 に M の行を足す |
+| PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかを聞く |
+| PS-138 | PS-152 | `.ai/tickets/PS-138-g023-adr0001-route-refs.md` | G-023 ADR 0001 の経路の参照を決まった経路にする |
+| PS-139 | なし | `.ai/tickets/PS-139-g031-bonus-send-trigger.md` | G-031 BONUS の送りのきっかけと枝の重なりを決める |
+| PS-140 | なし | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
+| PS-141 | なし | `.ai/tickets/PS-141-g033-branch-cleanup.md` | G-033 BONUS の作業の枝の後片づけを決める |
+| PS-142 | なし | `.ai/tickets/PS-142-g034-updates-no-limit.md` | G-034 updates.json の件数の上限を決める |
+| PS-143 | なし | `.ai/tickets/PS-143-g035-rebuild-idempotency.md` | G-035 取り込みのあとの実行の冪等性とやり直しを決める |
+| PS-144 | PS-143 | `.ai/tickets/PS-144-g037-recheck-published.md` | G-037 拒否の一覧を変えたときの照合のやり直しを決める |
+| PS-145 | なし | `.ai/tickets/PS-145-g039-k006-k007-done.md` | G-039 前の回の今決めるが済んだことを記録する |
+| PS-146 | なし | `.ai/tickets/PS-146-g041-check-sh-self-tests.md` | G-041 図と空の文書の点検に通る形と失敗する形のテストを足す |
+| PS-147 | なし | `.ai/tickets/PS-147-g042-iac-details.md` | G-042 IaC の細部を決める |
+| PS-148 | PS-133・PS-140 | `.ai/tickets/PS-148-g045-oq-status-names.md` | G-045 OQ の状態の名前をそろえる |
+| PS-149 | なし | `.ai/tickets/PS-149-g047-environment-tickets-done.md` | G-047 environment.md の成果物が済んだことを記録する |
+| PS-150 | なし | `.ai/tickets/PS-150-g048-gaps-reason-one-line.md` | G-048 gaps の理由の写しを 1 文にする |
+| PS-151 | なし | `.ai/tickets/PS-151-g050-r040-done.md` | G-050 R-040 の直しが済んだことを記録する |
+| PS-152 | PS-137, PS-158 | `.ai/tickets/PS-152-g051-adr0007-0013-replace.md` | G-051 ADR 0007 と ADR 0013 を置き換えて古い参照を直す |
+| PS-153 | なし | `.ai/tickets/PS-153-g061-mvp-three-fixes.md` | G-061 mvp.md の参照と F-13・F-11 の文を直す |
+| PS-154 | PS-147 | `.ai/tickets/PS-154-g054-deploy-monitoring-rollback.md` | G-054 デプロイのあとの監視と戻し方・リージョンを決める |
+| PS-155 | なし | `.ai/tickets/PS-155-g064-verify-walk-base.md` | G-064 検証の走査の土台を 1 か所にまとめる |
+| PS-156 | なし | `.ai/tickets/PS-156-g068-confirmed-label.md` | G-068 マスター確認済みの札と導入の文を決める |
+| PS-157 | なし | `.ai/tickets/PS-157-g058-entry-unexpected-failure.md` | G-058 入口で想定外の例外を受ける |
+| PS-158 | なし | `.ai/tickets/PS-158-g069-adr0013-refs.md` | G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする |
+| PS-159 | なし | `.ai/tickets/PS-159-g072-architecture-line-54.md` | G-072 architecture.md の点検の呼び出しをそろえる |
+| PS-160 | なし | `.ai/tickets/PS-160-g073-adr0010-replace.md` | G-073 ADR 0010 を置き換えて受け持ちを PS-131 にする |
