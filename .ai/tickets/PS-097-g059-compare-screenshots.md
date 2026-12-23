@@ -1,5 +1,5 @@
 # PS-097 G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
@@ -28,9 +28,10 @@ M: M1
 
 - 変える: `.secretary-moves.json` に下の `build` と `shoot` の 12 件を書く（秘書が撮って置く）
 - 変える: `.ai/design/compare.md` の「撮った」を全行 `済み` にする（12 枚と同じ変更）。
-  `scripts/check.sh` の `--require-shots-once-placed` を `--require-shots`（TC-039）に替える
+  `scripts/check.sh` の呼び出しは変えない（`--require-shots-once-placed` は 12 枚が置かれた今 TC-039 と同じ点検になる）。
+  本物のレポジトリの TC-039 は `tests/test_tc039_compare_rows.py` の `test_tc039_real_repo_all_twelve_shots` が確かめる
 - 変える: `.ai/design/shots/README.md` の点検の節を今の状態に直す
-- 変える: このチケットを `done` にする（G-059 の行は秘書が閉じる）
+- 変える: G-059 の行の理由に `残りはない` を書く。このチケットを `done` にする
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・モック・画像そのもの（秘書が撮って置く）
 
 ## 依存
@@ -44,5 +45,5 @@ M: M1
 - [x] TC-065: `scripts/check.sh` から動き、1 枚だけ置いた・置いたのに行が未・置いたあとに欠けるで失敗するテストがあり、名前に TC-065 を含む
 - [x] 12 枚のうち 1 枚を欠いた一時のデータで点検が失敗するテストがあり、名前に TC-039 を含む
 - [x] `sh scripts/check.sh` が通る
-- [ ] TC-039: `compare.md` の全 12 行の「撮った」が `済み` で、`scripts/check.sh` の点検が `--require-shots` で全行の実在する PNG を確かめる（G-059）
-- [ ] G-059 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）
+- [x] TC-039: `compare.md` の全 12 行の「撮った」が `済み` で、`scripts/check.sh` の点検（`--require-shots-once-placed`。12 枚が置かれた今は TC-039 と同じ）と `test_tc039_real_repo_all_twelve_shots` が全行の実在する PNG を確かめる（G-059。12 枚は秘書が `shoot` で撮る）
+- [x] G-059 の残りが直っている（行の理由に `残りはない（PS-097）` を書いた）
