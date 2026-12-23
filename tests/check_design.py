@@ -8,8 +8,8 @@
 - TC-002 `check_agreement`: notes.md に確かめ済みの状態と合意の節があり、compare.md の基準がモック ac-timeline を指す
 - TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
   （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
-- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。置かれたあと PS-097 が
-  `--require-shots-once-placed` を `--require-shots` に替えて check.sh に入れる）
+- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。12 枚が置かれた今、
+  check.sh の `--require-shots-once-placed` はこれと同じ点検になる）
 - TC-065 `shots_placed`・`--require-shots-once-placed`（部品。TC-039 の部品）: 12 枚のどれも置かれていなければ TC-061 と同じ点検、
   1 枚でも置かれていれば TC-039 と同じ点検（記号リンクも置かれたものとして数える）
 - TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）

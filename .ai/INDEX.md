@@ -109,8 +109,9 @@
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
 | マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
-| 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。TC-061・TC-039） |
-| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場（PS-081。撮る作業は G-059。依頼は PS-123。PS-097） |
+| 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。「撮った」は全行 `済み`。TC-061・TC-039） |
+| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場と撮り方（PS-081。12 枚は PS-097 の `shoot` で撮った。G-059） |
+| 比べのスクリーンショット 12 枚（6 ページ × PC・スマートフォン） | なし | `.ai/design/shots/`（`<slug>-pc.png`・`<slug>-sp.png`。slug は `overview`・`development`・`metrics`・`architecture`・`developer`・`updates`） | 秘書が撮った画面（PS-097。TC-039） |
 
 ## 図
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from tests import check_design
 from tests.support import ROOT
-from tests.test_tc061_compare_shape import run_cli
+from tests.test_tc061_compare_shape import pending, run_cli
 
 COMPARE = ".ai/design/compare.md"
 MOCK = ".ai/design/mock/ac-timeline"
@@ -22,7 +22,7 @@ class Tc065ShotsOncePlaced(unittest.TestCase):
         self.repo = Path(tmp.name)
         shutil.copytree(ROOT / MOCK, self.repo / MOCK)
         shutil.copy(ROOT / ".ai/design/notes.md", self.repo / ".ai/design/notes.md")
-        self.pending = (ROOT / COMPARE).read_text(encoding="utf-8")
+        self.pending = pending((ROOT / COMPARE).read_text(encoding="utf-8"))
         (self.repo / check_design.BACKGROUND_SOURCE).parent.mkdir(parents=True)
         (self.repo / check_design.BACKGROUND_SOURCE).write_bytes(b"FAKE-JPEG-0001")
         self.shots = self.repo / ".ai/design/shots"

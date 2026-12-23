@@ -1,6 +1,7 @@
 """TC-061: compare.md に全ページ × 2 つの幅の行があり、各行が決まった形のスクリーンショットを指す
-（撮るまでは「撮った」が 未（G-059） の行を通す。12 枚の実在は TC-039）。
-本物を一時の場所に写して壊す。偽の PNG だけを使う。"""
+（「撮った」が 未（G-059） の行も通す。12 枚の実在は TC-039）。
+本物を一時の場所に写し、「撮った」を未に戻して壊す。偽の PNG だけを使う。"""
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,14 @@ MOCK = ".ai/design/mock/ac-timeline"
 FAKE_PNG = b"\x89PNG\r\n\x1a\n" + b"fake"
 
 
+_DONE_CELL = re.compile(r"(\| shots/[a-z]+-(?:pc|sp)\.png \| )済み( \|)")
+
+
+def pending(text):
+    """compare.md の本文の「撮った」の列だけを 未（G-059） に戻す（一時のレポジトリで未の形を作る）。"""
+    return _DONE_CELL.sub(r"\1未（G-059）\2", text)
+
+
 def run_cli(*args):
     p = subprocess.run([sys.executable, "-m", "tests.check_design", *args], cwd=ROOT, capture_output=True, text=True,
                        env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
@@ -28,9 +37,9 @@ class Tc061CompareShape(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name)
         shutil.copytree(ROOT / MOCK, self.repo / MOCK)
-        shutil.copy(ROOT / COMPARE, self.repo / COMPARE)
         shutil.copy(ROOT / ".ai/design/notes.md", self.repo / ".ai/design/notes.md")
-        self.text = (self.repo / COMPARE).read_text(encoding="utf-8")
+        self.text = pending((ROOT / COMPARE).read_text(encoding="utf-8"))
+        (self.repo / COMPARE).write_text(self.text, encoding="utf-8")
         self.rows = [x for x in self.text.splitlines() if x.startswith("| ") and "| 未（G-059）" in x]
 
     def _check(self, text):
@@ -42,6 +51,7 @@ class Tc061CompareShape(unittest.TestCase):
 
     def test_tc061_real_compare_passes(self):
         self.assertEqual(len(self.rows), 12)
+        self.assertEqual(check_design.check_compare(self.repo), [])
         self.assertEqual(check_design.check_compare(ROOT), [])
 
     def test_tc061_missing_row_fails(self):

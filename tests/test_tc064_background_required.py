@@ -7,7 +7,7 @@ from pathlib import Path
 
 from tests import check_design
 from tests.support import ROOT
-from tests.test_tc061_compare_shape import run_cli
+from tests.test_tc061_compare_shape import pending, run_cli
 
 COMPARE = ".ai/design/compare.md"
 MOCK = ".ai/design/mock/ac-timeline"
@@ -23,7 +23,8 @@ class Tc064BackgroundRequired(unittest.TestCase):
         self.repo = Path(tmp.name)
         shutil.copytree(ROOT / MOCK, self.repo / MOCK)
         shutil.copy(ROOT / ".ai/design/notes.md", self.repo / ".ai/design/notes.md")
-        shutil.copy(ROOT / COMPARE, self.repo / COMPARE)
+        # 12 枚の PNG は一時のレポジトリにないので、比べの表は未の形に戻して使う
+        (self.repo / COMPARE).write_text(pending((ROOT / COMPARE).read_text(encoding="utf-8")), encoding="utf-8")
         (self.repo / SOURCE).parent.mkdir(parents=True, exist_ok=True)
         (self.repo / SOURCE).write_bytes(FAKE)
         (self.repo / "assets").mkdir()
