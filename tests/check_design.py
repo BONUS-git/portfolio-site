@@ -1,7 +1,8 @@
 """デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
 
-使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots | --require-shots-once-placed] [--require-background]
-終了の値: 通れば 0、見つけたら 1、引数の誤り・読めないファイルは 2。
+使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-shots-once-placed] [--require-background]
+（`--require-shots` と `--require-shots-once-placed` は両方を渡せ、そのときは `--require-shots` が勝つ `[assumed]`）
+終了の値: 通れば 0、見つけたら 1（読めないファイルも問題の行として 1）、2 は引数の誤りと `--repo`/`--dist` がディレクトリでないとき。
 出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
 
 - TC-001 `check_mock`: モックの 5 画面と style.css があり空でなく、ダークテーマの記述がある
