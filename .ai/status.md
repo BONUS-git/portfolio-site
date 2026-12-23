@@ -4,11 +4,11 @@
 
 - 段階: 実装
 - 今の M: M1
-- 点検 1 件
-- チケット 116/119
+- 点検 0
+- チケット 117/119
 - TC 69/70
 - FR の TC 39/39
-- gaps のチケットなし 1
+- gaps のチケットなし 0
 - CI はコンソールで
 - 今決める 0
 
@@ -21,7 +21,7 @@
 - [x] M1 の FR にすべてテスト項目（`.ai/tests/test-plan.md` の TC）がある
 - [ ] M1 の TC のテストがすべて通っている（skip と結果のないものは通っていない）
 - [?] CI（GitHub Actions）が緑（マージの時点では未確定。コンソールで見る）
-- [ ] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
+- [x] M1 に向かう gaps の行（`[外待ち]` の行を除く）にすべてチケットがある
 - [x] 地図（`.ai/INDEX.md`）に切れも漏れもない
 - [x] M1 の FR にかかわる図があり、その「確かめた M」が M1
 - [x] 準備書（`.ai/deploy/readiness.md`）の「確かめた M」が M1
@@ -123,6 +123,7 @@
 - PS-094 M1 の実装のセキュリティの見直し
 - PS-095 R-041 `content/` の知らないファイルと記号リンクを断る
 - PS-096 R-042 `content/updates.json` が追記だけであることの点検
+- PS-097 G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる
 - PS-098 G-059 mvp.md F-11 のスクリーンショットをマスターが確かめるものに移す
 - PS-099 G-060 `og:image` のファイルの実在の点検を `--dist` に足す
 - PS-100 M1 で作られなかった変更 2 件を retros.md に記録する
@@ -146,7 +147,6 @@
 - PS-130 G-071 check.sh の背景の画像のコメントを今の状態に直す
 
 ## 未実装（M1 のチケットで done でない）
-- PS-097 G-059 比べのスクリーンショット 12 枚の確かめを check.sh に入れる（open）
 - PS-128 G-070 CI の macOS の build の段の結果を確かめる（open）
 - PS-131 R-068 G-002 Developer の連絡先の欄を実装する（open）
 
@@ -195,7 +195,7 @@
 - G-054（M2）デプロイのあとの監視と戻し方の細部（死活の見方・配信の置き場で前の版に戻す手順）とリージョン。暫定 `[assumed]`: リージョンはホスティングの既定のまま、処理の監視は置かず、戻すときは打ち消すコミットと `dist/` の配り直し（G-022）で行う。M2 を今の M にするときに G-042 と一緒に決め、`.ai/deploy/readiness.md` のリージョン・監視・戻し方の行を直す。M1 は止めない
 - G-056（M1）残りはない（PS-092）。Overview は「いまの動き」（`history` の新しい順の先頭 4 件）とプロジェクトの進捗の panel（`projects` の全件）を `development.json` から出し、TC-058 のテストがある。モックとの違いは `.ai/design/notes.md` 9. と `.ai/design/compare.md`
 - G-057（M1）残りはない（PS-093）。`assets/background.jpg`（背景の画像）は、PS-093 のジョブが `.secretary-moves.json` の `copy` に書き、秘書がモックの画像 `.ai/design/mock/master-images/20261211-948c3381-01.jpg` をバイトそのままで写した（git の中では同じ blob）。ADR 0011 の決定（M1-4 で `assets/` に置く）は変えない。`assets/style.css` は `url("background.jpg")` で指す。部品の点検 TC-063（`tests/check_design.py` の `check_background`。あればモックの画像とバイトが同じ、ないときは通す）と、ないときも失敗にする TC-064（`test_tc064_real_repo_background_matches_mock` が本物のレポジトリを `require=True` で確かめる）は、`scripts/check.sh` の `run_tests` から動く。PS-099（`--dist` の `og:image` の実在の点検。G-060）・PS-101 が続く。マスターにしか決められないことはない
-- G-059（M1）残りは PS-097（open）。`.ai/mvp.md` F-11 の直しは PS-098（done）で済み。`.ai/design/shots/` の 12 枚のスクリーンショット（6 ページ × PC・スマートフォン）。ジョブはブラウザを動かせず画像のバイトも書けないので撮れない（G-057 と同じ制約）。暫定 `[assumed]`: PS-081 は、生成した HTML と CSS の構造の比べを `.ai/design/compare.md` に書き、その形を TC-061 が `scripts/check.sh` で確かめる（「撮った」が `未（G-059）` の行を通す）。前に要るものは `.ai/roadmap.md` 4. の PS-097 の行で、`.ai/design/shots/README.md` の手順で 12 枚を置く（M1-7 で PS-097 のジョブが `.secretary-moves.json` の `shoot` に書き、秘書が撮る。PS-123 は取り下げた。生成した `dist/` をブラウザで開く）。画像なしで進む部分は済み: `scripts/check.sh` は `--require-shots-once-placed`（TC-065）で動き、12 枚のどれも置かれていなければ TC-061 と同じ、1 枚でも置かれていれば全行の `済み` と実在（TC-039 と同じ点検）を求める（12 枚と全行の `済み` は同じコミットで置く）。置かれたあとの残り: PS-097 が `compare.md` の「撮った」の全行 `済み` を確かめ、呼び出しを `--require-shots` に替え、この行の理由に `残りはない` を書き、チケットを done にする。受け持つチケットは PS-097（前に要るものは `.ai/roadmap.md` 4. の PS-097 の行）。PS-097 を done にするまで M1 の完了条件は満たさない。`.ai/mvp.md` F-11 は、比べを `.ai/design/compare.md` に残すことをジョブが作るものに、12 枚を撮って置くことをマスターが確かめるものに置く（PS-098）
+- G-059（M1）残りはない（PS-097）。12 枚は PS-097 のジョブが `.secretary-moves.json` の `shoot` に書き、秘書が撮って置く。`compare.md` の「撮った」は全行 `済み`で、`scripts/check.sh` の `--require-shots-once-placed` は 12 枚が置かれた今 TC-039 と同じ点検になり、本物のレポジトリは `tests/test_tc039_compare_rows.py` も確かめる。`.ai/mvp.md` F-11 は、比べを `.ai/design/compare.md` に残すことをジョブが作るものに、12 枚を撮って置くことをマスターが確かめるものに置く（PS-098）
 - G-060（M1）残りはない（PS-099）。TC-041 の「`og:image` が指すファイルが実在する」点検は、PS-082 が `og:image` の欄・同じホスト・`og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）まで足し、PS-099 が `tools/verify/dist.py` の `--dist <dir>` でいつも動くようにした（「`og:image` の名前のファイルが `dist` にある」点検。ない・ディレクトリ・記号リンクは項目 `dist` で失敗）。呼び出し側（`scripts/check.sh`・`scripts/build-site.sh`）は `--dist` をそのまま呼ぶので変えていない。画像を消した一時の出力で失敗するテスト（TC-041。偽のバイトの画像でも確かめる）を `tests/test_tc041_ogp.py` に足した。画像 `assets/background.jpg`（G-057・PS-093）はレポジトリに置かれている。マスターにしか決められないことはない
 - G-062（M1）残りはない（PS-110）。公開前検証の入口（`tools/verify/__main__.py` の run()）は、JSON として読めたファイルに、スキーマで落ちていても C1〜C6 をかける（外すのは、読めないファイル・Python の再帰の上限を超えるファイル・入れ子が深さ 100 を超えるファイル・記号リンク・layout で断ったものだけ。型にないキーの名前は欄のパスに出さず親のパスで出す。C7 と同じ扱い。`.ai/api.md` 3.2）。参照の点検はスキーマの行が出ていないファイルだけにかける `[assumed]`。部品の TC は TC-066
 - G-063（M1）`tools/verify/repo_scan.py` は git の一覧を `decode(errors="replace")` で文字列にするため、UTF-8 でない名前のファイルは置き換えた名前で `os.path.lexists` が偽になり、「消された追跡中のファイル」として C1・C4 の点検（S-16）から黙って外れる。失敗の行の名前を `layout.clean` に通さないので、改行を含む名前で偽の行も作れる。FR-007・FR-010・NFR-001 にかかる。暫定 `[assumed]`: 一覧をバイトで受けて `os.fsdecode` で開き、出すパスは `layout.clean` に通す。テストは、どの環境でも飛ばさない形にする（git の一覧の `-z` のバイト列に、ファイルの仕組みを通さず UTF-8 でない名前を入れ、`repo_scan` の読み込みを差し替えて確かめる。skip は 0 件）。部品の TC（TC-067）を足し、`.ai/security.md` 6. の S-16 に名前の扱いを書く。受け持つチケットは PS-111。残りはない（PS-111 が done。秘書が閉じた）
@@ -203,4 +203,4 @@
 - G-066（M1）残りはない（PS-114・PS-118）。秘書の点検（check:consolidation）が求める open のチケットの 5 行目の `担当:` は、PS-093・PS-097・PS-099・PS-101・PS-111・PS-113 の 6 枚とも `担当: ジョブ`（仕分け 16 と同じ。PS-114 が足し、PS-093・PS-097・PS-099 を PS-118 でジョブに直した）。写す・撮る作業はジョブが `.secretary-moves.json` の `copy`・`shoot` に書いて秘書に渡し、PS-093・PS-097・PS-099 の依存にその作業が済んでいることを書く（PS-118・R-061）。`.ai/mvp.md` の中身も参照も変えない。本文の「置く・撮るのはマスター」の書き方のずれは G-067
 - G-067（M1）置く道は 1 つずつ: 背景の画像は PS-093 のジョブが `.secretary-moves.json` の `copy` に書いて秘書が写し、12 枚のスクリーンショットは PS-097 のジョブが `shoot` に書いて秘書が撮る。PS-122・PS-123 は取り下げた（依頼の記録だけのチケットのため）。`compare.md` の「撮った」の直しは PS-097 が受け持つ。残りは PS-119 が、G-059・G-060 の行と PS-097・PS-104 の本文の「置く・撮るのはマスター」の書き方を、置く道の 1 つの書き方（ジョブが `.secretary-moves.json` の `copy`・`shoot` に書き、秘書が写す・撮る）にそろえる（このずれは M1 を止めない）。チケットは切らない
 - G-070（M1）CI の macOS の `build` の段（`scripts/build.sh` を動かす）が緑になったかは、push のあとの CI の結果で確かめる。ジョブは確認の環境を動かせず、`.github/workflows/check.yml` は秘書が持つので、ジョブの検証は手元の macOS と ubuntu の `scripts/check.sh`（TC-070）までである。push のあとに `build` の段が赤なら、処理系の選び方（`scripts/build.sh`・ADR 0013）を直すチケットを切る。暫定 `[assumed]`: M1 は止めない。PS-129 で `.python-version` を 3.14 にしたあとの最初の確かめも、この行が持つ
-- G-071（M1）`scripts/check.sh` 175〜176 行目のコメントに「`--require-background`（TC-064）は、マスターが置いたあと PS-093 が足す」が残っている。背景の画像は PS-093 で写され、TC-064 は `test_tc064_real_repo_background_matches_mock` が `run_tests` から確かめるので、コメントは今の状態と食い違う。`scripts/check.sh` はマスターの承認を待つ変更でだけ直せるため、PS-093 では変えない。動きには影響しない。暫定 `[assumed]`: M1 は止めない。PS-130 が、175〜176 行目のコメントを「TC-064 は run_tests から確かめる」の形に直す（`scripts/check.sh` の変更なのでマスターの承認を待つ）。受け持ちは PS-130
+- G-071（M1）`scripts/check.sh` 175〜176 行目のコメントに「`--require-background`（TC-064）は、マスターが置いたあと PS-093 が足す」が残っている。背景の画像は PS-093 で写され、TC-064 は `test_tc064_real_repo_background_matches_mock` が `run_tests` から確かめるので、コメントは今の状態と食い違う。`scripts/check.sh` はマスターの承認を待つ変更でだけ直せるため、PS-093 では変えない。動きには影響しない。暫定 `[assumed]`: M1 は止めない。PS-130 が、175〜176 行目のコメントを「TC-064 は run_tests から確かめる」の形に直す（`scripts/check.sh` の変更なのでマスターの承認を待つ）。受け持ちは PS-130。残りはない（PS-130 が done。秘書が閉じた）
