@@ -1,5 +1,5 @@
 # PS-130 G-071 check.sh の背景の画像のコメントを今の状態に直す
-状態: open
+状態: done
 M: M1
 種類: 指摘の対応
 担当: ジョブ
@@ -28,7 +28,7 @@ M: M1
 
 ## 受け入れ確認
 
-- [ ] `scripts/check.sh` のコメントに「マスターが置いたあと PS-093 が足す」がなく、TC-064 は run_tests から確かめると書かれている
-- [ ] `scripts/check.sh` のコメントでない行に差分がない（`git diff` でコメントの行だけが変わる）
-- [ ] `.ai/gaps.md` G-071 の理由の受け持ちが PS-130 になっている
-- [ ] `sh scripts/check.sh` が通る
+- [x] `scripts/check.sh` のコメントに「マスターが置いたあと PS-093 が足す」がなく、TC-064 は run_tests から確かめると書かれている
+- [x] `scripts/check.sh` のコメントでない行に差分がない（`git diff` でコメントの行だけが変わる）
+- [x] `.ai/gaps.md` G-071 の理由の受け持ちが PS-130 になっている
+- [x] `sh scripts/check.sh` が通る
