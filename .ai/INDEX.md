@@ -440,3 +440,7 @@
 | PS-158 | なし | `.ai/tickets/PS-158-g069-adr0013-refs.md` | G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする |
 | PS-159 | なし | `.ai/tickets/PS-159-g072-architecture-line-54.md` | G-072 architecture.md の点検の呼び出しをそろえる |
 | PS-160 | なし | `.ai/tickets/PS-160-g073-adr0010-replace.md` | G-073 ADR 0010 を置き換えて受け持ちを PS-131 にする |
+| PS-161 | なし | `.ai/tickets/PS-161-g074-req-portfolio-metrics-fr.md` | G-074 ポートフォリオの構成と Metrics の要件を FR と TC にする |
+| PS-162 | なし | `.ai/tickets/PS-162-g075-req-resume-design-review-fr.md` | G-075 職務経歴書の分け方とデザインレビューの要件を FR と TC にする |
+| PS-163 | なし | `.ai/tickets/PS-163-g076-req-design-tech-no-admin-fr.md` | G-076 デザインの表現と管理機能を持たない要件を FR と TC にする |
+| PS-164 | なし | `.ai/tickets/PS-164-g077-req-no-control-process-fr.md` | G-077 操作の経路を持たない要件と進め方の要件を FR と TC にする |
