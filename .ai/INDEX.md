@@ -444,3 +444,6 @@
 | PS-162 | なし | `.ai/tickets/PS-162-g075-req-resume-design-review-fr.md` | G-075 職務経歴書の分け方とデザインレビューの要件を FR と TC にする |
 | PS-163 | なし | `.ai/tickets/PS-163-g076-req-design-tech-no-admin-fr.md` | G-076 デザインの表現と管理機能を持たない要件を FR と TC にする |
 | PS-164 | なし | `.ai/tickets/PS-164-g077-req-no-control-process-fr.md` | G-077 操作の経路を持たない要件と進め方の要件を FR と TC にする |
+| PS-165 | なし | `.ai/tickets/PS-165-g078-req-bonus-update-numbers.md` | G-078 BONUS の更新と送りの要件の番号を FR に足す |
+| PS-166 | なし | `.ai/tickets/PS-166-g079-req-content-and-promises-numbers.md` | G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す |
+| PS-167 | なし | `.ai/tickets/PS-167-g080-retros-m1-failures-count.md` | G-080 retros の記録の節と件数をそろえる |
