@@ -63,7 +63,7 @@ M1 の開発と検証の環境の計画を書く。書くのはスタックの�
   `.python-version` の版の処理系を、`PATH` の `python3`・`python<版>`・`RUNNER_TOOL_CACHE` の順に探し、なければ `CI=true` のときだけ
   `brew install python@<版>` で入れる（手元では入れない）。合うものがなければ版の点検が失敗する。ubuntu の `check.sh` は一時の木で
   `build-site.sh`（TC-022・TC-050）と `build.sh`（TC-070）を動かし、macOS の `sh`・`mktemp`・`cp` でのビルドは `build` の段だけが確かめる。
-  段が緑かは push のあとにしか確かめられない。本物の一覧でのビルドは CI で確かめない（M2・G-022）
+  段が緑かは push のあとにしか確かめられない（48b0256 の push で緑。G-070）。本物の一覧でのビルドは CI で確かめない（M2・G-022）
 - 取り込みの依頼の実行で `CHECK_PR_BASE` を渡す設定は、マスターか秘書の作業（`.ai/gaps.md` G-030）
 - 取り込みのあとに本物の一覧で `scripts/build-site.sh` を動かし、通ったら配信する実行は M2（`.ai/gaps.md` G-022）
 - push のたびに動く `scripts/check.sh` は秘密の値を使わない（偽の一覧だけ）。本物の拒否の一覧の用意と秘密の値の置き場への登録は
