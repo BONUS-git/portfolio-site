@@ -98,7 +98,8 @@ class Tc021MetricHighlights(unittest.TestCase):
         code, err = run_verify(d)
         self.assertEqual(code, 1)
         self.assertIn("overview.json: $.status.facts[0].value: スキーマ", err)
-        self.assertNotIn("12", err)
+        # 一時ディレクトリの名前（乱数）に "12" が入ることがあるので、パスを除いて確かめる
+        self.assertNotIn("12", err.replace(str(d), ""))
 
     def test_tc021_unknown_status_metric_id_fails_verification(self):
         d, cleanup_c = temp_content()
