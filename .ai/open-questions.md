@@ -84,7 +84,7 @@
 - 関係する ADR: 0010
 - 反映: ADR 0010、`.ai/requirements.md` FR-027・FR-036・FR-041、`.ai/db.md` 3.1、`.ai/api.md` 3.2、`.ai/security.md`、
   `.ai/design/notes.md`、`.ai/tests/test-plan.md` TC-031・TC-032・TC-068
-- gaps: G-001（本物のハンドル名と連絡先の値）・G-002（連絡先の欄。PS-116）
+- gaps: G-001（本物のハンドル名と連絡先の値）・G-002（連絡先の欄。PS-131）
 - 影響の範囲: F-08（表示名と連絡先の欄）、F-12（ページのタイトルと OGP）、F-03（個人情報の検査で許す値）、
   公開前検証 C2 の規則（変えない。`.ai/api.md` 3.2）、`LICENSE` と `README.md`（著作権者の表記。変えるのはマスターだけ）
 - 出どころ: 「1.2 基本方針」／「4.5 Developer」（個人情報・公開の範囲）

@@ -192,8 +192,8 @@
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
 | C7（Metrics の定義・期間・測定区分・未計測と計測中の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |
 | C7 のテスト | なし | `tests/test_tc015_metrics.py` | テスト（TC-015） |
-| C1〜C7 のテストの一覧 | なし | `tests/verify-tests.tsv` | データ（TC-018。PS-072） |
-| テストの一覧の点検（`scripts/check.sh` ⑥） | なし | `tests/check_test_list.py` | コード（TC-018。PS-072） |
+| C1〜C7 のテストの一覧 | なし | `tests/verify-tests.tsv` | データ（TC-018。PS-072・PS-131） |
+| テストの一覧の点検（`scripts/check.sh` ⑥） | なし | `tests/check_test_list.py` | コード（TC-018。PS-072・PS-131） |
 | テストの一覧の点検のテスト | なし | `tests/test_tc018_test_list.py` | テスト（TC-018） |
 | 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
@@ -219,8 +219,9 @@
 | Architecture の本文のテンプレートと部品（役割・使用技術・境界の項目・設計判断） | なし | `templates/architecture.html`・`templates/partials/comp.html`・`chip.html`・`bound-item.html`・`decision.html` | テンプレート（PS-076） |
 | Architecture の確かめ（6 項目・構成図の SVG・箱の数・C4/C6 と製品名の語） | なし | `tests/test_tc029_architecture_page.py`・`tests/test_tc030_architecture_abstraction.py` | テスト（TC-029・TC-030。PS-076） |
 | Developer（`developer.html`）の生成 | なし | `tools/build/developer.py` | コード（PS-077。FR-027・FR-028。欄は `.ai/db.md` 3.1） |
-| Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`） | テンプレート（PS-077） |
-| Developer の確かめ（8 つの枠・表示名・連絡先なし・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077） |
+| Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`。連絡先のリンクは `contact-link.html`） | テンプレート（PS-077・PS-131） |
+| Developer の確かめ（8 つの枠・表示名・連絡先の https のリンク・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077・PS-131） |
+| Developer の連絡先の型の確かめ（https のほかを断る・0 件・メールの形の `label`） | なし | `tests/test_tc068_developer_contacts.py` | テスト（TC-068。PS-131。ADR 0010） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py`・`templates/partials/mini-project.html` | コード（PS-073・PS-092。FR-017〜FR-019） |
 | Overview の「いまの動き」とプロジェクトの進捗の panel のテスト | なし | `tests/test_tc058_overview_motion_progress.py` | テスト（TC-058。PS-092） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
@@ -241,7 +242,7 @@
 | Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型（`flow`・`components`・`technologies`・`boundary`・`safety`・`decisions`。`.ai/db.md` 3.1） |
-| Developer の型 | なし | `schema/developer.schema.json` | 型（`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
+| Developer の型 | なし | `schema/developer.schema.json` | 型（`contacts`（`{label, url}`。`url` は `^https://`）・`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
 | Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
 | Development のサンプル | なし | `content/development.json` | 架空の公開用データ |
