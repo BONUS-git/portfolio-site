@@ -195,6 +195,8 @@
 | C5・C6 の偽陽性（今の `content/`・テンプレート・CSS）のテスト | なし | `tests/test_tc056_c5_c6_false_positives.py` | テスト（TC-056。PS-090） |
 | C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 の `tools/verify/repo_scan.py` が呼ぶ。`.ai/api.md` 3.2） |
 | C4〜C6 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/check_c4_c6.py` | コード（PS-071。`.ai/api.md` 3.2） |
+| C1〜C6 の走査の土台（JSON の文字列を欄のパスつきで返す・本文のファイルを回す） | なし | `tools/verify/walk.py` | コード（PS-155。G-064。`.ai/api.md` 3.2） |
+| 走査の土台の部品のテスト | なし | `tests/test_tc075_verify_walk.py` | テスト（TC-075。PS-155） |
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
 | C7（Metrics の定義・期間・測定区分・未計測と計測中の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |
 | C7 のテスト | なし | `tests/test_tc015_metrics.py` | テスト（TC-015） |

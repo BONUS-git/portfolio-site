@@ -100,6 +100,7 @@ M2 で足す TC は、FR の列に受け持つ要件の番号（REQ-NNN）も書
 | TC-072 | FR-034・REQ-038 | 単体 | `docs/bonus-update.md` の「集める範囲（Development）」の節（S-22。TC-038 と同じ入口 `tests/check_bonus_doc.py`）: 本物の文書が通る。見出しを消すと「節がない」で、節の必須の語（`OQ-006`・`FR-034`・`名前を伏せ`・`URL`・`G-008`）を 1 つ消すと「がない」で失敗する。テストは `tests/test_tc072_bonus_collect_scope_doc.py`（`scripts/check.sh` から動く） | PS-134 |
 | TC-073 | FR-040・FR-033 | 単体 | `docs/bonus-update.md` の「作業の枝と取り込みの依頼」の節（S-22。TC-038 と同じ入口 `tests/check_bonus_doc.py`）が、送り先を非公開の受け取りの置き場とする: 本物の文書が通る。節の必須の語（`非公開の受け取りの置き場`・`ADR 0014`・`OQ-026`）を 1 つ消すと「がない」で失敗する。テストは `tests/test_tc073_private_intake_doc.py`（`scripts/check.sh` から動く） | PS-169 |
 | TC-074 | FR-001・REQ-127 | 単体 | モックの点検 S-24（G-018。`scripts/checks/mock-safety.sh`）: 本物のモックと、その写しに相対の `url(`・`href="#main"`・`href="index.html"` を足したものが通り、出力は空。`<script`（大小どちらも）・`on*=`・`javascript:`・外への `src`/`href`（`mailto:` を含む）・`@import`・`url(`（スキーム・`//`・`/`・`data:`・インラインの style）を足すと、終了の値 1 で `S-24: <パス>: <項目>（<行の番号> 行）` が出て、当たった値は出ない。記号リンク・ディレクトリがない・html/css/svg が 1 つもないでも失敗。偽の URL は文字列をつないで組み立てる。テストは `tests/test_tc074_mock_safety.py`（`scripts/check.sh` から動く） | PS-135 |
+| TC-075 | FR-009・REQ-101 | 部品 | 検証の走査の土台（G-064。`tools/verify/walk.py`）: `strings` が値とキーを欄のパスつきで返し、ASCII の識別子でない・41 字以上・`hit` に当たるキーは親のパスで出す。`walk` が JSON と本文のファイルを `<ファイル>: <欄のパス>: <項目>` の行にして同じ行を 1 回だけ出し、読めない本文は `unreadable` を渡せばその項目の行、渡さなければ飛ばす。`.` で始まるファイルと `.md` でないファイルは読まない。`texts.py` と `check_c4_c6.py` が `walk.walk` を使う。テストは `tests/test_tc075_verify_walk.py`（`scripts/check.sh` から動く） | PS-155 |
 
 ## TC を置かないもの
 
