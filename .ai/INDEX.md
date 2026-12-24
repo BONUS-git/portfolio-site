@@ -96,6 +96,7 @@
 | ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
 | BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
+| IaC の細部（宣言のファイルの置き場 `infra/`・道具の選定の条件・適用する者と場所） | なし | `.ai/adr/0015-iac-declarations-in-infra-dir.md`（決定・影響） | ADR 0015 配信の設定は infra/ の宣言のファイルで持つ |
 | 置き換えた前の更新の方式の決定（承認の前の更新が公開レポジトリで読めた版） | なし | `.ai/adr/0007-update-by-commit-to-repo.md` | ADR 0007 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0014）） |
 
 ## デザイン

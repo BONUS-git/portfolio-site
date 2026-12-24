@@ -1,5 +1,5 @@
 # PS-171 G-083 REQ-127 の点検の場所を S-24 にそろえる
-状態: open
+状態: done
 M: M2
 種類: 設計の文書
 担当: 秘書
@@ -19,5 +19,5 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `.ai/allocation.md` の REQ-127 の受け入れ条件が、外への読み込みの点検として `scripts/checks/mock-safety.sh`（S-24・TC-074）を指す
-- [ ] `.ai/gaps.md` G-083 の理由に `残りはない` がある
+- [x] `.ai/allocation.md` の REQ-127 の受け入れ条件が、外への読み込みの点検として `scripts/checks/mock-safety.sh`（S-24・TC-074）を指す
+- [x] `.ai/gaps.md` G-083 の理由に `残りはない` がある
