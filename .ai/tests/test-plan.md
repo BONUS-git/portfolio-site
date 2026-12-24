@@ -98,10 +98,12 @@ M2 で足す TC は、FR の列に受け持つ要件の番号（REQ-NNN）も書
 | TC-070 | FR-019 | 結合 | ビルドの確かめ `scripts/build.sh`（ADR 0013・S-12）を一時の木で、環境を明示して動かす（外の `CI`・`RUNNER_TOOL_CACHE` は引き継がない）。`.python-version` を `3.99`・偽の `python3` を 3.11 にして、`PATH` の偽の `python3.99` を選んで通る。外の `DENY_LIST_FILE` を存在しないパスにしても通り、そのパスは出力に出ない。木の `dist/old.html` がそのまま残り `dist/` が増えない。`RUNNER_TOOL_CACHE` の偽を選んで通り `brew` は呼ばれない。`CI=true` では偽の `brew` が呼ばれて通る。`CI` がなく合う処理系もないときは「版の点検:」で落ち、`brew` は呼ばれず、生成に進まない。テストは `tests/test_tc070_check_build.py`（`scripts/check.sh` から動く）。macOS の `build` の段そのものは push のあとの CI で確かめる | PS-124 |
 | TC-071 | FR-034・REQ-038 | 結合 | Development の一覧の範囲（G-006・OQ-006）: 架空のプロジェクト 2 件（`非公開の取り組み（架空の自動化）` の形で名前を伏せた 1 件を含む。`history`・`next` の `project` も同じ名前）の一時のデータが、公開前検証・ページの生成・ビルドの結果の検査を通り、`development.html` に 2 件の名前が出る。`projects`・`history`・`next` のどれに `url` の欄を足してもスキーマで失敗する（スキーマに URL の欄を足さない）。内部のホストの URL を `summary` に書くと C4 で失敗する（`$.projects[1].summary`）。失敗の出力に URL の値を出さない。偽の URL は文字列をつないで組み立てる。テストは `tests/test_tc071_development_projects_scope.py`（`scripts/check.sh` から動く） | PS-134 |
 | TC-072 | FR-034・REQ-038 | 単体 | `docs/bonus-update.md` の「集める範囲（Development）」の節（S-22。TC-038 と同じ入口 `tests/check_bonus_doc.py`）: 本物の文書が通る。見出しを消すと「節がない」で、節の必須の語（`OQ-006`・`FR-034`・`名前を伏せ`・`URL`・`G-008`）を 1 つ消すと「がない」で失敗する。テストは `tests/test_tc072_bonus_collect_scope_doc.py`（`scripts/check.sh` から動く） | PS-134 |
+| TC-073 | FR-040・FR-033 | 単体 | `docs/bonus-update.md` の「作業の枝と取り込みの依頼」の節（S-22。TC-038 と同じ入口 `tests/check_bonus_doc.py`）が、送り先を非公開の受け取りの置き場とする: 本物の文書が通る。節の必須の語（`非公開の受け取りの置き場`・`ADR 0014`・`OQ-026`）を 1 つ消すと「がない」で失敗する。テストは `tests/test_tc073_private_intake_doc.py`（`scripts/check.sh` から動く） | PS-169 |
 
 ## TC を置かないもの
 
-- M2 の FR（FR-034・FR-040）: M1 の行の外。M2 を今の M にするときに TC を置く（`.ai/roadmap.md` 3.）
+- M2 の FR（FR-034・FR-040）のうち、手順の文書（TC-071〜TC-073）で確かめるもの以外: BONUS の送り・置き場での承認・公開レポジトリへの移し・
+  配信は M2 の外待ち（G-008・G-022）で、マスターが確かめる（`.ai/roadmap.md` 3.）
 - 非機能要件（NFR-001〜NFR-015）: 表の FR の列は FR-NNN の形で、NFR を直接は持たない。NFR は、その確かめ方の列が指す FR の TC
   （NFR-001 は TC-046・TC-047・TC-067、NFR-002 は TC-011・TC-048・TC-050、NFR-003〜NFR-005・NFR-013 は TC-042・TC-043、NFR-007 は TC-018・TC-049・TC-051・TC-052・TC-053、
   NFR-008・NFR-009 は TC-039・TC-040、NFR-012 は TC-015・TC-027）が受け持つ。NFR-010・NFR-014 は発行と失効がマスターの作業

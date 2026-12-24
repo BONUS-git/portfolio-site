@@ -95,7 +95,8 @@
 | Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0010-developer-contact-https-links-only.md`（決定・影響） | ADR 0010 Developer の連絡先は https のリンクだけにする |
 | ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
-| BONUS からの更新の方式・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0007-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0007 公開用データの更新はレポジトリへのコミットで行う |
+| BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
+| 置き換えた前の更新の方式の決定（承認の前の更新が公開レポジトリで読めた版） | なし | `.ai/adr/0007-update-by-commit-to-repo.md` | ADR 0007 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0014）） |
 
 ## デザイン
 
@@ -118,16 +119,16 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0008・0009・0007・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0007・0001・0009・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0008・0009・0014・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0014・0001・0009・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0011・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0007・0009・0001・0011・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0011・確かめた M: M1） |
 
 ## 運用の手順
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0007） |
+| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
 
 ## 確かめの台本とテスト
 
@@ -418,7 +419,7 @@
 | PS-134 | なし | `.ai/tickets/PS-134-g006-bonus-collect-scope.md` | G-006 BONUS が集める範囲（Development の一覧）を書く |
 | PS-135 | なし | `.ai/tickets/PS-135-g018-mock-check.md` | G-018 モックの点検を scripts/checks/ に足す |
 | PS-136 | なし | `.ai/tickets/PS-136-g020-ps001-m-line.md` | G-020 PS-001 に M の行を足す |
-| PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかを聞く |
+| PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかの答えの反映 |
 | PS-138 | PS-152 | `.ai/tickets/PS-138-g023-adr0001-route-refs.md` | G-023 ADR 0001 の経路の参照を決まった経路にする |
 | PS-139 | なし | `.ai/tickets/PS-139-g031-bonus-send-trigger.md` | G-031 BONUS の送りのきっかけと枝の重なりを決める |
 | PS-140 | なし | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
@@ -433,7 +434,7 @@
 | PS-149 | なし | `.ai/tickets/PS-149-g047-environment-tickets-done.md` | G-047 environment.md の成果物が済んだことを記録する |
 | PS-150 | なし | `.ai/tickets/PS-150-g048-gaps-reason-one-line.md` | G-048 gaps の理由の写しを 1 文にする |
 | PS-151 | なし | `.ai/tickets/PS-151-g050-r040-done.md` | G-050 R-040 の直しが済んだことを記録する |
-| PS-152 | PS-137, PS-158 | `.ai/tickets/PS-152-g051-adr0007-0013-replace.md` | G-051 ADR 0007 と ADR 0013 を置き換えて古い参照を直す |
+| PS-152 | PS-158 | `.ai/tickets/PS-152-g051-adr0007-0013-replace.md` | G-051 ADR 0013 を置き換えて古い参照を直す |
 | PS-153 | なし | `.ai/tickets/PS-153-g061-mvp-three-fixes.md` | G-061 mvp.md の参照と F-13・F-11 の文を直す |
 | PS-154 | PS-147 | `.ai/tickets/PS-154-g054-deploy-monitoring-rollback.md` | G-054 デプロイのあとの監視と戻し方・リージョンを決める |
 | PS-155 | なし | `.ai/tickets/PS-155-g064-verify-walk-base.md` | G-064 検証の走査の土台を 1 か所にまとめる |
@@ -450,3 +451,4 @@
 | PS-166 | なし | `.ai/tickets/PS-166-g079-req-content-and-promises-numbers.md` | G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す |
 | PS-167 | なし | `.ai/tickets/PS-167-g080-retros-m1-failures-count.md` | G-080 retros の記録の節と件数をそろえる |
 | PS-168 | なし | `.ai/tickets/PS-168-g081-req-dev-list-points-g008.md` | G-081 本物の一覧の受け持ちを G-008 にそろえる |
+| PS-169 | PS-137 | `.ai/tickets/PS-169-g021-bonus-update-private-intake.md` | G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す |
