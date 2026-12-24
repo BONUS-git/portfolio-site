@@ -316,6 +316,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
 | PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す | M2（`docs/bonus-update.md`・`tests/check_bonus_doc.py`・FR-033・FR-040） | PS-137 | TC-073 |
 | PS-139 G-031 BONUS の送りのきっかけと枝の重なりを決める | M2（docs/bonus-update.md・.ai/api.md 3.3・FR-040・REQ-094・REQ-166・REQ-208） | なし | なし |
+| PS-141 G-033 BONUS の作業の枝の後片づけを決める | M2（.ai/db.md 3.9・FR-040・REQ-090・REQ-094） | なし | なし |
 | PS-142 G-034 updates.json の件数の上限を決める | M2（.ai/db.md 3.2・.ai/api.md 3.1・FR-029・REQ-192・REQ-224） | なし | なし |
 | PS-143 G-035 取り込みのあとの実行の冪等性とやり直しを決める | M2（.ai/async.md 3.2・.ai/api.md 3.3・FR-031・FR-040・REQ-116・REQ-191・REQ-208） | なし | なし |
 | PS-147 G-042 IaC の細部を決める | M2（ADR 0015・`.ai/environment.md` 5.・「マスターが用意するもの」の表） | なし | なし |
