@@ -309,6 +309,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0013） | PS-121 | TC-050・TC-069・TC-070 |
 | PS-131 R-068 G-002 Developer の連絡先の欄を実装する | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
 | PS-134 G-006 BONUS が集める範囲（Development の一覧）を書く | M2（`docs/bonus-update.md`・`tests/`・FR-034・REQ-038） | なし | TC-071・TC-072 |
+| PS-135 G-018 モックの点検を scripts/checks/ に足す | M2（`scripts/checks/mock-safety.sh`・`scripts/check.sh`・FR-001・REQ-127） | なし | TC-074 |
 | PS-136 G-020 PS-001 に M の行を足す | M2（`.ai/tickets/PS-001-mvp-definition.md`・`.ai/gaps.md` G-020） | なし | なし |
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
 | PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す | M2（`docs/bonus-update.md`・`tests/check_bonus_doc.py`・FR-033・FR-040） | PS-137 | TC-073 |
