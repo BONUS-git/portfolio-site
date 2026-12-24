@@ -139,7 +139,7 @@
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
 | S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py`・`tests/test_tc043_dist_boundary.py`（受け口の設定のファイル名）・`tests/test_tc067_repo_scan_names.py`（名前の扱い。PS-111） | テスト（TC-046・TC-047・TC-043・TC-067。PS-033・PS-082・PS-111） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
-| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019。PS-080） |
+| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019・TC-072。PS-080・PS-134） |
 | 手順の文書の点検の通る形と失敗する形 | なし | `tests/test_tc038_bonus_update_doc.py`・`tests/test_tc019_master_review_doc.py` | テスト（TC-038・TC-019。PS-080） |
 | 費用の見込みの点検（節の見出し・3 つの費用の月額と前提・案 A・BONUS 側の費用を入れない旨・実在の名前の形） | なし | `tests/check_cost_doc.py` | コード（TC-044・TC-045。PS-083） |
 | 費用の見込みの点検の通る形と失敗する形 | なし | `tests/test_tc044_cost_estimate.py`・`tests/test_tc045_cost_premise.py` | テスト（TC-044・TC-045。PS-083） |
@@ -179,6 +179,8 @@
 | スキーマで落ちた JSON の C1〜C6 のテスト | なし | `tests/test_tc066_schema_failed_texts.py` | テスト（TC-066。PS-110） |
 | ビルドの入口の形のテスト（`build-site.sh`・`build.sh` が通常のファイル） | なし | `tests/test_tc069_build_entry_name.py` | テスト（TC-069。PS-121・PS-124） |
 | ビルドの確かめのテスト（偽の一覧・処理系の選び方・`dist/` に触らない） | なし | `tests/test_tc070_check_build.py` | テスト（TC-070。PS-124。S-12） |
+| Development の一覧の範囲のテスト（名前を伏せた架空の 2 件・URL の欄と内部のホストの URL を断る） | なし | `tests/test_tc071_development_projects_scope.py` | テスト（TC-071。PS-134。G-006） |
+| 集める範囲の節の点検のテスト（`docs/bonus-update.md`） | なし | `tests/test_tc072_bonus_collect_scope_doc.py` | テスト（TC-072。PS-134。G-006） |
 | `content/updates.json` の追記だけの点検 S-23（`scripts/check.sh` の ②。分かれ目の記録の列が先頭に残る） | `.ai/diagrams/sequence-m1-update-receive.md` | `tools/verify/append_only.py` | コード（PS-096。S-23。`.ai/security.md` 6.） |
 | S-23 の通る形と失敗する形 | なし | `tests/test_tc060_updates_append_only.py` | テスト（TC-060・TC-062。PS-096） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |

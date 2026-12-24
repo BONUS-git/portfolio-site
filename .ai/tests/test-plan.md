@@ -4,6 +4,8 @@ M1 の FR（`.ai/roadmap.md`「1. M の一覧」の `- M1:` の行。FR-001〜FR
 どの TC も、ネットワークなしで `sh scripts/check.sh` から確かめられる観点だけを書く。FR の中身は `.ai/requirements.md`、
 FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md` 2.・4.。
 
+M2 で足す TC は、FR の列に受け持つ要件の番号（REQ-NNN）も書く。
+
 ## 書き方
 
 - 表の列: `TC`・`FR`・`種別`・`確かめること`・`受け持つチケット`。TC の番号は 3 桁で、番号は変えずに足していく
@@ -94,6 +96,8 @@ FR を受け持つ層は `.ai/api.md` 4.、段とチケットは `.ai/roadmap.md
 | TC-068 | FR-041 | 単体 | Developer の連絡先 `contacts`（ADR 0010）: 架空の `https://example.invalid/contact` の 1 件は通る。`url` が `mailto:`・`tel:`・`http:`・`javascript:` で始まる一時のデータはスキーマで失敗する（`$.contacts[0].url`）。`label` にメールの形（偽の `FAKE-` のアドレス）を入れると C2 で失敗する（C2 の規則は変えない）。`contacts` がない・0 件の一時のデータも失敗する（`$`・`$.contacts`）。失敗の出力に値を出さない。テストは `tests/test_tc068_developer_contacts.py` | PS-131 |
 | TC-069 | FR-019 | 部品 | ビルドの入口の形（TC-050・TC-070 の部品）: 本物の入口 `scripts/build-site.sh` と確かめの入口 `scripts/build.sh` がどちらも通常のファイル（シンボリックリンクでない）で、確かめの入口が `build-site.sh`・偽の一覧 `tests/fixtures/deny-list.fake.txt`・外の `DENY_LIST_FILE` の `unset` を指す（ADR 0013。テストは `tests/test_tc069_build_entry_name.py`。`scripts/check.sh` から動く） | PS-121・PS-124 |
 | TC-070 | FR-019 | 結合 | ビルドの確かめ `scripts/build.sh`（ADR 0013・S-12）を一時の木で、環境を明示して動かす（外の `CI`・`RUNNER_TOOL_CACHE` は引き継がない）。`.python-version` を `3.99`・偽の `python3` を 3.11 にして、`PATH` の偽の `python3.99` を選んで通る。外の `DENY_LIST_FILE` を存在しないパスにしても通り、そのパスは出力に出ない。木の `dist/old.html` がそのまま残り `dist/` が増えない。`RUNNER_TOOL_CACHE` の偽を選んで通り `brew` は呼ばれない。`CI=true` では偽の `brew` が呼ばれて通る。`CI` がなく合う処理系もないときは「版の点検:」で落ち、`brew` は呼ばれず、生成に進まない。テストは `tests/test_tc070_check_build.py`（`scripts/check.sh` から動く）。macOS の `build` の段そのものは push のあとの CI で確かめる | PS-124 |
+| TC-071 | FR-034・REQ-038 | 結合 | Development の一覧の範囲（G-006・OQ-006）: 架空のプロジェクト 2 件（`非公開の取り組み（架空の自動化）` の形で名前を伏せた 1 件を含む。`history`・`next` の `project` も同じ名前）の一時のデータが、公開前検証・ページの生成・ビルドの結果の検査を通り、`development.html` に 2 件の名前が出る。`projects`・`history`・`next` のどれに `url` の欄を足してもスキーマで失敗する（スキーマに URL の欄を足さない）。内部のホストの URL を `summary` に書くと C4 で失敗する（`$.projects[1].summary`）。失敗の出力に URL の値を出さない。偽の URL は文字列をつないで組み立てる。テストは `tests/test_tc071_development_projects_scope.py`（`scripts/check.sh` から動く） | PS-134 |
+| TC-072 | FR-034・REQ-038 | 単体 | `docs/bonus-update.md` の「集める範囲（Development）」の節（S-22。TC-038 と同じ入口 `tests/check_bonus_doc.py`）: 本物の文書が通る。見出しを消すと「節がない」で、節の必須の語（`OQ-006`・`FR-034`・`名前を伏せ`・`URL`・`G-008`）を 1 つ消すと「がない」で失敗する。テストは `tests/test_tc072_bonus_collect_scope_doc.py`（`scripts/check.sh` から動く） | PS-134 |
 
 ## TC を置かないもの
 

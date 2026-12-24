@@ -48,7 +48,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   `build-site.sh` を動かし、出力は一時の木ごと捨てる（レポジトリの `dist/` に触らない）。処理系は PATH の `python3`・`python<版>`・
   `RUNNER_TOOL_CACHE` の下・CI のときだけ `brew` の順に探す。CI の macOS の `build` の段が動かす（TC-070。S-12）
 - `scripts/check.sh`（既存）: ① 版の点検（`.python-version`。`scripts/check-python-version.sh`。S-19）→ 今ある固定の点検
-  （文書の点検・S-01・S-02・S-16・S-17・S-22。S-22 は手順の文書の点検 `python3 -m tests.check_bonus_doc docs/bonus-update.md`（`tests/check_bonus_doc.py`。TC-038・TC-019）で、`CHECK_SELFTEST=0` でも飛ばさない。S-16 は `tools/verify/repo_scan.py` がレポジトリ全体に C1・C4 の絶対パスの規則をかけ、受け口・転送の設定のファイル名（`_INBOUND_CONFIG_NAMES`）を断る。NFR-005・TC-043）→
+  （文書の点検・S-01・S-02・S-16・S-17・S-22。S-22 は手順の文書の点検 `python3 -m tests.check_bonus_doc docs/bonus-update.md`（`tests/check_bonus_doc.py`。TC-038・TC-019・TC-072）で、`CHECK_SELFTEST=0` でも飛ばさない。S-16 は `tools/verify/repo_scan.py` がレポジトリ全体に C1・C4 の絶対パスの規則をかけ、受け口・転送の設定のファイル名（`_INBOUND_CONFIG_NAMES`）を断る。NFR-005・TC-043）→
   ② `content/` の外の点検と、続けて `content/updates.json` の追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`。直後にデザインの点検 `python3 -m tests.check_design --repo . --dist "$tmp/dist"`
