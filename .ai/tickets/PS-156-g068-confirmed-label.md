@@ -1,5 +1,5 @@
 # PS-156 G-068 マスター確認済みの札と導入の文を決める
-状態: open
+状態: done
 M: M2
 種類: 設計の文書
 担当: ジョブ
@@ -27,8 +27,8 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] 確認の有無の欄を `updates.json` に足さない決定が `docs/bonus-update.md` に書かれ、`schema/updates.schema.json` と食い違わない
-- [ ] 札と導入の文が、方針で決めた形か、案を並べた `要回答`（`- 止める M: M2` の行つき）のどちらかで書かれている
-- [ ] `.ai/gaps.md` G-068 の理由の頭に `残りはない（PS-156）` がある
-- [ ] `.ai/roadmap.md` 4. にこのチケットの行がある
-- [ ] `sh scripts/check.sh` が通る
+- [x] 確認の有無の欄を `updates.json` に足さない決定が `docs/bonus-update.md` に書かれ、`schema/updates.schema.json` と食い違わない
+- [x] 札と導入の文が、方針で決めた形か、案を並べた `要回答`（`- 止める M: M2` の行つき）のどちらかで書かれている
+- [x] `.ai/gaps.md` G-068 の理由の頭に `残りはない（PS-156）` がある
+- [x] `.ai/roadmap.md` 4. にこのチケットの行がある
+- [x] `sh scripts/check.sh` が通る
