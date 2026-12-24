@@ -1,19 +1,19 @@
 # シーケンス図 — M1 の更新の受け取り
 
 - FR: FR-015, FR-016, FR-029, FR-030, FR-031, FR-032, FR-033, FR-037
-- ADR: 0007, 0009, 0001, 0011
+- ADR: 0014, 0009, 0001, 0011
 - 確かめた M: M1
 
-M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0007 の更新の経路と `.ai/async.md` 3.3
-（送るたびの実行。検証の 2）で描く。`scripts/check.sh` の段（版の点検・ページの生成・ビルドの結果の検査を含む）は
+M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0014 の更新の経路のうち公開レポジトリが受け取る側と `.ai/async.md` 3.3
+（移した取り込みの依頼のたびの実行。検証の 2）で描く。非公開の受け取りの置き場での確認と移しは、受け取りの前の段で、M2 で確かめる。`scripts/check.sh` の段（版の点検・ページの生成・ビルドの結果の検査を含む）は
 `.ai/async.md` 3.3 と同じ順で、版の点検は ADR 0011 による。送る者は M1 ではジョブが作る架空の更新データで、BONUS が実際に送るのは M2
 （FR-034・FR-040。ADR 0009・G-008）。受け取ったあとのビルドは `.ai/diagrams/sequence-m1-build-view.md`。
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor sender as 送る者（M1 はジョブの架空の更新データ）
-    participant work as 作業の枝
+    actor sender as 送る者（M1 はジョブの架空の更新データ。M2 は置き場から移された更新）
+    participant work as 作業の枝（公開レポジトリ）
     participant check as scripts/check.sh（検証の 2）
     participant verify as tools.verify
     participant build as tools.build
@@ -21,7 +21,7 @@ sequenceDiagram
 
     sender->>sender: docs/bonus-update.md の手順を読む（置き場・形・コミットの前の検査）
     sender->>work: content/ の変更と updates.json の 1 件（at・section・summary・verification: passed）を同じコミットに書いて送る
-    work->>check: 送るたびに動く（確認の環境と手元）
+    work->>check: 送る（移す）たびに動く（確認の環境と手元）
     check->>check: 版の点検（.python-version と python3 の版を比べる。Python のコードを動かす前）
     alt 版がないか違う
         check-->>sender: 失敗の行と 0 でない終了の値
@@ -82,7 +82,7 @@ sequenceDiagram
 
 ## 読み方
 
-- 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0007）。点検は
+- 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0014）。点検は
   `CHECK_PR_BASE` があるときに枝の名前によらず動き、分かれ目が求められなければ失敗にする（G-030）
 - 公開前検証の結果はコミットと `DENY_LIST_FILE`・`CHECK_PR_BASE` だけで決まり、レポジトリの中に書かない
   （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0001）
@@ -93,8 +93,8 @@ sequenceDiagram
 - 通った更新データが更新履歴に記録されて表示されるまでの一続き（FR-031）は、`.ai/diagrams/sequence-m1-build-view.md` の
   ビルドの流れで描く。M1 はこの一続きを架空の更新データのテストで確かめる
 - マスターが取り込みの依頼の `content/` の差分を確かめること（FR-016）は M1 の FR で、人の確認のため処理を持たない
-  （`.ai/api.md`・`.ai/async.md` 2.）。確かめる範囲はすべての更新（OQ-005 の決定）。承認して主の枝に
-  取り込むこと（FR-040）は M2 で、別の矢印に分けて描く
+  （`.ai/api.md`・`.ai/async.md` 2.）。確かめる範囲はすべての更新（OQ-005 の決定）で、M2 では非公開の受け取りの置き場での
+  承認（OQ-026）が先になる。承認して主の枝に取り込むこと（FR-040）は M2 で、別の矢印に分けて描く
 - BONUS 側の収集と生成（FR-034）・送りと承認（FR-040）・送る用の認証情報は M2 で確かめ、M1 の完了にかけない（ADR 0009）
 
 ## 図で自分で決めた細部
