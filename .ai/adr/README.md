@@ -35,3 +35,4 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0012](0012-static-site-python-stdlib-check-build.md) | 静的サイトの Python 3.12 構成とビルドの確かめ | 置き換え（→ 0013） |
 | [0013](0013-static-site-python-3-14-check-build.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
 | [0014](0014-update-via-private-intake.md) | 公開用データの更新は非公開の置き場で受けて移す | 採用 |
+| [0015](0015-iac-declarations-in-infra-dir.md) | 配信の設定は infra/ の宣言のファイルで持つ | 採用 |
