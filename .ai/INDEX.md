@@ -41,7 +41,7 @@
 | 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` | なし |
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
-| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-041・NFR-001〜NFR-015） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-052・NFR-001〜NFR-015） |
 | F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
@@ -420,7 +420,7 @@
 | PS-130 | なし | `.ai/tickets/PS-130-g071-check-sh-background-comment.md` | G-071 check.sh の背景の画像のコメントを今の状態に直す |
 | PS-131 | なし | `.ai/tickets/PS-131-r068-g002-developer-contacts.md` | R-068 G-002 Developer の連絡先の欄を実装する |
 | PS-132 | なし | `.ai/tickets/PS-132-m1-retros-20261223.md` | M1 2026-12-23 の作られなかった変更を retros.md に記録する |
-| PS-133 | なし | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コスト（金額）を公開するかを OQ-003 で聞く |
+| PS-133 | PS-177 | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コスト（金額）を公開するかを OQ-003 で聞く |
 | PS-134 | なし | `.ai/tickets/PS-134-g006-bonus-collect-scope.md` | G-006 BONUS が集める範囲（Development の一覧）を書く |
 | PS-135 | なし | `.ai/tickets/PS-135-g018-mock-check.md` | G-018 モックの点検を scripts/checks/ に足す |
 | PS-136 | なし | `.ai/tickets/PS-136-g020-ps001-m-line.md` | G-020 PS-001 に M の行を足す |
@@ -464,3 +464,8 @@
 | PS-174 | なし | `.ai/tickets/PS-174-g095-verify-field-path-c4.md` | G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない |
 | PS-175 | なし | `.ai/tickets/PS-175-g074-metrics-autonomy-test-defect-time.md` | G-074 Metrics の自律・テスト・不具合・時間の指標を実装する |
 | PS-176 | なし | `.ai/tickets/PS-176-g074-portfolio-only-pages-and-share.md` | G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる |
+| PS-177 | なし | `.ai/tickets/PS-177-oq003-answer-development-cost.md` | OQ-003 開発コスト（金額）を公開するかに答える |
+| PS-178 | なし | `.ai/tickets/PS-178-g075-resume-separate-submission.md` | G-075 職務経歴書を別途出す一文と、置かない検査を足す |
+| PS-179 | なし | `.ai/tickets/PS-179-g075-m2-design-review-frame.md` | G-075 M2 のデザインレビューの節と観点の表の枠を作る |
+| PS-180 | PS-179, PS-181 | `.ai/tickets/PS-180-g075-m2-review-master-judgment.md` | G-075 デザインレビューの判定と、示し直した画面を確かめる |
+| PS-181 | PS-179 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |
