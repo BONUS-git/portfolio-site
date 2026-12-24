@@ -5,10 +5,10 @@
 - 段階: 実装
 - 今の M: M2
 - 点検 1 件
-- チケット 21/47
+- チケット 21/49
 - TC 2/3
 - FR の TC 2/2
-- gaps のチケットなし 3
+- gaps のチケットなし 1
 - gaps の外待ち 12
 - CI はコンソールで
 - 今決める 0
@@ -79,6 +79,8 @@
 - PS-167 G-080 retros の記録の節と件数をそろえる（open）
 - PS-168 G-081 本物の一覧の受け持ちを G-008 にそろえる（open）
 - PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す（open）
+- PS-172 G-091 infra の置き場と秘密の値の点検を作る（open）
+- PS-173 G-092 モックの updates.html の点検を足す（open）
 
 ## 暫定対応（`.ai/gaps.md` の暫定）
 - G-002（M1）Developer の連絡先の欄（ADR 0010。OQ-002 の決定）。`developer.json` に `contacts`（`{label, url}` の配列で 1 件以上。`url` は `^https://`）を足し、表示名はハンドル名の欄として扱う。受け持つチケットは PS-131（`schema/developer.schema.json`・`content/developer.json`・テンプレート・`tools/build/developer.py`・TC-031・TC-032・TC-068）。C2 の規則は変えない。著作権者の表記（`LICENSE`・`README.md`。変えるのはマスターだけ）をサイトと `.ai/` の文書に写さない扱い（R-006）は変えない。残りはない（PS-131）
