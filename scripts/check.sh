@@ -179,6 +179,13 @@ python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$buil
 rm -rf "$build_tmp"
 build_tmp=""
 
+# scripts/checks/ の点検（S-24 ほか。1 つ 1 ファイル。CLAUDE.md の「確かめを足す」）。ここのファイルはすべて sh の台本で、
+# 名前の順にすべて動かし、1 つでも落ちれば失敗。固定の点検で、CHECK_SELFTEST=0 でも飛ばさない
+for f in scripts/checks/*; do
+    [ -f "$f" ] || continue
+    sh "$f" || { echo "scripts/checks の点検が失敗した: $f" >&2; exit 1; }
+done
+
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
     sh "$list_test"
