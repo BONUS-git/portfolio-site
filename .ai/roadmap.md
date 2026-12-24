@@ -168,7 +168,7 @@ M2 の行と同じにする。
   本物の一覧（BONUS 本体と、BONUS が自律的に開発したもの。OQ-006）を集めて送るのは G-008
 - G-021: 承認の前の更新は非公開の受け取りの置き場で受けて確かめ、承認したものだけを公開レポジトリへ移す（OQ-026 の決定。ADR 0014）。
   `docs/bonus-update.md` をこの経路に書き直す（PS-169。TC-073）
-- G-068: 更新履歴の「マスター確認済み」の札と導入の文（OQ-005 の決定。確認の有無の欄を `updates.json` に足すかとあわせて決める）
+- G-068: 更新履歴の「マスター確認済み」の札と導入の文は出さず、確認の有無の欄も `updates.json` に足さない（OQ-005 の決定。PS-156）
 - G-009 `[外待ち]`: ホスティングの契約とデプロイのあとの接続の確かめ（F-13。マスターの作業。ADR 0009）
 - G-013 `[外待ち]`: 本物の拒否の一覧の中身の用意と、自動の実行の環境の秘密の値の置き場への登録（マスターの作業。ADR 0009）
 - G-029 `[外待ち]`: 本番の URL（契約のあとに決まる。ジョブが `templates/site.json` に置く。ADR 0009）
@@ -321,6 +321,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-134 G-006 BONUS が集める範囲（Development の一覧）を書く | M2（`docs/bonus-update.md`・`tests/`・FR-034・REQ-038） | なし | TC-071・TC-072 |
 | PS-135 G-018 モックの点検を scripts/checks/ に足す | M2（`scripts/checks/mock-safety.sh`・`scripts/check.sh`・FR-001・REQ-127） | なし | TC-074 |
 | PS-155 G-064 検証の走査の土台を 1 か所にまとめる | M2（`tools/verify/walk.py`・`texts.py`・`check_c4_c6.py`・FR-009・REQ-101） | なし | TC-075 |
+| PS-156 G-068 マスター確認済みの札と導入の文を決める | M2（.ai/gaps.md G-068・docs/bonus-update.md・.ai/design/notes.md 9.・FR-029・FR-040・REQ-106） | なし | TC-034 |
 | PS-158 G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする | M2（`.ai/gaps.md` G-069・ADR 0013・`scripts/` の注記） | なし | なし |
 | PS-136 G-020 PS-001 に M の行を足す | M2（`.ai/tickets/PS-001-mvp-definition.md`・`.ai/gaps.md` G-020） | なし | なし |
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
