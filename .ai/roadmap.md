@@ -8,7 +8,7 @@ F の中身と F ごとの受け入れ条件は `.ai/mvp.md` が正本で、こ�
 ## 1. M の一覧
 
 - M1: FR-001〜FR-033, FR-035〜FR-039, FR-041
-- M2: FR-034, FR-040
+- M2: FR-034, FR-040, FR-042〜FR-049
 
 M の行の FR-NNN は `.ai/requirements.md` の番号で、どの FR もどれか 1 つの M の行に 1 回だけ出る。F-NN と FR-NNN の対応は
 `.ai/requirements.md`「3. F と FR の対応」にある。M1 は確かめ済みの MVP の F-01〜F-13（構想の「9.1 MVPに含めるもの」の
@@ -183,6 +183,8 @@ M2 の行と同じにする。
   1 つまで（FR-040。PS-139 で決め、`docs/bonus-update.md` と `.ai/api.md` 3.3 に書いた）
 - G-042: IaC の細部（宣言のファイルの置き場と形・道具の選定・適用する者と場所）は ADR 0015 で決めた。M1 では作らず適用しない
   （`.ai/environment.md` 5.）
+- G-074: ポートフォリオの構成（REQ-004・REQ-015。FR-048・FR-049。PS-176。TC-076・TC-077）と Metrics の自律・テスト・不具合・
+  時間の指標（REQ-047〜REQ-052。FR-042〜FR-047。PS-175。TC-078〜TC-080）。値を集めて送る処理は BONUS 側（G-008）
 - G-003: 開発コストを金額で公開するか・どの費用を含めるかをマスターに聞く（FR-024。OQ-003。M1 は「未計測」の注記だけ）
 
 ### 受け入れ条件
@@ -308,6 +310,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0013・`tests/`） | なし | TC-069 |
 | PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0013） | PS-121 | TC-050・TC-069・TC-070 |
 | PS-131 R-068 G-002 Developer の連絡先の欄を実装する | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
+| PS-133 G-003 開発コスト（金額）を公開するかを OQ-003 で聞く | M2（`.ai/open-questions.md` OQ-003・`.ai/gaps.md` G-003・FR-024・REQ-053。答えの反映で F-06・F-04・F-02・`tools/build/metrics.py`・TC-028 を直す） | なし | なし |
 | PS-134 G-006 BONUS が集める範囲（Development の一覧）を書く | M2（`docs/bonus-update.md`・`tests/`・FR-034・REQ-038） | なし | TC-071・TC-072 |
 | PS-135 G-018 モックの点検を scripts/checks/ に足す | M2（`scripts/checks/mock-safety.sh`・`scripts/check.sh`・FR-001・REQ-127） | なし | TC-074 |
 | PS-155 G-064 検証の走査の土台を 1 か所にまとめる | M2（`tools/verify/walk.py`・`texts.py`・`check_c4_c6.py`・FR-009・REQ-101） | なし | TC-075 |
@@ -321,6 +324,8 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-143 G-035 取り込みのあとの実行の冪等性とやり直しを決める | M2（.ai/async.md 3.2・.ai/api.md 3.3・FR-031・FR-040・REQ-116・REQ-191・REQ-208） | なし | なし |
 | PS-147 G-042 IaC の細部を決める | M2（ADR 0015・`.ai/environment.md` 5.・「マスターが用意するもの」の表） | なし | なし |
 | PS-150 G-048 gaps の理由の写しを 1 文にする | M2（`.ai/gaps.md` G-010・G-011・G-012・G-014・G-017・G-048） | なし | なし |
+| PS-175 G-074 Metrics の自律・テスト・不具合・時間の指標を実装する | M2（`schema/metrics.schema.json`・`content/metrics.json`・`tools/build/metrics.py`・FR-042〜FR-047・REQ-047〜REQ-052） | なし | TC-078・TC-079・TC-080 |
+| PS-176 G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる | M2（`tools/build/`・`templates/`・FR-048・FR-049・REQ-004・REQ-015） | なし | TC-076・TC-077 |
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
 | PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | なし |
 
