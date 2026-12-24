@@ -449,3 +449,4 @@
 | PS-165 | なし | `.ai/tickets/PS-165-g078-req-bonus-update-numbers.md` | G-078 BONUS の更新と送りの要件の番号を FR に足す |
 | PS-166 | なし | `.ai/tickets/PS-166-g079-req-content-and-promises-numbers.md` | G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す |
 | PS-167 | なし | `.ai/tickets/PS-167-g080-retros-m1-failures-count.md` | G-080 retros の記録の節と件数をそろえる |
+| PS-168 | なし | `.ai/tickets/PS-168-g081-req-dev-list-points-g008.md` | G-081 本物の一覧の受け持ちを G-008 にそろえる |
