@@ -20,7 +20,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' INT TERM
 
-# ① 版の点検（S-19・ADR 0008）: Python のコードを動かす前に、python3 の版を .python-version と比べる
+# ① 版の点検（S-19・ADR 0013）: Python のコードを動かす前に、python3 の版を .python-version と比べる
 sh scripts/check-python-version.sh
 
 test -s .ai/brief.md
