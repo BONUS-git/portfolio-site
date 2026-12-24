@@ -1,5 +1,5 @@
 #!/bin/sh
-# 版の点検（S-19・ADR 0008）。Python のコードを動かす前に、`python3` の版（主.副）を `.python-version` と比べる。
+# 版の点検（S-19・ADR 0013）。Python のコードを動かす前に、`python3` の版（主.副）を `.python-version` と比べる。
 # 使い方: check-python-version.sh [版のファイル] [python のコマンド]（省略時は .python-version と python3）
 # ファイルがない・形が違う・版が違うときは「版の点検: …」を出して 1 で終わる。
 set -u
