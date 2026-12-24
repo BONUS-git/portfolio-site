@@ -1,5 +1,5 @@
 # PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める
-状態: open
+状態: done
 M: M2
 種類: 設計の文書
 担当: ジョブ
@@ -25,7 +25,7 @@ IaC の細部（G-042）と一緒に決めるので、その決定のあとに�
 
 ## 受け入れ確認
 
-- [ ] `.ai/deploy/readiness.md` のリージョン・監視・戻し方が決定として書かれ、IaC の ADR とそろっている
-- [ ] `.ai/gaps.md` G-054 の理由の頭に `残りはない（PS-154）` がある
-- [ ] `.ai/roadmap.md` 4. にこのチケットの行がある
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/deploy/readiness.md` のリージョン・監視・戻し方が決定として書かれ、IaC の ADR とそろっている
+- [x] `.ai/gaps.md` G-054 の理由の頭に `残りはない（PS-154）` がある
+- [x] `.ai/roadmap.md` 4. にこのチケットの行がある
+- [x] `sh scripts/check.sh` が通る

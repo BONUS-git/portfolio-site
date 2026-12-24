@@ -461,3 +461,4 @@
 | PS-171 | なし | `.ai/tickets/PS-171-g083-req127-mock-check-place.md` | G-083 REQ-127 の点検の場所を S-24 にそろえる |
 | PS-172 | なし | `.ai/tickets/PS-172-g091-infra-declarations-check.md` | G-091 infra の置き場と秘密の値の点検を作る |
 | PS-173 | なし | `.ai/tickets/PS-173-g092-mock-updates-screen-check.md` | G-092 モックの updates.html の点検を足す |
+| PS-174 | なし | `.ai/tickets/PS-174-g095-verify-field-path-c4.md` | G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない |
