@@ -427,7 +427,7 @@
 | PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかの答えの反映 |
 | PS-138 | PS-152 | `.ai/tickets/PS-138-g023-adr0001-route-refs.md` | G-023 ADR 0001 の経路の参照を決まった経路にする |
 | PS-139 | なし | `.ai/tickets/PS-139-g031-bonus-send-trigger.md` | G-031 BONUS の送りのきっかけと枝の重なりを決める |
-| PS-140 | なし | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
+| PS-140 | PS-182 | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
 | PS-141 | なし | `.ai/tickets/PS-141-g033-branch-cleanup.md` | G-033 BONUS の作業の枝の後片づけを決める |
 | PS-142 | なし | `.ai/tickets/PS-142-g034-updates-no-limit.md` | G-034 updates.json の件数の上限を決める |
 | PS-143 | なし | `.ai/tickets/PS-143-g035-rebuild-idempotency.md` | G-035 取り込みのあとの実行の冪等性とやり直しを決める |
@@ -465,6 +465,7 @@
 | PS-175 | なし | `.ai/tickets/PS-175-g074-metrics-autonomy-test-defect-time.md` | G-074 Metrics の自律・テスト・不具合・時間の指標を実装する |
 | PS-176 | なし | `.ai/tickets/PS-176-g074-portfolio-only-pages-and-share.md` | G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる |
 | PS-177 | なし | `.ai/tickets/PS-177-oq003-answer-development-cost.md` | OQ-003 開発コスト（金額）を公開するかに答える |
+| PS-182 | なし | `.ai/tickets/PS-182-oq010-answer-leaked-value-history.md` | OQ-010 載せてはいけない値が履歴に入ったときの扱いに答える |
 | PS-178 | なし | `.ai/tickets/PS-178-g075-resume-separate-submission.md` | G-075 職務経歴書を別途出す一文と、置かない検査を足す |
 | PS-179 | なし | `.ai/tickets/PS-179-g075-m2-design-review-frame.md` | G-075 M2 のデザインレビューの節と観点の表の枠を作る |
 | PS-180 | PS-179, PS-181 | `.ai/tickets/PS-180-g075-m2-review-master-judgment.md` | G-075 デザインレビューの判定と、示し直した画面を確かめる |
