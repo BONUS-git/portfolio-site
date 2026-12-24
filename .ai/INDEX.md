@@ -459,3 +459,5 @@
 | PS-169 | PS-137 | `.ai/tickets/PS-169-g021-bonus-update-private-intake.md` | G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す |
 | PS-170 | なし | `.ai/tickets/PS-170-g090-req-pre068-send-after-close.md` | G-090 次の送りを両方の依頼が閉じたあとにそろえる |
 | PS-171 | なし | `.ai/tickets/PS-171-g083-req127-mock-check-place.md` | G-083 REQ-127 の点検の場所を S-24 にそろえる |
+| PS-172 | なし | `.ai/tickets/PS-172-g091-infra-declarations-check.md` | G-091 infra の置き場と秘密の値の点検を作る |
+| PS-173 | なし | `.ai/tickets/PS-173-g092-mock-updates-screen-check.md` | G-092 モックの updates.html の点検を足す |
