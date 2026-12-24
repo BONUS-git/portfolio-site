@@ -1,5 +1,5 @@
 # PS-134 G-006 BONUS が集める範囲（Development の一覧）を書く
-状態: open
+状態: done
 M: M2
 種類: 設計の文書
 担当: ジョブ
@@ -28,8 +28,8 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `docs/bonus-update.md` に、集める範囲と名前を伏せる書き方と非公開の URL を載せない決まりが書かれている
-- [ ] 架空の 2 件以上（名前を伏せた 1 件を含む）が通り、非公開の URL を含むものが断られるテストがあり、`sh scripts/check.sh` から動く
-- [ ] `.ai/gaps.md` G-006 の理由の頭に `残りはない（PS-134）` がある
-- [ ] `.ai/roadmap.md` 4. にこのチケットの行があり、TC の番号が書かれている
-- [ ] `sh scripts/check.sh` が通る
+- [x] `docs/bonus-update.md` に、集める範囲と名前を伏せる書き方と非公開の URL を載せない決まりが書かれている
+- [x] 架空の 2 件以上（名前を伏せた 1 件を含む）が通り、非公開の URL を含むものが断られるテストがあり、`sh scripts/check.sh` から動く
+- [x] `.ai/gaps.md` G-006 の理由の頭に `残りはない（PS-134）` がある
+- [x] `.ai/roadmap.md` 4. にこのチケットの行があり、TC の番号が書かれている
+- [x] `sh scripts/check.sh` が通る

@@ -15,10 +15,12 @@ from pathlib import Path
 from tools.verify.rules import find_credentials
 from tools.verify.rules_c4_c6 import find_home_paths, find_internal_hosts, find_private_addresses
 
-# (見出し, 節の中に必須の語)。TC-038 は最初の 4 つ、TC-019 は最後の 1 つ
+# (見出し, 節の中に必須の語)。TC-038 は「置き場」「形」「検査の動かし方」「作業の枝と取り込みの依頼」、
+# TC-072 は「集める範囲（Development）」、TC-019 は最後の 1 つ
 SECTIONS = (
     ("## 置き場", ("content/", "S-15")),
     ("## 形", ("schema/", "content/updates.json", "追記", "passed")),
+    ("## 集める範囲（Development）", ("OQ-006", "FR-034", "名前を伏せ", "URL", "G-008")),
     ("## 検査の動かし方", ("DENY_LIST_FILE", "python3 -m tools.verify", "sh scripts/check.sh")),
     ("## 作業の枝と取り込みの依頼", ("bonus/update-<YYYYMMDD-HHMM>", "CHECK_PR_BASE")),
     ("## マスターが確かめる項目と範囲", ("C3", "C6", "C7", "OQ-005", "すべての更新")),
