@@ -341,6 +341,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-006） | PS-179 | TC-082 |
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
 | PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | なし |
+| PS-146 G-041 図と空の文書の点検に通る形と失敗する形のテストを足す | M2（`.ai/gaps.md` G-041・`tests/test_tc086_doc_and_diagram_checks.py`。`scripts/check.sh` は変えない） | なし | TC-086 |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
