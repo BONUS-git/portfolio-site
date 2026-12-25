@@ -8,9 +8,8 @@
   `<link>` の `href`・`@import`・絶対 URL の `url(`）・`<iframe`/`<object`/`<embed`/`<base`・内部への接続先（C4 の規則）がない
 - 全ページのタイトル・説明・OGP（`og:title`・`og:description`・`og:url`・`og:image`）があり、`og:url` と `og:image` は
   同じホストの `https://`、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png`（`..` なし）
-- `--require-og-image`（`check(require_og_image=True)`。TC-041）: 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が
-  普通のファイルである（ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行）。画像（G-057）が置かれたあと、
-  `scripts/check.sh` と `scripts/build-site.sh` の呼び出しに足す（G-060）
+- 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである
+  （ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行。TC-041・G-060）
 """
 import os
 import re
@@ -125,8 +124,8 @@ def _file_bad(path):
     return suffix == ".html" and _ogp_bad(scan)
 
 
-def check(dist_dir, require_og_image=False):
-    """失敗の行の一覧。require_og_image=True（`--require-og-image`。G-060）は、`og:image` のファイルの実在も確かめる。"""
+def check(dist_dir):
+    """失敗の行の一覧。`og:image` のファイルの実在も確かめる。"""
     root = Path(dist_dir)
     failed = set()
     for name in REQUIRED:
@@ -144,7 +143,7 @@ def check(dist_dir, require_og_image=False):
                     failed.add(str(p))
             except OSError:
                 failed.add(str(p))
-            if require_og_image and p.suffix.lower() == ".html" and not os.path.islink(p):
+            if p.suffix.lower() == ".html" and not os.path.islink(p):
                 try:
                     image = _og_image_path(p)
                 except OSError:

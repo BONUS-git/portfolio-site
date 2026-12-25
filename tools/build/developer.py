@@ -1,6 +1,6 @@
 """Developer（developer.html）の生成（標準ライブラリだけ）。
 
-出どころ: `developer.json`（表示名・年数・領域・役割・工程・開発経験・リード・技術スタック・強みと関心。.ai/db.md 3.1）・
+出どころ: `developer.json`（表示名・連絡先（https のリンクだけ。ADR 0010。`mailto:`・`tel:` を作る経路は持たない）・年数・領域・役割・工程・開発経験・リード・技術スタック・強みと関心。.ai/db.md 3.1）・
 `overview.json`（稼働の状態）・`templates/site.json`（ナビ）。公開前検証を通ったあとのデータを読む。並びはファイルの順。
 頭文字は表示名の最後の語の 1 文字目 [assumed]。
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
-from tools.build.render import render_file
+from tools.build.render import Markup, render_file
 
 
 def _initial(name):
@@ -35,7 +35,10 @@ def build_developer(content_dir, templates_dir):
 
     main = render_file(
         Path(templates_dir) / "developer.html", "templates/developer.html",
-        initial=_initial(data["name"]), name=data["name"], years=data["years"], areas="・".join(data["areas"]),
+        initial=_initial(data["name"]), name=data["name"],
+        contacts=Markup("・".join(partial(templates_dir, "contact-link", label=c["label"], url=c["url"])
+                                 for c in data["contacts"])),
+        years=data["years"], areas="・".join(data["areas"]),
         bonus_role=join(partial(templates_dir, "comp", role=r["title"], description=r["text"])
                         for r in data["bonus_role"]),
         phases=join(partial(templates_dir, "phase-row", phase=p["phase"], years=p["years"], summary=p["summary"])

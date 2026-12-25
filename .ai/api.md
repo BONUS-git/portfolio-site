@@ -8,9 +8,9 @@ M1 のサイトで、処理と責務をどの層に分け、層と層の境界�
 ## 1. 前提
 
 - `.ai/architecture.md`（2. 構成・3. 技術選定）
-- ADR 0011（Web の静的サイトを Python 3.12 の標準ライブラリで作る）。ADR 0002・0005・0008 は `置き換え（→ 0005）`・
-  `置き換え（→ 0008）`・`置き換え（→ 0011）` なので、その決定（外の依存のない生成で作る静的サイト）は ADR 0011 に引き継がれたものとして 0011 を引く
-- ADR 0007（更新はレポジトリへのコミット。公開用 API は作らない）・ADR 0009（公開の作業の外待ちを M2 に向ける）・
+- ADR 0013（静的サイトの Python 3.14 構成とビルドの確かめ）。ADR 0002・0005・0008・0011・0012 は `置き換え（→ 0005）`・
+  `置き換え（→ 0008）`・`置き換え（→ 0011）`・`置き換え（→ 0012）`・`置き換え（→ 0013）` なので、その決定（外の依存のない生成で作る静的サイト）は ADR 0013 に引き継がれたものとして 0013 を引く
+- ADR 0014（更新は非公開の置き場で受けて移す。公開用 API は作らない）・ADR 0009（公開の作業の外待ちを M2 に向ける）・
   ADR 0001（拒否の一覧はレポジトリの外）
 - `.ai/requirements.md`（FR-001〜FR-041・NFR-001〜NFR-015）
 - 書き方: 外部のサービスや製品は役割の名前で書く（OQ-004 の決定）。例の値は架空のもの（`example.invalid`・
@@ -21,9 +21,9 @@ M1 のサイトで、処理と責務をどの層に分け、層と層の境界�
 外に開く API はない。
 
 - 閲覧の API はない。閲覧は、静的ホスティング（役割の名前）が配る `dist/` のファイル（HTML・CSS・画像）を取ってくる
-  だけで、閲覧のときにサーバー側の処理もスクリプトもない（NFR-003・NFR-004・NFR-013・ADR 0011）
-- 書き込みの API はない。公開用データの更新は、BONUS がこのレポジトリの作業の枝へコミットして取り込みの依頼を出す
-  ことで行う（ADR 0007。公開用 API は作らない）
+  だけで、閲覧のときにサーバー側の処理もスクリプトもない（NFR-003・NFR-004・NFR-013・ADR 0013）
+- 書き込みの API はない。公開用データの更新は、BONUS が非公開の受け取りの置き場の作業の枝へコミットして取り込みの依頼を出し、
+  マスターが承認したものをこのレポジトリの作業の枝へ移すことで行う（ADR 0014。公開用 API は作らない）
 - 生成のときも外へ接続しない。DB を持たない（NFR-003・NFR-005・NFR-007）
 - そのため、層と層のやり取りは「コマンドの入口（引数・環境変数・終了の値・標準エラー）」と「ファイルの形（置き場と型）」
   だけで、この文書の「API」はこの 2 つを指す
@@ -46,6 +46,9 @@ FR の表で指すための区分（3.4）。
 - 入力: BONUS のコミット（`content/` の下だけ）と、ジョブの変更
 - 出力: 生成の処理（3.2）が読むファイル
 - しないこと: 内部 DB・内部 API の写しを置かない（FR-006）。生成物（`dist/`）を置かない
+- 決めたこと（G-034。決定。PS-142）: `content/updates.json` の件数には上限を置かない。古い記録も消さず・分けず・別のファイルに移さず、
+  末尾への追記だけにする。理由は、更新履歴（FR-029）と検証を通った記録（FR-030）を、あとから変えられない記録として残すため。
+  各ページの「最近の更新」は新しい 5 件なので、件数が増えても長くなるのは更新履歴のページだけ
 - `[assumed]` の決めごと:
   - 文字の符号は UTF-8。理由: 標準ライブラリの `json` と `pathlib` の既定で読め、BONUS 側も同じ形で書ける
   - セクションをまたぐ参照は 2 つ: `overview.json` の `metric_highlights`（抜粋する指標の ID の配列）と
@@ -62,7 +65,7 @@ FR の表で指すための区分（3.4）。
 
 ### 3.2 生成の処理（Python 標準ライブラリでのビルド）
 
-- 責務: データを検査し、通ったものだけから `dist/` を作り、`dist/` を検査する（ADR 0011・FR-019）
+- 責務: データを検査し、通ったものだけから `dist/` を作り、`dist/` を検査する（ADR 0013・FR-019）
 - 置き場: `tools/verify/`・`tools/build/`・`scripts/`
 - 入力: 3.1 のファイル・環境変数 `DENY_LIST_FILE`（拒否の一覧のファイルのパス。公開前検証の入口だけが読む）・`CHECK_PR_BASE`（3.3）
 - 出力: `dist/`（HTML・CSS・画像だけ）・終了の値・標準エラーの失敗の行
@@ -76,7 +79,7 @@ FR の表で指すための区分（3.4）。
 | `python3 -m tools.verify --dist dist` | `--dist` の値の場所（`scripts/build-site.sh` は `dist/`、`scripts/check.sh` は一時の場所）。`DENY_LIST_FILE` は読まない | 終了の値・失敗の行 | architecture.md の決定 |
 | `python3 -m tools.build content dist` | `content/`・`templates/`・`assets/`（`DENY_LIST_FILE` は読まない） | 2 つめの引数の場所（`scripts/build-site.sh` は `dist/`、`scripts/check.sh` は一時の場所） | `[assumed]` 公開前検証の入口と同じモジュールの実行の形にそろえる。出力先を引数にして、`scripts/check.sh` が `dist/` を作らずに生成を確かめられるようにする |
 | `scripts/build-site.sh` | `content/`・`schema/`・`templates/`・`assets/`・`DENY_LIST_FILE`（`tools.verify content` に渡す） | 検査を通った `dist/`。失敗なら `dist/` を消す | architecture.md の決定 |
-| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（S-15）と `content/updates.json` の追記だけの点検（S-23。`python3 -m tools.verify.append_only <分かれ目の写し> <今のファイル>`。失敗は `S-23: content/updates.json: 追記だけ` の 1 行）（どちらも `CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査（直後にデザインの点検 `python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$tmp/dist"`。`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-063・TC-065。12 枚のスクリーンショットは、どれも置かれていなければ TC-061 と同じ点検、1 枚でも置かれていれば TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。置かれたあと PS-097 が `--require-shots` に替える。背景の画像は、`assets/background.jpg` があればモックの画像とバイトが同じ（TC-063。ないときは通す）。マスターが置いたあと `--require-background`（TC-064）は PS-093 が足す。固定の点検で `CHECK_SELFTEST=0` でも飛ばさない。失敗は `デザインの点検が失敗した` と、`TC-0NN: <相対パス>: <項目>` の行だけ）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）。最初の固定の点検の段（S-01・S-02・S-16・S-17 と同じ段。`CHECK_SELFTEST=0` でも飛ばさない）に S-22: `python3 -m tests.check_bonus_doc docs/bonus-update.md` が、手順の文書の節と必須の語・文書に認証情報・ホームの絶対パス・ホスト名・URL がないことを確かめる（TC-038・TC-019。失敗は `S-22: 手順の文書の点検が失敗した` と、文書のパスと項目の行だけ）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
+| `scripts/check.sh` | `.python-version`・`content/`・`schema/`・`templates/`・`assets/`・テスト（外から `DENY_LIST_FILE` を受けない。自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を `tools.verify content` に渡す）。段は ① 版の点検（最初。`scripts/check-python-version.sh`）→ ② `content/` の外の点検（S-15）と `content/updates.json` の追記だけの点検（S-23。`python3 -m tools.verify.append_only <分かれ目の写し> <今のファイル>`。失敗は `S-23: content/updates.json: 追記だけ` の 1 行）（どちらも `CHECK_PR_BASE` があるとき）→ ③ 公開前検証（`python3 -m tools.verify content`。型にない欄・足りない欄は親の欄のパスを出す。C1〜C7 を動かす）→ ④ 一時の場所へのページの生成 → ⑤ その場所への `--dist` の検査（直後にデザインの点検 `python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$tmp/dist"`。`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-063・TC-065。12 枚が置かれた今、この呼び出しは TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。本物のレポジトリの TC-039 は `tests/test_tc039_compare_rows.py` の `test_tc039_real_repo_all_twelve_shots` も `run_tests` から確かめる。背景の画像は、`assets/background.jpg` があればモックの画像とバイトが同じ（TC-063。ないときは通す）。`--require-background`（TC-064）は、本物のレポジトリを `test_tc064_real_repo_background_matches_mock` が `scripts/check.sh` の `run_tests` から確かめる。固定の点検で `CHECK_SELFTEST=0` でも飛ばさない。失敗は `デザインの点検が失敗した` と、`TC-0NN: <相対パス>: <項目>` の行だけ）→ `scripts/checks/` の点検（S-24 モックの点検。TC-074。失敗は `S-24: <パス>: <項目>（<行の番号> 行）` の行だけ）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests`。JUnit XML を `test-results/` に。続けて `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml` が、C1〜C7 のテストの一覧の全部が動いたこと・skip がないことを確かめる。TC-018）。最初の固定の点検の段（S-01・S-02・S-16・S-17 と同じ段。`CHECK_SELFTEST=0` でも飛ばさない）に S-22: `python3 -m tests.check_bonus_doc docs/bonus-update.md` が、手順の文書の節と必須の語・文書に認証情報・ホームの絶対パス・ホスト名・URL がないことを確かめる（TC-038・TC-019・TC-072。失敗は `S-22: 手順の文書の点検が失敗した` と、文書のパスと項目の行だけ）（`.ai/architecture.md` 2.1・`.ai/async.md` 3.3） | `check: ok` か失敗。一時の場所は `trap` で消し、`dist/` は作らない | 既存 |
 
 `[assumed]` の決めごと:
 
@@ -87,10 +90,11 @@ FR の表で指すための区分（3.4）。
   「拒否の一覧の渡し方」の行と同じ条件）
 - `scripts/check.sh` は外から `DENY_LIST_FILE` を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を
   `tools.verify content` に渡す。環境変数なしで `sh scripts/check.sh` を動かしても（秘書の CI・手元）通る。
-  理由: 送るたびの実行（検証の 2）は偽の一覧で動かす決まり（ADR 0007）で、外の値に頼らずネットワークなしで通す（`CLAUDE.md`）
+  理由: 送るたびの実行（検証の 2）は偽の一覧で動かす決まり（ADR 0014）で、外の値に頼らずネットワークなしで通す（`CLAUDE.md`）
 - 終了の値は、0 が通る、1 が検査で見つけた、2 が使い方の誤り（引数・環境変数・読めない `DENY_LIST_FILE` など、
   検査の対象でない入力のファイル。`content/` の中の読めないファイルは 1、下の項目）。理由: 呼ぶ側の台本が
-  「データの直し」と「動かし方の直し」を分けられる。どちらも 0 でないので失敗として止まる
+  「データの直し」と「動かし方の直し」を分けられる。どちらも 0 でないので失敗として止まる。
+  想定外の例外は `tools.verify: 想定外の失敗` の 1 行と終了の値 1（traceback と絶対パスは出さない。TC-084）
 - 失敗の出力は 1 件 1 行 `<ファイル>: <欄のパス>: <項目>`（項目は C1〜C7・スキーマ・dist・生成）にし、見つけた値は出さない。
   行は ファイル → 欄のパス → 項目（C1〜C7・スキーマ の順）で並べる（`run()` の最後で並べ替える。TC-015）。
   理由: 自動の実行のログは公開されうる（architecture.md 3. の「検査の失敗の出力」）
@@ -105,15 +109,15 @@ FR の表で指すための区分（3.4）。
     `<a href>` の外へのリンクは許す
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
-  - `python3 -m tools.verify --dist <dir> --require-og-image`（3 つの引数の形だけ。ほかは 2）は、上に加えて、各 HTML の `og:image` が指す
-    ファイル（そのページのフォルダの下の名前）が普通のファイルであることを確かめる。ない・ディレクトリ・記号リンクは
-    `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。画像（G-057）が置かれたあと `scripts/check.sh`・`scripts/build-site.sh` の呼び出しに足す（G-060）
+  - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
+    `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。`--dist <dir>` の 2 つの引数の形だけ（ほかは終了の値 2）
 - ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
   `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
   ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`
 - `python3 -m tools.build <content> <出力先>`（`tools/build/`）の終了の値は、0 が生成した、1 が生成の失敗、2 が使い方の誤り
   （引数が 2 つでない・`-` で始まる・`content` がディレクトリでない・出力先が空でない既存の場所）。失敗の行は
-  `<ファイル>: <欄のパス>: 生成`（値は出さない）。テンプレートに足りない値、`metric_highlights`・`status.metrics` の ID が `metrics.json` にない、
+  `<ファイル>: <欄のパス>: 生成`（値は出さない）。想定外の例外は `tools.build: 想定外の失敗` の 1 行と終了の値 1
+  （traceback と絶対パスは出さない。TC-084）。テンプレートに足りない値、`metric_highlights`・`status.metrics` の ID が `metrics.json` にない、
   本文のリンクが `https://` と同じサイトの相対のパス以外（`javascript:`・`http:`・`//`・`/`・`..`）、は生成の失敗にする `[assumed]`
   （S-13。TC-020・TC-057）。ページはすべてメモリで作ってから書く。`templates/`・`assets/` の場所はレポジトリの中に固定し、
   時刻とネットワークは読まない
@@ -154,6 +158,7 @@ FR の表で指すための区分（3.4）。
   C3 は一覧の語が本文に部分の文字列として含まれること。C1 の関数 `find_credentials` は当たった範囲 `(開始, 終了)` だけを
   返し（値は返さない）、PS-033（S-16）が呼ぶ。この返す形が C1 の関数の正本で、部品の TC は TC-055（PS-070）
 - C4〜C6 は、C1〜C3 のあとに同じ場所（上と同じ範囲）へ C4 → C5 → C6 の順でかける `[assumed]`（`tools/verify/check_c4_c6.py`。
+  走査（JSON の文字列を欄のパスつきで返す・本文のファイルを回す）は C1〜C3 と共通の `tools/verify/walk.py` にある。
   読む範囲と読む JSON（スキーマで落ちたものも含む）は C1〜C3 と同じ `layout.text_files()` で、置けないものは `layout.py`、UTF-8 で読めない本文は C1〜C3 の側が `スキーマ` で断るので、ここでは飛ばす）。規則の正本は
   `tools/verify/rules_c4_c6.py` で、どの関数も当たった範囲だけを返す（NFKC に直してから照らす）`[assumed]`:
   - C4: 利用者のホームを含む絶対パス（macOS・Linux のホーム直下の段にユーザー名が続く形・root のホーム・ドライブ付きの `Users` の段にユーザー名が続く形。
@@ -210,7 +215,14 @@ FR の表で指すための区分（3.4）。
 - 責務: 生成の処理（3.2）を、出来事をきっかけに動かす。あわせて、この層の「レポジトリの外の部分」として、
   BONUS 側の収集と生成（公開用データを作り、検証の 1 を通して作業の枝へ送る。M2・G-008・G-031）を含む（FR-034・FR-040）。
   M1 では、時刻で動く処理（定時の実行）をこのレポジトリに置かない
-  `[assumed]`。理由: 更新は BONUS のコミットで起き（ADR 0007）、データが変わらなければ作り直す必要がない
+  `[assumed]`。理由: 更新は BONUS のコミットで起き（ADR 0014）、データが変わらなければ作り直す必要がない
+- 送りのきっかけと枝の重なり（G-031。決定。PS-139）: BONUS の作業の区切りで送り、時刻で送る定時の送りは置かない。
+  作業の区切りごとに作業の枝を 1 つ（`bonus/update-<YYYYMMDD-HHMM>`）にし、開いている取り込みの依頼は同時に 1 つまでにする
+  （ADR 0014 の経路は 2 段なので、非公開の受け取りの置き場の依頼と、公開レポジトリの取り込みの依頼の両方を数える）。
+  次の枝を切ってよいのは、前の区切りの置き場の依頼も公開レポジトリの依頼も閉じて、置き場の主の枝を公開の主の枝に
+  合わせ直したあと。待つ区切りは終わった順に 1 つずつ送る。
+  理由: 公開の主の枝と `updates.json` の分かれ目がずれず、追記がぶつからない。追記だけの決まりと S-23 を崩さない。
+  ADR 0014 の送る経路の細部を決めるだけで決定は変わらないので、ADR は足さない。詳細は `docs/bonus-update.md`
 - 入力: 送り・取り込みの依頼・主の枝への取り込みの出来事と、自動の実行の定義が渡す値
 - 出力: 生成の処理の終了の値。取り込みのあとの実行では配信する `dist/`
 - しないこと: 自動の実行の定義をジョブが書く・変える（`CLAUDE.md`）。レポジトリの中の実行（検証の 2・3）は公開用データを書き換えない
@@ -220,13 +232,14 @@ FR の表で指すための区分（3.4）。
 | 実行 | きっかけ | 動かすもの | いつの M か |
 |---|---|---|---|
 | 送るたびの実行（検証の 2） | 送り・取り込みの依頼 | `scripts/check.sh`（版の点検・偽の一覧での公開前検証・一時の場所へのページの生成と `--dist` の検査・テスト）。取り込みの依頼なら `CHECK_PR_BASE` で `content/` の外の点検 | M1。`CHECK_PR_BASE` を渡す設定は M2 の `[外待ち]`（ADR 0009。G-030） |
-| 取り込みのあとの実行（検証の 3） | 主の枝への取り込み | 本物の一覧で `scripts/build-site.sh`、通れば配信 | M2（G-022・G-035） |
-| BONUS 側の収集と生成 | BONUS の作業の区切り | 公開用データを作り、検証の 1 を通して作業の枝へ送る | M2・このレポジトリの外（G-008・G-031・G-036） |
+| 取り込みのあとの実行（検証の 3） | 主の枝への取り込み | 本物の一覧で `scripts/build-site.sh`、通れば配信。冪等性とやり直しは `.ai/async.md` 3.2（G-035。決定。PS-143） | M2（G-022） |
+| BONUS 側の収集と生成 | BONUS の作業の区切りごとに作業の枝を 1 つ（開いている取り込みの依頼は、置き場と公開レポジトリの両方を合わせて同時に 1 つまで） | 公開用データを作り、検証の 1 を通して作業の枝へ送る | M2・このレポジトリの外（G-008・G-031・G-036） |
 
 - 何度動かしても結果が変わらない: どの実行もレポジトリの状態だけから決まり（3.2 の同じ入力から同じ `dist/`）、
   前の実行の結果に頼らない。失敗したら、直したコミットでもう一度動かす。失敗と止める合図（EXIT・INT・TERM）では
   `scripts/build-site.sh` が `dist/` を消す。強制終了では半分の `dist/` が残りうるので、`dist/` を使う側は終了の値が 0 の
-  ときだけ使い、半分の結果を配信しない（FR-019・`.ai/async.md` 3.2）
+  ときだけ使い、半分の結果を配信しない（FR-019・`.ai/async.md` 3.2）。取り込みのあとの実行は、終了の値が 0 のときだけ
+  配信の写しを丸ごと置き換え、重なったら主の枝の先頭のコミットの結果だけを配る（`.ai/async.md` 3.2）
 
 ### 3.4 画面のみ
 
@@ -299,9 +312,7 @@ FR の表で指すための区分（3.4）。
 
 M1 の外の細部と外の作業を待つものは、`.ai/gaps.md` の行に置く。
 
-- BONUS 側で送りを始めるきっかけと、作業の枝が重なったときの `updates.json` の扱い: M2（G-031）
 - 取り込みのあとの実行・保護した実行の場・主の枝の保護: M2（G-022）
 - 取り込みの依頼の実行で `CHECK_PR_BASE` を渡す設定: M2 の `[外待ち]`（ADR 0009。G-030）
-- 取り込みのあとの実行と配信の冪等性とやり直し: M2（G-035）
 - BONUS 側の収集・生成・送りの冪等性とやり直し: M2・このレポジトリの外（G-036）
 - 本物の拒否の一覧を変えたときに公開中のデータを照合し直す処理: M2（G-037）

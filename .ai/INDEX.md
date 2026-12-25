@@ -38,9 +38,10 @@
 |---|---|---|---|
 | マスターの構想の原文 | なし | `.ai/brief.md` | マスターの構想の原文（変えない） |
 | M1 で作るもの・入れないもの | `.ai/diagrams/usecase-site.md` | `.ai/mvp.md`（中心の体験・M1 に入れる機能 F-01〜F-13・入れない機能） | MVP の定義 |
+| 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` | なし |
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
-| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-041・NFR-001〜NFR-015） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-052・NFR-001〜NFR-015） |
 | F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
@@ -85,13 +86,18 @@
 | 置き換えた前の構成の決定（CI の `python3` を M1-2 の前提にしていた版） | なし | `.ai/adr/0005-static-site-python-stdlib.md` | ADR 0005 Web の静的サイトを Python 3.12 の標準ライブラリで作る（置き換え（→ 0008）） |
 | 置き換えた前の F-10 の外待ちの決定（OQ-007・OQ-009 が要回答だったときの参照の版） | なし | `.ai/adr/0003-external-waits-outside-m1-done.md` | ADR 0003 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0006）。0006 は置き換え（→ 0009）） |
 | 置き換えた前の更新の方式の決定（OQ-007 の暫定と ADR 0002 を参照していた版） | なし | `.ai/adr/0004-update-by-commit-to-repo.md` | ADR 0004 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0007）） |
-| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0011-static-site-python-stdlib-build-site.md`（決定の端末・部品・技術） | ADR 0011 Web の静的サイトを Python 3.12 の標準ライブラリで作る |
+| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の端末・部品・技術） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ |
+| 置き換えた前の端末と部品の構成の決定（処理系が Python 3.12 系だった版） | なし | `.ai/adr/0012-static-site-python-stdlib-check-build.md` | ADR 0012（置き換え（→ 0013）） |
 | 置き換えた前の端末と部品の構成の決定（ビルドの入口が `scripts/build.sh` だった版） | なし | `.ai/adr/0008-static-site-python-stdlib.md` | ADR 0008（置き換え（→ 0011）） |
+| 置き換えた前の端末と部品の構成の決定（確かめの入口 `scripts/build.sh` を置かず、CI の build の段を飛ばした版） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md` | ADR 0011（置き換え（→ 0012）。0012 は置き換え（→ 0013）） |
+| ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0013・`.ai/environment.md` 4. |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
 | Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0010-developer-contact-https-links-only.md`（決定・影響） | ADR 0010 Developer の連絡先は https のリンクだけにする |
-| ビルドの入口の名前（`scripts/build-site.sh`。確認の環境の決まった形が `build.sh` を一覧なしで動かすので、その名前にしない） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md`（決定・影響） | ADR 0011 Web の静的サイトを Python 3.12 の標準ライブラリで作る（ADR 0008 を置き換え） |
+| ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
-| BONUS からの更新の方式・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0007-update-by-commit-to-repo.md`（決定・理由の比べの表・影響） | ADR 0007 公開用データの更新はレポジトリへのコミットで行う |
+| BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
+| IaC の細部（宣言のファイルの置き場 `infra/`・道具の選定の条件・適用する者と場所） | なし | `.ai/adr/0015-iac-declarations-in-infra-dir.md`（決定・影響） | ADR 0015 配信の設定は infra/ の宣言のファイルで持つ |
+| 置き換えた前の更新の方式の決定（承認の前の更新が公開レポジトリで読めた版） | なし | `.ai/adr/0007-update-by-commit-to-repo.md` | ADR 0007 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0014）） |
 
 ## デザイン
 
@@ -106,35 +112,38 @@
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
 | マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
-| 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。TC-061・TC-039） |
-| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場（PS-081。撮る作業は G-059。依頼は PS-123。PS-097） |
+| 生成したページとモックの比べ（ページ × PC・スマートフォン） | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ） | モックとの比べの表（PS-081。「撮った」は全行 `済み`。TC-061・TC-039） |
+| 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場と撮り方（PS-081。12 枚は PS-097 の `shoot` で撮った。G-059） |
+| 比べのスクリーンショット 12 枚（6 ページ × PC・スマートフォン） | なし | `.ai/design/shots/`（`<slug>-pc.png`・`<slug>-sp.png`。slug は `overview`・`development`・`metrics`・`architecture`・`developer`・`updates`） | 秘書が撮った画面（PS-097。TC-039） |
 
 ## 図
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0008・0009・0007・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0011・0007・0001・0009・確かめた M: M1） |
-| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0011・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0007・0009・0001・0011・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0009・0014・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0014・0001・0009・確かめた M: M1） |
+| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0013・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0013・確かめた M: M1） |
 
 ## 運用の手順
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0007） |
+| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
 
 ## 確かめの台本とテスト
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。`scripts/checks/` の点検（S-24）を名前の順に動かす。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| モックの点検 S-24（`<script`・`on*=`・`javascript:`・外への読み込み・記号リンクがない。`scripts/check.sh` の `scripts/checks/` の段） | なし | `scripts/checks/mock-safety.sh` | コード（TC-074。PS-135・G-018） |
+| モックの点検の通る形と失敗する形 | なし | `tests/test_tc074_mock_safety.py` | テスト（TC-074。PS-135） |
 | デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・背景の画像のバイト・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-002・TC-061・TC-040・TC-039・TC-063・TC-064。PS-081・PS-093・PS-097） |
 | デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py`・`tests/test_tc063_background_parts.py`・`tests/test_tc064_background_required.py`・`tests/test_tc065_shots_once_placed.py` | テスト（TC-001・TC-002・TC-061・TC-039・TC-040・TC-063・TC-064・TC-065。PS-081・PS-093・PS-097） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
-| S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py`・`tests/test_tc043_dist_boundary.py`（受け口の設定のファイル名） | テスト（TC-046・TC-047・TC-043。PS-033・PS-082） |
+| S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py`・`tests/test_tc043_dist_boundary.py`（受け口の設定のファイル名）・`tests/test_tc067_repo_scan_names.py`（名前の扱い。PS-111） | テスト（TC-046・TC-047・TC-043・TC-067。PS-033・PS-082・PS-111） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
-| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019。PS-080） |
+| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019・TC-072。PS-080・PS-134） |
 | 手順の文書の点検の通る形と失敗する形 | なし | `tests/test_tc038_bonus_update_doc.py`・`tests/test_tc019_master_review_doc.py` | テスト（TC-038・TC-019。PS-080） |
 | 費用の見込みの点検（節の見出し・3 つの費用の月額と前提・案 A・BONUS 側の費用を入れない旨・実在の名前の形） | なし | `tests/check_cost_doc.py` | コード（TC-044・TC-045。PS-083） |
 | 費用の見込みの点検の通る形と失敗する形 | なし | `tests/test_tc044_cost_estimate.py`・`tests/test_tc045_cost_premise.py` | テスト（TC-044・TC-045。PS-083） |
@@ -151,8 +160,8 @@
 | 環境の計画の表の落ちる例（データの行がない） | なし | `tests/fixtures/environment.no-rows.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（確かめ方が `--version` でない） | なし | `tests/fixtures/environment.no-version.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（待つチケットの形が違う） | なし | `tests/fixtures/environment.bad-ticket.md` | 偽のファイル（S-18） |
-| 処理系の版の点検（Python のコードの前に動く） | なし | `scripts/check-python-version.sh` | 確かめの台本（S-19。TC-049。ADR 0011） |
-| 処理系の版の固定 | なし | `.python-version` | 版の固定（`3.12` の 1 行。ADR 0011） |
+| 処理系の版の点検（Python のコードの前に動く） | なし | `scripts/check-python-version.sh` | 確かめの台本（S-19。TC-049。ADR 0013） |
+| 処理系の版の固定 | なし | `.python-version` | 版の固定（`3.14` の 1 行。ADR 0013） |
 | Python のテストの台本（JUnit XML を `test-results/` に） | なし | `tests/run_tests.py` | テストの台本（TC-053） |
 | テストの共通の部品 | なし | `tests/support.py` | テストの部品 |
 | `content/` の 6 つの JSON と本文の存在 | なし | `tests/test_tc003_content_files.py` | テスト（TC-003） |
@@ -172,7 +181,10 @@
 | `content/` に置けるものの点検（知らないファイル・記号リンクを断る） | なし | `tools/verify/layout.py` | コード（PS-095。S-11。`.ai/api.md` 3.2） |
 | `content/` の知らないファイルと記号リンクのテスト | なし | `tests/test_tc059_content_unknown_files.py` | テスト（TC-059。PS-095） |
 | スキーマで落ちた JSON の C1〜C6 のテスト | なし | `tests/test_tc066_schema_failed_texts.py` | テスト（TC-066。PS-110） |
-| ビルドの入口の名前のテスト（`scripts/build.sh` がない） | なし | `tests/test_tc069_build_entry_name.py` | テスト（TC-069。PS-121） |
+| ビルドの入口の形のテスト（`build-site.sh`・`build.sh` が通常のファイル） | なし | `tests/test_tc069_build_entry_name.py` | テスト（TC-069。PS-121・PS-124） |
+| ビルドの確かめのテスト（偽の一覧・処理系の選び方・`dist/` に触らない） | なし | `tests/test_tc070_check_build.py` | テスト（TC-070。PS-124。S-12） |
+| Development の一覧の範囲のテスト（名前を伏せた架空の 2 件・URL の欄と内部のホストの URL を断る） | なし | `tests/test_tc071_development_projects_scope.py` | テスト（TC-071。PS-134。G-006） |
+| 集める範囲の節の点検のテスト（`docs/bonus-update.md`） | なし | `tests/test_tc072_bonus_collect_scope_doc.py` | テスト（TC-072。PS-134。G-006） |
 | `content/updates.json` の追記だけの点検 S-23（`scripts/check.sh` の ②。分かれ目の記録の列が先頭に残る） | `.ai/diagrams/sequence-m1-update-receive.md` | `tools/verify/append_only.py` | コード（PS-096。S-23。`.ai/security.md` 6.） |
 | S-23 の通る形と失敗する形 | なし | `tests/test_tc060_updates_append_only.py` | テスト（TC-060・TC-062。PS-096） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
@@ -184,17 +196,19 @@
 | C5・C6 の偽陽性（今の `content/`・テンプレート・CSS）のテスト | なし | `tests/test_tc056_c5_c6_false_positives.py` | テスト（TC-056。PS-090） |
 | C4（内部の接続先・ホームを含む絶対パス）・C5（内部チケット）・C6（構成の細部）の規則 | なし | `tools/verify/rules_c4_c6.py` | コード（PS-071。S-07〜S-09。`find_home_paths` は PS-033 の `tools/verify/repo_scan.py` が呼ぶ。`.ai/api.md` 3.2） |
 | C4〜C6 をかける場所（JSON の文字列・`content/text/`） | なし | `tools/verify/check_c4_c6.py` | コード（PS-071。`.ai/api.md` 3.2） |
+| C1〜C6 の走査の土台（JSON の文字列を欄のパスつきで返す・本文のファイルを回す） | なし | `tools/verify/walk.py` | コード（PS-155。G-064。`.ai/api.md` 3.2） |
+| 走査の土台の部品のテスト | なし | `tests/test_tc075_verify_walk.py` | テスト（TC-075。PS-155） |
 | C4〜C6 のテスト | なし | `tests/test_tc012_internal.py`・`tests/test_tc013_tickets.py`・`tests/test_tc014_config.py` | テスト（TC-012〜TC-014） |
 | C7（Metrics の定義・期間・測定区分・未計測と計測中の値）の検査 | なし | `tools/verify/check_c7.py` | コード（PS-072。S-10。`.ai/api.md` 3.2） |
 | C7 のテスト | なし | `tests/test_tc015_metrics.py` | テスト（TC-015） |
-| C1〜C7 のテストの一覧 | なし | `tests/verify-tests.tsv` | データ（TC-018。PS-072） |
-| テストの一覧の点検（`scripts/check.sh` ⑥） | なし | `tests/check_test_list.py` | コード（TC-018。PS-072） |
+| C1〜C7 のテストの一覧 | なし | `tests/verify-tests.tsv` | データ（TC-018。PS-072・PS-131） |
+| テストの一覧の点検（`scripts/check.sh` ⑥） | なし | `tests/check_test_list.py` | コード（TC-018。PS-072・PS-131） |
 | テストの一覧の点検のテスト | なし | `tests/test_tc018_test_list.py` | テスト（TC-018） |
 | 型の検査のパッケージ | なし | `tools/verify/__init__.py` | コード（空） |
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`--require-og-image` で `og:image` の実在も確かめる。呼び出しへの組み込みは G-060。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`.ai/api.md` 3.2） |
 | SEO・OGP と公開の境界のテスト | なし | `tests/test_tc041_ogp.py`・`tests/test_tc042_dist_internal.py`・`tests/test_tc043_dist_boundary.py` | テスト（TC-041〜TC-043。PS-082） |
 
 ## ページの生成（ビルド）
@@ -202,6 +216,7 @@
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
 | ビルドの入口（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査。失敗で `dist/` を消す） | なし | `scripts/build-site.sh` | 確かめの台本（PS-073。S-12。`.ai/api.md` 3.2） |
+| ビルドの確かめの入口（CI の macOS の build の段が動かす。偽の一覧で一時の木に `build-site.sh` を動かし、出力を捨てる） | なし | `scripts/build.sh` | 確かめの台本（PS-124。S-12。ADR 0013） |
 | ページの生成の入口 `python3 -m tools.build content <出力先>` | なし | `tools/build/__main__.py` | コード（PS-073。`.ai/api.md` 3.2） |
 | テンプレートの値の埋め込み（HTML のエスケープ） | なし | `tools/build/render.py` | コード（PS-073。S-13） |
 | 本文の Markdown の変換（リンクの規則） | なし | `tools/build/markdown.py` | コード（PS-073。S-13） |
@@ -213,8 +228,10 @@
 | Architecture の本文のテンプレートと部品（役割・使用技術・境界の項目・設計判断） | なし | `templates/architecture.html`・`templates/partials/comp.html`・`chip.html`・`bound-item.html`・`decision.html` | テンプレート（PS-076） |
 | Architecture の確かめ（6 項目・構成図の SVG・箱の数・C4/C6 と製品名の語） | なし | `tests/test_tc029_architecture_page.py`・`tests/test_tc030_architecture_abstraction.py` | テスト（TC-029・TC-030。PS-076） |
 | Developer（`developer.html`）の生成 | なし | `tools/build/developer.py` | コード（PS-077。FR-027・FR-028。欄は `.ai/db.md` 3.1） |
-| Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`） | テンプレート（PS-077） |
-| Developer の確かめ（8 つの枠・表示名・連絡先なし・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077） |
+| Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`。連絡先のリンクは `contact-link.html`） | テンプレート（PS-077・PS-131） |
+| Developer の確かめ（8 つの枠・表示名・連絡先の https のリンク・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077・PS-131） |
+| Developer の連絡先の型の確かめ（https のほかを断る・0 件・メールの形の `label`） | なし | `tests/test_tc068_developer_contacts.py` | テスト（TC-068。PS-131。ADR 0010） |
+| 入口の想定外の例外（`<入口>: 想定外の失敗` の 1 行と終了の値 1）の確かめ | なし | `tests/test_tc084_entry_unexpected_failure.py` | テスト（TC-084。PS-157。G-058） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py`・`templates/partials/mini-project.html` | コード（PS-073・PS-092。FR-017〜FR-019） |
 | Overview の「いまの動き」とプロジェクトの進捗の panel のテスト | なし | `tests/test_tc058_overview_motion_progress.py` | テスト（TC-058。PS-092） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |
@@ -230,11 +247,12 @@
 | Development の確かめ（項目と時系列の順・0／1／複数件・エスケープ・型と参照の失敗）・生データの形を断るテスト | なし | `tests/test_tc024_development.py`・`tests/test_tc025_development_raw_ticket.py` | テスト（TC-024・TC-025。PS-074） |
 | 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |
 | 生成物にそのまま写す CSS（モックの `style.css` から印を除いたもの） | なし | `assets/style.css` | 静的ファイル（PS-073。`.ai/design/notes.md` 9.） |
+| 背景の画像（確かめたモックの画像をバイトそのままで写したもの） | なし | `assets/background.jpg` | 静的ファイル（PS-093。G-057。TC-063・TC-064） |
 | Overview の確かめ・抜粋・ビルドの入口・一時の場所・拒否の一覧・エスケープのテスト | なし | `tests/test_tc020_overview.py`・`tests/test_tc021_metric_highlights.py`・`tests/test_tc022_build_script.py`・`tests/test_tc023_check_build_tmp.py`・`tests/test_tc050_build_list_file.py`・`tests/test_tc057_markdown_escape.py` | テスト（TC-020〜TC-023・TC-050・TC-057。PS-073） |
 | Development の型（`projects`・`history`・`next`。`progress` は 0〜100） | なし | `schema/development.schema.json` | 型（PS-074。`.ai/db.md` 3.1） |
 | Metrics の型 | なし | `schema/metrics.schema.json` | 型（`id` は `^[a-z][a-z0-9-]*$`） |
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型（`flow`・`components`・`technologies`・`boundary`・`safety`・`decisions`。`.ai/db.md` 3.1） |
-| Developer の型 | なし | `schema/developer.schema.json` | 型（`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
+| Developer の型 | なし | `schema/developer.schema.json` | 型（`contacts`（`{label, url}`。`url` は `^https://`）・`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
 | Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
 | Development のサンプル | なし | `content/development.json` | 架空の公開用データ |
@@ -264,6 +282,8 @@
 | 2026-12-17 の点検の指摘 R-054〜R-058 | なし | `.ai/reviews/0014-code-review-2026-12-17.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 | 2026-12-17 の評価の指摘 R-059〜R-060 | なし | `.ai/reviews/0015-phase-evaluation-2026-12-17.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 | 2026-12-18 の評価の指摘 R-061〜R-064 | なし | `.ai/reviews/0016-phase-evaluation-2026-12-18.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
+| 2026-12-22 の点検の指摘 R-065 | なし | `.ai/reviews/0017-code-review-2026-12-22.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
+| 2026-12-22 の評価の指摘 R-066〜R-067 | なし | `.ai/reviews/0018-phase-evaluation-2026-12-22.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 
 ## チケット
 
@@ -392,3 +412,62 @@
 | PS-121 | なし | `.ai/tickets/PS-121-ci-red-develop.md` | develop の CI を緑に戻す |
 | PS-122 | なし | `.ai/tickets/PS-122-g057-background-image-request.md` | G-057 背景の画像の依頼（秘書） |
 | PS-123 | なし | `.ai/tickets/PS-123-g059-screenshots-request.md` | G-059 スクリーンショット 12 枚の依頼（秘書） |
+| PS-124 | なし | `.ai/tickets/PS-124-ci-build-stage.md` | CI の build の段を確かめとして動かす |
+| PS-125 | なし | `.ai/tickets/PS-125-r065-check-design-exit-docstring.md` | R-065 check_design の終了の値の説明を実装に合わせる |
+| PS-126 | PS-124 | `.ai/tickets/PS-126-r066-ci-build-stage-not-skipped.md` | R-066 CI を入口の名前の変更で飛ばして緑にした |
+| PS-127 | なし | `.ai/tickets/PS-127-readme-upkeep.md` | README を今に合わせる（M1） |
+| PS-128 | PS-124 | `.ai/tickets/PS-128-g070-ci-build-stage-result.md` | G-070 CI の macOS の build の段の結果を確かめる |
+| PS-129 | なし | `.ai/tickets/PS-129-python-3-14-python-version.md` | Python の版を 3.14 に上げる |
+| PS-130 | なし | `.ai/tickets/PS-130-g071-check-sh-background-comment.md` | G-071 check.sh の背景の画像のコメントを今の状態に直す |
+| PS-131 | なし | `.ai/tickets/PS-131-r068-g002-developer-contacts.md` | R-068 G-002 Developer の連絡先の欄を実装する |
+| PS-132 | なし | `.ai/tickets/PS-132-m1-retros-20261223.md` | M1 2026-12-23 の作られなかった変更を retros.md に記録する |
+| PS-133 | PS-177 | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コスト（金額）を公開するかを OQ-003 で聞く |
+| PS-134 | なし | `.ai/tickets/PS-134-g006-bonus-collect-scope.md` | G-006 BONUS が集める範囲（Development の一覧）を書く |
+| PS-135 | なし | `.ai/tickets/PS-135-g018-mock-check.md` | G-018 モックの点検を scripts/checks/ に足す |
+| PS-136 | なし | `.ai/tickets/PS-136-g020-ps001-m-line.md` | G-020 PS-001 に M の行を足す |
+| PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかの答えの反映 |
+| PS-138 | PS-152 | `.ai/tickets/PS-138-g023-adr0001-route-refs.md` | G-023 ADR 0001 の経路の参照を決まった経路にする |
+| PS-139 | なし | `.ai/tickets/PS-139-g031-bonus-send-trigger.md` | G-031 BONUS の送りのきっかけと枝の重なりを決める |
+| PS-140 | PS-182 | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
+| PS-141 | なし | `.ai/tickets/PS-141-g033-branch-cleanup.md` | G-033 BONUS の作業の枝の後片づけを決める |
+| PS-142 | なし | `.ai/tickets/PS-142-g034-updates-no-limit.md` | G-034 updates.json の件数の上限を決める |
+| PS-143 | なし | `.ai/tickets/PS-143-g035-rebuild-idempotency.md` | G-035 取り込みのあとの実行の冪等性とやり直しを決める |
+| PS-144 | PS-143 | `.ai/tickets/PS-144-g037-recheck-published.md` | G-037 拒否の一覧を変えたときの照合のやり直しを決める |
+| PS-145 | なし | `.ai/tickets/PS-145-g039-k006-k007-done.md` | G-039 前の回の今決めるが済んだことを記録する |
+| PS-146 | なし | `.ai/tickets/PS-146-g041-check-sh-self-tests.md` | G-041 図と空の文書の点検に通る形と失敗する形のテストを足す |
+| PS-147 | なし | `.ai/tickets/PS-147-g042-iac-details.md` | G-042 IaC の細部を決める |
+| PS-148 | PS-133・PS-140 | `.ai/tickets/PS-148-g045-oq-status-names.md` | G-045 OQ の状態の名前をそろえる |
+| PS-149 | なし | `.ai/tickets/PS-149-g047-environment-tickets-done.md` | G-047 environment.md の成果物が済んだことを記録する |
+| PS-150 | なし | `.ai/tickets/PS-150-g048-gaps-reason-one-line.md` | G-048 gaps の理由の写しを 1 文にする |
+| PS-151 | なし | `.ai/tickets/PS-151-g050-r040-done.md` | G-050 R-040 の直しが済んだことを記録する |
+| PS-152 | PS-158 | `.ai/tickets/PS-152-g051-adr0007-0013-replace.md` | G-051 ADR 0013 を置き換えて古い参照を直す |
+| PS-153 | なし | `.ai/tickets/PS-153-g061-mvp-three-fixes.md` | G-061 mvp.md の参照と F-13・F-11 の文を直す |
+| PS-154 | PS-147 | `.ai/tickets/PS-154-g054-deploy-monitoring-rollback.md` | G-054 デプロイのあとの監視と戻し方・リージョンを決める |
+| PS-155 | なし | `.ai/tickets/PS-155-g064-verify-walk-base.md` | G-064 検証の走査の土台を 1 か所にまとめる |
+| PS-156 | なし | `.ai/tickets/PS-156-g068-confirmed-label.md` | G-068 マスター確認済みの札と導入の文を決める |
+| PS-157 | なし | `.ai/tickets/PS-157-g058-entry-unexpected-failure.md` | G-058 入口で想定外の例外を受ける |
+| PS-158 | なし | `.ai/tickets/PS-158-g069-adr0013-refs.md` | G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする |
+| PS-159 | なし | `.ai/tickets/PS-159-g072-architecture-line-54.md` | G-072 architecture.md の点検の呼び出しをそろえる |
+| PS-160 | なし | `.ai/tickets/PS-160-g073-adr0010-replace.md` | G-073 ADR 0010 を置き換えて受け持ちを PS-131 にする |
+| PS-161 | なし | `.ai/tickets/PS-161-g074-req-portfolio-metrics-fr.md` | G-074 ポートフォリオの構成と Metrics の要件を FR と TC にする |
+| PS-162 | なし | `.ai/tickets/PS-162-g075-req-resume-design-review-fr.md` | G-075 職務経歴書の分け方とデザインレビューの要件を FR と TC にする |
+| PS-163 | なし | `.ai/tickets/PS-163-g076-req-design-tech-no-admin-fr.md` | G-076 デザインの表現と管理機能を持たない要件を FR と TC にする |
+| PS-164 | なし | `.ai/tickets/PS-164-g077-req-no-control-process-fr.md` | G-077 操作の経路を持たない要件と進め方の要件を FR と TC にする |
+| PS-165 | なし | `.ai/tickets/PS-165-g078-req-bonus-update-numbers.md` | G-078 BONUS の更新と送りの要件の番号を FR に足す |
+| PS-166 | なし | `.ai/tickets/PS-166-g079-req-content-and-promises-numbers.md` | G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す |
+| PS-167 | なし | `.ai/tickets/PS-167-g080-retros-m1-failures-count.md` | G-080 retros の記録の節と件数をそろえる |
+| PS-168 | なし | `.ai/tickets/PS-168-g081-req-dev-list-points-g008.md` | G-081 本物の一覧の受け持ちを G-008 にそろえる |
+| PS-169 | PS-137 | `.ai/tickets/PS-169-g021-bonus-update-private-intake.md` | G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す |
+| PS-170 | なし | `.ai/tickets/PS-170-g090-req-pre068-send-after-close.md` | G-090 次の送りを両方の依頼が閉じたあとにそろえる |
+| PS-171 | なし | `.ai/tickets/PS-171-g083-req127-mock-check-place.md` | G-083 REQ-127 の点検の場所を S-24 にそろえる |
+| PS-172 | なし | `.ai/tickets/PS-172-g091-infra-declarations-check.md` | G-091 infra の置き場と秘密の値の点検を作る |
+| PS-173 | なし | `.ai/tickets/PS-173-g092-mock-updates-screen-check.md` | G-092 モックの updates.html の点検を足す |
+| PS-174 | なし | `.ai/tickets/PS-174-g095-verify-field-path-c4.md` | G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない |
+| PS-175 | なし | `.ai/tickets/PS-175-g074-metrics-autonomy-test-defect-time.md` | G-074 Metrics の自律・テスト・不具合・時間の指標を実装する |
+| PS-176 | なし | `.ai/tickets/PS-176-g074-portfolio-only-pages-and-share.md` | G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる |
+| PS-177 | なし | `.ai/tickets/PS-177-oq003-answer-development-cost.md` | OQ-003 開発コスト（金額）を公開するかに答える |
+| PS-182 | なし | `.ai/tickets/PS-182-oq010-answer-leaked-value-history.md` | OQ-010 載せてはいけない値が履歴に入ったときの扱いに答える |
+| PS-178 | なし | `.ai/tickets/PS-178-g075-resume-separate-submission.md` | G-075 職務経歴書を別途出す一文と、置かない検査を足す |
+| PS-179 | なし | `.ai/tickets/PS-179-g075-m2-design-review-frame.md` | G-075 M2 のデザインレビューの節と観点の表の枠を作る |
+| PS-180 | PS-179, PS-181 | `.ai/tickets/PS-180-g075-m2-review-master-judgment.md` | G-075 デザインレビューの判定と、示し直した画面を確かめる |
+| PS-181 | PS-179 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |

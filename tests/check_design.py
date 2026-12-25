@@ -1,19 +1,20 @@
 """デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
 
-使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots | --require-shots-once-placed] [--require-background]
-終了の値: 通れば 0、見つけたら 1、引数の誤り・読めないファイルは 2。
+使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-shots-once-placed] [--require-background]
+（`--require-shots` と `--require-shots-once-placed` は両方を渡せ、そのときは `--require-shots` が勝つ `[assumed]`）
+終了の値: 通れば 0、見つけたら 1（読めないファイルも問題の行として 1）、2 は引数の誤りと `--repo`/`--dist` がディレクトリでないとき。
 出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
 
 - TC-001 `check_mock`: モックの 5 画面と style.css があり空でなく、ダークテーマの記述がある
 - TC-002 `check_agreement`: notes.md に確かめ済みの状態と合意の節があり、compare.md の基準がモック ac-timeline を指す
 - TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
   （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
-- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。置かれたあと PS-097 が
-  `--require-shots-once-placed` を `--require-shots` に替えて check.sh に入れる）
+- TC-039 `check_compare(require_shots=True)`（`--require-shots`）: 全行が実在する PNG を指す（未の行は失敗。12 枚が置かれた今、
+  check.sh の `--require-shots-once-placed` はこれと同じ点検になる）
 - TC-065 `shots_placed`・`--require-shots-once-placed`（部品。TC-039 の部品）: 12 枚のどれも置かれていなければ TC-061 と同じ点検、
   1 枚でも置かれていれば TC-039 と同じ点検（記号リンクも置かれたものとして数える）
 - TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）
-- TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（置かれたあと PS-093 が check.sh に入れる）
+- TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（本物のレポジトリは TC-064 のテストが require=True で確かめる）
 - TC-040 `check_pages`: 生成した全ページの viewport・本文へ・aria-current・3 段の幅の区切り・390px で 1 列の定義（--dist があるとき）
 """
 import argparse
@@ -208,7 +209,7 @@ def check_background(repo, require=False):
     """背景の画像の点検。問題の行の list。バイトの中身も大きさも出さない。
 
     require=False（TC-063。部品）: `assets/background.jpg` があれば、モックの画像とバイトが同じこと。ないときは通す。
-    require=True（TC-064）: 上に加えて、ないときも失敗にする（`--require-background`。置かれたあと PS-093 が check.sh に入れる）。
+    require=True（TC-064）: 上に加えて、ないときも失敗にする（`--require-background`。本物のレポジトリは TC-064 のテストが確かめる）。
     """
     repo = Path(repo)
     tc = "TC-064" if require else "TC-063"
@@ -287,7 +288,7 @@ def main(argv):
     parser.add_argument("--require-shots", action="store_true")  # 12 枚の実在も求める（TC-039。PS-097 から）
     # 1 枚でも置かれていれば 12 枚の実在を求める（TC-065。置かれるまでは TC-061 と同じ）
     parser.add_argument("--require-shots-once-placed", action="store_true")
-    parser.add_argument("--require-background", action="store_true")  # 背景の画像の実在も求める（TC-064。PS-093 の残りから）
+    parser.add_argument("--require-background", action="store_true")  # 背景の画像の実在も求める（TC-064）
     args = parser.parse_args(argv)  # 引数の誤りは終了の値 2
     if not Path(args.repo).is_dir() or (args.dist is not None and not Path(args.dist).is_dir()):
         print("デザインの点検: 場所が読めない", file=sys.stderr)

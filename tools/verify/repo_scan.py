@@ -7,6 +7,7 @@
 
 数えないもの `[assumed]`: `tests/fixtures/` の下のファイルと、当たった範囲の中に語の頭の `FAKE-` か `example.invalid` が
 あるもの（範囲の外までは広げない）。読めないファイルは飛ばさず、UTF-8 でないものは置き換えて読み、記号リンクは指す先の文字列を照らす。
+一覧の名前はバイトで受けて `os.fsdecode` で開き（UTF-8 でない名前も外さない）、出す名前は `layout.clean` を通す。
 失敗のときは `S-16: <パス>: C1|C4|受け口` だけを標準エラーに出し、値・行番号・位置は出さない。
 終了の値: 0 当たりなし・1 当たりあり・2 引数の誤り・一覧が読めない・一覧が 0 件。
 """
@@ -15,6 +16,7 @@ import os
 import re
 import sys
 
+from tools.verify.layout import clean
 from tools.verify.rules import find_credentials, normalize
 from tools.verify.rules_c4_c6 import find_home_paths
 
@@ -34,6 +36,11 @@ def _read(path):
         return os.readlink(path)
     with open(path, "rb") as f:
         return f.read().decode("utf-8", errors="replace")
+
+
+def _present(path):
+    """点検の対象か（消された追跡中のファイル・サブモジュールのディレクトリは対象にしない）。"""
+    return os.path.lexists(path) and not (os.path.isdir(path) and not os.path.islink(path))
 
 
 def _is_fake(text, span):
@@ -62,27 +69,29 @@ def main(argv):
     except OSError:
         print("S-16: ファイルの一覧が読めない", file=sys.stderr)
         return 2
-    paths = sorted({p.decode("utf-8", errors="replace") for p in raw.split(b"\0") if p})
+    paths = sorted({p for p in raw.split(b"\0") if p})
     if not paths:
         print("S-16: ファイルの一覧が 0 件", file=sys.stderr)
         return 2
     failed = 0
-    for rel in paths:
-        if rel.startswith(_FIXTURES):
+    for raw_rel in paths:
+        if raw_rel.startswith(_FIXTURES.encode("ascii")):
             continue
-        if not os.path.lexists(rel) or (os.path.isdir(rel) and not os.path.islink(rel)):
+        fs = os.fsdecode(raw_rel)
+        shown = clean(raw_rel.decode("utf-8", errors="replace"))
+        if not _present(fs):
             continue  # 消された追跡中のファイル・サブモジュールのディレクトリ
-        if is_inbound_config(rel):
-            print(f"S-16: {rel}: 受け口", file=sys.stderr)
+        if is_inbound_config(shown):
+            print(f"S-16: {shown}: 受け口", file=sys.stderr)
             failed += 1
         try:
-            hits = scan_file(rel)
+            hits = scan_file(fs)
         except OSError:
-            print(f"S-16: {rel}: 読めない", file=sys.stderr)
+            print(f"S-16: {shown}: 読めない", file=sys.stderr)
             failed += 1
             continue
         for name in hits:
-            print(f"S-16: {rel}: {name}", file=sys.stderr)
+            print(f"S-16: {shown}: {name}", file=sys.stderr)
             failed += 1
     return 1 if failed else 0
 

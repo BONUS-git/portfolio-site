@@ -54,13 +54,20 @@ class Tc031DeveloperPage(unittest.TestCase):
         for t in data["strengths"] + data["interests"]:
             self.assertIn(f"<li>{e(t)}</li>", page)
 
-    def test_tc031_display_name_is_developer_a_and_no_contact(self):
+    def test_tc031_display_name_is_developer_a_and_contact_is_https_link_only(self):
         page = self._page(CONTENT)
-        self.assertEqual(load(CONTENT / "developer.json")["name"], "Developer A")
+        data = load(CONTENT / "developer.json")
+        self.assertEqual(data["name"], "Developer A")
         self.assertIn('<p class="profile-name">Developer A</p>', page)
         self.assertIn('<div class="avatar" aria-hidden="true">A</div>', page)
         main = page.split('<main id="main" class="main">')[1].split("</main>")[0]
-        for bad in ("mailto:", "tel:", "連絡先", "メール", "電話"):
+        self.assertIn(
+            '<p>連絡先: <a href="https://example.invalid/contact">連絡用のページ</a></p>', main)
+        hrefs = [h for h in re.findall(r'href="([^"]*)"', main)]
+        self.assertTrue(hrefs)
+        for h in hrefs:
+            self.assertTrue(h.startswith("https://"), h)
+        for bad in ("mailto:", "tel:"):
             self.assertNotIn(bad, main)
         self.assertIsNone(EMAIL.search(main))
 
@@ -75,10 +82,12 @@ class Tc031DeveloperPage(unittest.TestCase):
             v["stack"][0].update(category=TRICKY, text=TRICKY)
             v["strengths"][0] = TRICKY
             v["interests"][0] = TRICKY
+            v["contacts"][0].update(label=TRICKY, url="https://example.invalid/contact?x=" + TRICKY)
         page = self._page(self._content(edit))
         self.assertNotIn(TRICKY, page)
         self.assertNotIn("<B", page)
-        self.assertGreaterEqual(page.count("A &lt; B &amp; &quot;C&quot;"), 17)
+        self.assertGreaterEqual(page.count("A &lt; B &amp; &quot;C&quot;"), 19)
+        self.assertIn('href="https://example.invalid/contact?x=A &lt; B &amp; &quot;C&quot;"', page)
 
     def test_tc031_missing_frame_fails_schema_check(self):
         code, err = run_verify(self._content(lambda v: v.pop("interests")))

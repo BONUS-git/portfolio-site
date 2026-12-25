@@ -1,8 +1,15 @@
 # PS-116 G-002 Developer の連絡先の欄
-状態: open
+状態: done
 M: M1
 種類: 実装
 担当: ジョブ
+親: なし
+依存: PS-077
+
+## 取り下げ
+
+2 回直しても workflow.md との突合を通らず、取り下げた（12-22）。G-002 は PS-131 で切り直した。
+このチケットを前に要るものにしていたチケット（PS-097・PS-101）の `依存:` からは外した。
 
 ## 目的
 
@@ -20,12 +27,12 @@ M: M1
   `contact` を外し `contacts` は頂の 1 件だけ）
 - 足す: TC-068 のテスト `tests/test_tc068_developer_contacts.py` と `tests/verify-tests.tsv` の行（`mailto:`・`tel:`・`http:`・`javascript:` の
   `url` はスキーマで失敗する・`label` のメールの形は C2 で失敗する・`contacts` がない／0 件で失敗する）
-- 変える: `.ai/design/compare.md` の Developer の行の「違い」、`.ai/INDEX.md`、`.ai/gaps.md` G-002 の理由に `残りはない`
+- 変える: `.ai/design/compare.md` の Developer の行の「違い」、`.ai/INDEX.md`（G-002 の行は秘書が閉じる。AUT-87）
 - 変えない: C2 の規則（`tools/verify/rules.py`）・`.ai/mvp.md`・`.ai/status.md`・`LICENSE`・`README.md`
 
 ## 依存
 
-`.ai/roadmap.md` 4. の表のこのチケットの行の「前に要るもの」が done
+- 前に要るもの: 頭の `依存:` の行（ID だけが正本。AUT-86。済んでいるかは各チケットの `状態:`）
 
 ## 受け入れ確認
 
@@ -34,5 +41,5 @@ M: M1
 - [ ] TC-068: `mailto:`・`tel:`・`http:`・`javascript:` の `url`、`contacts` がない・0 件が失敗し、`label` のメールの形が C2 で失敗するテストがある
 - [ ] 上のテストの名前に TC の番号が入り、`tests/verify-tests.tsv` の一覧と整合する
 - [ ] C2 の規則を変えていない
-- [ ] `.ai/gaps.md` G-002 の理由に `残りはない（PS-116）` がある
+- [ ] G-002 の残りが直っている（AUT-87: 行の `残りはない` はジョブが書かない。このチケットが done になったあと、秘書が書く）
 - [ ] `sh scripts/check.sh` が通る

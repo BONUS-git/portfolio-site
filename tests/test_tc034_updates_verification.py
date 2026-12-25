@@ -49,6 +49,7 @@ class Tc034UpdatesVerification(unittest.TestCase):
         history = re.search(r'<ol class="ulist">(.*?)</ol>', page, re.S).group(1)
         self.assertEqual(len(re.findall(r"<li><time ", history)), n)
         self.assertNotIn("マスター確認済み", page)
+        self.assertNotIn("マスターが確かめてから反映", page)
 
 
 if __name__ == "__main__":

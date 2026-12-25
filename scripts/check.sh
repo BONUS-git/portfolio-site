@@ -20,7 +20,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' INT TERM
 
-# ① 版の点検（S-19・ADR 0008）: Python のコードを動かす前に、python3 の版を .python-version と比べる
+# ① 版の点検（S-19・ADR 0013）: Python のコードを動かす前に、python3 の版を .python-version と比べる
 sh scripts/check-python-version.sh
 
 test -s .ai/brief.md
@@ -170,14 +170,21 @@ build_tmp=$(mktemp -d)
 python3 -m tools.build content "$build_tmp/dist" || { echo "ページの生成が失敗した" >&2; exit 1; }
 python3 -m tools.verify --dist "$build_tmp/dist" || { echo "ビルドの結果の検査が失敗した" >&2; exit 1; }
 # デザインの点検（TC-001・TC-002・TC-061・TC-040）。モックと合意の記述・比べの表の形・生成したページの幅の定義。
-# 12 枚のスクリーンショット: --require-shots-once-placed（TC-065）は、どれも置かれていなければ TC-061 と同じ、
-# 1 枚でも置かれていれば全行の実在（TC-039）を求める。マスターが置いたあと PS-097 が --require-shots に替える（G-059）。
-# 背景の画像（TC-063）: assets/background.jpg があればモックの画像とバイトが同じ。--require-background（TC-064）は、
-# マスターが置いたあと PS-093 が足す（G-057）。
+# 12 枚のスクリーンショット: --require-shots-once-placed（TC-065）は、12 枚が置かれている今は全行の実在（TC-039）を求める。
+# 本物のレポジトリの TC-039 は tests/test_tc039_compare_rows.py も確かめる。
+# 背景の画像（TC-063）: assets/background.jpg があればモックの画像とバイトが同じ。TC-064（画像があること）は
+# run_tests の test_tc064_real_repo_background_matches_mock が確かめる。
 # 固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは相対パスと項目だけを出す
 python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$build_tmp/dist" || { echo "デザインの点検が失敗した" >&2; exit 1; }
 rm -rf "$build_tmp"
 build_tmp=""
+
+# scripts/checks/ の点検（S-24 ほか。1 つ 1 ファイル。CLAUDE.md の「確かめを足す」）。ここのファイルはすべて sh の台本で、
+# 名前の順にすべて動かし、1 つでも落ちれば失敗。固定の点検で、CHECK_SELFTEST=0 でも飛ばさない
+for f in scripts/checks/*; do
+    [ -f "$f" ] || continue
+    sh "$f" || { echo "scripts/checks の点検が失敗した: $f" >&2; exit 1; }
+done
 
 # 上の点検の通る形と失敗する形を、一時のレポジトリで確かめる（テストの中の check.sh は CHECK_SELFTEST=0 で動く）
 if [ "${CHECK_SELFTEST:-1}" != 0 ]; then
