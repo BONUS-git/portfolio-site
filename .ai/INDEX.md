@@ -139,6 +139,7 @@
 | 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。`scripts/checks/` の点検（S-24）を名前の順に動かす。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | モックの点検 S-24（`<script`・`on*=`・`javascript:`・外への読み込み・記号リンクがない。`scripts/check.sh` の `scripts/checks/` の段） | なし | `scripts/checks/mock-safety.sh` | コード（TC-074。PS-135・G-018） |
 | モックの点検の通る形と失敗する形 | なし | `tests/test_tc074_mock_safety.py` | テスト（TC-074。PS-135） |
+| 空の文書と図の点検の通る形と失敗する形 | なし | `tests/test_tc086_doc_and_diagram_checks.py` | テスト（TC-086。PS-146） |
 | デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・背景の画像のバイト・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-002・TC-061・TC-040・TC-039・TC-063・TC-064。PS-081・PS-093・PS-097） |
 | デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py`・`tests/test_tc063_background_parts.py`・`tests/test_tc064_background_required.py`・`tests/test_tc065_shots_once_placed.py` | テスト（TC-001・TC-002・TC-061・TC-039・TC-040・TC-063・TC-064・TC-065。PS-081・PS-093・PS-097） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
