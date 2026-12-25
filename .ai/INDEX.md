@@ -41,7 +41,7 @@
 | 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` | なし |
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
-| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-052・NFR-001〜NFR-015） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-057・NFR-001〜NFR-019） |
 | F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
@@ -485,3 +485,5 @@
 | PS-190 | なし | `.ai/tickets/PS-190-g076-static-tech-no-admin-no-internal.md` | G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す |
 | PS-191 | なし | `.ai/tickets/PS-191-g099-req053-cost-spec-align.md` | G-099 開発コストの FR と TC を見直した REQ-053 にそろえる |
 | PS-192 | なし | `.ai/tickets/PS-192-g101-development-history-kinds-design.md` | G-101 Development の履歴の種類と整合の FR・TC・実装のチケットを決める |
+| PS-193 | PS-190 | `.ai/tickets/PS-193-g077-no-control-or-search-dist.md` | G-077 操作の経路と検索の受け口を持たない点検を足す |
+| PS-194 | なし | `.ai/tickets/PS-194-g077-process-doc-checks.md` | G-077 進め方の要件の文書の点検を足す |
