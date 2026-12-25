@@ -8,7 +8,7 @@ F の中身と F ごとの受け入れ条件は `.ai/mvp.md` が正本で、こ�
 ## 1. M の一覧
 
 - M1: FR-001〜FR-033, FR-035〜FR-039, FR-041
-- M2: FR-034, FR-040, FR-042〜FR-052
+- M2: FR-034, FR-040, FR-042〜FR-056
 
 M の行の FR-NNN は `.ai/requirements.md` の番号で、どの FR もどれか 1 つの M の行に 1 回だけ出る。F-NN と FR-NNN の対応は
 `.ai/requirements.md`「3. F と FR の対応」にある。M1 は確かめ済みの MVP の F-01〜F-13（構想の「9.1 MVPに含めるもの」の
@@ -188,6 +188,9 @@ M2 の行と同じにする。
 - G-075: 職務経歴書を別途出す一文（REQ-076。FR-050。PS-178。TC-081）と、M2 のデザインレビューの節・観点の表・直しの指示の表の枠
   （REQ-131・REQ-134〜REQ-139。FR-051・FR-052。PS-179。TC-082・TC-083）。本物の中身で撮るスクリーンショットは PS-181、
   観点の判定と示し直した画面の確かめはマスター（PS-180）。8 観点を受ける REQ-140・REQ-141 は G-076
+- G-076: 見た目の規則と統一・動きの点検（REQ-141・REQ-147・REQ-148。FR-053。PS-188。TC-087・TC-088）、技術・AI・自律性の表現と
+  密度の高い画面の読みやすさ（REQ-145・REQ-146。FR-054。PS-189。TC-089・TC-090）、静的サイトの技術と管理機能・内部データを
+  持たないこと（REQ-153・REQ-171・REQ-172。FR-055・FR-056。PS-190。TC-091〜TC-093）。見た目の判定はマスター（PS-180）
 - G-003: 開発コストを金額（月ごとの合計・円）で公開する（FR-024。OQ-003 の決定。コードとテストは PS-133。TC-028）
 - G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
 
@@ -332,6 +335,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-142 G-034 updates.json の件数の上限を決める | M2（.ai/db.md 3.2・.ai/api.md 3.1・FR-029・REQ-192・REQ-224） | なし | なし |
 | PS-143 G-035 取り込みのあとの実行の冪等性とやり直しを決める | M2（.ai/async.md 3.2・.ai/api.md 3.3・FR-031・FR-040・REQ-116・REQ-191・REQ-208） | なし | なし |
 | PS-147 G-042 IaC の細部を決める | M2（ADR 0015・`.ai/environment.md` 5.・「マスターが用意するもの」の表） | なし | なし |
+| PS-148 G-045 OQ の状態の名前をそろえる | M2（`.ai/open-questions.md`「書き方」・一覧・本文の状態の行。`.ai/gaps.md` G-045） | なし | なし |
 | PS-150 G-048 gaps の理由の写しを 1 文にする | M2（`.ai/gaps.md` G-010・G-011・G-012・G-014・G-017・G-048） | なし | なし |
 | PS-175 G-074 Metrics の自律・テスト・不具合・時間の指標を実装する | M2（`schema/metrics.schema.json`・`content/metrics.json`・`tools/build/metrics.py`・FR-042〜FR-047・REQ-047〜REQ-052） | なし | TC-078・TC-079・TC-080 |
 | PS-176 G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる | M2（`tools/build/`・`templates/`・FR-048・FR-049・REQ-004・REQ-015） | なし | TC-076・TC-077 |
@@ -339,6 +343,9 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-179 G-075 M2 のデザインレビューの節と観点の表の枠を作る | M2（`.ai/design/compare.md`・`tests/check_design.py`・FR-051・FR-052・REQ-131・REQ-134〜REQ-139） | なし | TC-082・TC-083 |
 | PS-180 G-075 デザインレビューの判定と、示し直した画面を確かめる | M2（`.ai/design/compare.md`。マスターの判定と確かめ。REQ-131・REQ-134〜REQ-139） | PS-179, PS-181 | なし |
 | PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-006） | PS-179 | TC-082 |
+| PS-188 G-076 見た目の規則と統一・動きの点検を足す | M2（`scripts/checks/css-rules.sh`・`tools/verify/dist.py`・`.ai/design/compare.md` の観点の表・FR-053・REQ-141・REQ-147・REQ-148） | PS-179 | TC-087・TC-088 |
+| PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
+| PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-055・FR-056・REQ-153・REQ-171・REQ-172） | なし | TC-091・TC-092・TC-093 |
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
 | PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | なし |
 | PS-146 G-041 図と空の文書の点検に通る形と失敗する形のテストを足す | M2（`.ai/gaps.md` G-041・`tests/test_tc086_doc_and_diagram_checks.py`。`scripts/check.sh` は変えない） | なし | TC-086 |
