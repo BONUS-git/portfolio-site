@@ -1,5 +1,5 @@
 # PS-159 G-072 architecture.md の点検の呼び出しをそろえる
-状態: open
+状態: done
 M: M2
 種類: 指摘の対応
 担当: ジョブ
@@ -23,7 +23,7 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `.ai/architecture.md` のデザインの点検の呼び出しが `--require-shots-once-placed` 付きで、`.ai/api.md`・`.ai/async.md`・`scripts/check.sh` とそろっている
-- [ ] `.ai/gaps.md` G-072 の理由の頭に `残りはない（PS-159）` がある
-- [ ] `.ai/roadmap.md` 4. にこのチケットの行がある
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/architecture.md` のデザインの点検の呼び出しが `--require-shots-once-placed` 付きで、`.ai/api.md`・`.ai/async.md`・`scripts/check.sh` とそろっている
+- [x] `.ai/gaps.md` G-072 の理由が今の状態（PS-159 で済んだこと）に書き直され、根拠の列に PS-159 がある（`残りはない` は書かない。行は秘書が閉じる。AUT-87）
+- [x] `.ai/roadmap.md` 4. にこのチケットの行がある
+- [x] `sh scripts/check.sh` が通る

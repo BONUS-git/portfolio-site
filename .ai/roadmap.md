@@ -349,6 +349,9 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
 | PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | なし |
 | PS-146 G-041 図と空の文書の点検に通る形と失敗する形のテストを足す | M2（`.ai/gaps.md` G-041・`tests/test_tc086_doc_and_diagram_checks.py`。`scripts/check.sh` は変えない） | なし | TC-086 |
+| PS-159 G-072 architecture.md の点検の呼び出しをそろえる | M2（`.ai/architecture.md` 2.1 ⑤・`.ai/gaps.md` G-072） | なし | なし |
+| PS-165 G-078 BONUS の更新と送りの要件の番号を FR に足す | M2（`.ai/requirements.md` FR-034・FR-040・`.ai/tests/test-plan.md`・`.ai/gaps.md` G-078・G-101） | なし | なし（既存の TC の FR の列に REQ の番号を足す） |
+| PS-166 G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す | M2（`.ai/requirements.md` 3.1・`.ai/tests/test-plan.md`・`.ai/gaps.md` G-079） | なし | なし（既存の TC の FR の列に REQ の番号を足す） |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
