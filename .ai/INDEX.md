@@ -97,6 +97,7 @@
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
 | BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
 | IaC の細部（宣言のファイルの置き場 `infra/`・道具の選定の条件・適用する者と場所） | なし | `.ai/adr/0015-iac-declarations-in-infra-dir.md`（決定・影響） | ADR 0015 配信の設定は infra/ の宣言のファイルで持つ |
+| 載せてはいけない値が履歴に入ったときの扱い（個人情報と拒否の語だけ履歴を書き換える・`updates.json` は例外なし） | なし | `.ai/adr/0016-history-rewrite-personal-and-deny-only.md`（決定・理由・影響） | ADR 0016 載せてはいけない値の履歴は個人情報と拒否の語だけ書き換える |
 | 置き換えた前の更新の方式の決定（承認の前の更新が公開レポジトリで読めた版） | なし | `.ai/adr/0007-update-by-commit-to-repo.md` | ADR 0007 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0014）） |
 
 ## デザイン
@@ -422,14 +423,14 @@
 | PS-130 | なし | `.ai/tickets/PS-130-g071-check-sh-background-comment.md` | G-071 check.sh の背景の画像のコメントを今の状態に直す |
 | PS-131 | なし | `.ai/tickets/PS-131-r068-g002-developer-contacts.md` | R-068 G-002 Developer の連絡先の欄を実装する |
 | PS-132 | なし | `.ai/tickets/PS-132-m1-retros-20261223.md` | M1 2026-12-23 の作られなかった変更を retros.md に記録する |
-| PS-133 | PS-177 | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コスト（金額）を公開するかを OQ-003 で聞く |
+| PS-133 | PS-177 | `.ai/tickets/PS-133-g003-development-cost-publish.md` | G-003 開発コストを金額で公開する（OQ-003 の決定） |
 | PS-134 | なし | `.ai/tickets/PS-134-g006-bonus-collect-scope.md` | G-006 BONUS が集める範囲（Development の一覧）を書く |
 | PS-135 | なし | `.ai/tickets/PS-135-g018-mock-check.md` | G-018 モックの点検を scripts/checks/ に足す |
 | PS-136 | なし | `.ai/tickets/PS-136-g020-ps001-m-line.md` | G-020 PS-001 に M の行を足す |
 | PS-137 | なし | `.ai/tickets/PS-137-g021-branch-readable-before-approval.md` | G-021 承認の前の枝が読めてよいかの答えの反映 |
 | PS-138 | PS-152 | `.ai/tickets/PS-138-g023-adr0001-route-refs.md` | G-023 ADR 0001 の経路の参照を決まった経路にする |
 | PS-139 | なし | `.ai/tickets/PS-139-g031-bonus-send-trigger.md` | G-031 BONUS の送りのきっかけと枝の重なりを決める |
-| PS-140 | PS-182 | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの扱いを聞く |
+| PS-140 | PS-182 | `.ai/tickets/PS-140-g032-leaked-value-history.md` | G-032 載せてはいけない値が履歴に入ったときの手順を書く |
 | PS-141 | なし | `.ai/tickets/PS-141-g033-branch-cleanup.md` | G-033 BONUS の作業の枝の後片づけを決める |
 | PS-142 | なし | `.ai/tickets/PS-142-g034-updates-no-limit.md` | G-034 updates.json の件数の上限を決める |
 | PS-143 | なし | `.ai/tickets/PS-143-g035-rebuild-idempotency.md` | G-035 取り込みのあとの実行の冪等性とやり直しを決める |
@@ -437,7 +438,7 @@
 | PS-145 | なし | `.ai/tickets/PS-145-g039-k006-k007-done.md` | G-039 前の回の今決めるが済んだことを記録する |
 | PS-146 | なし | `.ai/tickets/PS-146-g041-check-sh-self-tests.md` | G-041 図と空の文書の点検に通る形と失敗する形のテストを足す |
 | PS-147 | なし | `.ai/tickets/PS-147-g042-iac-details.md` | G-042 IaC の細部を決める |
-| PS-148 | PS-133・PS-140 | `.ai/tickets/PS-148-g045-oq-status-names.md` | G-045 OQ の状態の名前をそろえる |
+| PS-148 | なし | `.ai/tickets/PS-148-g045-oq-status-names.md` | G-045 OQ の状態の名前をそろえる |
 | PS-149 | なし | `.ai/tickets/PS-149-g047-environment-tickets-done.md` | G-047 environment.md の成果物が済んだことを記録する |
 | PS-150 | なし | `.ai/tickets/PS-150-g048-gaps-reason-one-line.md` | G-048 gaps の理由の写しを 1 文にする |
 | PS-151 | なし | `.ai/tickets/PS-151-g050-r040-done.md` | G-050 R-040 の直しが済んだことを記録する |

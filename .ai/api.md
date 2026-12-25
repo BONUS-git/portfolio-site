@@ -191,8 +191,9 @@ FR の表で指すための区分（3.4）。
   - `value`・`trend[].value` が有限でない数（Infinity・NaN・桁あふれ）→ `$.metrics[i].value`・`$.metrics[i].trend[j].value`。生成（`tools.build`）も同じ欄を 1 行で断り、トレースバックを出さない [assumed]
   - `unit` だけの未計測と、`value` のない実測などは断らない（db.md: `value` は任意）。テストは TC-015
 - `metrics.html` の生成（`tools/build/metrics.py`。FR-022〜FR-024・TC-026〜TC-028）: 値を持たない区分の指標が `value`・`trend` を持つとき
-  （C7 の二重の守り）と、`development-cost` が `not-measured` 以外・`value`・`trend` を持つとき（OQ-003・G-003 の暫定）は、
-  `<metrics.json>: $.metrics[i].<value|trend|measurement>: 生成` で断り（値は出さない）、`metrics.html` を作らない。
+  （C7 の二重の守り）と、`development-cost` の `value` が 100 円単位の 0 以上の整数でない・`unit` が `円` でない・`trend` を持つ・
+  `measurement` が `measured`・`estimated`・`not-measured` 以外のとき（OQ-003 の決定。`.ai/db.md` 2.・3.1。PS-133）は、
+  `<metrics.json>: $.metrics[i].<value|unit|trend|measurement>: 生成` で断り（値は出さない）、`metrics.html` を作らない。
   推移の図は `trend` を持つ値のある指標ごとに生成で SVG に書く（外への読み込みを持たない）
 - `architecture.html` の生成（`tools/build/architecture.py`・`architecture_diagram.py`。FR-025・FR-026・TC-029・TC-030）
   `[assumed]`: 構成図は `architecture.json` の `flow` から SVG（横長と縦長）に書く（外への読み込みを持たない）。
@@ -287,7 +288,7 @@ FR の表で指すための区分（3.4）。
 | FR-021 | 生成 | 生データの形を検査（C5）とスキーマで断る |
 | FR-022 | 生成 | Metrics の定義・分母と分子（算出方法）・期間・取得元・区分を出し、推移の図を SVG で作る |
 | FR-023 | 生成 | 未計測・計測中の値を注記として出す |
-| FR-024 | データ・生成 | 開発コストを「未計測」の値として公開用データに置き、生成は「未計測」以外を断る（OQ-003 の暫定） |
+| FR-024 | データ・生成 | 開発コストを月ごとの合計の金額（円・100 円単位）で公開用データに置き、生成は決まりに反する欄を断る（OQ-003 の決定） |
 | FR-025 | 生成 | Architecture を公開用データから作り、構成図を SVG で作る（公開の側の箱は 1〜4 件。5 件以上は生成が断る） |
 | FR-026 | 生成 | 抽象度を検査（C4・C6）で守り、生成が製品名の語の点検（固定の一覧にないラテン文字の語）で断る |
 | FR-027 | 生成 | Developer を公開用データから作る |
