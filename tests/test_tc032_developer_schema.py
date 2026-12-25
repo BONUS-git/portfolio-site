@@ -35,7 +35,7 @@ class Tc032DeveloperSchema(unittest.TestCase):
         self.assertIn("name", self.schema["properties"])
 
     def test_tc032_contacts_is_a_single_top_level_field(self):
-        # 連絡先は頂の `contacts` の 1 件だけ（入れ子に足さない）。https のリンクだけ（ADR 0010）
+        # 連絡先は頂の `contacts` の 1 件だけ（入れ子に足さない）。https のリンクだけ（ADR 0017）
         self.assertIn("contacts", self.schema["properties"])
         self.assertEqual(_field_names(self.schema).count("contacts"), 1)
         self.assertEqual(sorted(self.schema["properties"]["contacts"]["items"]["properties"]), ["label", "url"])

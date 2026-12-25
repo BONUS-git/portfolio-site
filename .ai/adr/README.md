@@ -30,10 +30,11 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0007](0007-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 置き換え（→ 0014） |
 | [0008](0008-static-site-python-stdlib.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0011） |
 | [0009](0009-publish-external-waits-to-m2.md) | 公開の作業の外待ちを M2 に向ける | 採用 |
-| [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 採用 |
+| [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 置き換え（→ 0017） |
 | [0011](0011-static-site-python-stdlib-build-site.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0012） |
 | [0012](0012-static-site-python-stdlib-check-build.md) | 静的サイトの Python 3.12 構成とビルドの確かめ | 置き換え（→ 0013） |
 | [0013](0013-static-site-python-3-14-check-build.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
 | [0014](0014-update-via-private-intake.md) | 公開用データの更新は非公開の置き場で受けて移す | 採用 |
 | [0015](0015-iac-declarations-in-infra-dir.md) | 配信の設定は infra/ の宣言のファイルで持つ | 採用 |
 | [0016](0016-history-rewrite-personal-and-deny-only.md) | 載せてはいけない値の履歴は個人情報と拒否の語だけ書き換える | 採用 |
+| [0017](0017-developer-contact-https-links-ps131.md) | Developer の連絡先は https のリンクだけにする | 採用 |

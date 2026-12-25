@@ -92,7 +92,8 @@
 | 置き換えた前の端末と部品の構成の決定（確かめの入口 `scripts/build.sh` を置かず、CI の build の段を飛ばした版） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md` | ADR 0011（置き換え（→ 0012）。0012 は置き換え（→ 0013）） |
 | ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0013・`.ai/environment.md` 4. |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
-| Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0010-developer-contact-https-links-only.md`（決定・影響） | ADR 0010 Developer の連絡先は https のリンクだけにする |
+| Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0017-developer-contact-https-links-ps131.md`（決定・影響） | ADR 0017 Developer の連絡先は https のリンクだけにする（ADR 0010 を置き換え） |
+| 置き換えた前の連絡先の決定（影響の受け持ちが取り下げた PS-116 だった版） | なし | `.ai/adr/0010-developer-contact-https-links-only.md` | ADR 0010（置き換え（→ 0017）） |
 | ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
 | BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
@@ -232,7 +233,7 @@
 | Developer（`developer.html`）の生成 | なし | `tools/build/developer.py` | コード（PS-077。FR-027・FR-028。欄は `.ai/db.md` 3.1） |
 | Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`。連絡先のリンクは `contact-link.html`） | テンプレート（PS-077・PS-131） |
 | Developer の確かめ（8 つの枠・表示名・連絡先の https のリンク・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077・PS-131） |
-| Developer の連絡先の型の確かめ（https のほかを断る・0 件・メールの形の `label`） | なし | `tests/test_tc068_developer_contacts.py` | テスト（TC-068。PS-131。ADR 0010） |
+| Developer の連絡先の型の確かめ（https のほかを断る・0 件・メールの形の `label`） | なし | `tests/test_tc068_developer_contacts.py` | テスト（TC-068。PS-131。ADR 0017） |
 | 入口の想定外の例外（`<入口>: 想定外の失敗` の 1 行と終了の値 1）の確かめ | なし | `tests/test_tc084_entry_unexpected_failure.py` | テスト（TC-084。PS-157。G-058） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py`・`templates/partials/mini-project.html` | コード（PS-073・PS-092。FR-017〜FR-019） |
 | Overview の「いまの動き」とプロジェクトの進捗の panel のテスト | なし | `tests/test_tc058_overview_motion_progress.py` | テスト（TC-058。PS-092） |
