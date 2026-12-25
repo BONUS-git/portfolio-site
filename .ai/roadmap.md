@@ -347,7 +347,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-178 G-075 職務経歴書を別途出す一文と、置かない検査を足す | M2（`templates/`・`tools/build/`・FR-050・REQ-076） | なし | TC-081 |
 | PS-179 G-075 M2 のデザインレビューの節と観点の表の枠を作る | M2（`.ai/design/compare.md`・`tests/check_design.py`・FR-051・FR-052・REQ-131・REQ-134〜REQ-139） | なし | TC-082・TC-083 |
 | PS-180 G-075 デザインレビューの判定と、示し直した画面を確かめる | M2（`.ai/design/compare.md`。マスターの判定と確かめ。REQ-131・REQ-134〜REQ-139） | PS-179, PS-181 | なし |
-| PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-006） | PS-179 | TC-082 |
+| PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-008。Development の範囲と契約は G-006・PS-134） | PS-179 | TC-082 |
 | PS-188 G-076 見た目の規則と統一・動きの点検を足す | M2（`scripts/checks/css-rules.sh`・`tools/verify/dist.py`・`.ai/design/compare.md` の観点の表・FR-053・REQ-141・REQ-147・REQ-148） | PS-179 | TC-087・TC-088 |
 | PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
 | PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-055・FR-056・REQ-153・REQ-171・REQ-172） | なし | TC-091・TC-092・TC-093 |
@@ -362,6 +362,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-193 G-077 操作の経路と検索の受け口を持たない点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-057・REQ-173・REQ-178） | PS-190 | TC-094 |
 | PS-194 G-077 進め方の要件の文書の点検を足す | M2（`tests/`・NFR-016〜NFR-019・REQ-200・REQ-206・REQ-216・REQ-219） | なし | TC-095〜TC-098 |
 | PS-172 G-091 infra の置き場と秘密の値の点検を作る | M2（`infra/`・`scripts/checks/infra-safety.sh`・`tests/`・ADR 0015。宣言のファイルは G-093） | なし | TC-099 |
+| PS-196 G-101 Development の履歴の種類と整合を実装する | M2（`schema/development.schema.json`・`templates/`・`tools/`・`tests/`・`docs/bonus-update.md`・FR-058・REQ-079〜085・REQ-087・REQ-187） | なし | TC-100〜TC-104 |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
