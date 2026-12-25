@@ -122,7 +122,7 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   `developer.json` は FR-027 の項目に合わせ、次の欄を必ず持つ。
   - `name`（表示名の文字列。ハンドル名）・`years`（経験年数。0 以上の整数）・`areas`（経験領域の文字列の配列）
   - `contacts`: `{label, url}` の配列（連絡先。1 件以上。`url` は `^https://` で始まる形だけで、メール・電話・`mailto:`・`tel:` は
-    型が断る。FR-041・ADR 0010。M1 のサンプルは `https://example.invalid/contact`）
+    型が断る。FR-041・ADR 0017。M1 のサンプルは `https://example.invalid/contact`）
   - `bonus_role`: `{title, text}` の配列（BONUS での役割。1 件以上）
   - `phases`: `{phase, years, summary}` の配列（担当工程。1 件以上。`years` は 0 以上の整数）
   - `experience`: `{summary, scope, tech, scale, result}` の配列（開発経験。1 件以上。FR-028 の担当範囲・技術・規模・成果は 1 件ごとの欄で、すべて必須。

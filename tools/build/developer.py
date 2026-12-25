@@ -1,6 +1,6 @@
 """Developer（developer.html）の生成（標準ライブラリだけ）。
 
-出どころ: `developer.json`（表示名・連絡先（https のリンクだけ。ADR 0010。`mailto:`・`tel:` を作る経路は持たない）・年数・領域・役割・工程・開発経験・リード・技術スタック・強みと関心。.ai/db.md 3.1）・
+出どころ: `developer.json`（表示名・連絡先（https のリンクだけ。ADR 0017。`mailto:`・`tel:` を作る経路は持たない）・年数・領域・役割・工程・開発経験・リード・技術スタック・強みと関心。.ai/db.md 3.1）・
 `overview.json`（稼働の状態）・`templates/site.json`（ナビ）。公開前検証を通ったあとのデータを読む。並びはファイルの順。
 頭文字は表示名の最後の語の 1 文字目 [assumed]。
 """
