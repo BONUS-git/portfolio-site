@@ -491,3 +491,4 @@
 | PS-193 | PS-190 | `.ai/tickets/PS-193-g077-no-control-or-search-dist.md` | G-077 操作の経路と検索の受け口を持たない点検を足す |
 | PS-194 | なし | `.ai/tickets/PS-194-g077-process-doc-checks.md` | G-077 進め方の要件の文書の点検を足す |
 | PS-195 | なし | `.ai/tickets/PS-195-g102-iac-premise-by-req-numbers.md` | G-102 IaC の前提の食い違いの参照を要件の番号で書き直す |
+| PS-196 | なし | `.ai/tickets/PS-196-g101-development-history-kinds-impl.md` | G-101 Development の履歴の種類と整合を実装する |

@@ -20,7 +20,7 @@
 | F-02 | 公開用データの契約 | FR-003・FR-004・FR-005・FR-006 | M1 | サイトが読むのは公開用データだけで、ほかのすべての F がこの型に依存する。区別: `[explicit]` FR-003・FR-006／`[inferred]` FR-004・FR-005 |
 | F-03 | 公開前検証 | FR-007〜FR-016 | M1 | 検証を通らないデータを公開しないことが構想の安全の前提で、ビルドの前に要る。区別: `[explicit]` FR-007〜FR-013・FR-016／`[inferred]` FR-014・FR-015 |
 | F-04 | Overview | FR-017・FR-018・FR-019 | M1 | 閲覧者の入口で、ビルドの流れ（`scripts/build-site.sh`）もここで通す。区別: `[explicit]` FR-017／`[inferred]` FR-018・FR-019 |
-| F-05 | Development | FR-020・FR-021 | M1 | 主要セクション。BONUS が何を開発してきたかを伝える。区別: `[explicit]` FR-020・FR-021 |
+| F-05 | Development | FR-020〜FR-021・FR-058 | M1 | 主要セクション。BONUS が何を開発してきたかを伝える。区別: `[explicit]` FR-020・FR-021 |
 | F-06 | Metrics | FR-022・FR-023・FR-024 | M1 | 主要セクション。実績値を定義・期間・測定区分と一緒に示す。区別: `[explicit]` FR-022・FR-023／`[assumed]` FR-024 |
 | F-07 | Architecture | FR-025・FR-026 | M1 | 主要セクション。構成と安全設計を公開してよい抽象度で示す。区別: `[explicit]` FR-025・FR-026 |
 | F-08 | Developer | FR-027・FR-028・FR-041 | M1 | 主要セクション。開発者の判断と経験を伝え、就職活動に使う。区別: `[explicit]` FR-027・FR-028／`[assumed]` FR-041 |
@@ -40,7 +40,7 @@ M1 は確かめ済みの MVP の F-01〜F-13（構想「9.1 MVPに含めるも�
 2. F-02 公開用データの契約（M1-2）: 流れの起点で、検証・ビルド・各画面がこの型を読む。`[explicit]` FR-003・FR-006／`[inferred]` FR-004・FR-005
 3. F-03 公開前検証（M1-3）: 検証を通ったデータだけをビルドに渡す関門で、ビルドより先に要る。`[explicit]` FR-007〜FR-013・FR-016／`[inferred]` FR-014・FR-015
 4. F-04 Overview（M1-4）: 公開用データ → 公開前検証 → ビルド → 画面が初めて一続きに通る最初の画面。`[explicit]` FR-017／`[inferred]` FR-018・FR-019
-5. F-05 Development（M1-5）: 中心の体験の「何を開発してきたか」を受け持つ。`[explicit]` FR-020・FR-021
+5. F-05 Development（M1-5）: 中心の体験の「何を開発してきたか」を受け持つ。`[explicit]` FR-020・FR-021・FR-058
 6. F-06 Metrics（M1-5）: 中心の体験の「実績値がどう計測されているか」を受け持つ。`[explicit]` FR-022・FR-023／`[assumed]` FR-024
 7. F-07 Architecture（M1-5）: 中心の体験の「どんな構成と安全設計で動くか」を受け持つ。`[explicit]` FR-025・FR-026
 8. F-08 Developer（M1-5）: 中心の体験の「開発者が何を設計・判断し、どんな経験を持つか」を受け持つ。`[explicit]` FR-027・FR-028／`[assumed]` FR-041
