@@ -475,3 +475,6 @@
 | PS-181 | PS-179 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |
 | PS-183 | なし | `.ai/tickets/PS-183-r072-readme-background-shots.md` | R-072 README が背景の画像とスクショを未配置と書く |
 | PS-184 | なし | `.ai/tickets/PS-184-r073-check-test-list-docstring-tc084.md` | R-073 check_test_list の説明に TC-084 の照合が抜ける |
+| PS-185 | PS-174, PS-155 | `.ai/tickets/PS-185-g096-tc066-item-c4.md` | G-096 TC-066 の C4 を確かめる行の項目を C4 にする |
+| PS-186 | なし | `.ai/tickets/PS-186-g097-pre089-branch-cleanup.md` | G-097 PRE-089 と枝の後片づけの決定の食い違い |
+| PS-187 | PS-182 | `.ai/tickets/PS-187-g098-req197-history-rewrite.md` | G-098 REQ-197 の履歴の書き換えを OQ-010 の答えにそろえる |
