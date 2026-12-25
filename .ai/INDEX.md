@@ -123,8 +123,8 @@
 |---|---|---|---|
 | 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0009・0014・確かめた M: M1） |
 | 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0014・0001・0009・確かめた M: M1） |
-| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で自分で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0013・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で自分で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0013・確かめた M: M1） |
+| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0013・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0013・確かめた M: M1） |
 
 ## 運用の手順
 
@@ -479,3 +479,6 @@
 | PS-185 | PS-174, PS-155 | `.ai/tickets/PS-185-g096-tc066-item-c4.md` | G-096 TC-066 の C4 を確かめる行の項目を C4 にする |
 | PS-186 | なし | `.ai/tickets/PS-186-g097-pre089-branch-cleanup.md` | G-097 PRE-089 と枝の後片づけの決定の食い違い |
 | PS-187 | PS-182 | `.ai/tickets/PS-187-g098-req197-history-rewrite.md` | G-098 REQ-197 の履歴の書き換えを OQ-010 の答えにそろえる |
+| PS-188 | PS-179 | `.ai/tickets/PS-188-g076-css-rules-and-consistency.md` | G-076 見た目の規則と統一・動きの点検を足す |
+| PS-189 | PS-188 | `.ai/tickets/PS-189-g076-expression-and-dense-layout.md` | G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す |
+| PS-190 | なし | `.ai/tickets/PS-190-g076-static-tech-no-admin-no-internal.md` | G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す |
