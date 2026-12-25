@@ -457,7 +457,7 @@
 | PS-165 | なし | `.ai/tickets/PS-165-g078-req-bonus-update-numbers.md` | G-078 BONUS の更新と送りの要件の番号を FR に足す |
 | PS-166 | なし | `.ai/tickets/PS-166-g079-req-content-and-promises-numbers.md` | G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す |
 | PS-167 | なし | `.ai/tickets/PS-167-g080-retros-m1-failures-count.md` | G-080 retros の記録の節と件数をそろえる |
-| PS-168 | なし | `.ai/tickets/PS-168-g081-req-dev-list-points-g008.md` | G-081 本物の一覧の受け持ちを G-008 にそろえる |
+| PS-168 | なし | `.ai/tickets/PS-168-g081-req-dev-list-points-g008.md` | G-081 本物の一覧の受け持ちをそろえる |
 | PS-169 | PS-137 | `.ai/tickets/PS-169-g021-bonus-update-private-intake.md` | G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す |
 | PS-170 | なし | `.ai/tickets/PS-170-g090-req-pre068-send-after-close.md` | G-090 次の送りを両方の依頼が閉じたあとにそろえる |
 | PS-171 | なし | `.ai/tickets/PS-171-g083-req127-mock-check-place.md` | G-083 REQ-127 の点検の場所を S-24 にそろえる |
