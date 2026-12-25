@@ -4,6 +4,7 @@
 終了の値: 0 = 生成した / 1 = 生成の失敗 / 2 = 使い方の誤り（引数が 2 つでない・`-` で始まる・content がディレクトリでない・
 出力先が空でない既存の場所）。
 失敗の出力は `<ファイル>: <欄のパス>: 生成` の 1 件 1 行で、値は出さない。
+想定外の例外は `tools.build: 想定外の失敗` の 1 行と終了の値 1（traceback とパスは出さない）。
 `templates/`・`assets/` の場所はレポジトリの中に固定する [assumed]。現在の時刻とネットワークは読まない。
 データは公開前検証（tools.verify）を通ったあとのものとして読む（scripts/build-site.sh が順を守る）。
 """
@@ -47,7 +48,19 @@ def generate(content_dir, out_dir, templates_dir=TEMPLATES_DIR, assets_dir=ASSET
             shutil.copy2(src, out / src.name)
 
 
+UNEXPECTED = "tools.build: 想定外の失敗"
+
+
 def main(argv):
+    """想定外の例外は 1 行（`UNEXPECTED`）と終了の値 1 にする（traceback とパスを出さない）。"""
+    try:
+        return _main(argv)
+    except Exception:
+        print(UNEXPECTED, file=sys.stderr)
+        return 1
+
+
+def _main(argv):
     if len(argv) != 2 or any(a.startswith("-") for a in argv):
         return _usage()
     content_dir, out_dir = Path(argv[0]), Path(argv[1])
