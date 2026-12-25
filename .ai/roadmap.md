@@ -188,8 +188,8 @@ M2 の行と同じにする。
 - G-075: 職務経歴書を別途出す一文（REQ-076。FR-050。PS-178。TC-081）と、M2 のデザインレビューの節・観点の表・直しの指示の表の枠
   （REQ-131・REQ-134〜REQ-139。FR-051・FR-052。PS-179。TC-082・TC-083）。本物の中身で撮るスクリーンショットは PS-181、
   観点の判定と示し直した画面の確かめはマスター（PS-180）。8 観点を受ける REQ-140・REQ-141 は G-076
-- G-003: 開発コストを金額で公開するか・どの費用を含めるかをマスターに聞き、マスターが答えた（FR-024。OQ-003・PS-177。答えの中身は PS-133 で反映する。それまでの M1 からの暫定は「未計測」の注記だけ）
-- G-032: 載せてはいけない値が git の履歴に入ったとき履歴を書き換えるか・`content/updates.json` の追記だけの決まりの例外にするかをマスターに聞き、マスターが答えた（OQ-010・PS-182。答えの中身は PS-140 で反映する。それまでの暫定は書き換えない・例外なし）
+- G-003: 開発コストを金額（月ごとの合計・円）で公開する（FR-024。OQ-003 の決定。コードとテストは PS-133。TC-028）
+- G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
 
 ### 受け入れ条件
 
@@ -314,9 +314,9 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0013・`tests/`） | なし | TC-069 |
 | PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0013） | PS-121 | TC-050・TC-069・TC-070 |
 | PS-131 R-068 G-002 Developer の連絡先の欄を実装する | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
-| PS-133 G-003 開発コスト（金額）を公開するかを OQ-003 で聞く | M2（`.ai/open-questions.md` OQ-003・`.ai/gaps.md` G-003・FR-024・REQ-053。答えの反映で F-06・F-04・F-02・`tools/build/metrics.py`・TC-028 を直す） | PS-177 | なし |
+| PS-133 G-003 開発コストを金額で公開する（OQ-003 の決定） | M2（`.ai/gaps.md` G-003・FR-024・REQ-053。`tools/build/metrics.py`・`content/metrics.json`・`tests/test_tc028_development_cost.py`） | PS-177 | TC-028 |
 | PS-177 OQ-003 開発コスト（金額）を公開するかに答える | M2（.ai/open-questions.md OQ-003。マスターの答え） | なし | なし |
-| PS-140 G-032 載せてはいけない値が履歴に入ったときの扱いを OQ-010 で聞く | M2（`.ai/open-questions.md` OQ-010・`.ai/gaps.md` G-032・REQ-121・REQ-197。答えの反映で `docs/bonus-update.md`・`.ai/db.md` 3.9・S-23・TC-060・TC-062 を直す） | PS-182 | なし |
+| PS-140 G-032 載せてはいけない値が履歴に入ったときの手順を書く | M2（`.ai/gaps.md` G-032・ADR 0016・REQ-121・REQ-197。`docs/bonus-update.md`・`tests/check_bonus_doc.py`・`tests/test_tc085_leaked_value_doc.py`。`scripts/check.sh` と S-23 は変えない） | PS-182 | TC-085 |
 | PS-182 OQ-010 載せてはいけない値が履歴に入ったときの扱いに答える | M2（.ai/open-questions.md OQ-010。マスターの答え） | なし | なし |
 | PS-134 G-006 BONUS が集める範囲（Development の一覧）を書く | M2（`docs/bonus-update.md`・`tests/`・FR-034・REQ-038） | なし | TC-071・TC-072 |
 | PS-135 G-018 モックの点検を scripts/checks/ に足す | M2（`scripts/checks/mock-safety.sh`・`scripts/check.sh`・FR-001・REQ-127） | なし | TC-074 |
