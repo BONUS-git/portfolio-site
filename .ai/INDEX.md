@@ -231,6 +231,7 @@
 | Developer の本文のテンプレートと部品（担当工程の行・開発経験とリードの 1 件） | なし | `templates/developer.html`・`templates/partials/phase-row.html`・`work.html`（役割・技術スタック・強みと関心は `comp.html`・`fact.html`・`chip.html`。連絡先のリンクは `contact-link.html`） | テンプレート（PS-077・PS-131） |
 | Developer の確かめ（8 つの枠・表示名・連絡先の https のリンク・エスケープ・型の失敗）と型の欄の確かめ | なし | `tests/test_tc031_developer_page.py`・`tests/test_tc032_developer_schema.py` | テスト（TC-031・TC-032。PS-077・PS-131） |
 | Developer の連絡先の型の確かめ（https のほかを断る・0 件・メールの形の `label`） | なし | `tests/test_tc068_developer_contacts.py` | テスト（TC-068。PS-131。ADR 0010） |
+| 入口の想定外の例外（`<入口>: 想定外の失敗` の 1 行と終了の値 1）の確かめ | なし | `tests/test_tc084_entry_unexpected_failure.py` | テスト（TC-084。PS-157。G-058） |
 | Overview（`index.html`）の生成 | なし | `tools/build/overview.py`・`templates/partials/mini-project.html` | コード（PS-073・PS-092。FR-017〜FR-019） |
 | Overview の「いまの動き」とプロジェクトの進捗の panel のテスト | なし | `tests/test_tc058_overview_motion_progress.py` | テスト（TC-058。PS-092） |
 | ページの生成の共通の部品（JSON の読み込み・部品のテンプレート・ページの殻） | なし | `tools/build/page.py` | コード（PS-074。Overview と Development が使う） |

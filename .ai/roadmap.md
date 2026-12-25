@@ -322,6 +322,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-135 G-018 モックの点検を scripts/checks/ に足す | M2（`scripts/checks/mock-safety.sh`・`scripts/check.sh`・FR-001・REQ-127） | なし | TC-074 |
 | PS-155 G-064 検証の走査の土台を 1 か所にまとめる | M2（`tools/verify/walk.py`・`texts.py`・`check_c4_c6.py`・FR-009・REQ-101） | なし | TC-075 |
 | PS-156 G-068 マスター確認済みの札と導入の文を決める | M2（.ai/gaps.md G-068・docs/bonus-update.md・.ai/design/notes.md 9.・FR-029・FR-040・REQ-106） | なし | TC-034 |
+| PS-157 G-058 入口で想定外の例外を受ける | M2（tools/verify/__main__.py・tools/build/__main__.py・tests/verify-tests.tsv・.ai/gaps.md G-058・FR-010・REQ-102） | なし | TC-084 |
 | PS-158 G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする | M2（`.ai/gaps.md` G-069・ADR 0013・`scripts/` の注記） | なし | なし |
 | PS-136 G-020 PS-001 に M の行を足す | M2（`.ai/tickets/PS-001-mvp-definition.md`・`.ai/gaps.md` G-020） | なし | なし |
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
