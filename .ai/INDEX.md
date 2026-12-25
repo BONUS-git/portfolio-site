@@ -284,6 +284,7 @@
 | 2026-12-18 の評価の指摘 R-061〜R-064 | なし | `.ai/reviews/0016-phase-evaluation-2026-12-18.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 | 2026-12-22 の点検の指摘 R-065 | なし | `.ai/reviews/0017-code-review-2026-12-22.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 | 2026-12-22 の評価の指摘 R-066〜R-067 | なし | `.ai/reviews/0018-phase-evaluation-2026-12-22.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
+| 2026-12-25 の点検の指摘 R-072〜R-074 | なし | `.ai/reviews/0021-code-review-2026-12-25.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M2） |
 
 ## チケット
 
@@ -471,3 +472,5 @@
 | PS-179 | なし | `.ai/tickets/PS-179-g075-m2-design-review-frame.md` | G-075 M2 のデザインレビューの節と観点の表の枠を作る |
 | PS-180 | PS-179, PS-181 | `.ai/tickets/PS-180-g075-m2-review-master-judgment.md` | G-075 デザインレビューの判定と、示し直した画面を確かめる |
 | PS-181 | PS-179 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |
+| PS-183 | なし | `.ai/tickets/PS-183-r072-readme-background-shots.md` | R-072 README が背景の画像とスクショを未配置と書く |
+| PS-184 | なし | `.ai/tickets/PS-184-r073-check-test-list-docstring-tc084.md` | R-073 check_test_list の説明に TC-084 の照合が抜ける |
