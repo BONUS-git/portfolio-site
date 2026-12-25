@@ -79,6 +79,7 @@ class TempRepo:
         for name in ("__init__.py", "check_bonus_doc.py", "check_design.py"):  # S-22 とデザインの点検
             shutil.copy(ROOT / "tests" / name, r / "tests" / name)
         shutil.copytree(ROOT / "scripts" / "checks", r / "scripts" / "checks")  # scripts/checks/ の点検（S-24）
+        shutil.copytree(ROOT / "infra", r / "infra")  # infra/ の点検（S-25）
         shutil.copytree(ROOT / ".ai" / "design", r / ".ai" / "design")  # デザインの点検（TC-001・TC-002・TC-039）
         shutil.copy(ROOT / "tests" / "fixtures" / "deny-list.fake.txt", r / "tests" / "fixtures" / "deny-list.fake.txt")
         shutil.copy(ROOT / "tests" / "fixtures" / "environment.pass.md", r / ".ai" / "environment.md")
