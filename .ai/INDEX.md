@@ -483,3 +483,5 @@
 | PS-188 | PS-179 | `.ai/tickets/PS-188-g076-css-rules-and-consistency.md` | G-076 見た目の規則と統一・動きの点検を足す |
 | PS-189 | PS-188 | `.ai/tickets/PS-189-g076-expression-and-dense-layout.md` | G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す |
 | PS-190 | なし | `.ai/tickets/PS-190-g076-static-tech-no-admin-no-internal.md` | G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す |
+| PS-191 | なし | `.ai/tickets/PS-191-g099-req053-cost-spec-align.md` | G-099 開発コストの FR と TC を見直した REQ-053 にそろえる |
+| PS-192 | なし | `.ai/tickets/PS-192-g101-development-history-kinds-design.md` | G-101 Development の履歴の種類と整合の FR・TC・実装のチケットを決める |
