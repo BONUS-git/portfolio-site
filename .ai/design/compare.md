@@ -3,7 +3,7 @@
 基準: `.ai/design/mock/ac-timeline/`（マスターが確かめたモック。`.ai/design/notes.md` 6. の合意）
 幅: PC は 1280px、スマートフォンは 390px `[assumed]`（`.ai/design/notes.md` 1. の見方と同じ）
 対象: `scripts/build-site.sh` が作る `dist/` の 6 ページ（`index.html`・`development.html`・`metrics.html`・`architecture.html`・
-`developer.html`・`updates.html`）。点検は `tests/check_design.py`（TC-061・TC-040・TC-065。`scripts/check.sh` から動く。12 枚が置かれた今、
+`developer.html`・`updates.html`）。点検は `tests/check_design.py`（TC-061・TC-040・TC-065・TC-082・TC-083。`scripts/check.sh` から動く。12 枚が置かれた今、
 TC-065 の呼び出しは 12 枚の実在と全行の `済み`（TC-039）を求める。本物のレポジトリでの TC-039 は `tests/test_tc039_compare_rows.py` も確かめる）
 
 ## 読み方
@@ -42,3 +42,27 @@ TC-065 の呼び出しは 12 枚の実在と全行の `済み`（TC-039）を求
 | Developer | スマートフォン | `.ai/design/mock/ac-timeline/developer.html` | `developer.html` | shots/developer-sp.png | 済み | 上のバーとメニュー、rail が本文の下。639px 以下で `.profile` は縦並び、`.two` と `.stack` の行は 1 列。背景の画像は 390px の縦長の画面で上下の中央、上下の端を mask（`max-aspect-ratio: 4/3`） | PC と同じ |
 | 更新履歴 | PC | `.ai/design/mock/ac-timeline/updates.html` | `updates.html` | shots/updates-pc.png | 済み | サイドナビと rail の構造は Overview と同じ。更新の縦のタイムライン。背景の画像は 1280px の横長の画面で右寄せ、左の端を mask（`min-aspect-ratio: 4/3`） | 「マスター確認済み」の札と導入の文は出さない（OQ-005 の決定。確認の欄を持たない。notes.md 9.）。`datetime` は時差つき。件数はサンプルの 5 件。rail の下のリンクは「更新履歴を見る」 |
 | 更新履歴 | スマートフォン | `.ai/design/mock/ac-timeline/updates.html` | `updates.html` | shots/updates-sp.png | 済み | 上のバーとメニュー、rail が本文の下。タイムラインは本文の幅いっぱいの 1 列。背景の画像は 390px の縦長の画面で上下の中央、上下の端を mask（`max-aspect-ratio: 4/3`） | PC と同じ |
+
+## M2 のデザインレビュー
+
+M2 の FR-051（デザインレビューの観点）・FR-052（修正指示の反映と再提示）の節。本物の中身で生成したページ（PS-181 が撮る）を、
+ブリーフ 7.3 の観点（`.ai/design/notes.md` 3.）で見る。判定（`よい`・`直す`）はマスターが PS-180 で書く。ジョブは `未` のままにする。
+REQ-141 の観点の行は G-076（PS-188）が足す。REQ-140（M1。PC・スマートフォンで見やすいか）は上の `## 比べ` の表で受けており、この表には足さない。点検は TC-082（観点の表）・TC-083（直しの指示の表）。
+
+### 観点
+
+| 観点 | REQ | 見る画面 | notes.md 3. の応え | 判定 |
+|---|---|---|---|---|
+| コンセプト・世界観が伝わるか | REQ-134 | Overview | Overview の最初にコンセプトの一文と概要。背景にマスターの画像そのもの（BONUS の横顔とシステムの雰囲気）。構成図で「内部 → 検証 → 公開」の一方向を見せる | 未 |
+| 必要な情報を短時間で把握できるか | REQ-135 | Overview・Development | 全画面で同じナビ。Overview に状況の数字・いまの動き・要点の格子・各セクションへの導線 | 未 |
+| 技術情報とビジュアルのバランス | REQ-136 | Overview・Architecture | 絵は背景のマスターの画像 1 枚と、インラインの SVG の構成図・推移の図だけ。背景の画像は覆いなしで見せ、文字はすべて半透明の紺の面の上に置く。Overview の概要は幅を 36em に抑え、PC では右に画像の横顔が見える | 未 |
+| メトリクスが誤解なく読めるか | REQ-137 | Overview・Metrics（Overview の主要メトリクスの抜粋も見る） | 全指標に値・測定区分の札・期間・分子と分母を常に見せる。定義・取得元・注記は各カードの `<details>` に折りたたむ。未計測は値を出さず「未計測」。推移の図は縦軸が 60% から始まることを書く | 未 |
+| 開発進捗が時系列で理解できるか | REQ-138 | Development・更新履歴 | 全画面に「最近の更新」のタイムライン。Development に新しい順の履歴（完了・課題と解決）と次の予定。プロジェクトに状態と進捗のバー | 未 |
+| Developer が採用用途として成立するか | REQ-139 | Developer。Developer のデータが公開前検証を通ること（`sh scripts/check.sh` が動かす）と、会社名・顧客名・個人名・案件名が出ていないこと | 経験年数・担当工程の表・開発経験（担当・規模・成果）・推進とリード・技術スタック・強みと関心・BONUS での役割 | 未 |
+
+### 直しの指示
+
+| 指示 | 直した画面 | スクリーンショット | 確かめた記録 |
+|---|---|---|---|
+
+スクリーンショットは `shots/<名前>.png`（`.ai/design/shots/` の直下）、確かめた記録は `未` か `済み`。

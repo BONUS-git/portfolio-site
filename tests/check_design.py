@@ -1,4 +1,4 @@
-"""デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040。標準ライブラリだけ）。
+"""デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040・TC-082・TC-083。標準ライブラリだけ）。
 
 使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-shots-once-placed] [--require-background]
 （`--require-shots` と `--require-shots-once-placed` は両方を渡せ、そのときは `--require-shots` が勝つ `[assumed]`）
@@ -15,6 +15,8 @@
   1 枚でも置かれていれば TC-039 と同じ点検（記号リンクも置かれたものとして数える）
 - TC-063 `check_background`: `assets/background.jpg` があればモックの画像とバイトが同じ（ないときは通す。記号リンク・ファイルでないものは失敗）
 - TC-064 `check_background(require=True)`（`--require-background`）: 上に加えて、ないときも失敗（本物のレポジトリは TC-064 のテストが require=True で確かめる）
+- TC-082 `check_review`: compare.md の M2 のデザインレビューの観点の表が REQ-134〜REQ-139 をちょうど 1 回ずつ持ち、判定が 未・よい・直す のどれか
+- TC-083 `check_revisions`: 同じ節の直しの指示の表の形（行 0 は通す。行があれば実在する PNG と 未・済み の記録）
 - TC-040 `check_pages`: 生成した全ページの viewport・本文へ・aria-current・3 段の幅の区切り・390px で 1 列の定義（--dist があるとき）
 """
 import argparse
@@ -44,6 +46,26 @@ HEADER = ("ページ", "幅", "モック", "生成したページ", "スクリ�
 DONE = "済み"
 PENDING = "未（G-059）"
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+# M2 のデザインレビュー（TC-082・TC-083）
+REVIEW_SECTION = "## M2 のデザインレビュー"
+VIEWPOINT_HEADING = "### 観点"
+REVISION_HEADING = "### 直しの指示"
+REVIEW_HEADER = ("観点", "REQ", "見る画面", "notes.md 3. の応え", "判定")
+VERDICTS = ("未", "よい", "直す")
+REVISION_HEADER = ("指示", "直した画面", "スクリーンショット", "確かめた記録")
+RECORDS = ("未", "済み")
+VIEWPOINTS = {
+    "REQ-134": "コンセプト・世界観が伝わるか",
+    "REQ-135": "必要な情報を短時間で把握できるか",
+    "REQ-136": "技術情報とビジュアルのバランス",
+    "REQ-137": "メトリクスが誤解なく読めるか",
+    "REQ-138": "開発進捗が時系列で理解できるか",
+    "REQ-139": "Developer が採用用途として成立するか",
+    "REQ-141": "装飾過多にならず、信頼感・完成度があるか",
+}
+# REQ-140 は `## 比べ` の表で受け、この表には足さない。REQ-141 の行は G-076（PS-188）が足す
+REQUIRED_REQS = tuple(f"REQ-{n}" for n in range(134, 140))
 
 _MEDIA = re.compile(r"@media\s*\(\s*max-width:\s*(\d+)px\s*\)\s*\{")
 _ONE_COL = r"\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)"
@@ -281,6 +303,112 @@ def check_pages(dist):
     return problems
 
 
+def _subsections(text):
+    """{`### ` の見出しの行: [本文の文字列, ...]}。コードの囲みの中は数えない。"""
+    found, current, fence = {}, None, False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and line.startswith("### "):
+            current = line.rstrip()
+            found.setdefault(current, []).append([])
+            continue
+        if current is not None:
+            found[current][-1].append(line)
+    return {k: ["\n".join(b) for b in v] for k, v in found.items()}
+
+
+def _table_rows(body):
+    """表の行（見出し・区切りの行を除く）。見出しの行も返す: (見出しの行の cells, [行の cells])。"""
+    table = [x for x in body.splitlines() if x.lstrip().startswith("|")]
+    if len(table) < 2:
+        return None, []
+    return tuple(_cells(table[0])), [_cells(x) for x in table[2:]]
+
+
+def _real_png(repo, shot_path):
+    """`shots/<名前>.png`（`.ai/design/shots/` の直下）が実在する PNG（記号リンクでない）なら True。"""
+    if not re.fullmatch(r"shots/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.png", shot_path) or ".." in shot_path:
+        return False
+    path = Path(repo) / ".ai" / "design" / shot_path
+    if path.is_symlink() or not path.is_file():
+        return False
+    data = _read_bytes(path)
+    return data is not None and data.startswith(PNG_MAGIC)
+
+
+def _review_subsection(repo, tc, heading):
+    """(問題の list, 小節の本文)。節か小節がちょうど 1 つでなければ本文は None。"""
+    text = _read(Path(repo) / COMPARE)
+    if text is None:
+        return [f"{tc}: {COMPARE}: ファイルがない"], None
+    bodies = _sections(text).get(REVIEW_SECTION, [])
+    if len(bodies) != 1:
+        return [f"{tc}: {COMPARE}: M2 のデザインレビューの節がちょうど 1 つでない"], None
+    subs = _subsections(bodies[0]).get(heading, [])
+    if len(subs) != 1:
+        return [f"{tc}: {COMPARE}: {heading[4:]}の小節がちょうど 1 つでない"], None
+    return [], subs[0]
+
+
+def check_review(repo):
+    """TC-082。M2 のデザインレビューの観点の表。問題の行の list。値は出さない。"""
+    problems, body = _review_subsection(repo, "TC-082", VIEWPOINT_HEADING)
+    if body is None:
+        return problems
+    header, rows = _table_rows(body)
+    if header != REVIEW_HEADER:
+        return [f"TC-082: {COMPARE}: 観点の表の見出しが決まった列でない"]
+    seen = {}
+    for cells in rows:
+        if len(cells) != len(REVIEW_HEADER):
+            problems.append(f"TC-082: {COMPARE}: 観点の行の列の数が違う")
+            continue
+        name, req, screen, answer, verdict = cells
+        if req not in VIEWPOINTS:
+            problems.append(f"TC-082: {COMPARE}: 知らない REQ の行がある")
+            continue
+        seen[req] = seen.get(req, 0) + 1
+        if name != VIEWPOINTS[req]:
+            problems.append(f"TC-082: {COMPARE}: {req}: 観点と REQ が合わない")
+        if verdict not in VERDICTS:
+            problems.append(f"TC-082: {COMPARE}: {req}: 判定が未・よい・直すのどれでもない")
+        if not answer:
+            problems.append(f"TC-082: {COMPARE}: {req}: notes.md 3. の応えが空")
+        if req == "REQ-139" and "公開前検証" not in screen:
+            problems.append(f"TC-082: {COMPARE}: {req}: 見る画面に公開前検証がない")
+        for shot in re.findall(r"`(shots/[^`]*\.png)`", screen):  # [assumed] PS-181 が置く PNG の実在
+            if not _real_png(repo, shot):
+                problems.append(f"TC-082: {COMPARE}: {req}: 見る画面の PNG が実在しない")
+    for req in VIEWPOINTS:
+        n = seen.get(req, 0)
+        if n == 0 and req in REQUIRED_REQS:
+            problems.append(f"TC-082: {COMPARE}: {req}: 行が欠けている")
+        elif n > 1:
+            problems.append(f"TC-082: {COMPARE}: {req}: 行が重なっている")
+    return problems
+
+
+def check_revisions(repo):
+    """TC-083。M2 のデザインレビューの直しの指示の表。行 0 は通る。問題の行の list。値は出さない。"""
+    problems, body = _review_subsection(repo, "TC-083", REVISION_HEADING)
+    if body is None:
+        return problems
+    header, rows = _table_rows(body)
+    if header != REVISION_HEADER:
+        return [f"TC-083: {COMPARE}: 直しの指示の表の見出しが決まった列でない"]
+    for cells in rows:
+        if len(cells) != len(REVISION_HEADER):
+            problems.append(f"TC-083: {COMPARE}: 直しの指示の行の列の数が違う")
+            continue
+        shot, record = cells[2].strip("`"), cells[3]
+        if not _real_png(repo, shot):
+            problems.append(f"TC-083: {COMPARE}: スクリーンショットが決まった形でないか実在する PNG でない")
+        if record not in RECORDS:
+            problems.append(f"TC-083: {COMPARE}: 確かめた記録が未・済みのどちらでもない")
+    return problems
+
+
 def main(argv):
     parser = argparse.ArgumentParser(prog="python3 -m tests.check_design")
     parser.add_argument("--repo", required=True)
@@ -296,6 +424,7 @@ def main(argv):
     require_shots = args.require_shots or (args.require_shots_once_placed and shots_placed(args.repo))
     problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, require_shots)
     problems += check_background(args.repo, args.require_background)
+    problems += check_review(args.repo) + check_revisions(args.repo)
     if args.dist is not None:
         problems += check_pages(args.dist)
     for p in problems:
