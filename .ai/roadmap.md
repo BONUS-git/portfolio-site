@@ -367,6 +367,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-172 G-091 infra の置き場と秘密の値の点検を作る | M2（`infra/`・`scripts/checks/infra-safety.sh`・`tests/`・ADR 0015。宣言のファイルは G-093） | なし | TC-099 |
 | PS-196 G-101 Development の履歴の種類と整合を実装する | M2（`schema/development.schema.json`・`templates/`・`tools/`・`tests/`・`docs/bonus-update.md`・FR-058・REQ-079〜085・REQ-087・REQ-187） | なし | TC-100〜TC-104 |
 | PS-173 G-092 モックの updates.html の点検を足す | M2（`tests/check_design.py`・`tests/`・FR-001。REQ-128 は G-094） | なし | TC-105 |
+| PS-200 G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す | M2（ADR 0009・ADR 0014・ADR 0015・`scripts/check.sh` のコメント・`.ai/gaps.md` G-106） | なし | なし |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 

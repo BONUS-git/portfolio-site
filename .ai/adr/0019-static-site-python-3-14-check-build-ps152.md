@@ -229,8 +229,8 @@ Web の静的サイトとして作り、公開用データからビルドのと�
   実行（G-022）は、`scripts/build-site.sh` を指す
 - `scripts/` の台本は `.python-version` を読み、版を決め打ちしないので、版のためには変えない。台本のコメントの ADR の
   参照のうち `scripts/build.sh`・`scripts/build-site.sh`・`scripts/check-python-version.sh` はこの ADR にそろえた
-  （命令の行は変えない）。`scripts/check.sh` はこの変更で変えないので、そのコメントの ADR 0013（23 行）と
-  ADR 0007（127 行）は `.ai/gaps.md` G-106 が受け持つ
+  （命令の行は変えない）。`scripts/check.sh` のコメントの ADR の参照も、23 行は ADR 0019、127 行は ADR 0014 に
+  そろえてある（`.ai/gaps.md` G-106）
 - テストは `tests/support.py` の `TempBuildTree` が `scripts/build-site.sh`（TC-022・TC-050）と `scripts/build.sh`（TC-070）を
   動かす。TC-069 が入口のファイルの形を確かめる。TC-049 は `.python-version` の形と、動いている版との一致を確かめる。
   TC-091 はこの ADR の状態の行が `採用` であることを読む

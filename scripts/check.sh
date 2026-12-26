@@ -20,7 +20,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' INT TERM
 
-# ① 版の点検（S-19・ADR 0013）: Python のコードを動かす前に、python3 の版を .python-version と比べる
+# ① 版の点検（S-19・ADR 0019）: Python のコードを動かす前に、python3 の版を .python-version と比べる
 sh scripts/check-python-version.sh
 
 test -s .ai/brief.md
@@ -124,7 +124,7 @@ env_err=$(awk '
 # ホスト名・URL がない。固定の点検で、CHECK_SELFTEST=0 でも飛ばさない。失敗のときは文書のパスと項目だけを出す
 python3 -m tests.check_bonus_doc docs/bonus-update.md || { echo "S-22: 手順の文書の点検が失敗した" >&2; exit 1; }
 
-# ② `content/` の外の点検（S-15。FR-032・ADR 0007）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
+# ② `content/` の外の点検（S-15。FR-032・ADR 0014）。CHECK_PR_BASE（取り込み先の枝の名前）があるときだけ、枝の名前によらず
 # 常に動く。分かれ目（git merge-base）から HEAD のコミットまでの差分に content/ の外があれば失敗にする。分かれ目が求められなくても失敗。
 # 失敗のときはパスと項目だけを出し、差分の中身も CHECK_PR_BASE の値も出さない。流量の制限は持たない（読むだけの 1 回の実行）。
 # S-15 のあとに S-23（content/updates.json は追記だけ）を同じ条件で動かす
