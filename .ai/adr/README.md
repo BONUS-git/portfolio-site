@@ -38,3 +38,4 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0015](0015-iac-declarations-in-infra-dir.md) | 配信の設定は infra/ の宣言のファイルで持つ | 採用 |
 | [0016](0016-history-rewrite-personal-and-deny-only.md) | 載せてはいけない値の履歴は個人情報と拒否の語だけ書き換える | 採用 |
 | [0017](0017-developer-contact-https-links-ps131.md) | Developer の連絡先は https のリンクだけにする | 採用 |
+| [0018](0018-recheck-on-deny-list-change.md) | 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる | 採用 |
