@@ -1,7 +1,7 @@
 # シーケンス図 — M1 の更新の受け取り
 
 - FR: FR-015, FR-016, FR-029, FR-030, FR-031, FR-032, FR-033, FR-037
-- ADR: 0014, 0009, 0001, 0019
+- ADR: 0014, 0009, 0020, 0019
 - 確かめた M: M1
 
 M1-6 の F-10 の受け取り側（FR-031〜FR-033。`.ai/roadmap.md` 2.）を、ADR 0014 の更新の経路のうち公開レポジトリが受け取る側と `.ai/async.md` 3.3
@@ -85,7 +85,7 @@ sequenceDiagram
 - 越えてよいのは `content/` の下の変更だけで、外を変えた取り込みの依頼は失敗にする（FR-032・ADR 0014）。点検は
   `CHECK_PR_BASE` があるときに枝の名前によらず動き、分かれ目が求められなければ失敗にする（G-030）
 - 公開前検証の結果はコミットと `DENY_LIST_FILE`・`CHECK_PR_BASE` だけで決まり、レポジトリの中に書かない
-  （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0001）
+  （`.ai/async.md` 2.・3.3）。`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を自分で渡す（ADR 0020）
 - `scripts/check.sh` の段は、版の点検 → `content/` の外の点検と追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるとき）→ 公開前検証 → 一時の場所へのページの
   生成 → その場所へのビルドの結果の検査 → テストの順（`.ai/async.md` 3.3・`.ai/architecture.md` 2.1）。生成の先は
   レポジトリの外の一時の場所で、`dist/` を作らず、レポジトリの中に書かない

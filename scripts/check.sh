@@ -40,7 +40,7 @@ for f in .ai/diagrams/*.md; do
     [ "$blocks" -eq 1 ] || { echo "図の Mermaid のブロックが 1 つでない（$blocks 個）: $f" >&2; exit 1; }
 done
 
-# 拒否の一覧の置き場（.ai/adr/0001-deny-list-outside-repo.md）。本物の一覧はレポジトリの外に置く。
+# 拒否の一覧の置き場（.ai/adr/0020-deny-list-outside-repo-ps138.md）。本物の一覧はレポジトリの外に置く。
 # 失敗のときも一覧の行の中身は出さない（CI のログも公開される）。
 fake_list=tests/fixtures/deny-list.fake.txt
 list_test=tests/check-deny-list.test.sh

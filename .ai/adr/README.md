@@ -21,7 +21,7 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 
 | ADR | 題 | 状態 |
 |---|---|---|
-| [0001](0001-deny-list-outside-repo.md) | 拒否の一覧はレポジトリの外に置く | 採用 |
+| [0001](0001-deny-list-outside-repo.md) | 拒否の一覧はレポジトリの外に置く | 置き換え（→ 0020） |
 | [0002](0002-static-web-site-architecture.md) | Web の静的サイトを外の依存のない生成で作る | 置き換え（→ 0005） |
 | [0003](0003-external-waits-outside-m1-done.md) | F-10 の外待ちを M1 の完了にかけない | 置き換え（→ 0006） |
 | [0004](0004-update-by-commit-to-repo.md) | 公開用データの更新はレポジトリへのコミットで行う | 置き換え（→ 0007） |
@@ -40,3 +40,4 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0017](0017-developer-contact-https-links-ps131.md) | Developer の連絡先は https のリンクだけにする | 採用 |
 | [0018](0018-recheck-on-deny-list-change.md) | 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる | 採用 |
 | [0019](0019-static-site-python-3-14-check-build-ps152.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
+| [0020](0020-deny-list-outside-repo-ps138.md) | 拒否の一覧はレポジトリの外に置く | 採用 |

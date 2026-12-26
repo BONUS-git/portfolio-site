@@ -1,7 +1,7 @@
 # 開発ロードマップ（roadmap）
 
 段階（M）と、M の中の段・依存・受け入れ条件を書く。前提: `.ai/mvp.md`（中心の体験・最初に通す流れ・F-01〜F-13）、
-採用の ADR 0001・0014・0019・0009（`.ai/adr/`）、図 `.ai/diagrams/usecase-site.md` と `.ai/diagrams/component-site.md`、持ち越し `.ai/gaps.md`。
+採用の ADR 0020・0014・0019・0009（`.ai/adr/`）、図 `.ai/diagrams/usecase-site.md` と `.ai/diagrams/component-site.md`、持ち越し `.ai/gaps.md`。
 F の中身と F ごとの受け入れ条件は `.ai/mvp.md` が正本で、この文書は段の順と段を閉じる条件だけを書く。
 段階どうしの依存と各段階の受け入れ条件の節は「5. 段階の依存」の表にまとめる。
 
@@ -70,7 +70,7 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
     - スキーマの検査が、`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID で失敗する
       （終了の値 1・項目は `スキーマ`）テストがある（`.ai/api.md` 3.5）
     - 拒否の一覧は `DENY_LIST_FILE` で受け取り、`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡す。
-      公開のための実行で一覧が渡らないか読めないなら失敗する（ADR 0001・0019）
+      公開のための実行で一覧が渡らないか読めないなら失敗する（ADR 0020・0019）
   - マスターが確かめるもの: `.ai/mvp.md` F-03 のマスターが確かめるもの（自動の検査で判断しきれないもの）
 
 ### M1-4 ビルドと Overview（F-04）
@@ -197,7 +197,7 @@ M2 の行と同じにする。
 - G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
 - 上に書かない向かう M が M2 の行（理由・受け持つチケットは `.ai/gaps.md` の各行が正本）: G-033・G-034・G-035・G-036・G-037・
   G-039・G-041・G-045・G-047・G-048・G-050・G-051・G-054・G-058・G-064・G-065・G-069・G-072・G-073・G-078・G-079・G-080・
-  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105・G-106・G-107
+  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105・G-106・G-107・G-108
 
 ### 受け入れ条件
 
@@ -333,6 +333,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-157 G-058 入口で想定外の例外を受ける | M2（tools/verify/__main__.py・tools/build/__main__.py・tests/verify-tests.tsv・.ai/gaps.md G-058・FR-010・REQ-102） | なし | TC-084 |
 | PS-158 G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする | M2（`.ai/gaps.md` G-069・ADR 0013・`scripts/` の注記） | なし | なし |
 | PS-152 G-051 ADR 0013 を置き換えて古い参照を直す | M2（`.ai/gaps.md` G-051・ADR 0013・ADR 0019・`.ai/adr/`・`.ai/INDEX.md`） | PS-158 | なし |
+| PS-138 G-023 ADR 0001 を置き換えて経路の参照を決まった経路にする | M2（`.ai/gaps.md` G-023・ADR 0001・ADR 0020・`.ai/adr/`・`.ai/INDEX.md`） | PS-152 | なし |
 | PS-136 G-020 PS-001 に M の行を足す | M2（`.ai/tickets/PS-001-mvp-definition.md`・`.ai/gaps.md` G-020） | なし | なし |
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
 | PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す | M2（`docs/bonus-update.md`・`tests/check_bonus_doc.py`・FR-033・FR-040） | PS-137 | TC-073 |

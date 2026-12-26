@@ -1,5 +1,5 @@
 #!/bin/sh
-# scripts/check.sh の拒否の一覧の点検（.ai/adr/0001-deny-list-outside-repo.md）のテスト（TC-048）。
+# scripts/check.sh の拒否の一覧の点検（.ai/adr/0020-deny-list-outside-repo-ps138.md）のテスト（TC-048）。
 # 一時のディレクトリに小さなレポジトリを作り、点検が通る形と失敗する形を確かめる。ネットワークなし。
 # 利用者と OS の git の設定・TMPDIR に頼らない（TC-048）。外の設定を与えて同じテストを動かし直し、結果が変わらないことも確かめる。
 # 結果は test-results/tc-048-check-list.xml（JUnit XML）に書く。scripts/check.sh から動く。

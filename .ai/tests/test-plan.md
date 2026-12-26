@@ -20,7 +20,7 @@ M2 で足す TC は、FR の列に受け持つ要件の番号（REQ-NNN）も書
 - 失敗の確かめは、終了の値と、失敗の行に項目（`C1`〜`C7`・`スキーマ`・`dist`・`生成`）だけが出て、見つけた値が出ないことを見る
   （`.ai/api.md` 3.2）
 - 入力の値は、本物と見分けのつく偽の値（`FAKE-`・`example.invalid`・「プロジェクト A」）だけ。拒否の一覧は
-  `tests/fixtures/deny-list.fake.txt`（ADR 0001）
+  `tests/fixtures/deny-list.fake.txt`（ADR 0020）
 - 受け持つチケットの列は `.ai/tickets/` のチケット。そのチケットの受け入れ確認が、TC の番号ごとの項目を持つ
 
 ## テスト項目
