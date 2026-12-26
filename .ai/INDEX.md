@@ -513,3 +513,4 @@
 | PS-199 | なし | `.ai/tickets/PS-199-g105-roadmap-m2-fr058.md` | G-105 roadmap の M2 の行に FR-058 を足す |
 | PS-200 | なし | `.ai/tickets/PS-200-g106-adr-0009-0014-0015-check-refs.md` | G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す |
 | PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
+| PS-202 | なし | `.ai/tickets/PS-202-g108-allocation-req101-adr0020-ref.md` | G-108 allocation の REQ-101 の ADR 0001 の参照を ADR 0020 にする |
