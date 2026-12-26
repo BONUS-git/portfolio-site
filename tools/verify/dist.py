@@ -11,6 +11,7 @@
 - 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである
   （ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行。TC-041・G-060）
 - `<form`・`<input` がない（`<script` と同じ。TC-076）
+- 名前に `admin`・`login` を含むファイル・フォルダ、`api` のフォルダがない（PS-190・TC-092）
 - ページの構成: 6 ページのほかの `.html` がない・ナビゲーションが全ページで同じ 6 項目・Overview と Developer の値が固有で
   本文のリンクがそろう（`dist_site.py`。TC-076・TC-077）
 """
@@ -34,6 +35,8 @@ _JS_URL = re.compile(r"javascript\s*:", re.IGNORECASE)
 _IMPORT = re.compile(r"@import", re.IGNORECASE)
 _CSS_URL = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 _HTTPS_URL = re.compile(r"^https://(?P<host>[A-Za-z0-9][A-Za-z0-9.-]*)(?::(?P<port>\d{1,5}))?(?P<path>/[A-Za-z0-9._~/%+-]*)?$")
+_ADMIN_NAME = re.compile(r"admin|login", re.IGNORECASE)  # [assumed] 管理・ログインの名前
+FORBIDDEN_DIRS = ("api",)  # [assumed] 公開サイトに置かないフォルダ名
 _IMAGE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpg|png)$")
 
 
@@ -138,10 +141,12 @@ def check(dist_dir):
             failed.add(str(p))
     for dirpath, dirnames, filenames in os.walk(root):
         for d in dirnames:
-            if os.path.islink(os.path.join(dirpath, d)):
+            if os.path.islink(os.path.join(dirpath, d)) or _ADMIN_NAME.search(d) or d.lower() in FORBIDDEN_DIRS:
                 failed.add(os.path.join(dirpath, d))
         for f in filenames:
             p = Path(dirpath) / f
+            if _ADMIN_NAME.search(f):
+                failed.add(str(p))
             try:
                 if _file_bad(p):
                     failed.add(str(p))

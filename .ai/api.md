@@ -111,6 +111,8 @@ FR の表で指すための区分（3.4）。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
   - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
     `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。`--dist <dir>` の 2 つの引数の形だけ（ほかは終了の値 2）
+  - 名前に `admin`・`login`（大文字小文字を区別しない）を含むファイル・フォルダ、名前が `api` のフォルダがない
+    （中が空でも断る。TC-092・PS-190 `[assumed]`）。失敗は `<dir>/<相対パス>: $: dist` の行
 - ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
   `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
   ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`

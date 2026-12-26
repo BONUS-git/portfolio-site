@@ -1,5 +1,5 @@
 # PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,8 +26,8 @@ REQ-153（FR-055）・REQ-171・REQ-172（FR-056）を、テストで確かめ�
 
 ## 受け入れ確認
 
-- [ ] TC-091（REQ-153）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-092（REQ-171）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-093（REQ-172）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力にページ・値の中身を出さない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-091（REQ-153）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-092（REQ-171）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-093（REQ-172）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力にページ・値の中身を出さない
+- [x] `sh scripts/check.sh` が通る
