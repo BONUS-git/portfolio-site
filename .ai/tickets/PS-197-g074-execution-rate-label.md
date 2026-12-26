@@ -1,5 +1,5 @@
 # PS-197 G-074 自律実行率の表示名を実行率の名前に直す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,10 +26,10 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] 表示名に「自動で完了した変更の割合」がなく、「実行率」を含む
-- [ ] 表示名が自律完了率の表示名と違い、「完了」の語を含まない
-- [ ] `content/`・生成したサイト（`metrics.html`・Overview）・`.ai/requirements.md` FR-042 に、旧い表示名（完了率の意味の文字列）がない
+- [x] 表示名に「自動で完了した変更の割合」がなく、「実行率」を含む
+- [x] 表示名が自律完了率の表示名と違い、「完了」の語を含まない
+- [x] `content/`・生成したサイト（`metrics.html`・Overview）・`.ai/requirements.md` FR-042 に、旧い表示名（完了率の意味の文字列）がない
   （`.ai/allocation.md` REQ-047 の文は秘書が直すので、ここでは数えない）
-- [ ] TC-078 のテストが表示名の確かめを含み、`scripts/check.sh` から通る
-- [ ] `metrics.html` と Overview の抜粋（TC-021）に新しい表示名が出る
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-078 のテストが表示名の確かめを含み、`scripts/check.sh` から通る
+- [x] `metrics.html` と Overview の抜粋（TC-021）に新しい表示名が出る
+- [x] `sh scripts/check.sh` が通る
