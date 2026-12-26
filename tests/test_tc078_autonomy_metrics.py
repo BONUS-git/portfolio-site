@@ -1,3 +1,4 @@
+import html
 import re
 import unittest
 
@@ -53,6 +54,24 @@ class Tc078AutonomyMetrics(unittest.TestCase):
             self.assertIn(word, method)
         self.assertEqual(by_id["intervention-count"]["period"], by_id["intervention-density"]["period"])
         self.assertIn("公開の前の承認は数えない", by_id["intervention-density"]["definition"])
+
+    def test_tc078_execution_rate_label(self):
+        by_id = _by_id(load(CONTENT / "metrics.json"))
+        label = by_id["autonomous-execution-rate"]["label"]
+        old = "自動で完了した変更の割合"
+        self.assertIn("実行率", label)
+        self.assertNotIn("完了", label)
+        self.assertNotIn(old, label)
+        self.assertNotEqual(label, by_id["autonomous-completion-rate"]["label"])
+        out, cleanup = build_pages(CONTENT)
+        self.addCleanup(cleanup)
+        metrics_page = (out / "metrics.html").read_text(encoding="utf-8")
+        index_page = (out / "index.html").read_text(encoding="utf-8")
+        cards = {m.group(1): m.group(2) for m in CARD.finditer(metrics_page)}
+        self.assertIn(f"<h3>{html.escape(label)}</h3>", cards["autonomous-execution-rate"])
+        self.assertIn(html.escape(label), index_page)
+        self.assertNotIn(old, metrics_page)
+        self.assertNotIn(old, index_page)
 
     def test_tc078_in_progress_shows_note_instead_of_value(self):
         out, cleanup = build_pages(CONTENT)
