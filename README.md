@@ -29,7 +29,7 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
 - ビルド: `DENY_LIST_FILE=<レポジトリの外の一覧> sh scripts/build-site.sh` で `dist/` に出力する
   - 一覧がない・空・使えないときは、公開前検証で断る
   - 手元で試すだけなら、偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡せる
-  - 本物の一覧はレポジトリに置かない（[ADR 0001](.ai/adr/0001-deny-list-outside-repo.md)）
+  - 本物の一覧はレポジトリに置かない（[ADR 0020](.ai/adr/0020-deny-list-outside-repo-ps138.md)）
 - ビルドの確かめ: `sh scripts/build.sh`。偽の一覧で一時の木にビルドして捨てる（`dist/` は作らない。CI の macOS の段が動かす。[ADR 0019](.ai/adr/0019-static-site-python-3-14-check-build-ps152.md)）
 - 注意:
   - `content/` に知らないファイル（`.DS_Store` も含む）があると、公開前検証が落ちる

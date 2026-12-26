@@ -2,7 +2,7 @@
 # ビルドの確かめ（ADR 0019・S-12）。push のたびの確認の環境の決まった形が、確認のあとに macOS で動かす入口。
 # 一時の木に必要な部品を写し、偽の一覧（tests/fixtures/deny-list.fake.txt）を渡して scripts/build-site.sh を動かし、
 # 出力ごと捨てる。レポジトリの dist/ は作らず・消さない。公開には使わない。
-# 外の DENY_LIST_FILE は使わない（本物の一覧を読まない）。ADR 0001 の断る条件は build-site.sh が守る。
+# 外の DENY_LIST_FILE は使わない（本物の一覧を読まない）。ADR 0020 の断る条件は build-site.sh が守る。
 # 処理系は .python-version の版を探し、中継の python3 として PATH の先頭に置く（見つからなければ版の点検が落とす）:
 #   1. PATH の python3  2. PATH の python<版>  3. RUNNER_TOOL_CACHE の Python/<版>.*  4. CI=true のときだけ brew で入れる
 # パスは出さない。

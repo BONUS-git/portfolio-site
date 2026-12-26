@@ -11,7 +11,7 @@ M1 のサイトで、処理と責務をどの層に分け、層と層の境界�
 - ADR 0019（静的サイトの Python 3.14 構成とビルドの確かめ）。ADR 0002・0005・0008・0011・0012・0013 は `置き換え（→ 0005）`・
   `置き換え（→ 0008）`・`置き換え（→ 0011）`・`置き換え（→ 0012）`・`置き換え（→ 0013）`・`置き換え（→ 0019）` なので、その決定（外の依存のない生成で作る静的サイト）は ADR 0019 に引き継がれたものとして 0019 を引く
 - ADR 0014（更新は非公開の置き場で受けて移す。公開用 API は作らない）・ADR 0009（公開の作業の外待ちを M2 に向ける）・
-  ADR 0001（拒否の一覧はレポジトリの外）
+  ADR 0020（拒否の一覧はレポジトリの外）
 - `.ai/requirements.md`（FR-001〜FR-058・NFR-001〜NFR-015）
 - 書き方: 外部のサービスや製品は役割の名前で書く（OQ-004 の決定）。例の値は架空のもの（`example.invalid`・
   `FAKE-` で始まる語）だけを使う
@@ -41,7 +41,7 @@ FR の表で指すための区分（3.4）。
     `developer.json`・`updates.json`）と長い本文の Markdown（`content/text/*.md`）。BONUS（作業の枝）とジョブが変える
   - `schema/`: 公開用データの JSON 1 つに 1 つの型（`schema/<セクション>.schema.json`）
   - `templates/site.json`: サイトの設定（BONUS は変えない）
-  - 偽の拒否の一覧 `tests/fixtures/deny-list.fake.txt`（本物はレポジトリの外。ADR 0001）
+  - 偽の拒否の一覧 `tests/fixtures/deny-list.fake.txt`（本物はレポジトリの外。ADR 0020）
   - `docs/bonus-update.md`: BONUS 側の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲）
 - 入力: BONUS のコミット（`content/` の下だけ）と、ジョブの変更
 - 出力: 生成の処理（3.2）が読むファイル
@@ -86,7 +86,7 @@ FR の表で指すための区分（3.4）。
 - `DENY_LIST_FILE` は、公開前検証の入口 `python3 -m tools.verify content` と、それを呼ぶ `scripts/build-site.sh` で、
   公開のための実行かによらず必須にし、渡らないか読めなければ失敗（終了の値 2）にする。
   `tools.verify --dist` と `tools.build` は一覧を読まないので要らない。理由: 公開のための実行かを見分ける条件を
-  持たなければ、取り違えで一覧なしに通ることがない（ADR 0001・NFR-002 を狭めない。architecture.md 3. の
+  持たなければ、取り違えで一覧なしに通ることがない（ADR 0020・NFR-002 を狭めない。architecture.md 3. の
   「拒否の一覧の渡し方」の行と同じ条件）
 - `scripts/check.sh` は外から `DENY_LIST_FILE` を受けず、自分で `DENY_LIST_FILE=tests/fixtures/deny-list.fake.txt` を
   `tools.verify content` に渡す。環境変数なしで `sh scripts/check.sh` を動かしても（秘書の CI・手元）通る。
