@@ -1,5 +1,5 @@
 # PS-195 G-102 IaC の前提の食い違いの参照を要件の番号で書き直す
-状態: open
+状態: done
 M: M2
 種類: 文書の更新
 担当: ジョブ
@@ -22,8 +22,8 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `.ai/gaps.md` G-102 の理由と出どころに PRE の番号がなく、前提を REQ-195・REQ-208（と REQ-199）の番号で指している
-- [ ] G-102 の理由が今の状態に書き直してある（済んだこと: `infra/` の置き場の説明と点検 S-25 は PS-172、宣言のファイルは G-093。残ること: `.ai/allocation.md` の前提の見直しを秘書に頼む）
-- [ ] ADR 0015 の「影響」の節に `PRE-048`・`PRE-088` がなく、要件の番号で指している。状態の行は `採用` のまま
-- [ ] `.ai/environment.md` 5.・`.ai/architecture.md`・`.ai/deploy/readiness.md` に、M2 で `infra/` に宣言のファイルを置く ADR 0015 と食い違う記述がない
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/gaps.md` G-102 の理由と出どころに PRE の番号がなく、前提を REQ-195・REQ-208（と REQ-199）の番号で指している
+- [x] G-102 の理由が今の状態に書き直してある（済んだこと: `infra/` の置き場の説明と点検 S-25 は PS-172、宣言のファイルは G-093。残ること: `.ai/allocation.md` の前提の見直しを秘書に頼む）
+- [x] ADR 0015 の「影響」の節に `PRE-048`・`PRE-088` がなく、要件の番号で指している。状態の行は `採用` のまま
+- [x] `.ai/environment.md` 5.・`.ai/architecture.md`・`.ai/deploy/readiness.md` に、M2 で `infra/` に宣言のファイルを置く ADR 0015 と食い違う記述がない
+- [x] `sh scripts/check.sh` が通る

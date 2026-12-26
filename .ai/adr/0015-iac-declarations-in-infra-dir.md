@@ -82,5 +82,5 @@
   （`.ai/gaps.md` G-091）
 - `.ai/gaps.md` G-042 の理由を `残りはない（PS-147）` にする。G-054（監視と戻し方・リージョン）は別の行のまま
 - `.ai/architecture.md`・`.ai/deploy/readiness.md` の G-042 を指す記述は、この ADR と `.ai/environment.md` 5. を指す形にそろえる
-- `.ai/allocation.md` PRE-048・PRE-088 の方針（IaC のファイルは M1 では作らない）は変わらない。M2 で作るときの置き場は `infra/`
+- `.ai/allocation.md` の REQ-195・REQ-208 の前提と REQ-199 の前提（IaC のファイルはこのレポジトリに作らない）とは、M2 で `infra/` に宣言のファイルを置く点で食い違う。ホスティングの設定をマスターが行う方針は同じ。前提の見直しは秘書に頼む（`.ai/gaps.md` G-102）
 - 契約・アカウントの作成・適用は、マスターの作業のまま（ADR 0009）。この ADR は `.ai/mvp.md` を変えない
