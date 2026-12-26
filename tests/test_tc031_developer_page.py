@@ -65,8 +65,9 @@ class Tc031DeveloperPage(unittest.TestCase):
             '<p>連絡先: <a href="https://example.invalid/contact">連絡用のページ</a></p>', main)
         hrefs = [h for h in re.findall(r'href="([^"]*)"', main)]
         self.assertTrue(hrefs)
+        self.assertTrue(any(h.startswith("https://") for h in hrefs))
         for h in hrefs:
-            self.assertTrue(h.startswith("https://"), h)
+            self.assertTrue(h.startswith("https://") or h in ("architecture.html", "development.html", "index.html"), h)
         for bad in ("mailto:", "tel:"):
             self.assertNotIn(bad, main)
         self.assertIsNone(EMAIL.search(main))

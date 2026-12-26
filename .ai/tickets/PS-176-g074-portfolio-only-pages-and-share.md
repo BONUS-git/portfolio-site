@@ -1,5 +1,5 @@
 # PS-176 G-074 ポートフォリオ特化のページ構成と単独で共有できる導線を確かめる
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,7 +26,7 @@ Overview と Developer がそれぞれ固有のタイトルと OGP を持ち、1
 
 ## 受け入れ確認
 
-- [ ] TC-076（REQ-004）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-077（REQ-015）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力にページの中身を出さない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-076（REQ-004）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-077（REQ-015）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力にページの中身を出さない
+- [x] `sh scripts/check.sh` が通る

@@ -215,6 +215,7 @@
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
 | ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`.ai/api.md` 3.2） |
+| ビルドの結果のページの構成の検査（6 ページ・ナビゲーション・Overview と Developer の値とリンク） | なし | `tools/verify/dist_site.py`・`tests/test_tc076_portfolio_only_pages.py`・`tests/test_tc077_overview_developer_share.py` | コード・テスト（PS-176。TC-076・TC-077） |
 | SEO・OGP と公開の境界のテスト | なし | `tests/test_tc041_ogp.py`・`tests/test_tc042_dist_internal.py`・`tests/test_tc043_dist_boundary.py` | テスト（TC-041〜TC-043。PS-082） |
 
 ## ページの生成（ビルド）
