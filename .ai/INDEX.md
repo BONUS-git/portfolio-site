@@ -86,16 +86,17 @@
 | 置き換えた前の構成の決定（CI の `python3` を M1-2 の前提にしていた版） | なし | `.ai/adr/0005-static-site-python-stdlib.md` | ADR 0005 Web の静的サイトを Python 3.12 の標準ライブラリで作る（置き換え（→ 0008）） |
 | 置き換えた前の F-10 の外待ちの決定（OQ-007・OQ-009 が要回答だったときの参照の版） | なし | `.ai/adr/0003-external-waits-outside-m1-done.md` | ADR 0003 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0006）。0006 は置き換え（→ 0009）） |
 | 置き換えた前の更新の方式の決定（OQ-007 の暫定と ADR 0002 を参照していた版） | なし | `.ai/adr/0004-update-by-commit-to-repo.md` | ADR 0004 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0007）） |
-| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の端末・部品・技術） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ |
+| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md`（決定の端末・部品・技術） | ADR 0019 静的サイトの Python 3.14 構成とビルドの確かめ |
+| 置き換えた前の端末と部品の構成の決定（前提に置き換えた ADR 0007 と ADR 0008 の言い方が残っていた版） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md` | ADR 0013（置き換え（→ 0019）） |
 | 置き換えた前の端末と部品の構成の決定（処理系が Python 3.12 系だった版） | なし | `.ai/adr/0012-static-site-python-stdlib-check-build.md` | ADR 0012（置き換え（→ 0013）） |
 | 置き換えた前の端末と部品の構成の決定（ビルドの入口が `scripts/build.sh` だった版） | なし | `.ai/adr/0008-static-site-python-stdlib.md` | ADR 0008（置き換え（→ 0011）） |
-| 置き換えた前の端末と部品の構成の決定（確かめの入口 `scripts/build.sh` を置かず、CI の build の段を飛ばした版） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md` | ADR 0011（置き換え（→ 0012）。0012 は置き換え（→ 0013）） |
-| ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0013・`.ai/environment.md` 4. |
+| 置き換えた前の端末と部品の構成の決定（確かめの入口 `scripts/build.sh` を置かず、CI の build の段を飛ばした版） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md` | ADR 0011（置き換え（→ 0012）。0012 は置き換え（→ 0013）。0013 は置き換え（→ 0019）） |
+| ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0019・`.ai/environment.md` 4. |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
 | Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0017-developer-contact-https-links-ps131.md`（決定・影響） | ADR 0017 Developer の連絡先は https のリンクだけにする（ADR 0010 を置き換え） |
 | 拒否の一覧を変えたときの照合のやり直しと、落ちたときの公開の取り下げ | なし | `.ai/adr/0018-recheck-on-deny-list-change.md`（決定） | ADR 0018 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる（G-037。OQ-027） |
 | 置き換えた前の連絡先の決定（影響の受け持ちが取り下げた PS-116 だった版） | なし | `.ai/adr/0010-developer-contact-https-links-only.md` | ADR 0010（置き換え（→ 0017）） |
-| ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
+| ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md`（決定・影響） | ADR 0019 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0013 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
 | BONUS からの更新の方式・非公開の受け取りの置き場・送る用の認証情報の範囲・公開前検証を動かす場所 | `.ai/diagrams/component-site.md` | `.ai/adr/0014-update-via-private-intake.md`（決定・理由の比べの表・影響） | ADR 0014 公開用データの更新は非公開の置き場で受けて移す（ADR 0007 を置き換え） |
 | IaC の細部（宣言のファイルの置き場 `infra/`・道具の選定の条件・適用する者と場所） | なし | `.ai/adr/0015-iac-declarations-in-infra-dir.md`（決定・影響） | ADR 0015 配信の設定は infra/ の宣言のファイルで持つ |
@@ -123,10 +124,10 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0009・0014・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0013・0014・0001・0009・確かめた M: M1） |
-| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0013・0001・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0013・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0009・0014・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0014・0001・0009・確かめた M: M1） |
+| M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0019・0001・確かめた M: M1） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0001・0019・確かめた M: M1） |
 
 ## 運用の手順
 
@@ -169,8 +170,8 @@
 | 環境の計画の表の落ちる例（データの行がない） | なし | `tests/fixtures/environment.no-rows.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（確かめ方が `--version` でない） | なし | `tests/fixtures/environment.no-version.md` | 偽のファイル（S-18） |
 | 環境の計画の表の落ちる例（待つチケットの形が違う） | なし | `tests/fixtures/environment.bad-ticket.md` | 偽のファイル（S-18） |
-| 処理系の版の点検（Python のコードの前に動く） | なし | `scripts/check-python-version.sh` | 確かめの台本（S-19。TC-049。ADR 0013） |
-| 処理系の版の固定 | なし | `.python-version` | 版の固定（`3.14` の 1 行。ADR 0013） |
+| 処理系の版の点検（Python のコードの前に動く） | なし | `scripts/check-python-version.sh` | 確かめの台本（S-19。TC-049。ADR 0019） |
+| 処理系の版の固定 | なし | `.python-version` | 版の固定（`3.14` の 1 行。ADR 0019） |
 | Python のテストの台本（JUnit XML を `test-results/` に） | なし | `tests/run_tests.py` | テストの台本（TC-053） |
 | テストの共通の部品 | なし | `tests/support.py` | テストの部品 |
 | `content/` の 6 つの JSON と本文の存在 | なし | `tests/test_tc003_content_files.py` | テスト（TC-003） |
@@ -225,7 +226,7 @@
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
 | ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`admin`・`login`・`api` の名前の点検は PS-190・TC-092。`.ai/api.md` 3.2） |
 | ビルドの結果のページの構成の検査（6 ページ・ナビゲーション・Overview と Developer の値とリンク） | なし | `tools/verify/dist_site.py`・`tests/test_tc076_portfolio_only_pages.py`・`tests/test_tc077_overview_developer_share.py` | コード・テスト（PS-176。TC-076・TC-077） |
-| 静的サイトの技術の点検（ADR 0013・外の依存とほかのビルドの入口がない） | なし | `tests/test_tc091_static_site_tech.py` | テスト（PS-190。TC-091） |
+| 静的サイトの技術の点検（ADR 0019・外の依存とほかのビルドの入口がない） | なし | `tests/test_tc091_static_site_tech.py` | テスト（PS-190。TC-091） |
 | 公開サイトの出力に管理・ログイン・フォーム・スクリプトがない点検 | なし | `tests/test_tc092_no_admin_output.py` | テスト（PS-190。TC-092） |
 | 内部の欄とチケットの ID を混ぜた更新が公開前検証で失敗する点検 | なし | `tests/test_tc093_no_internal_fields.py` | テスト（PS-190。TC-093） |
 | SEO・OGP と公開の境界のテスト | なし | `tests/test_tc041_ogp.py`・`tests/test_tc042_dist_internal.py`・`tests/test_tc043_dist_boundary.py` | テスト（TC-041〜TC-043。PS-082） |
@@ -235,7 +236,7 @@
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
 | ビルドの入口（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査。失敗で `dist/` を消す） | なし | `scripts/build-site.sh` | 確かめの台本（PS-073。S-12。`.ai/api.md` 3.2） |
-| ビルドの確かめの入口（CI の macOS の build の段が動かす。偽の一覧で一時の木に `build-site.sh` を動かし、出力を捨てる） | なし | `scripts/build.sh` | 確かめの台本（PS-124。S-12。ADR 0013） |
+| ビルドの確かめの入口（CI の macOS の build の段が動かす。偽の一覧で一時の木に `build-site.sh` を動かし、出力を捨てる） | なし | `scripts/build.sh` | 確かめの台本（PS-124。S-12。ADR 0019） |
 | ページの生成の入口 `python3 -m tools.build content <出力先>` | なし | `tools/build/__main__.py` | コード（PS-073。`.ai/api.md` 3.2） |
 | テンプレートの値の埋め込み（HTML のエスケープ） | なし | `tools/build/render.py` | コード（PS-073。S-13） |
 | 本文の Markdown の変換（リンクの規則） | なし | `tools/build/markdown.py` | コード（PS-073。S-13） |

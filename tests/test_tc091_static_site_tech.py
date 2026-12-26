@@ -1,4 +1,4 @@
-"""TC-091: 静的サイトの技術は ADR 0013（採用）で、外の依存のマニフェスト・フレームワークの設定・ほかのビルドの入口がない。
+"""TC-091: 静的サイトの技術は ADR 0019（採用）で、外の依存のマニフェスト・フレームワークの設定・ほかのビルドの入口がない。
 点検の関数 `check(root)` が、行 `TC-091: <相対パス>: <項目>` の一覧を返す。"""
 import fnmatch
 import os
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from tests.support import ROOT
 
-ADR = ".ai/adr/0013-static-site-python-3-14-check-build.md"
+ADR = ".ai/adr/0019-static-site-python-3-14-check-build-ps152.md"
 MANIFESTS = (
     "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "requirements*.txt", "pyproject.toml",
     "Pipfile", "Pipfile.lock", "poetry.lock", "setup.py", "setup.cfg", "Gemfile", "go.mod", "Cargo.toml", "composer.json",
