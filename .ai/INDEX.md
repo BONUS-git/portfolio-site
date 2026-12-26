@@ -514,3 +514,4 @@
 | PS-200 | なし | `.ai/tickets/PS-200-g106-adr-0009-0014-0015-check-refs.md` | G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す |
 | PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
 | PS-202 | なし | `.ai/tickets/PS-202-g108-allocation-req101-adr0020-ref.md` | G-108 allocation の REQ-101 の ADR 0001 の参照を ADR 0020 にする |
+| PS-203 | なし | `.ai/tickets/PS-203-g106-adr0001-refs-to-adr0020.md` | G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする |
