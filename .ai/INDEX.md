@@ -93,6 +93,7 @@
 | ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0013・`.ai/environment.md` 4. |
 | F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
 | Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0017-developer-contact-https-links-ps131.md`（決定・影響） | ADR 0017 Developer の連絡先は https のリンクだけにする（ADR 0010 を置き換え） |
+| 拒否の一覧を変えたときの照合のやり直しと、落ちたときの公開の取り下げ | なし | `.ai/adr/0018-recheck-on-deny-list-change.md`（決定） | ADR 0018 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる（G-037。OQ-027） |
 | 置き換えた前の連絡先の決定（影響の受け持ちが取り下げた PS-116 だった版） | なし | `.ai/adr/0010-developer-contact-https-links-only.md` | ADR 0010（置き換え（→ 0017）） |
 | ビルドの入口（本物の `scripts/build-site.sh`・確かめの `scripts/build.sh`。確認の環境の決まった形が macOS で `build.sh` を動かす） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md`（決定・影響） | ADR 0013 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0012 を置き換え） |
 | 置き換えた前の外待ちの決定（F-10 の外待ちだけを M2 に向けていた版） | なし | `.ai/adr/0006-external-waits-outside-m1-done.md` | ADR 0006 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0009）） |
