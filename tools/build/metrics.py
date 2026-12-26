@@ -11,8 +11,11 @@ from tools.build import updates_view
 from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import BuildError, Markup, escape, render_file
 
-# 値を載せない指標（OQ-003 の答えまでの暫定。.ai/gaps.md G-003）。答えが出たらここを変える
-UNPUBLISHED = ("development-cost",)
+# 開発コストの決まり（OQ-003・FR-024）: 月ごとの合計・円・100 円単位。値が届くまでは未計測
+COST_ID = "development-cost"
+COST_MEASUREMENTS = ("measured", "estimated", "not-measured")
+COST_UNIT = "円"
+COST_STEP = 100
 EMPTY_TEXT = {
     "metrics": "公開できる指標は、まだありません。",
     "trends": "推移を載せられる指標は、まだありません。",
@@ -38,8 +41,24 @@ def _bad_number(v):
         return True
 
 
+def _cost_error(m):
+    """開発コストが決まりを破った欄の名前（なければ None）。値は返さない。"""
+    if m["measurement"] not in COST_MEASUREMENTS:
+        return "measurement"
+    if "trend" in m:
+        return "trend"
+    if m["measurement"] == "not-measured":
+        return None  # value があれば、値のない区分の点検が断る
+    v = m.get("value")
+    if isinstance(v, bool) or not isinstance(v, int) or v < 0 or v % COST_STEP:
+        return "value"
+    if m.get("unit") != COST_UNIT:
+        return "unit"
+    return None
+
+
 def _check(path, items):
-    """値を持たない区分の指標が値か推移を持つとき、開発コストが未計測以外のとき、生成を断る（値は出さない）。"""
+    """値を持たない区分の指標が値か推移を持つとき、開発コストが決まりを破るとき、生成を断る（値は出さない）。"""
     for i, m in enumerate(items):
         base = f"$.metrics[{i}]"
         if m["measurement"] in metrics_view.NO_VALUE:
@@ -56,12 +75,10 @@ def _check(path, items):
                 metrics_chart.axis([p["value"] for p in m["trend"]])
             except ValueError:  # 値が大きすぎて図の軸を作れない
                 raise BuildError(path, f"{base}.trend") from None
-        if m["id"] in UNPUBLISHED:
-            if m["measurement"] != "not-measured":
-                raise BuildError(path, f"{base}.measurement")
-            for key in ("value", "trend"):
-                if key in m:
-                    raise BuildError(path, f"{base}.{key}")
+        if m["id"] == COST_ID:
+            key = _cost_error(m)
+            if key:
+                raise BuildError(path, f"{base}.{key}")
 
 
 def _card(templates_dir, metric):
