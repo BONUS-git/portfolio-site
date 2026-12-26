@@ -144,6 +144,8 @@
 | `infra/` の点検 S-25（秘密の値・絶対パス・ドメイン・アカウントの ID・状態・鍵・隠しのファイル・記号リンクがない。`scripts/checks/` の段） | なし | `scripts/checks/infra-safety.sh` | コード（TC-099。PS-172・G-091。`.ai/security.md` 6.） |
 | `infra/` の点検の通る形と失敗する形 | なし | `tests/test_tc099_infra_safety.py` | テスト（TC-099。PS-172） |
 | 空の文書と図の点検の通る形と失敗する形 | なし | `tests/test_tc086_doc_and_diagram_checks.py` | テスト（TC-086。PS-146） |
+| 進め方の要件の文書の点検（gaps の M2 の行の整理・OQ の書き方・roadmap 3. の M2 の枠・ブリーフ 10. の追跡の表。入口 `python3 -m tests.check_process_docs`） | なし | `tests/check_process_docs.py` | コード（TC-095〜TC-098。PS-194） |
+| 進め方の要件の文書の点検の通る形と失敗する形 | なし | `tests/test_tc095_gaps_triage.py`・`tests/test_tc096_open_questions_form.py`・`tests/test_tc097_m2_done_frame.py`・`tests/test_tc098_brief_acceptance_trace.py` | テスト（TC-095〜TC-098。PS-194） |
 | デザインの点検（モックのファイルとダークテーマ・合意の記述・比べの表・背景の画像のバイト・生成したページの幅の定義。⑤ の直後の固定の点検） | なし | `tests/check_design.py` | コード（TC-001・TC-105・TC-002・TC-061・TC-040・TC-039・TC-063・TC-064・TC-082・TC-083。PS-081・PS-093・PS-097・PS-179・PS-173） |
 | デザインの点検の通る形と失敗する形 | なし | `tests/test_tc001_mock_files.py`・`tests/test_tc105_mock_screens.py`・`tests/test_tc002_mock_agreement.py`・`tests/test_tc061_compare_shape.py`・`tests/test_tc039_compare_rows.py`・`tests/test_tc040_responsive_pages.py`・`tests/test_tc063_background_parts.py`・`tests/test_tc064_background_required.py`・`tests/test_tc065_shots_once_placed.py`・`tests/test_tc082_m2_review_viewpoints.py`・`tests/test_tc083_m2_revision_rows.py` | テスト（TC-001・TC-105・TC-002・TC-061・TC-039・TC-040・TC-063・TC-064・TC-065・TC-082・TC-083。PS-081・PS-093・PS-097・PS-179・PS-173） |
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
