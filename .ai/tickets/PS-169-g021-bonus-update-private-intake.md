@@ -1,5 +1,5 @@
 # PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -27,8 +27,8 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `docs/bonus-update.md` が、送り先を非公開の受け取りの置き場、確認を置き場での取り込みの承認、移しをマスターとして書き、ADR 0007 を指さない
-- [ ] `tests/check_bonus_doc.py` の必須の語に `非公開の受け取りの置き場`・`ADR 0014`・`OQ-026` があり、`tests/test_tc073_private_intake_doc.py`（TC-073）が通る
-- [ ] `.ai/gaps.md` G-021 の理由の頭に `残りはない（PS-169）` がある
-- [ ] `.ai/roadmap.md` 4. にこのチケットの行がある（TC-073）
-- [ ] `sh scripts/check.sh` が通る
+- [x] `docs/bonus-update.md` が、送り先を非公開の受け取りの置き場、確認を置き場での取り込みの承認、移しをマスターとして書き、ADR 0007 を指さない
+- [x] `tests/check_bonus_doc.py` の必須の語に `非公開の受け取りの置き場`・`ADR 0014`・`OQ-026` があり、`tests/test_tc073_private_intake_doc.py`（TC-073）が通る
+- [x] `.ai/gaps.md` G-021 の理由の頭に `残りはない（PS-169）` がある
+- [x] `.ai/roadmap.md` 4. にこのチケットの行がある（TC-073）
+- [x] `sh scripts/check.sh` が通る

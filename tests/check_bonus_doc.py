@@ -1,4 +1,4 @@
-"""BONUS 側の手順の文書の点検（TC-038・TC-019。標準ライブラリだけ）。
+"""BONUS 側の手順の文書の点検（TC-038・TC-019・TC-073。標準ライブラリだけ）。
 
 使い方: python3 -m tests.check_bonus_doc <文書のパス>
 終了の値: 通れば 0、見つけたら 1、文書が読めない・引数の誤りは 2。
@@ -15,7 +15,7 @@ from pathlib import Path
 from tools.verify.rules import find_credentials
 from tools.verify.rules_c4_c6 import find_home_paths, find_internal_hosts, find_private_addresses
 
-# (見出し, 節の中に必須の語)。TC-038 は「置き場」「形」「検査の動かし方」「作業の枝と取り込みの依頼」、
+# (見出し, 節の中に必須の語)。TC-038 は「置き場」「形」「検査の動かし方」「作業の枝と取り込みの依頼」（TC-073 は、その節の送り先の語）、
 # TC-072 は「集める範囲（Development）」、TC-019 は「マスターが確かめる項目と範囲」、
 # TC-085 は最後の 1 つ
 SECTIONS = (
@@ -25,7 +25,7 @@ SECTIONS = (
     ("## 過ぎた予定（Development）", ("next", "kind: done", "when", "FR-058")),
     ("## Metrics の更新の記録", ("section: metrics", "期間", "取得元", "content/updates.json", "FR-058")),
     ("## 検査の動かし方", ("DENY_LIST_FILE", "python3 -m tools.verify", "sh scripts/check.sh")),
-    ("## 作業の枝と取り込みの依頼", ("bonus/update-<YYYYMMDD-HHMM>", "CHECK_PR_BASE")),
+    ("## 作業の枝と取り込みの依頼", ("bonus/update-<YYYYMMDD-HHMM>", "CHECK_PR_BASE", "非公開の受け取りの置き場", "ADR 0014", "OQ-026")),
     ("## マスターが確かめる項目と範囲", ("C3", "C6", "C7", "OQ-005", "すべての更新")),
     ("## 載せてはいけない値が入ったとき", ("ADR 0016", "個人情報", "拒否の一覧", "履歴を書き換え", "失効", "すべての版", "S-23")),
 )
