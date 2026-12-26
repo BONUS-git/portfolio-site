@@ -131,7 +131,7 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| BONUS 側の更新の手順（置き場・形・集める範囲と履歴の種類・過ぎた予定・Metrics の更新の記録・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
+| BONUS 側の更新の手順（置き場・形・集める範囲と履歴の種類・過ぎた予定・Metrics の更新の記録・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲・載せてはいけない値が入ったとき） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080・PS-140。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
 
 ## 確かめの台本とテスト
 
@@ -151,7 +151,7 @@
 | レポジトリ全体の点検 S-16（C1・C4 の絶対パスの規則をかける。受け口・転送の設定のファイル名を断る） | なし | `tools/verify/repo_scan.py` | コード（PS-033。G-038。`.ai/api.md` 3.2） |
 | S-16 の通る形と失敗する形 | なし | `tests/test_tc046_repo_wide_credentials.py`・`tests/test_tc047_repo_wide_home_paths.py`・`tests/test_tc043_dist_boundary.py`（受け口の設定のファイル名）・`tests/test_tc067_repo_scan_names.py`（名前の扱い。PS-111） | テスト（TC-046・TC-047・TC-043・TC-067。PS-033・PS-082・PS-111） |
 | `content/` の外の点検 S-15 の通る形と失敗する形・段の順 | `.ai/diagrams/sequence-m1-update-receive.md` | `tests/test_tc036_outside_content_check.py`・`tests/test_tc037_outside_check_order.py` | テスト（TC-036・TC-037。PS-079） |
-| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019・TC-072。PS-080・PS-134） |
+| 手順の文書の点検（S-22。`scripts/check.sh` の固定の点検の段。節の見出しと必須の語・認証情報・絶対パス・ホスト名・URL） | なし | `tests/check_bonus_doc.py` | コード（TC-038・TC-019・TC-072・TC-085。PS-080・PS-134・PS-140） |
 | 手順の文書の点検の通る形と失敗する形 | なし | `tests/test_tc038_bonus_update_doc.py`・`tests/test_tc019_master_review_doc.py` | テスト（TC-038・TC-019。PS-080） |
 | 費用の見込みの点検（節の見出し・3 つの費用の月額と前提・案 A・BONUS 側の費用を入れない旨・実在の名前の形） | なし | `tests/check_cost_doc.py` | コード（TC-044・TC-045。PS-083） |
 | 費用の見込みの点検の通る形と失敗する形 | なし | `tests/test_tc044_cost_estimate.py`・`tests/test_tc045_cost_premise.py` | テスト（TC-044・TC-045。PS-083） |
@@ -193,6 +193,7 @@
 | ビルドの確かめのテスト（偽の一覧・処理系の選び方・`dist/` に触らない） | なし | `tests/test_tc070_check_build.py` | テスト（TC-070。PS-124。S-12） |
 | Development の一覧の範囲のテスト（名前を伏せた架空の 2 件・URL の欄と内部のホストの URL を断る） | なし | `tests/test_tc071_development_projects_scope.py` | テスト（TC-071。PS-134。G-006） |
 | 集める範囲の節の点検のテスト（`docs/bonus-update.md`） | なし | `tests/test_tc072_bonus_collect_scope_doc.py` | テスト（TC-072。PS-134。G-006） |
+| 載せてはいけない値が入ったときの節の点検のテスト（`docs/bonus-update.md`） | なし | `tests/test_tc085_leaked_value_doc.py` | テスト（TC-085。PS-140。G-032） |
 | 履歴の札のテスト（新機能・人の判断・知らない種類・C1〜C6） | なし | `tests/test_tc100_history_kinds.py` | テスト（TC-100。PS-196。G-101） |
 | Development の整合のテスト（`done` の進捗・`project` の参照・並び） | なし | `tests/test_tc101_development_consistency.py` | テスト（TC-101。PS-196。G-101） |
 | 履歴の課題と解決・C5・C6 のテスト | なし | `tests/test_tc102_history_c5_c6.py` | テスト（TC-102。PS-196。G-101） |
