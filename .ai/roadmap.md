@@ -8,7 +8,7 @@ F の中身と F ごとの受け入れ条件は `.ai/mvp.md` が正本で、こ�
 ## 1. M の一覧
 
 - M1: FR-001〜FR-033, FR-035〜FR-039, FR-041
-- M2: FR-034, FR-040, FR-042〜FR-057
+- M2: FR-034, FR-040, FR-042〜FR-058
 
 M の行の FR-NNN は `.ai/requirements.md` の番号で、どの FR もどれか 1 つの M の行に 1 回だけ出る。F-NN と FR-NNN の対応は
 `.ai/requirements.md`「3. F と FR の対応」にある。M1 は確かめ済みの MVP の F-01〜F-13（構想の「9.1 MVPに含めるもの」の
