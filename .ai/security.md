@@ -69,7 +69,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
   確かめる（FR-016。範囲はすべての更新で、確かめる場は非公開の受け取りの置き場での取り込みの承認。OQ-005・OQ-026 の決定）
 - 載せてはいけない値が git の履歴に入ったとき: 公開されたものとして扱う。個人情報と拒否の一覧の語は、マスターが履歴を書き換えて
   公開から消す。認証情報は書き換えず、すぐ失効させて消すコミットで消す。`content/updates.json` に入ったときも例外を置かず、
-  履歴のすべての版の `updates.json` からその記録を除く（書き換えはマスターの手順だけで、取り込みの依頼では S-23 が止める。ADR 0016・`.ai/db.md` 3.・3.9。手順の文書は PS-140）
+  履歴のすべての版の `updates.json` からその記録を除く（書き換えはマスターの手順だけで、取り込みの依頼では S-23 が止める。ADR 0016・`.ai/db.md` 3.・3.9。手順は `docs/bonus-update.md` の「載せてはいけない値が入ったとき」の節）
 - `content/` の外（`.ai/`・`tests/`・`templates/`・`docs/` など、ジョブが書くファイル）への固定の点検は、拒否の一覧の
   ファイルの置き場（S-01）と、認証情報とユーザー名を含む絶対パスの形を見るレポジトリ全体の点検（6. の S-16。
   `.ai/gaps.md` G-038）にする（NFR-001）
@@ -182,7 +182,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-19 | 処理系の版の点検（`.python-version` の主.副と `python3` の版を、Python のコードを動かす前に比べ、ファイルがない・形が違う・版が違うで失敗。TC-049） | `scripts/check-python-version.sh`（`scripts/check.sh` の最初） | 実装済み | NFR-007・ADR 0013 |
 | S-20 | サンプルの本文の点検（私生活の語・金額の形・名前の由来の語・絶対パスの形が `content/` にない。点検が偽の文で当たる自己テストつき。TC-006） | `tests/test_tc006_fictitious.py`（`scripts/check.sh` から） | 実装済み | FR-005・FR-028・NFR-001 |
 | S-21 | 製品名の語の点検（`architecture.json` のすべての文字列と要約の本文に、固定の一覧 `ALLOWED_WORDS` にないラテン文字の語があれば生成が欄のパスだけで断る。実在の製品名の一覧は持たず、偽の語で確かめる。OQ-004） | `tools/build/architecture.py`（`foreign_words`。TC-030。`scripts/check.sh` から） | 実装済み（PS-076） | FR-026・OQ-004 |
-| S-22 | BONUS 側の手順の文書の点検（`docs/bonus-update.md` に決まった節の見出しと必須の語があり、認証情報の形・ホームの絶対パス・内部のホスト名・URL がない。失敗のときは文書のパスと項目だけを出し、値は出さない） | `tests/check_bonus_doc.py`（`scripts/check.sh` の固定の点検の段。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-080・PS-134。TC-038・TC-019・TC-072） | FR-033・FR-034・FR-016・NFR-001 |
+| S-22 | BONUS 側の手順の文書の点検（`docs/bonus-update.md` に決まった節の見出しと必須の語があり、認証情報の形・ホームの絶対パス・内部のホスト名・URL がない。失敗のときは文書のパスと項目だけを出し、値は出さない） | `tests/check_bonus_doc.py`（`scripts/check.sh` の固定の点検の段。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-080・PS-134・PS-140。TC-038・TC-019・TC-072・TC-085） | FR-033・FR-034・FR-016・FR-040・NFR-001 |
 | S-23 | `content/updates.json` の追記だけの点検（`CHECK_PR_BASE` があるとき、分かれ目の記録の列が、今の記録の列の先頭に順も中身もそのまま残っていなければ失敗。分かれ目にファイルがなければ通る。今のファイルが記号リンク・ない・配列でない・読めない、件数が減った、先頭の記録が違うときは失敗。1 件の比べは `sort_keys` の JSON の文字列どうしで、空白とキーの順の違いは同じとみなす。例外を置かない（ADR 0016）。失敗のときは `S-23: content/updates.json: 追記だけ` の 1 行だけで、記録の中身は出さない） | `scripts/check.sh` の ②（S-15 のあと・③ の前）。入口 `python3 -m tools.verify.append_only <分かれ目の写し> <今のファイル>`（`tools/verify/append_only.py`。git は `check.sh` の `git cat-file` だけが呼ぶ） | 実装済み（PS-096。TC-060・TC-062） | FR-029・FR-030・ADR 0014 |
 | S-24 | モックの点検（`.ai/design/mock/` に `<script`・`on*=`・`javascript:` がない、`src`/`href`/`@import`/`url(` で外から読まない、`url(` は相対、記号リンクなし。失敗の出力はパスと項目と行の番号だけで、値は出さない） | `scripts/checks/mock-safety.sh`（`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-135。TC-074） | FR-001・NFR-001 |
 | S-25 | `infra/` の点検（置き場の説明 `README.md` がある。秘密の値（C1）・ユーザー名を含む絶対パス（C4）は S-16 の `tools.verify.repo_scan` を呼んで照らし、行の頭を `S-25:` に置き換えて出す（規則は写さない）。ドメイン（拡張子と予約の名前 `.invalid`・`.example`・`example.com` などを除いた、ラベルを `.` でつないだ形）`[assumed]`・アカウントの ID（12 桁の数字・32 桁の 16 進・UUID の形）`[assumed]`・状態のファイル・鍵のファイル・隠しのファイル・記号リンクがない。失敗の出力はパスと項目（と行の番号）だけで、値は出さない） | `scripts/checks/infra-safety.sh`（`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-172。TC-099）。宣言のファイルの文法の確認は G-093 | NFR-005・REQ-195・REQ-208・ADR 0015 |
