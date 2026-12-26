@@ -16,7 +16,7 @@ def make_data(n, state_cycle=("active", "done")):
     for i, name in enumerate(names):
         data["projects"].append({
             "name": name, "summary": f"概要 {i}（架空）", "status": state_cycle[i % len(state_cycle)],
-            "progress": 10 + i * 30,
+            "progress": 100 if state_cycle[i % len(state_cycle)] == "done" else 10 + i * 30,
         })
         data["history"].append({"date": f"2026-11-{10 + i:02d}", "project": name, "kind": "done", "title": f"完了の作業 {i}（架空）"})
         data["history"].append({

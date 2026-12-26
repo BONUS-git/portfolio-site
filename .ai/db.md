@@ -99,9 +99,11 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
   状況と特徴の文字をテンプレートに固定で書かず、型に持たせる。測定区分のない数が Overview に出る抜け道を作らない。ナビの名前と導線の文字は `templates/site.json`（サイトの
   殻の値）に置く。「いまの動き」（`history` の新しい順の先頭 4 件）とプロジェクトの進捗の panel（`projects`）は、次の Development の欄から出す
 - Development の欄 `[assumed]`（FR-020・FR-021）: `development.json` は `projects`・`history`・`next` の 3 つを必ず持つ（0 件でもよい）。
-  - `projects`: `{name, summary, status, progress}`。`status` は `active`（開発中）か `done`（完了）、`progress` は 0〜100 の整数
+  - `projects`: `{name, summary, status, progress}`。`status` は `active`（開発中）か `done`（完了）、`progress` は 0〜100 の整数。
+    `status: done` なら `progress` は 100（FR-058）
   - `history`: 公開できる開発履歴の `{date, project, kind, title, resolution?}`。`date` は `YYYY-MM-DD`（暦にある日）、
-    `kind` は `done`（完了）か `issue`（課題と解決）。`resolution` は `issue` だけが持ち、`done` は持たない。
+    `kind` は `done`（完了）・`issue`（課題と解決）・`feature`（新機能）・`intervention`（人の判断）の 4 つ（FR-058）。
+    `resolution` は `issue`（解決）と `intervention`（決めたこと。人は役割の名前で書く）が必ず持ち、`done` と `feature` は持たない。
     ページには日付の新しい順で出す（同じ日はファイルの順）
   - `next`: `{when, project, text}`。ページにはファイルの順で出す。プロジェクトごとの「次の予定」は、そのプロジェクトの最初の 1 件
   - `history`・`next` の `project` は `projects` の `name` を指す。`name` は重ならない（型で書けない決まりは

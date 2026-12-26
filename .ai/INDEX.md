@@ -41,7 +41,7 @@
 | 要件ごとの向かう M・仕様・受け入れ条件・前提 | なし | `.ai/allocation.md` | なし |
 | M ごとの FR・M1 の段の順と依存と受け入れ条件・M2 の範囲・段階どうしの依存 | `.ai/diagrams/usecase-site.md` | `.ai/roadmap.md`（1. M の一覧・2. M1 の段・3. M2・4. チケットと TC・5. 段階の依存） | 開発ロードマップ |
 | ブリーフの見出しが M1 のどの F か「入れない」か | なし | `.ai/brief-map.md`（対応の表） | ブリーフの対応（見出し 39 件 → F か入れないと理由） |
-| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-057・NFR-001〜NFR-019） |
+| 機能要件 FR-NNN・非機能要件 NFR-NNN と、F から FR を引く対応 | なし | `.ai/requirements.md`（1. 機能要件・2. 非機能要件・3. F と FR の対応） | プロダクト要求仕様書（FR-001〜FR-058・NFR-001〜NFR-019） |
 | F ごとの FR と優先（M1 か その後）・M1 の F の順と理由・M1 の外の機能と G | なし | `.ai/features.md`（1. 機能一覧・2. 最初に動かす最小の範囲（M1）・3. その後（M2 以降）） | 機能一覧と優先順位 |
 
 ## マスターに聞くこと
@@ -131,7 +131,7 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| BONUS 側の更新の手順（置き場・形・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
+| BONUS 側の更新の手順（置き場・形・集める範囲と履歴の種類・過ぎた予定・Metrics の更新の記録・検査の動かし方・作業の枝と取り込みの依頼・マスターが確かめる項目と範囲） | `.ai/diagrams/sequence-m1-update-receive.md` | `docs/bonus-update.md` | 手順の文書（PS-080。FR-033・FR-016。ADR 0014。非公開の置き場への書き直しは PS-169） |
 
 ## 確かめの台本とテスト
 
@@ -191,6 +191,11 @@
 | ビルドの確かめのテスト（偽の一覧・処理系の選び方・`dist/` に触らない） | なし | `tests/test_tc070_check_build.py` | テスト（TC-070。PS-124。S-12） |
 | Development の一覧の範囲のテスト（名前を伏せた架空の 2 件・URL の欄と内部のホストの URL を断る） | なし | `tests/test_tc071_development_projects_scope.py` | テスト（TC-071。PS-134。G-006） |
 | 集める範囲の節の点検のテスト（`docs/bonus-update.md`） | なし | `tests/test_tc072_bonus_collect_scope_doc.py` | テスト（TC-072。PS-134。G-006） |
+| 履歴の札のテスト（新機能・人の判断・知らない種類・C1〜C6） | なし | `tests/test_tc100_history_kinds.py` | テスト（TC-100。PS-196。G-101） |
+| Development の整合のテスト（`done` の進捗・`project` の参照・並び） | なし | `tests/test_tc101_development_consistency.py` | テスト（TC-101。PS-196。G-101） |
+| 履歴の課題と解決・C5・C6 のテスト | なし | `tests/test_tc102_history_c5_c6.py` | テスト（TC-102。PS-196。G-101） |
+| 次の予定のカードと過ぎた予定の節のテスト | なし | `tests/test_tc103_next_card_and_stale_rule.py` | テスト（TC-103。PS-196。G-101） |
+| Metrics の更新の記録のテスト | なし | `tests/test_tc104_metrics_update_record.py` | テスト（TC-104。PS-196。G-101） |
 | `content/updates.json` の追記だけの点検 S-23（`scripts/check.sh` の ②。分かれ目の記録の列が先頭に残る） | `.ai/diagrams/sequence-m1-update-receive.md` | `tools/verify/append_only.py` | コード（PS-096。S-23。`.ai/security.md` 6.） |
 | S-23 の通る形と失敗する形 | なし | `tests/test_tc060_updates_append_only.py` | テスト（TC-060・TC-062。PS-096） |
 | 入口・参照・`tools/` の境界のテスト | なし | `tests/test_tc016_verify_entry.py`・`tests/test_tc017_metric_id_refs.py`・`tests/test_tc007_tools_boundary.py` | テスト（TC-016・TC-017・TC-007） |
@@ -254,7 +259,7 @@
 | 更新履歴（`updates.html`）の生成 | `.ai/diagrams/usecase-site.md` | `tools/build/updates.py` | コード（PS-078。モックは `.ai/design/mock/ac-timeline/updates.html`） |
 | 更新履歴の本文のテンプレートと部品（時刻・rail の 1 件・履歴の 1 件） | なし | `templates/updates.html`・`templates/partials/time.html`・`rail-item.html`・`update-item.html` | テンプレート（PS-078） |
 | 更新履歴の確かめ（並び・5 件・0 件・同じ時刻・同じ出力・エスケープ）と `verification` の確かめ（スキーマ・生成・札） | なし | `tests/test_tc033_updates_history.py`・`tests/test_tc034_updates_verification.py` | テスト（TC-033・TC-034。PS-078） |
-| Development の本文のテンプレートと部品（履歴の完了・課題と解決・次の予定・プロジェクト・0 件の文） | なし | `templates/development.html`・`templates/partials/timeline-done.html`・`timeline-issue.html`・`next-item.html`・`project.html`・`empty.html` | テンプレート（PS-074） |
+| Development の本文のテンプレートと部品（履歴の完了・課題と解決・新機能・人の判断・次の予定・プロジェクト・0 件の文） | なし | `templates/development.html`・`templates/partials/timeline-done.html`・`timeline-issue.html`・`timeline-feature.html`・`timeline-intervention.html`・`next-item.html`・`project.html`・`empty.html` | テンプレート（PS-074・PS-196） |
 | Development の確かめ（項目と時系列の順・0／1／複数件・エスケープ・型と参照の失敗）・生データの形を断るテスト | なし | `tests/test_tc024_development.py`・`tests/test_tc025_development_raw_ticket.py` | テスト（TC-024・TC-025。PS-074） |
 | 部品のテンプレート（ナビ・状況・抜粋の tile・特徴・導線） | なし | `templates/partials/nav-item.html`・`fact.html`・`metric-tile.html`・`feature.html`・`section-link.html` | テンプレート（PS-073） |
 | 生成物にそのまま写す CSS（モックの `style.css` から印を除いたもの） | なし | `assets/style.css` | 静的ファイル（PS-073。`.ai/design/notes.md` 9.） |

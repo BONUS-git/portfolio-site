@@ -55,8 +55,8 @@ FR の表で指すための区分（3.4）。
     `status.metrics`（状況に出す指標の ID の配列）から `metrics.json` の `id` へ。値・測定区分・注記は `metrics.json` から ID で引き、`overview.json` に写さない。
     理由と詳細は `.ai/db.md` 2.
   - `development.json` の中の参照は型で書けないので、`tools/verify/refs.py` が断る: プロジェクトの `name` の重なり・
-    `history` と `next` の `project` が `projects` にない名前・`issue` に `resolution` がない／`done` に `resolution` がある・
-    `date` が暦にない日。失敗の行は `development.json: <欄のパス>: スキーマ`（値は出さない）。欄は `.ai/db.md` 3.1
+    `history` と `next` の `project` が `projects` にない名前・`issue`・`intervention` に `resolution` がない／`done`・`feature` に `resolution` がある・
+    `status: done` で `progress` が 100 でない（FR-058）・`date` が暦にない日。失敗の行は `development.json: <欄のパス>: スキーマ`（値は出さない）。欄は `.ai/db.md` 3.1
   - JSON から Markdown を指すパスは `content/text/` の中の相対のパスだけを許し、`..`・絶対のパス・URL は断る。
     理由: 生成の処理がレポジトリの外や `content/` の外を読まないようにし、C4（利用者のホームを含む絶対パス）とも合う
   - `content/updates.json` は末尾への追記だけにし、既にある記録を書き換えない。理由: 更新履歴（FR-029）と

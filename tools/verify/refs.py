@@ -95,6 +95,11 @@ def check_development(content_dir, development):
         if name in names:
             lines.append(f"{path}: $.projects[{i}].name: スキーマ")
         names.append(name)
+        # 完了したプロジェクトの進捗は 100（型の誤りはスキーマの行が出す）
+        progress = p.get("progress") if isinstance(p, dict) else None
+        if (isinstance(p, dict) and p.get("status") == "done" and isinstance(progress, int)
+                and not isinstance(progress, bool) and progress != 100):
+            lines.append(f"{path}: $.projects[{i}].progress: スキーマ")
     for section in ("history", "next"):
         items = development.get(section)
         if not isinstance(items, list):
@@ -106,9 +111,10 @@ def check_development(content_dir, development):
                 lines.append(f"{path}: $.{section}[{i}].project: スキーマ")
             if section != "history":
                 continue
-            if "resolution" in item and item.get("kind") == "done":
+            # `resolution` は課題と解決・人の判断だけが持つ。完了・新機能は題だけ [assumed]
+            if "resolution" in item and item.get("kind") in ("done", "feature"):
                 lines.append(f"{path}: $.history[{i}].resolution: スキーマ")
-            if "resolution" not in item and item.get("kind") == "issue":
+            if "resolution" not in item and item.get("kind") in ("issue", "intervention"):
                 lines.append(f"{path}: $.history[{i}]: スキーマ")
             date = item.get("date")
             if isinstance(date, str):
