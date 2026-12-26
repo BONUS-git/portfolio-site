@@ -505,3 +505,5 @@
 | PS-195 | なし | `.ai/tickets/PS-195-g102-iac-premise-by-req-numbers.md` | G-102 IaC の前提の食い違いの参照を要件の番号で書き直す |
 | PS-196 | なし | `.ai/tickets/PS-196-g101-development-history-kinds-impl.md` | G-101 Development の履歴の種類と整合を実装する |
 | PS-197 | なし | `.ai/tickets/PS-197-g074-execution-rate-label.md` | G-074 自律実行率の表示名を実行率の名前に直す |
+| PS-198 | なし | `.ai/tickets/PS-198-g104-api-fr-layers-m2.md` | G-104 api.md の FR と受け持つ層に M2 の FR を足す |
+| PS-199 | なし | `.ai/tickets/PS-199-g105-roadmap-m2-fr058.md` | G-105 roadmap の M2 の行に FR-058 を足す |
