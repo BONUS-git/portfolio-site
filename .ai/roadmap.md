@@ -1,7 +1,7 @@
 # 開発ロードマップ（roadmap）
 
 段階（M）と、M の中の段・依存・受け入れ条件を書く。前提: `.ai/mvp.md`（中心の体験・最初に通す流れ・F-01〜F-13）、
-採用の ADR 0001・0014・0013・0009（`.ai/adr/`）、図 `.ai/diagrams/usecase-site.md` と `.ai/diagrams/component-site.md`、持ち越し `.ai/gaps.md`。
+採用の ADR 0001・0014・0019・0009（`.ai/adr/`）、図 `.ai/diagrams/usecase-site.md` と `.ai/diagrams/component-site.md`、持ち越し `.ai/gaps.md`。
 F の中身と F ごとの受け入れ条件は `.ai/mvp.md` が正本で、この文書は段の順と段を閉じる条件だけを書く。
 段階どうしの依存と各段階の受け入れ条件の節は「5. 段階の依存」の表にまとめる。
 
@@ -26,10 +26,10 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
 段の中の F ごとの受け入れ条件は `.ai/mvp.md` のその F の節をすべて満たすことで、下にはその段を閉じる条件を足して書く。
 段の依存の正本は「5. 段階の依存」の表で、下の表の依存の列と各段の「依存」の行はそれと同じにする。
 
-| 段 | F | FR | 依存 | 作るもの（ADR 0013 の部品） |
+| 段 | F | FR | 依存 | 作るもの（ADR 0019 の部品） |
 |---|---|---|---|---|
 | M1-1 デザインの合意 | F-01 | FR-001〜FR-002 | なし | モック（`.ai/design/mock/ac-timeline/`）と `.ai/design/notes.md` |
-| M1-2 公開用データの契約 | F-02 | FR-003〜FR-006 | M1-1・処理系と版の固定の ADR（PS-086 で決めて済み。今は ADR 0013） | 処理系の版の固定 `.python-version`・スキーマ `schema/`・架空のサンプル `content/` |
+| M1-2 公開用データの契約 | F-02 | FR-003〜FR-006 | M1-1・処理系と版の固定の ADR（PS-086 で決めて済み。今は ADR 0019） | 処理系の版の固定 `.python-version`・スキーマ `schema/`・架空のサンプル `content/` |
 | M1-3 公開前検証 | F-03 | FR-007〜FR-016 | M1-2 | 公開前検証 `tools/verify/` |
 | M1-4 ビルドと Overview | F-04 | FR-017〜FR-019 | M1-2・M1-3 | ページの生成 `tools/build/`・`templates/`・静的ファイル `assets/`・入口 `scripts/build-site.sh` |
 | M1-5 各セクション | F-05〜F-08 | FR-020〜FR-028・FR-041 | M1-4 | Development・Metrics・Architecture・Developer のテンプレートと公開用データ |
@@ -46,13 +46,13 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
 
 ### M1-2 公開用データの契約（F-02）
 
-- 依存: M1-1、処理系と版の固定の ADR（PS-086 で決めて済み。今は ADR 0013。Python 3.14 系の標準ライブラリだけ）。
-  確認の環境の `python3` は前提にしない（ADR 0013 の影響）
+- 依存: M1-1、処理系と版の固定の ADR（PS-086 で決めて済み。今は ADR 0019。Python 3.14 系の標準ライブラリだけ）。
+  確認の環境の `python3` は前提にしない（ADR 0019 の影響）
 - 更新の方式は ADR 0014（コミットによる方式。非公開の受け取りの置き場を通す）で決まっている
 - 受け入れ条件
   - ジョブが作るもの
     - レポジトリの根に `.python-version`（中身は `3.14` の 1 行）があり、`scripts/check.sh` が Python のコードを
-      動かす前に `python3` の版を `.python-version` と比べ、ないか違えば失敗する（ADR 0013）
+      動かす前に `python3` の版を `.python-version` と比べ、ないか違えば失敗する（ADR 0019）
     - 各セクション（Overview・Development・Metrics・Architecture・Developer・更新履歴）の公開用データの型が `schema/` にある。
       `metrics.json` の各指標は `id`（ファイルの中で一意・`^[a-z][a-z0-9-]*$`）を持ち、`overview.json` は抜粋する指標の ID の配列
       `metric_highlights`（1 件以上・重なりなし）を持つ。値・測定区分・注記は `overview.json` に持たない（`.ai/db.md` 2.・3.1）
@@ -70,7 +70,7 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
     - スキーマの検査が、`metrics.json` の `id` の重なり・`metric_highlights` の重なり・`metrics.json` にない ID で失敗する
       （終了の値 1・項目は `スキーマ`）テストがある（`.ai/api.md` 3.5）
     - 拒否の一覧は `DENY_LIST_FILE` で受け取り、`scripts/check.sh` は偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡す。
-      公開のための実行で一覧が渡らないか読めないなら失敗する（ADR 0001・0013）
+      公開のための実行で一覧が渡らないか読めないなら失敗する（ADR 0001・0019）
   - マスターが確かめるもの: `.ai/mvp.md` F-03 のマスターが確かめるもの（自動の検査で判断しきれないもの）
 
 ### M1-4 ビルドと Overview（F-04）
@@ -80,11 +80,11 @@ BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込み�
 - 受け入れ条件
   - ジョブが作るもの
     - `scripts/build-site.sh` が公開前検証 → ページの生成 → ビルドの結果の検査を順に動かし、`dist/index.html` を作る
-    - `scripts/build-site.sh` が Python のコードを動かす前に版を `.python-version` と比べ、ないか違えば失敗する（ADR 0013）
+    - `scripts/build-site.sh` が Python のコードを動かす前に版を `.python-version` と比べ、ないか違えば失敗する（ADR 0019）
     - `scripts/check.sh` が、一時の場所にページを生成し、その場所にビルドの結果の検査を動かす（`dist/` を作らない。
       `.ai/async.md` 3.3）
     - 公開前検証を通らない公開用データでは、ビルドが失敗し `dist/` を公開に使わないことをテストで確かめる
-    - テンプレートは値を必ず HTML のエスケープを通して埋める（ADR 0013）
+    - テンプレートは値を必ず HTML のエスケープを通して埋める（ADR 0019）
     - Overview のメトリクスの抜粋は、`overview.json` の ID で `metrics.json` から値・測定区分・注記を引き、`dist/metrics.html`
       の同じ指標と同じにする（FR-018。`.ai/db.md` 2.）
   - マスターが確かめるもの: `.ai/mvp.md` F-04 のマスターが確かめるもの（合意したデザインと大きな乖離がない・概要が伝わる）
@@ -197,7 +197,7 @@ M2 の行と同じにする。
 - G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
 - 上に書かない向かう M が M2 の行（理由・受け持つチケットは `.ai/gaps.md` の各行が正本）: G-033・G-034・G-035・G-036・G-037・
   G-039・G-041・G-045・G-047・G-048・G-050・G-051・G-054・G-058・G-064・G-065・G-069・G-072・G-073・G-078・G-079・G-080・
-  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105
+  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105・G-106・G-107
 
 ### 受け入れ条件
 
@@ -297,7 +297,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-083 継続運用の費用の見込み | M1-7（F-13） | PS-082・PS-091 | TC-044・TC-045 |
 | PS-084 環境の計画の表の点検（S-17・S-18）に TC の番号を付ける | M1 の全体（`tests/check-environment.test.sh`） | なし | TC-051・TC-052 |
 | PS-085 M1 開発中の失敗と再発防止 | M1 の全体（`.ai/retros.md`） | なし | なし |
-| PS-086 PS-068 の前提 G-025 を解く | M1-2（F-02。.ai/gaps.md G-025・処理系と版の固定の ADR。今は ADR 0013） | なし | なし |
+| PS-086 PS-068 の前提 G-025 を解く | M1-2（F-02。.ai/gaps.md G-025・処理系と版の固定の ADR。今は ADR 0019） | なし | なし |
 | PS-088 retros.md の上書きされた節を戻し、上書きと戻された変更を記録する | M1 の全体（`.ai/retros.md`） | なし | なし |
 | PS-089 G-052 S-16 が呼ぶ C1・C4 の関数を確かめて決める | M1-3 の後（`tools/verify/` の C1・C4 の呼び方） | PS-069・PS-070・PS-071 | TC-054 |
 | PS-090 G-053 C5・C6 の偽陽性 | M1-3（F-03） | PS-073 | TC-056 |
@@ -315,12 +315,12 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-107 G-015 公開の作業の外待ちを M2 に向けた決定の反映を確かめる | M1 の全体（`.ai/gaps.md` G-015・ADR 0009・`.ai/architecture.md` 3.） | なし | なし |
 | PS-110 G-062 スキーマで落ちた JSON にも C1〜C6 をかける | M1-3（F-03。`tools/verify/__main__.py`・`.ai/api.md` 3.2） | なし | TC-066 |
 | PS-111 G-063 repo_scan が UTF-8 でない名前を点検から外さない | M1-3（F-03。S-16・tools/verify/repo_scan.py） | なし | TC-067 |
-| PS-112 G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる | M1 の全体（`.ai/gaps.md` G-027・ADR 0005・ADR 0013） | なし | なし |
+| PS-112 G-027 ADR 0005 の古い参照を ADR 0008 で直した反映を確かめる | M1 の全体（`.ai/gaps.md` G-027・ADR 0005・ADR 0019） | なし | なし |
 | PS-115 OQ-001・OQ-002・OQ-005・OQ-006 の答えの反映 | M1 の全体（`.ai/open-questions.md`・ADR 0010・`.ai/requirements.md` FR-041） | なし | なし |
 | PS-116 G-002 Developer の連絡先の欄（取り下げ。PS-131 で切り直した） | M1-5（F-08） | PS-077 | なし |
 | PS-117 G-005 `docs/bonus-update.md` の確認の範囲の文 | M1-6（F-10。`docs/bonus-update.md`） | PS-080 | なし |
-| PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0013・`tests/`） | なし | TC-069 |
-| PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0013） | PS-121 | TC-050・TC-069・TC-070 |
+| PS-121 develop の CI を緑に戻す | M1 の全体（`scripts/build-site.sh`・ADR 0019・`tests/`） | なし | TC-069 |
+| PS-124 CI の build の段を確かめとして動かす | M1 の全体（`scripts/`・ADR 0019） | PS-121 | TC-050・TC-069・TC-070 |
 | PS-131 R-068 G-002 Developer の連絡先の欄を実装する | M1-5（F-08。`schema/`・`content/`・`templates/`・`tools/build/developer.py`） | PS-077 | TC-031・TC-032・TC-068 |
 | PS-133 G-003 開発コストを金額で公開する（OQ-003 の決定） | M2（`.ai/gaps.md` G-003・FR-024・REQ-053。`tools/build/metrics.py`・`content/metrics.json`・`tests/test_tc028_development_cost.py`） | PS-177 | TC-028 |
 | PS-177 OQ-003 開発コスト（金額）を公開するかに答える | M2（.ai/open-questions.md OQ-003。マスターの答え） | なし | なし |
@@ -332,6 +332,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-156 G-068 マスター確認済みの札と導入の文を決める | M2（.ai/gaps.md G-068・docs/bonus-update.md・.ai/design/notes.md 9.・FR-029・FR-040・REQ-106） | なし | TC-034 |
 | PS-157 G-058 入口で想定外の例外を受ける | M2（tools/verify/__main__.py・tools/build/__main__.py・tests/verify-tests.tsv・.ai/gaps.md G-058・FR-010・REQ-102） | なし | TC-084 |
 | PS-158 G-069 ADR 0008・0011・0012 の参照を ADR 0013 にする | M2（`.ai/gaps.md` G-069・ADR 0013・`scripts/` の注記） | なし | なし |
+| PS-152 G-051 ADR 0013 を置き換えて古い参照を直す | M2（`.ai/gaps.md` G-051・ADR 0013・ADR 0019・`.ai/adr/`・`.ai/INDEX.md`） | PS-158 | なし |
 | PS-136 G-020 PS-001 に M の行を足す | M2（`.ai/tickets/PS-001-mvp-definition.md`・`.ai/gaps.md` G-020） | なし | なし |
 | PS-137 G-021 承認の前の枝が読めてよいかの答えの反映（OQ-026） | M2（`.ai/`・ADR 0014） | なし | なし |
 | PS-169 G-021 `docs/bonus-update.md` を非公開の受け取りの置き場の経路に書き直す | M2（`docs/bonus-update.md`・`tests/check_bonus_doc.py`・FR-033・FR-040） | PS-137 | TC-073 |
@@ -379,7 +380,7 @@ G-NNN など）は書かない。M2 の段は、M2 を今の M にするとき�
 |---|---|---|---|
 | M1 | なし | なし | 2.「M1 を閉じる条件」 |
 | M1-1 デザインの合意 | なし | なし（済み） | 2.「M1-1 デザインの合意（F-01）」 |
-| M1-2 公開用データの契約 | M1-1 | M1-1 の受け入れ条件・処理系と版の固定の ADR（済み。今は ADR 0013） | 2.「M1-2 公開用データの契約（F-02）」 |
+| M1-2 公開用データの契約 | M1-1 | M1-1 の受け入れ条件・処理系と版の固定の ADR（済み。今は ADR 0019） | 2.「M1-2 公開用データの契約（F-02）」 |
 | M1-3 公開前検証 | M1-2 | M1-2 の受け入れ条件 | 2.「M1-3 公開前検証（F-03）」 |
 | M1-4 ビルドと Overview | M1-2・M1-3 | M1-2・M1-3 の受け入れ条件 | 2.「M1-4 ビルドと Overview（F-04）」 |
 | M1-5 各セクション | M1-4 | M1-4 の受け入れ条件 | 2.「M1-5 各セクション（F-05〜F-08）」 |

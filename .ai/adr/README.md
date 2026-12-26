@@ -33,9 +33,10 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0010](0010-developer-contact-https-links-only.md) | Developer の連絡先は https のリンクだけにする | 置き換え（→ 0017） |
 | [0011](0011-static-site-python-stdlib-build-site.md) | Web の静的サイトを Python 3.12 の標準ライブラリで作る | 置き換え（→ 0012） |
 | [0012](0012-static-site-python-stdlib-check-build.md) | 静的サイトの Python 3.12 構成とビルドの確かめ | 置き換え（→ 0013） |
-| [0013](0013-static-site-python-3-14-check-build.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
+| [0013](0013-static-site-python-3-14-check-build.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 置き換え（→ 0019） |
 | [0014](0014-update-via-private-intake.md) | 公開用データの更新は非公開の置き場で受けて移す | 採用 |
 | [0015](0015-iac-declarations-in-infra-dir.md) | 配信の設定は infra/ の宣言のファイルで持つ | 採用 |
 | [0016](0016-history-rewrite-personal-and-deny-only.md) | 載せてはいけない値の履歴は個人情報と拒否の語だけ書き換える | 採用 |
 | [0017](0017-developer-contact-https-links-ps131.md) | Developer の連絡先は https のリンクだけにする | 採用 |
 | [0018](0018-recheck-on-deny-list-change.md) | 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる | 採用 |
+| [0019](0019-static-site-python-3-14-check-build-ps152.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
