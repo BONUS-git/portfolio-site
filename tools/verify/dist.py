@@ -10,12 +10,16 @@
   同じホストの `https://`、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png`（`..` なし）
 - 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである
   （ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行。TC-041・G-060）
+- `<form`・`<input` がない（`<script` と同じ。TC-076）
+- ページの構成: 6 ページのほかの `.html` がない・ナビゲーションが全ページで同じ 6 項目・Overview と Developer の値が固有で
+  本文のリンクがそろう（`dist_site.py`。TC-076・TC-077）
 """
 import os
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from tools.verify import dist_site
 from tools.verify.rules_c4_c6 import find_c4
 
 REQUIRED = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "updates.html", "style.css")
@@ -25,7 +29,7 @@ OGP_FIELDS = ("og:title", "og:description", "og:url", "og:image")
 
 _ABSOLUTE = re.compile(r"^\s*(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 _LOAD_ATTRS = ("src", "srcset", "poster", "data", "action", "formaction")
-_FORBIDDEN_TAGS = re.compile(r"<\s*(?:script|iframe|object|embed|base)\b", re.IGNORECASE)
+_FORBIDDEN_TAGS = re.compile(r"<\s*(?:script|iframe|object|embed|base|form|input)\b", re.IGNORECASE)
 _JS_URL = re.compile(r"javascript\s*:", re.IGNORECASE)
 _IMPORT = re.compile(r"@import", re.IGNORECASE)
 _CSS_URL = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
@@ -150,4 +154,5 @@ def check(dist_dir):
                     continue
                 if image is not None and (os.path.islink(image) or not image.is_file()):
                     failed.add(str(image))
+    failed |= dist_site.check(root)
     return [f"{p}: $: dist" for p in sorted(failed)]
