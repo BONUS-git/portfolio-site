@@ -510,3 +510,5 @@
 | PS-197 | なし | `.ai/tickets/PS-197-g074-execution-rate-label.md` | G-074 自律実行率の表示名を実行率の名前に直す |
 | PS-198 | なし | `.ai/tickets/PS-198-g104-api-fr-layers-m2.md` | G-104 api.md の FR と受け持つ層に M2 の FR を足す |
 | PS-199 | なし | `.ai/tickets/PS-199-g105-roadmap-m2-fr058.md` | G-105 roadmap の M2 の行に FR-058 を足す |
+| PS-200 | なし | `.ai/tickets/PS-200-g106-adr-0009-0014-0015-check-refs.md` | G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す |
+| PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
