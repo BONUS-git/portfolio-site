@@ -201,6 +201,7 @@ FR の表で指すための区分（3.4）。
   （C7 の二重の守り）と、`development-cost` の `value` が 100 円単位の 0 以上の整数でない・`unit` が `円` でない・`trend` を持つ・
   `measurement` が `measured`・`estimated`・`not-measured` 以外のとき（OQ-003 の決定。`.ai/db.md` 2.・3.1。PS-133）は、
   `<metrics.json>: $.metrics[i].<value|unit|trend|measurement>: 生成` で断り（値は出さない）、`metrics.html` を作らない。
+  「整数」は int だけで、小数（`1200.0` を含む float）と bool は断る。金額は桁区切りなしの `str(value)` に `円` を添えて出す [assumed]
   推移の図は `trend` を持つ値のある指標ごとに生成で SVG に書く（外への読み込みを持たない）
 - `architecture.html` の生成（`tools/build/architecture.py`・`architecture_diagram.py`。FR-025・FR-026・TC-029・TC-030）
   `[assumed]`: 構成図は `architecture.json` の `flow` から SVG（横長と縦長）に書く（外への読み込みを持たない）。
