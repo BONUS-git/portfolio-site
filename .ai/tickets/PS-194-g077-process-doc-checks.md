@@ -1,5 +1,5 @@
 # PS-194 G-077 進め方の要件の文書の点検を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,9 +26,9 @@ roadmap 3. の M2 の枠・ブリーフ 10. の追跡の表。M2 の完了の判
 
 ## 受け入れ確認
 
-- [ ] TC-095（REQ-200）のテストが通り、`sh scripts/check.sh` から動く（印は理由か出どころの列で数え、`FR-NNN`・`TC-NNN`・`PS-NNN` も印に数える。状態の列は見ない）
-- [ ] TC-096（REQ-216）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-097（REQ-206）のテストが通り、`sh scripts/check.sh` から動く（範囲の G-NNN は、各項目の先頭の ID と一覧の ID で、項目の文の中の参照は数えない。範囲の G-NNN がすべて gaps の M2 の行であることと、gaps の M2 の行がすべて範囲にあることの両方向）
-- [ ] TC-098（REQ-219）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力に行の中身を出さない（項目と ID だけ）
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-095（REQ-200）のテストが通り、`sh scripts/check.sh` から動く（印は理由か出どころの列で数え、`FR-NNN`・`TC-NNN`・`PS-NNN` も印に数える。状態の列は見ない）
+- [x] TC-096（REQ-216）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-097（REQ-206）のテストが通り、`sh scripts/check.sh` から動く（範囲の G-NNN は、各項目の先頭の ID と一覧の ID で、項目の文の中の参照は数えない。範囲の G-NNN がすべて gaps の M2 の行であることと、gaps の M2 の行がすべて範囲にあることの両方向）
+- [x] TC-098（REQ-219）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力に行の中身を出さない（項目と ID だけ）
+- [x] `sh scripts/check.sh` が通る
