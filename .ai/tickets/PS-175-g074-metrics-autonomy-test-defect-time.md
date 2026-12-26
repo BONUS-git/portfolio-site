@@ -1,5 +1,5 @@
 # PS-175 G-074 Metrics の自律・テスト・不具合・時間の指標を実装する
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -28,10 +28,10 @@ REQ-047〜REQ-052 を受ける FR-042〜FR-047 を、`content/metrics.json` の�
 
 ## 受け入れ確認
 
-- [ ] TC-078（REQ-047・REQ-048・REQ-049）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-079（REQ-050・REQ-052）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-080（REQ-051）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 完了率の算出方法の欄に、分母・分子・「公開の前の承認は除く」が書かれている（FR-043）
-- [ ] 介入の回数（`intervention-count`）と介入の密度（`intervention-density`）の期間が同じで、C7 がそれを確かめる（FR-044）
-- [ ] 値を持つ指標のサンプルは架空の値で、本物の値を置いていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-078（REQ-047・REQ-048・REQ-049）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-079（REQ-050・REQ-052）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-080（REQ-051）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 完了率の算出方法の欄に、分母・分子・「公開の前の承認は除く」が書かれている（FR-043）
+- [x] 介入の回数（`intervention-count`）と介入の密度（`intervention-density`）の期間が同じで、C7 がそれを確かめる（FR-044）
+- [x] 値を持つ指標のサンプルは架空の値で、本物の値を置いていない
+- [x] `sh scripts/check.sh` が通る
