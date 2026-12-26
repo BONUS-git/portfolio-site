@@ -1,4 +1,4 @@
-"""デザインのモックと比べの点検（TC-001・TC-002・TC-061・TC-039・TC-040・TC-082・TC-083。標準ライブラリだけ）。
+"""デザインのモックと比べの点検（TC-001・TC-105・TC-002・TC-061・TC-039・TC-040・TC-082・TC-083。標準ライブラリだけ）。
 
 使い方: python3 -m tests.check_design --repo <根> [--dist <出力先>] [--require-shots] [--require-shots-once-placed] [--require-background]
 （`--require-shots` と `--require-shots-once-placed` は両方を渡せ、そのときは `--require-shots` が勝つ `[assumed]`）
@@ -6,6 +6,7 @@
 出力は 1 件 1 行（標準エラー）: `TC-0NN: <相対パス>: <項目>`。値は出さない。
 
 - TC-001 `check_mock`: モックの 5 画面と style.css があり空でなく、ダークテーマの記述がある
+- TC-105 `check_screens`: モックの 6 画面（index・architecture・development・metrics・developer・updates）があり空でない
 - TC-002 `check_agreement`: notes.md に確かめ済みの状態と合意の節があり、compare.md の基準がモック ac-timeline を指す
 - TC-061 `check_compare`: compare.md の比べの表が全ページ × 2 つの幅の行を持ち、各行が決まった形のスクリーンショットを指す
   （「撮った」が済みの行は、実在する PNG であること。未（G-059）の行は通す）
@@ -31,6 +32,7 @@ COMPARE = ".ai/design/compare.md"
 BACKGROUND = "assets/background.jpg"
 BACKGROUND_SOURCE = ".ai/design/mock/master-images/20261211-948c3381-01.jpg"
 MOCK_FILES = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "style.css")
+MOCK_SCREENS = ("index.html", "architecture.html", "development.html", "metrics.html", "developer.html", "updates.html")
 
 # (ページ, 目印の名前, 生成したページ)。目印の名前はスクリーンショットの名前に使う
 PAGES = (
@@ -111,6 +113,20 @@ def check_mock(repo):
         problems.append(f"TC-001: {NOTES}: ファイルがない")
     elif "ダーク" not in notes:
         problems.append(f"TC-001: {NOTES}: ダークテーマの記述がない")
+    return problems
+
+
+def check_screens(repo):
+    """TC-105。モックの 6 画面（updates.html を含む）があり空でない。問題の行の list。"""
+    repo = Path(repo)
+    problems = []
+    for name in MOCK_SCREENS:
+        rel = f"{MOCK_DIR}/{name}"
+        text = _read(repo / rel)
+        if text is None:
+            problems.append(f"TC-105: {rel}: ファイルがない")
+        elif not text.strip():
+            problems.append(f"TC-105: {rel}: 空")
     return problems
 
 
@@ -422,7 +438,7 @@ def main(argv):
         print("デザインの点検: 場所が読めない", file=sys.stderr)
         return 2
     require_shots = args.require_shots or (args.require_shots_once_placed and shots_placed(args.repo))
-    problems = check_mock(args.repo) + check_agreement(args.repo) + check_compare(args.repo, require_shots)
+    problems = check_mock(args.repo) + check_screens(args.repo) + check_agreement(args.repo) + check_compare(args.repo, require_shots)
     problems += check_background(args.repo, args.require_background)
     problems += check_review(args.repo) + check_revisions(args.repo)
     if args.dist is not None:

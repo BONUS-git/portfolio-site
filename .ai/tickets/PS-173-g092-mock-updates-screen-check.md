@@ -1,5 +1,5 @@
 # PS-173 G-092 モックの updates.html の点検を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -21,9 +21,9 @@ REQ-128 を FR・TC の受け持ちに結ぶ部分（TC の FR の列に REQ-128
 
 ## 受け入れ確認
 
-- [ ] `.ai/tests/test-plan.md` に、6 画面（index・architecture・development・metrics・developer・updates）を確かめる TC の行がある。FR の列は FR-001 だけ（REQ-127・REQ-128 は書かない）で、受け持つチケットが PS-173 である
-- [ ] `updates.html` を消すか空にした写しでは、その TC の番号を付けた行が出て失敗する。本物のモックでは通る
-- [ ] `.ai/roadmap.md` 4. の表のこのチケットの行に、その TC の番号がある
-- [ ] `.ai/gaps.md` に新しい行 G-094（M2。要件の漏れ REQ-128。見直しのあとに TC の FR の列へ REQ-128 を足す。出どころは REQ-128・G-092・PS-173）がある
-- [ ] `.ai/gaps.md` G-092 の理由が `残りはない（PS-173）` で始まり、REQ-128 の分は G-094 にあると書く
-- [ ] `sh scripts/check.sh` が通る
+- [x] `.ai/tests/test-plan.md` に、6 画面（index・architecture・development・metrics・developer・updates）を確かめる TC の行がある。FR の列は FR-001 だけ（REQ-127・REQ-128 は書かない）で、受け持つチケットが PS-173 である
+- [x] `updates.html` を消すか空にした写しでは、その TC の番号を付けた行が出て失敗する。本物のモックでは通る
+- [x] `.ai/roadmap.md` 4. の表のこのチケットの行に、その TC の番号がある
+- [x] `.ai/gaps.md` に新しい行 G-094（M2。要件の漏れ REQ-128。見直しのあとに TC の FR の列へ REQ-128 を足す。出どころは REQ-128・G-092・PS-173）がある
+- [x] `.ai/gaps.md` G-092 の理由が `残りはない（PS-173）` で始まり、REQ-128 の分は G-094 にあると書く
+- [x] `sh scripts/check.sh` が通る
