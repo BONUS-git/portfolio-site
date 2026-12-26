@@ -21,6 +21,8 @@ SECTIONS = (
     ("## 置き場", ("content/", "S-15")),
     ("## 形", ("schema/", "content/updates.json", "追記", "passed")),
     ("## 集める範囲（Development）", ("OQ-006", "FR-034", "名前を伏せ", "URL", "G-008")),
+    ("## 過ぎた予定（Development）", ("next", "kind: done", "when", "FR-058")),
+    ("## Metrics の更新の記録", ("section: metrics", "期間", "取得元", "content/updates.json", "FR-058")),
     ("## 検査の動かし方", ("DENY_LIST_FILE", "python3 -m tools.verify", "sh scripts/check.sh")),
     ("## 作業の枝と取り込みの依頼", ("bonus/update-<YYYYMMDD-HHMM>", "CHECK_PR_BASE")),
     ("## マスターが確かめる項目と範囲", ("C3", "C6", "C7", "OQ-005", "すべての更新")),

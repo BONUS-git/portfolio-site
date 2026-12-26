@@ -1,5 +1,5 @@
 # PS-196 G-101 Development の履歴の種類と整合を実装する
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -28,9 +28,9 @@ Development の履歴に新機能（`feature`）と人の判断（`intervention`
 
 ## 受け入れ確認
 
-- [ ] TC-100〜TC-104 のテストが通り、`sh scripts/check.sh` から動く
-- [ ] `feature`・`intervention` の架空の行が公開前検証とビルドを通り、札つきで出る。要約のない `intervention` は失敗する
-- [ ] `status: done` で `progress` が 100 でない・`project` の名前が一致しない・`resolution` のない `issue` が失敗する
-- [ ] C5・C6 の形を混ぜた一時のデータが失敗し、失敗の出力に値を出さない
-- [ ] カードの「次の予定」が先頭の `next` を出し、`docs/bonus-update.md` に過ぎた予定とメトリクスの更新の記録の決まりがある
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-100〜TC-104 のテストが通り、`sh scripts/check.sh` から動く
+- [x] `feature`・`intervention` の架空の行が公開前検証とビルドを通り、札つきで出る。要約のない `intervention` は失敗する
+- [x] `status: done` で `progress` が 100 でない・`project` の名前が一致しない・`resolution` のない `issue` が失敗する
+- [x] C5・C6 の形を混ぜた一時のデータが失敗し、失敗の出力に値を出さない
+- [x] カードの「次の予定」が先頭の `next` を出し、`docs/bonus-update.md` に過ぎた予定とメトリクスの更新の記録の決まりがある
+- [x] `sh scripts/check.sh` が通る

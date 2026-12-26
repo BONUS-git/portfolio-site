@@ -194,6 +194,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tl-meta { font-size: 12px; color: var(--muted); }
 .kind { font-weight: 700; color: var(--ok); }
 .tl-issue .kind { color: var(--warn); }
+/* 新機能・人の判断の印と札の色。今ある変数だけを使う [assumed]。人の判断は四角 */
+.tl-feature::before { border-color: var(--accent); }
+.tl-intervention::before { border-color: var(--dev); border-radius: 0; }
+.tl-feature .kind { color: var(--accent); }
+.tl-intervention .kind { color: var(--dev); }
 .tl-title, .u-sum { font-weight: 700; }
 .u-meta { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: 13px; }
 .last { font-size: 15px; }

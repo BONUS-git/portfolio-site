@@ -11,6 +11,13 @@ from tools.build.page import join, layout, load_json, load_site, partial
 from tools.build.render import BuildError, Markup, render_file
 
 STATE = {"active": ("state-wip", "開発中"), "done": ("state-done", "完了")}
+# 履歴の種類 → 部品（FR-058）
+KINDS = {
+    "done": "timeline-done",
+    "issue": "timeline-issue",
+    "feature": "timeline-feature",
+    "intervention": "timeline-intervention",
+}
 EMPTY_TEXT = {
     "history": "公開できる開発の履歴は、まだありません。",
     "next": "公開できる次の予定は、まだありません。",
@@ -30,8 +37,10 @@ def timeline_items(templates_dir, path, dev, limit=None):
     items = []
     ordered = sorted(enumerate(dev["history"]), key=lambda t: t[1]["date"], reverse=True)
     for i, h in ordered[:limit]:
-        name = "timeline-done" if h["kind"] == "done" else "timeline-issue"
-        if h["kind"] == "issue" and "resolution" not in h:
+        if h["kind"] not in KINDS:
+            raise BuildError(path, f"$.history[{i}].kind")
+        name = KINDS[h["kind"]]
+        if h["kind"] in ("issue", "intervention") and "resolution" not in h:
             raise BuildError(path, f"$.history[{i}]")
         items.append(partial(
             templates_dir, name, date=h["date"], project=h["project"], title=h["title"],
@@ -44,6 +53,8 @@ def project_state(path, i, p):
     """プロジェクトの状態の (css のクラス, 表示の文字)。知らない状態は BuildError。"""
     if p["status"] not in STATE:
         raise BuildError(path, f"$.projects[{i}].status")
+    if p["status"] == "done" and p["progress"] != 100:
+        raise BuildError(path, f"$.projects[{i}].progress")
     return STATE[p["status"]]
 
 

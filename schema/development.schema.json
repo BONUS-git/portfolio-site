@@ -26,7 +26,7 @@
         "properties": {
           "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
           "project": {"type": "string", "minLength": 1, "maxLength": 200},
-          "kind": {"type": "string", "enum": ["done", "issue"]},
+          "kind": {"type": "string", "enum": ["done", "issue", "feature", "intervention"]},
           "title": {"type": "string", "minLength": 1, "maxLength": 200},
           "resolution": {"type": "string", "minLength": 1, "maxLength": 200}
         }
