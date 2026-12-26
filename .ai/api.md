@@ -185,7 +185,12 @@ FR の表で指すための区分（3.4）。
 - C7 は、`metrics.json` の各指標に C1〜C6 のあとにかける `[assumed]`（`tools/verify/check_c7.py`。規則の正本は `find_c7`。
   当たった欄のパスの list だけを返す）。スキーマで落ちたファイルにも、`metrics.json` を読み直してかける。型が違うとき
   （最上位が dict でない・`metrics` が list でない・要素が dict でない）は何も出さない（`スキーマ` の行が出る）:
-  - `definition`・`period` がない・文字列でない・空白だけ → その欄のパス（`$.metrics[i].definition`）
+  - `definition`・`period`・`source` がない・文字列でない・空白だけ → その欄のパス（`$.metrics[i].definition`）
+  - `test-pass-rate`・`ai-execution-time` の `measurement` が `measured`・`not-measured`・`in-progress` 以外、`development-time` が
+    `manual`・`not-measured`・`in-progress` 以外 → `$.metrics[i].measurement`（FR-045・FR-047。TC-079）
+  - `autonomous-completion-rate` の `method` に「分母」「分子」「公開の前の承認は除く」のどれかがない → `$.metrics[i].method`（FR-043。TC-078）
+  - 同じ期間の組（`intervention-count` と `intervention-density`・`defects-found`・`defects-fixed`・`defects-open`）: 組の一部が
+    ない → 残る指標の `$.metrics[i].id`、期間が違う → 組の指標の `$.metrics[i].period`（FR-044・FR-046。TC-078・TC-080）
   - `measurement` が `measured`・`estimated`・`manual`・`not-measured`・`in-progress` 以外（ない・文字列でないを含む）→ `$.metrics[i].measurement`
   - `not-measured`・`in-progress`（値を持たない区分）なのに `value` か `trend` がある → `$.metrics[i].value`・`$.metrics[i].trend`（値は出さない）
   - `value`・`trend[].value` が有限でない数（Infinity・NaN・桁あふれ）→ `$.metrics[i].value`・`$.metrics[i].trend[j].value`。生成（`tools.build`）も同じ欄を 1 行で断り、トレースバックを出さない [assumed]

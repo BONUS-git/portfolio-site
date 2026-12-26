@@ -230,6 +230,7 @@
 | Metrics（`metrics.html`）の生成と、推移の図（SVG・表） | なし | `tools/build/metrics.py`・`tools/build/metrics_chart.py` | コード（PS-075。FR-022〜FR-024。欄は `.ai/db.md` 3.1） |
 | Metrics の本文のテンプレートと部品（指標のカード・推移・測定上の制約） | なし | `templates/metrics.html`・`templates/partials/metric-card.html`・`trend.html`・`limit.html` | テンプレート（PS-075） |
 | Metrics の確かめ（項目と札・抜粋との一致・推移の SVG・未計測と計測中・開発コスト） | なし | `tests/test_tc026_metrics_page.py`・`tests/test_tc027_metrics_no_value.py`・`tests/test_tc028_development_cost.py` | テスト（TC-026〜TC-028。PS-075） |
+| Metrics の自律・テスト・不具合・時間の指標の確かめ | なし | `tests/test_tc078_autonomy_metrics.py`・`tests/test_tc079_test_and_time_metrics.py`・`tests/test_tc080_defect_metrics.py` | テスト（TC-078〜TC-080。PS-175） |
 | Architecture（`architecture.html`）の生成と、構成図（SVG）・製品名の語の点検 | なし | `tools/build/architecture.py`・`tools/build/architecture_diagram.py` | コード（PS-076。FR-025・FR-026。S-21。欄は `.ai/db.md` 3.1） |
 | Architecture の本文のテンプレートと部品（役割・使用技術・境界の項目・設計判断） | なし | `templates/architecture.html`・`templates/partials/comp.html`・`chip.html`・`bound-item.html`・`decision.html` | テンプレート（PS-076） |
 | Architecture の確かめ（6 項目・構成図の SVG・箱の数・C4/C6 と製品名の語） | なし | `tests/test_tc029_architecture_page.py`・`tests/test_tc030_architecture_abstraction.py` | テスト（TC-029・TC-030。PS-076） |
