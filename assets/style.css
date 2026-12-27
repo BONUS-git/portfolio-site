@@ -184,7 +184,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ulist li:first-child::before { background: var(--accent); }
 /* 更新履歴の一覧は本文の直下にあるので、一覧そのものを面にする。縦の線は面の中に背景で引く（印の中心に合わせて左から 21px） */
 .main > .ulist {
-  margin-left: 0; padding: var(--s4) var(--s4) var(--s1) 22px;
+  margin-left: 0; padding: var(--s4) var(--s4) var(--s1) calc(var(--s5) - 2px);
   background: linear-gradient(var(--muted), var(--muted)) 21px 0 / 1px 100% no-repeat, var(--surface);
 }
 .tl-item time, .ulist time { display: block; font-size: 13px; color: var(--muted); }
@@ -274,7 +274,7 @@ caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom
 .bound-human { border-top-color: var(--warn); }
 .bound li { padding: 2px 0; font-size: 14px; }
 .bound li::before { content: "・"; color: var(--muted); }
-.decisions { counter-reset: d; border-left: 1px solid var(--muted); margin-left: 10px; }
+.decisions { counter-reset: d; border-left: 1px solid var(--muted); margin-left: calc(var(--s3) - 2px); }
 .decisions li { counter-increment: d; position: relative; padding: 0 0 var(--s4) var(--s5); }
 .decisions li::before { content: counter(d); position: absolute; left: -11px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
 .decisions p { margin: 0; color: var(--muted); font-size: 14px; }

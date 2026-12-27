@@ -352,7 +352,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-180 G-075 デザインレビューの判定と、示し直した画面を確かめる | M2（`.ai/design/compare.md`。マスターの判定と確かめ。REQ-131・REQ-134〜REQ-139） | PS-179, PS-181 | なし |
 | PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-008。Development の範囲と契約は G-006・PS-134） | PS-179 | TC-082 |
 | PS-188 G-076 見た目の規則と統一・動きの点検を足す | M2（`scripts/checks/css-rules.sh`・`tools/verify/dist.py`・`.ai/design/compare.md` の観点の表・FR-053・REQ-141・REQ-147・REQ-148） | PS-179 | TC-087・TC-088 |
-| PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
+| PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/spacing-scale.sh`・`tests/test_tc089_expression_parts.py`・`tests/test_tc090_dense_layout.py`・`assets/style.css`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
 | PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-055・FR-056・REQ-153・REQ-171・REQ-172） | なし | TC-091・TC-092・TC-093 |
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
 | PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | TC-066 |

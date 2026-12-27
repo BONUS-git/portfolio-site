@@ -1,5 +1,5 @@
 # PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -28,7 +28,7 @@ REQ-145・REQ-146（FR-054）を、ビルドの結果の検査と CSS の点検�
 
 ## 受け入れ確認
 
-- [ ] TC-089（REQ-145）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-090（REQ-146）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力に CSS・ページの中身を出さない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-089（REQ-145）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-090（REQ-146）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力に CSS・ページの中身を出さない
+- [x] `sh scripts/check.sh` が通る

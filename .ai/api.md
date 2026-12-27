@@ -113,6 +113,12 @@ FR の表で指すための区分（3.4）。
     `<dir>/<名前>: $: dist` の 1 行（同じ画像は 1 行）。`--dist <dir>` の 2 つの引数の形だけ（ほかは終了の値 2）
   - 名前に `admin`・`login`（大文字小文字を区別しない）を含むファイル・フォルダ、名前が `api` のフォルダがない
     （中が空でも断る。TC-092・PS-190 `[assumed]`）。失敗は `<dir>/<相対パス>: $: dist` の行
+  - 技術・AI・自律性の表現と密度の高い画面（TC-089・TC-090。PS-189。失敗の行は落ちたファイルだけ）: `index.html` の `<main>` の中に
+    `.pulse` と、h2「いまの動き」の節に `ol.timeline` の項目か空の文（`.empty`）がある。`architecture.html` の `figure.diagram` に
+    `svg.arch-wide` と `svg.arch-narrow` が 1 つずつあり、それぞれ `rect.box` が 2 つ以上・`.head` が 1 つ以上ある。`metrics.html` の
+    すべての `li.mcard` の `dl.mdef` が `<details>` の中にあり、定義・取得元・注記の `dt` を持つ。どのページの `<table>` も `div.scroll` の中にある。
+    `style.css` に `url("background.jpg")`・`.scroll` の `overflow-x: auto`・639px 未満の `.arch-wide { display: none; }` と
+    `.arch-narrow { display: block; }` がある（欠けたら `style.css`）。`background.jpg` が普通のファイルである（ない・記号リンクは `background.jpg`）
 - ビルド（`tools/build`）は `templates/site.json` の `base_url` が `https://` で始まらないか `/` で終わらないとき `templates/site.json: $.base_url: 生成`、
   `og_image` が `/`・`:`・`..` を含むとき `$.og_image: 生成` で止まる。`og:url` はトップが `base_url`、ほかは `base_url` + ページ名。
   ページの説明は、そのページのセクションの `summary` とサイトの説明をつないだもの `[assumed]`

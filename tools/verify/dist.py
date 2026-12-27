@@ -16,6 +16,10 @@
   本文のリンクがそろう（`dist_site.py`。TC-076・TC-077）
 - 全ページが同じ `style.css` を 1 つだけ読み、`<style>` がなく、「最近の更新」の帯（`class` に `rail`）が同じ中身
   （基準はいちばん多い並び。同数なら `index.html`）で並ぶ（TC-088）
+- 技術・AI・自律性の表現と密度の高い画面（TC-089・TC-090）: `index.html` の本文に稼働中の点（`.pulse`）と「いまの動き」
+  （`ol.timeline` の項目か空の文 `.empty`）、`architecture.html` に `figure.diagram` の幅広・縦の 2 つの `svg`、
+  `metrics.html` の定義・取得元・注記が `<details>` の中、どのページの表も `div.scroll` の中、`style.css` に背景の画像の参照・
+  `.scroll` の横スクロール・639px 未満の構成図の切り替え、`background.jpg` が普通のファイル。落ちたファイルだけを 1 行で出す
 """
 import os
 import re
@@ -136,6 +140,8 @@ def _file_bad(path):
 
 _VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"))
 BAND_TITLE = "最近の更新"
+MOTION_TITLE = "いまの動き"
+MDEF_LABELS = ("定義", "取得元", "注記")
 
 
 class _Shared(HTMLParser):
@@ -214,6 +220,161 @@ def _consistency(root):
     return failed
 
 
+class _Node:
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.parent, self.children, self.text = tag, attrs, parent, [], ""
+
+    def has_class(self, name):
+        return name in self.attrs.get("class", "").split()
+
+    def walk(self):
+        yield self
+        for c in self.children:
+            yield from c.walk()
+
+    def under(self, tag, cls=None):
+        p = self.parent
+        while p is not None:
+            if p.tag == tag and (cls is None or p.has_class(cls)):
+                return True
+            p = p.parent
+        return False
+
+    def find(self, tag, cls=None):
+        return [n for n in self.walk() if n is not self and n.tag == tag and (cls is None or n.has_class(cls))]
+
+
+class _Tree(HTMLParser):
+    """タグの入れ子を取る（TC-089・TC-090）。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node("#root", {}, None)
+        self._cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        node = _Node(tag, {k.lower(): (v or "") for k, v in attrs}, self._cur)
+        self._cur.children.append(node)
+        if tag not in _VOID:
+            self._cur = node
+
+    def handle_endtag(self, tag):
+        n = self._cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self._cur = n.parent
+
+    def handle_data(self, data):
+        self._cur.text += data
+
+
+def _load_tree(path):
+    if os.path.islink(path) or not path.is_file():
+        return None
+    tree = _Tree()
+    tree.feed(path.read_text(encoding="utf-8", errors="replace"))
+    tree.close()
+    return tree.root
+
+
+def _text(node):
+    return "".join(n.text for n in node.walk())
+
+
+def _index_bad(top):
+    if not any(n.has_class("pulse") and n.under("main") for n in top.walk()):
+        return True
+    for h2 in top.find("h2"):
+        if _text(h2).strip() == MOTION_TITLE and h2.parent is not None:
+            sec = h2.parent
+            if any(ol.find("li") for ol in sec.find("ol", "timeline")) or sec.find("p", "empty"):
+                return False
+    return True
+
+
+def _svg_bad(fig, cls):
+    svgs = [s for s in fig.find("svg") if s.has_class(cls)]
+    if len(svgs) != 1:
+        return True
+    boxes = [n for n in svgs[0].walk() if n.tag == "rect" and n.has_class("box")]
+    heads = [n for n in svgs[0].walk() if n.has_class("head")]
+    return len(boxes) < 2 or not heads
+
+
+def _architecture_bad(top):
+    figs = [f for f in top.find("figure") if f.has_class("diagram")]
+    return len(figs) != 1 or _svg_bad(figs[0], "arch-wide") or _svg_bad(figs[0], "arch-narrow")
+
+
+def _metrics_bad(top):
+    if any(d.has_class("mdef") and not d.under("details") for d in top.find("dl")):
+        return True
+    for card in top.find("li", "mcard"):
+        defs = [d for d in card.find("dl", "mdef") if d.under("details")]
+        if not defs:
+            return True
+        labels = [_text(dt) for dt in defs[0].find("dt")]
+        if any(not any(want in lab for lab in labels) for want in MDEF_LABELS):
+            return True
+    return False
+
+
+def _tables_bad(top):
+    return any(not t.under("div", "scroll") for t in top.find("table"))
+
+
+def _braced(text, head):
+    """`head {` から対応する `}` までの中身。無ければ None。"""
+    m = re.search(head + r"\s*\{", text)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    while i < len(text) and depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    return text[m.end(): i - 1] if not depth else None
+
+
+def _css_expression_bad(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    if not re.search(r"url\(\s*[\"']?background\.jpg[\"']?\s*\)", text):
+        return True
+    if not re.search(r"\.scroll\s*\{[^}]*overflow-x\s*:\s*auto\b", text):
+        return True
+    narrow = _braced(text, r"@media\s*\(\s*max-width\s*:\s*639px\s*\)")
+    if narrow is None:
+        return True
+    return not (re.search(r"\.arch-wide\s*\{\s*display\s*:\s*none\s*;?\s*\}", narrow)
+                and re.search(r"\.arch-narrow\s*\{\s*display\s*:\s*block\s*;?\s*\}", narrow))
+
+
+def _expression_bad(root):
+    """TC-089・TC-090。断るファイルのパスの集合（中身は出さない）。"""
+    failed = set()
+    page_checks = {"index.html": _index_bad, "architecture.html": _architecture_bad, "metrics.html": _metrics_bad}
+    for name in dist_site.PAGES:
+        p = root / name
+        try:
+            top = _load_tree(p)
+        except (OSError, ValueError):
+            continue
+        if top is None:
+            continue  # 無い・記号リンクは別の検査が断る
+        if (name in page_checks and page_checks[name](top)) or _tables_bad(top):
+            failed.add(str(p))
+    css = root / "style.css"
+    try:
+        if css.is_file() and not os.path.islink(css) and _css_expression_bad(css.read_text(encoding="utf-8", errors="replace")):
+            failed.add(str(css))
+    except OSError:
+        failed.add(str(css))
+    image = root / "background.jpg"
+    if os.path.islink(image) or not image.is_file():
+        failed.add(str(image))
+    return failed
+
+
 def check(dist_dir):
     """失敗の行の一覧。`og:image` のファイルの実在も確かめる。"""
     root = Path(dist_dir)
@@ -244,4 +405,5 @@ def check(dist_dir):
                     failed.add(str(image))
     failed |= dist_site.check(root)
     failed |= _consistency(root)
+    failed |= _expression_bad(root)
     return [f"{p}: $: dist" for p in sorted(failed)]
