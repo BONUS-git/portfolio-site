@@ -67,9 +67,10 @@ class Tc082M2ReviewViewpoints(unittest.TestCase):
         row = self._row("REQ-139")
         self.assertEqual(self._check(self.text.replace(row, row + "\n" + row.replace("REQ-139", "REQ-199"))),
                          [f"{TC}: {COMPARE}: 知らない REQ の行がある"])
-        later = row.replace("REQ-139", "REQ-141").replace("Developer が採用用途として成立するか",
-                                                          "装飾過多にならず、信頼感・完成度があるか")
-        self.assertEqual(self._check(self.text.replace(row, row + "\n" + later)), [])
+        later = self._row("REQ-141")
+        self.assertEqual(self._check(self.text.replace(later + "\n", "")), [])  # 必ず持つのは 6 観点のまま
+        self.assertEqual(self._check(self.text.replace(later, later + "\n" + later)),
+                         [f"{TC}: {COMPARE}: REQ-141: 行が重なっている"])
         not_here = row.replace("REQ-139", "REQ-140").replace("Developer が採用用途として成立するか",
                                                              "PC・スマートフォン双方で見やすいか")
         self.assertEqual(self._check(self.text.replace(row, row + "\n" + not_here)),

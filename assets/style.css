@@ -99,7 +99,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .brand-name small { font-weight: 400; color: var(--muted); font-size: 12px; letter-spacing: 0; }
 .nav li a { display: block; padding: 6px var(--s3); border-radius: var(--radius); color: var(--muted); text-decoration: none; font-size: 14px; }
 .nav li a:hover { color: var(--text); background: var(--surface-2); }
-.nav li a[aria-current="page"] { color: var(--text); font-weight: 700; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
+.nav li a[aria-current="page"] { color: var(--text); font-weight: 700; background: var(--surface-2); border-left: 3px solid var(--accent); padding-left: calc(var(--s3) - 3px); }
 .status { font-size: 13px; margin: 0; }
 .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

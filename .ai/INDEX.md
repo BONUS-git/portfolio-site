@@ -117,7 +117,7 @@
 | 更新履歴の画面 | `.ai/diagrams/usecase-site.md` | `.ai/design/mock/ac-timeline/updates.html` | モック（更新履歴） |
 | モックの見た目の定義 | なし | `.ai/design/mock/ac-timeline/style.css` | モックの共通のスタイルシート |
 | マスターが添えた画像 | なし | `.ai/design/mock/master-images/20261211-948c3381-01.jpg` | マスターの指示に添えられた画像（背景。マスターが画像の生成 AI で作り、本番でも使う。OQ-008） |
-| 生成したページとモックの比べ（ページ × PC・スマートフォン）・M2 のデザインレビューの観点と直しの指示 | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ・M2 のデザインレビュー（観点・直しの指示）） | モックとの比べの表（PS-081。「撮った」は全行 `済み`。TC-061・TC-039）・M2 のデザインレビューの観点の表と直しの指示の表の枠（PS-179。判定はマスター。TC-082・TC-083） |
+| 生成したページとモックの比べ（ページ × PC・スマートフォン）・M2 のデザインレビューの観点と直しの指示 | なし | `.ai/design/compare.md`（読み方・全ページに共通の違い・比べ・M2 のデザインレビュー（観点・直しの指示）） | モックとの比べの表（PS-081。「撮った」は全行 `済み`。TC-061・TC-039）・M2 のデザインレビューの観点の表（REQ-141 の行を含む。PS-188）と直しの指示の表の枠（PS-179。判定はマスター。TC-082・TC-083） |
 | 比べのスクリーンショットの置き場と撮り方 | なし | `.ai/design/shots/README.md` | スクリーンショットの置き場と撮り方（PS-081。12 枚は PS-097 の `shoot` で撮った。G-059） |
 | 比べのスクリーンショット 12 枚（6 ページ × PC・スマートフォン） | なし | `.ai/design/shots/`（`<slug>-pc.png`・`<slug>-sp.png`。slug は `overview`・`development`・`metrics`・`architecture`・`developer`・`updates`） | 秘書が撮った画面（PS-097。TC-039） |
 
@@ -142,6 +142,7 @@
 |---|---|---|---|
 | 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。`scripts/checks/` の点検（S-24・S-25）を名前の順に動かす。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | モックの点検 S-24（`<script`・`on*=`・`javascript:`・外への読み込み・記号リンクがない。`scripts/check.sh` の `scripts/checks/` の段） | なし | `scripts/checks/mock-safety.sh` | コード（TC-074。PS-135・G-018） |
+| CSS の見た目の規則の点検（影・グラデーションの文字・4px を超える角丸・カスタムプロパティの外の色・稼働中の点のほかの `animation` がない。`scripts/checks/` の段） | なし | `scripts/checks/css-rules.sh` | コード（TC-087。PS-188・G-076） |
 | モックの点検の通る形と失敗する形 | なし | `tests/test_tc074_mock_safety.py` | テスト（TC-074。PS-135） |
 | `infra/` の置き場の説明（宣言のファイルは道具が決まってから。G-093） | なし | `infra/README.md` | 説明の文書（PS-172。ADR 0015。G-091） |
 | `infra/` の点検 S-25（秘密の値・絶対パス・ドメイン・アカウントの ID・状態・鍵・隠しのファイル・記号リンクがない。`scripts/checks/` の段） | なし | `scripts/checks/infra-safety.sh` | コード（TC-099。PS-172・G-091。`.ai/security.md` 6.） |
@@ -226,10 +227,12 @@
 | `tools/` のパッケージ | なし | `tools/__init__.py` | コード（空） |
 | テストのパッケージ | なし | `tests/__init__.py` | コード（空） |
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
-| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`admin`・`login`・`api` の名前の点検は PS-190・TC-092。`.ai/api.md` 3.2） |
+| ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`admin`・`login`・`api` の名前の点検は PS-190・TC-092。全ページが同じ `style.css`・同じ「最近の更新」の帯の検査は PS-188・TC-088。`.ai/api.md` 3.2） |
 | ビルドの結果のページの構成の検査（6 ページ・ナビゲーション・Overview と Developer の値とリンク） | なし | `tools/verify/dist_site.py`・`tests/test_tc076_portfolio_only_pages.py`・`tests/test_tc077_overview_developer_share.py` | コード・テスト（PS-176。TC-076・TC-077） |
 | 静的サイトの技術の点検（ADR 0019・外の依存とほかのビルドの入口がない） | なし | `tests/test_tc091_static_site_tech.py` | テスト（PS-190。TC-091） |
 | 公開サイトの出力に管理・ログイン・フォーム・スクリプトがない点検 | なし | `tests/test_tc092_no_admin_output.py` | テスト（PS-190。TC-092） |
+| CSS の見た目の規則の点検のテスト | なし | `tests/test_tc087_css_rules.py` | テスト（PS-188。TC-087） |
+| 全ページの統一（`style.css`・ナビ・「最近の更新」の帯）のテスト | なし | `tests/test_tc088_site_consistency.py` | テスト（PS-188。TC-088） |
 | 内部の欄とチケットの ID を混ぜた更新が公開前検証で失敗する点検 | なし | `tests/test_tc093_no_internal_fields.py` | テスト（PS-190。TC-093） |
 | SEO・OGP と公開の境界のテスト | なし | `tests/test_tc041_ogp.py`・`tests/test_tc042_dist_internal.py`・`tests/test_tc043_dist_boundary.py` | テスト（TC-041〜TC-043。PS-082） |
 

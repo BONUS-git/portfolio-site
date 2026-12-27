@@ -14,9 +14,12 @@
 - 名前に `admin`・`login` を含むファイル・フォルダ、`api` のフォルダがない（PS-190・TC-092）
 - ページの構成: 6 ページのほかの `.html` がない・ナビゲーションが全ページで同じ 6 項目・Overview と Developer の値が固有で
   本文のリンクがそろう（`dist_site.py`。TC-076・TC-077）
+- 全ページが同じ `style.css` を 1 つだけ読み、`<style>` がなく、「最近の更新」の帯（`class` に `rail`）が同じ中身
+  （基準はいちばん多い並び。同数なら `index.html`）で並ぶ（TC-088）
 """
 import os
 import re
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -131,6 +134,86 @@ def _file_bad(path):
     return suffix == ".html" and _ogp_bad(scan)
 
 
+_VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"))
+BAND_TITLE = "最近の更新"
+
+
+class _Shared(HTMLParser):
+    """全ページで同じであるべきもの: 読む CSS・`<style>` の有無・「最近の更新」の帯（TC-088）。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.sheets = []
+        self.style = False
+        self.bands = []  # 帯ごとの中の並び（タグ・属性・空でない文字。`id`・`aria-labelledby` は除く）
+        self.titles = []  # 帯ごとの最初の `<h2>` の文字
+        self._depth = 0
+        self._h2 = None
+
+    def handle_starttag(self, tag, attrs):
+        d = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "style":
+            self.style = True
+        if tag == "link" and "stylesheet" in d.get("rel", "").lower().split():
+            self.sheets.append(d.get("href", ""))
+        is_band = "rail" in d.get("class", "").split()
+        if not self._depth and not is_band:
+            return
+        if not self._depth:
+            self.bands.append([])
+            self.titles.append(None)
+        kept = tuple(sorted((k, v) for k, v in d.items() if k not in ("id", "aria-labelledby")))
+        self.bands[-1].append(("s", tag, kept))
+        if tag == "h2" and self.titles[-1] is None:
+            self._h2 = ""
+        if tag not in _VOID:
+            self._depth += 1
+
+    def handle_endtag(self, tag):
+        if not self._depth or tag in _VOID:
+            return
+        self.bands[-1].append(("e", tag))
+        if tag == "h2" and self._h2 is not None:
+            self.titles[-1] = self._h2.strip()
+            self._h2 = None
+        self._depth -= 1
+
+    def handle_data(self, data):
+        if self._depth:
+            if self._h2 is not None:
+                self._h2 += data
+            if data.strip():
+                self.bands[-1].append(("t", " ".join(data.split())))
+
+
+def _consistency(root):
+    """TC-088。断るページのパスの集合（値・中身は出さない）。"""
+    failed, shapes = set(), {}
+    for name in dist_site.PAGES:
+        p = root / name
+        if os.path.islink(p) or not p.is_file():
+            continue  # 無い・記号リンクは別の検査が断る
+        scan = _Shared()
+        try:
+            scan.feed(p.read_text(encoding="utf-8", errors="replace"))
+            scan.close()
+        except (OSError, ValueError):
+            failed.add(str(p))
+            continue
+        if scan.sheets != ["style.css"] or scan.style:
+            failed.add(str(p))
+        if not scan.bands or any(t != BAND_TITLE for t in scan.titles):
+            failed.add(str(p))
+        shapes[name] = tuple(tuple(b) for b in scan.bands)
+    if shapes:
+        counts = Counter(shapes.values())
+        top = max(counts.values())
+        first = shapes.get("index.html")
+        base = first if first is not None and counts[first] == top else max(counts, key=lambda k: counts[k])
+        failed |= {str(root / n) for n, s in shapes.items() if s != base}
+    return failed
+
+
 def check(dist_dir):
     """失敗の行の一覧。`og:image` のファイルの実在も確かめる。"""
     root = Path(dist_dir)
@@ -160,4 +243,5 @@ def check(dist_dir):
                 if image is not None and (os.path.islink(image) or not image.is_file()):
                     failed.add(str(image))
     failed |= dist_site.check(root)
+    failed |= _consistency(root)
     return [f"{p}: $: dist" for p in sorted(failed)]

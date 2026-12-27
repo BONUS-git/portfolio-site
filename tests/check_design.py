@@ -66,7 +66,7 @@ VIEWPOINTS = {
     "REQ-139": "Developer が採用用途として成立するか",
     "REQ-141": "装飾過多にならず、信頼感・完成度があるか",
 }
-# REQ-140 は `## 比べ` の表で受け、この表には足さない。REQ-141 の行は G-076（PS-188）が足す
+# REQ-140 は `## 比べ` の表で受け、この表には足さない。REQ-141 の行は表にあるが、必ず持つ行には数えない
 REQUIRED_REQS = tuple(f"REQ-{n}" for n in range(134, 140))
 
 _MEDIA = re.compile(r"@media\s*\(\s*max-width:\s*(\d+)px\s*\)\s*\{")
