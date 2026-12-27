@@ -112,6 +112,27 @@ class Tc066SchemaFailedTexts(unittest.TestCase):
         self.assertNotIn(FAKE_C1, err)
         self.assertTrue(any(l.endswith("developer.json: $: C1") for l in err.splitlines()), err)
 
+    def test_tc066_c4_shaped_joined_key_path_is_not_echoed(self):
+        c4_value = "http://" + "local" + "host/"
+        joined = "db" + "." + "internal"
+        cases = (
+            ({"internal": c4_value}, "developer.json: $.db: C4"),
+            ({"internal": {"port": c4_value}}, "developer.json: $.db.port: C4"),
+        )
+        for db, expected in cases:
+            with self.subTest(expected=expected):
+                p = self.dir / "developer.json"
+                v = load(p)
+                v["name"] = "あ" * 201
+                v["db"] = db
+                dump(p, v)
+                code, err = run_verify(self.dir)
+                self.assertEqual(code, 1)
+                self.assertNotIn(joined, err)
+                self.assertTrue(any(l.endswith(expected) for l in err.splitlines()), err)
+                for l in err.splitlines():
+                    self.assertTrue(l.startswith(str(self.dir)) and l.endswith(("スキーマ", *C_LINE_ITEMS)), l)
+
     def test_tc066_symlinked_json_has_no_c_lines(self):
         outside = self.dir.parent / "outside.json"
         v = load(self.dir / "developer.json")

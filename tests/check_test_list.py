@@ -5,7 +5,7 @@
 
 一覧は、タブ区切りの `TC`・`項目`・`形`（失敗 か 通る）・`テスト`（tests.<module>.<Class>.<method>）。
 点検すること:
-- 行の形と、TC と項目の対応（TC-008→C1 … TC-015→C7・TC-066・TC-067→C1・TC-068→C2。TC-084 の項目は `-`
+- 行の形と、TC と項目の対応（TC-008→C1 … TC-015→C7・TC-066→C1 か C4・TC-067→C1・TC-068→C2。TC-084 の項目は `-`
   で、C1〜C7 の `失敗`・`通る` の数に入れない）
 - メソッド名に `tcNNN` が入っている（TC の番号と同じ）。同じテストの行が重ならない
 - TC-008〜TC-015・TC-066〜TC-068・TC-084 のすべてに行がある。C1〜C7 のすべてに `失敗` と `通る` の行がある
@@ -21,10 +21,10 @@ from pathlib import Path
 
 HEADER = ["TC", "項目", "形", "テスト"]
 TC_ITEM = {
-    "TC-008": "C1", "TC-009": "C2", "TC-010": "C3", "TC-011": "C3",
-    "TC-012": "C4", "TC-013": "C5", "TC-014": "C6", "TC-015": "C7",
-    "TC-066": "C1", "TC-067": "C1", "TC-068": "C2",
-    "TC-084": "-",  # 項目を持たない（C1〜C7 の数に入れない）
+    "TC-008": ("C1",), "TC-009": ("C2",), "TC-010": ("C3",), "TC-011": ("C3",),
+    "TC-012": ("C4",), "TC-013": ("C5",), "TC-014": ("C6",), "TC-015": ("C7",),
+    "TC-066": ("C1", "C4"), "TC-067": ("C1",), "TC-068": ("C2",),
+    "TC-084": ("-",),  # 項目を持たない（C1〜C7 の数に入れない）
 }
 ITEMS = ("C1", "C2", "C3", "C4", "C5", "C6", "C7")
 FORMS = ("失敗", "通る")
@@ -47,7 +47,7 @@ def read_list(path):
             problems.append(f"{n}: 列が 4 つでない")
             continue
         tc, item, form, test = cols
-        if TC_ITEM.get(tc) != item:
+        if item not in TC_ITEM.get(tc, ()):
             problems.append(f"{n}: TC と項目の対応が違う")
             continue
         if form not in FORMS:

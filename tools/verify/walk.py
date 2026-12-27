@@ -1,6 +1,6 @@
 """C1〜C6 の走査の土台（標準ライブラリだけ）。
 
-6 つの JSON の文字列の値とキー（キーは親の欄のパスで出す）と、`content/text/` の下のファイルを回す。
+6 つの JSON の文字列の値とキー（キーは親の欄のパスで出す。つないだパスが C1〜C6 の形になるときも親のパスで出す）と、`content/text/` の下のファイルを回す。
 項目の関数だけを呼び出し側（`texts.py`・`check_c4_c6.py`）から受け取る。
 """
 import re
@@ -12,11 +12,17 @@ from tools.verify import layout
 _SAFE_KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,39}")
 
 
+def _join(path, child, hit):
+    """つないだパス全体が hit に当たるなら、その段は入れず親のパスのままにする。"""
+    return path if hit and hit(child) else child
+
+
 def strings(value, path="$", hit=None):
     """(欄のパス, 文字列) を返す。キーも文字列として親の欄のパスで返す（キーそのものも点検の対象）。
 
     スキーマで落ちた JSON は型にないキーを持ちうるので、キーの名前を欄のパスに入れるのは、
     ASCII の識別子で、かつ hit（文字列に当たるか）が偽のものだけにする。ほかは親のパスで出す。
+    つないだパス（例: `$.db.internal`）も作るたびに hit に照らし、当たるなら、その段は入れず親のパスで出す。
     """
     if isinstance(value, str):
         yield path, value
@@ -25,10 +31,10 @@ def strings(value, path="$", hit=None):
             k = str(k)
             yield path, k
             safe = _SAFE_KEY.fullmatch(k) and not (hit and hit(k))
-            yield from strings(v, f"{path}.{k}" if safe else path, hit)
+            yield from strings(v, _join(path, f"{path}.{k}", hit) if safe else path, hit)
     elif isinstance(value, list):
         for i, v in enumerate(value):
-            yield from strings(v, f"{path}[{i}]", hit)
+            yield from strings(v, _join(path, f"{path}[{i}]", hit), hit)
 
 
 def walk(content_dir, loaded, items, hit=None, unreadable=None):
