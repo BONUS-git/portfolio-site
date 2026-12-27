@@ -197,7 +197,7 @@ M2 の行と同じにする。
 - G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
 - 上に書かない向かう M が M2 の行（理由・受け持つチケットは `.ai/gaps.md` の各行が正本）: G-033・G-034・G-035・G-036・G-037・
   G-039・G-041・G-045・G-047・G-048・G-050・G-051・G-054・G-058・G-064・G-065・G-069・G-072・G-073・G-078・G-079・G-080・
-  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105・G-106・G-107・G-108
+  G-081・G-082・G-083・G-090・G-091・G-092・G-093・G-094・G-095・G-096・G-097・G-098・G-099・G-100・G-101・G-102・G-104・G-105・G-106・G-107・G-108・G-109
 
 ### 受け入れ条件
 
@@ -350,7 +350,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-178 G-075 職務経歴書を別途出す一文と、置かない検査を足す | M2（`templates/`・`tools/build/`・FR-050・REQ-076） | なし | TC-081 |
 | PS-179 G-075 M2 のデザインレビューの節と観点の表の枠を作る | M2（`.ai/design/compare.md`・`tests/check_design.py`・FR-051・FR-052・REQ-131・REQ-134〜REQ-139） | なし | TC-082・TC-083 |
 | PS-180 G-075 デザインレビューの判定と、示し直した画面を確かめる | M2（`.ai/design/compare.md`。マスターの判定と確かめ。REQ-131・REQ-134〜REQ-139） | PS-179, PS-181 | なし |
-| PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-008。Development の範囲と契約は G-006・PS-134） | PS-179 | TC-082 |
+| PS-181 G-075 本物の中身で生成したページのスクリーンショットを撮る | M2（`.ai/design/shots/`・`.ai/design/compare.md`・FR-051。本物の中身は G-001・G-008。Development の範囲と契約は G-006・PS-134） | PS-179, PS-204 | TC-082 |
 | PS-188 G-076 見た目の規則と統一・動きの点検を足す | M2（`scripts/checks/css-rules.sh`・`tools/verify/dist.py`・`.ai/design/compare.md` の観点の表・FR-053・REQ-141・REQ-147・REQ-148） | PS-179 | TC-087・TC-088 |
 | PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/spacing-scale.sh`・`tests/test_tc089_expression_parts.py`・`tests/test_tc090_dense_layout.py`・`assets/style.css`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
 | PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-055・FR-056・REQ-153・REQ-171・REQ-172） | なし | TC-091・TC-092・TC-093 |
@@ -367,6 +367,8 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-172 G-091 infra の置き場と秘密の値の点検を作る | M2（`infra/`・`scripts/checks/infra-safety.sh`・`tests/`・ADR 0015。宣言のファイルは G-093） | なし | TC-099 |
 | PS-196 G-101 Development の履歴の種類と整合を実装する | M2（`schema/development.schema.json`・`templates/`・`tools/`・`tests/`・`docs/bonus-update.md`・FR-058・REQ-079〜085・REQ-087・REQ-187） | なし | TC-100〜TC-104 |
 | PS-173 G-092 モックの updates.html の点検を足す | M2（`tests/check_design.py`・`tests/`・FR-001。REQ-128 は G-094） | なし | TC-105 |
+| PS-204 G-075 デザインレビューのために本物の中身を content/ に置く | M2（`content/developer.json`・`content/development.json`。マスターの作業。G-001・G-008・REQ-038） | PS-205 | なし |
+| PS-205 G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする | M2（`tests/test_tc031_developer_page.py`・`tests/test_tc006_fictitious.py`・`tests/test_tc068_developer_contacts.py`・`tests/test_tc024_development.py`。G-075・G-001・G-008） | なし | TC-006・TC-031・TC-068・TC-024 |
 | PS-200 G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す | M2（ADR 0009・ADR 0014・ADR 0015・`scripts/check.sh` のコメント・`.ai/gaps.md` G-106） | なし | なし |
 | PS-203 G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする | M2（ADR 0009・ADR 0014・ADR 0016・ADR 0018・ADR 0019・ADR 0020・`.ai/mvp.md` F-03・`.ai/gaps.md` G-106） | なし | なし |
 

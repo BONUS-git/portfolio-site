@@ -87,7 +87,8 @@
 | 置き換えた前の構成の決定（CI の `python3` を M1-2 の前提にしていた版） | なし | `.ai/adr/0005-static-site-python-stdlib.md` | ADR 0005 Web の静的サイトを Python 3.12 の標準ライブラリで作る（置き換え（→ 0008）） |
 | 置き換えた前の F-10 の外待ちの決定（OQ-007・OQ-009 が要回答だったときの参照の版） | なし | `.ai/adr/0003-external-waits-outside-m1-done.md` | ADR 0003 F-10 の外待ちを M1 の完了にかけない（置き換え（→ 0006）。0006 は置き換え（→ 0009）） |
 | 置き換えた前の更新の方式の決定（OQ-007 の暫定と ADR 0002 を参照していた版） | なし | `.ai/adr/0004-update-by-commit-to-repo.md` | ADR 0004 公開用データの更新はレポジトリへのコミットで行う（置き換え（→ 0007）） |
-| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応 | `.ai/diagrams/component-site.md` | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md`（決定の端末・部品・技術） | ADR 0019 静的サイトの Python 3.14 構成とビルドの確かめ |
+| 端末と部品の構成と主な技術（処理系と版の固定）・モックの画面との対応・`content/` に置くもの | `.ai/diagrams/component-site.md` | `.ai/adr/0021-static-site-python-3-14-check-build-content.md`（決定の端末・部品・技術） | ADR 0021 静的サイトの Python 3.14 構成とビルドの確かめ（ADR 0019 を置き換え） |
+| 置き換えた前の端末と部品の構成の決定（`content/` に架空のサンプルだけを置いた版） | なし | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md` | ADR 0019（置き換え（→ 0021）） |
 | 置き換えた前の端末と部品の構成の決定（前提に置き換えた ADR 0007 と ADR 0008 の言い方が残っていた版） | なし | `.ai/adr/0013-static-site-python-3-14-check-build.md` | ADR 0013（置き換え（→ 0019）） |
 | 置き換えた前の端末と部品の構成の決定（処理系が Python 3.12 系だった版） | なし | `.ai/adr/0012-static-site-python-stdlib-check-build.md` | ADR 0012（置き換え（→ 0013）） |
 | 置き換えた前の端末と部品の構成の決定（ビルドの入口が `scripts/build.sh` だった版） | なし | `.ai/adr/0008-static-site-python-stdlib.md` | ADR 0008（置き換え（→ 0011）） |
@@ -500,7 +501,7 @@
 | PS-178 | なし | `.ai/tickets/PS-178-g075-resume-separate-submission.md` | G-075 職務経歴書を別途出す一文と、置かない検査を足す |
 | PS-179 | なし | `.ai/tickets/PS-179-g075-m2-design-review-frame.md` | G-075 M2 のデザインレビューの節と観点の表の枠を作る |
 | PS-180 | PS-179, PS-181 | `.ai/tickets/PS-180-g075-m2-review-master-judgment.md` | G-075 デザインレビューの判定と、示し直した画面を確かめる |
-| PS-181 | PS-179 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |
+| PS-181 | PS-179, PS-204 | `.ai/tickets/PS-181-g075-m2-review-real-content-shots.md` | G-075 本物の中身で生成したページのスクリーンショットを撮る |
 | PS-183 | なし | `.ai/tickets/PS-183-r072-readme-background-shots.md` | R-072 README が背景の画像とスクショを未配置と書く |
 | PS-184 | なし | `.ai/tickets/PS-184-r073-check-test-list-docstring-tc084.md` | R-073 check_test_list の説明に TC-084 の照合が抜ける |
 | PS-185 | PS-174, PS-155 | `.ai/tickets/PS-185-g096-tc066-item-c4.md` | G-096 TC-066 の C4 を確かめる行の項目を C4 にする |
@@ -522,3 +523,5 @@
 | PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
 | PS-202 | なし | `.ai/tickets/PS-202-g108-allocation-req101-adr0020-ref.md` | G-108 allocation の REQ-101 の ADR 0001 の参照を ADR 0020 にする |
 | PS-203 | なし | `.ai/tickets/PS-203-g106-adr0001-refs-to-adr0020.md` | G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする |
+| PS-204 | PS-205 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
+| PS-205 | なし | `.ai/tickets/PS-205-g075-tests-independent-of-sample-content.md` | G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする |
