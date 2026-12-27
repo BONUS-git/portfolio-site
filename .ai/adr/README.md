@@ -39,5 +39,6 @@ ADR は 1 つに決定 1 つ、題は 40 字まで。前の決定を変えると
 | [0016](0016-history-rewrite-personal-and-deny-only.md) | 載せてはいけない値の履歴は個人情報と拒否の語だけ書き換える | 採用 |
 | [0017](0017-developer-contact-https-links-ps131.md) | Developer の連絡先は https のリンクだけにする | 採用 |
 | [0018](0018-recheck-on-deny-list-change.md) | 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる | 採用 |
-| [0019](0019-static-site-python-3-14-check-build-ps152.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
+| [0019](0019-static-site-python-3-14-check-build-ps152.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 置き換え（→ 0021） |
 | [0020](0020-deny-list-outside-repo-ps138.md) | 拒否の一覧はレポジトリの外に置く | 採用 |
+| [0021](0021-static-site-python-3-14-check-build-content.md) | 静的サイトの Python 3.14 構成とビルドの確かめ | 採用 |
