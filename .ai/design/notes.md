@@ -241,6 +241,7 @@ OQ-004 は決定（ブリーフ 4.2 の方針。製品名を載せず役割の�
   値・単位・測定区分の札はモックと同じ（`cat-m`・`cat-e`・`cat-h`・`cat-n`）。未計測は値を数で出さず「未計測」と書く
 - ナビと導線は `templates/site.json` の `sections` から作る。リンクの先はすべて生成する
   （Development は PS-074、Metrics は PS-075、Architecture は PS-076、Developer は PS-077、更新履歴は PS-078）
+- 今のページの印は、モックの `box-shadow: inset 3px 0 0` と同じ見た目の `border-left: 3px solid`（左の `padding` を 3px 減らす）で書く。影を使わない規則（TC-087）のため
 - 背景の画像のパスは `assets/background.jpg`（モックは `../master-images/…`）。秘書がバイトそのままで `assets/background.jpg` に写した（G-057）
 - ナビの名前・導線の文字・サイトの説明は `templates/site.json` に置き、Overview の本文の値は `content/` から埋める
 

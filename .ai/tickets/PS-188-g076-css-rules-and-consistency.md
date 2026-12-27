@@ -1,5 +1,5 @@
 # PS-188 G-076 見た目の規則と統一・動きの点検を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -32,8 +32,8 @@ REQ-141・REQ-147・REQ-148（FR-053）を、CSS とビルドの結果の点検�
 
 ## 受け入れ確認
 
-- [ ] TC-087（REQ-141・REQ-147・REQ-148）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] TC-088（REQ-147）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力に CSS・ページの中身を出さない
-- [ ] REQ-141 の行の判定の列が `未` で、ジョブが判定を書いていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-087（REQ-141・REQ-147・REQ-148）のテストが通り、`sh scripts/check.sh` から動く
+- [x] TC-088（REQ-147）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力に CSS・ページの中身を出さない
+- [x] REQ-141 の行の判定の列が `未` で、ジョブが判定を書いていない
+- [x] `sh scripts/check.sh` が通る
