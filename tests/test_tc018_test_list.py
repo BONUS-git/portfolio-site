@@ -127,6 +127,26 @@ class Tc018TestList(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertTrue(self._check(rows=[row, *self.rows[1:]]), label)
 
+    def _tc066_with_item(self, item):
+        rows, done = [], False
+        for r in self.rows:
+            cols = r.split("\t")
+            if not done and cols[0] == "TC-066":
+                cols[1] = item
+                done = True
+            rows.append("\t".join(cols))
+        self.assertTrue(done)
+        return rows
+
+    def test_tc018_tc066_accepts_c1_or_c4(self):
+        for item in ("C1", "C4"):
+            with self.subTest(item=item):
+                self.assertEqual(self._check(rows=self._tc066_with_item(item)), [])
+
+    def test_tc018_tc066_other_item_fails(self):
+        out = self._check(rows=self._tc066_with_item("C2"))
+        self.assertTrue(any("TC と項目の対応が違う" in p for p in out), out)
+
     def test_tc018_duplicate_row_fails(self):
         out = self._check(rows=[*self.rows, self.rows[0]])
         self.assertTrue(any("行が重なる" in p for p in out), out)

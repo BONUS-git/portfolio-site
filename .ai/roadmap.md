@@ -355,7 +355,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-189 G-076 技術・AI・自律性の表現と密度の高い画面の点検を足す | M2（`tools/verify/dist.py`・`scripts/checks/`・FR-054・REQ-145・REQ-146） | PS-188 | TC-089・TC-090 |
 | PS-190 G-076 静的サイトの技術と管理機能・内部データを持たないことの点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-055・FR-056・REQ-153・REQ-171・REQ-172） | なし | TC-091・TC-092・TC-093 |
 | PS-154 G-054 デプロイのあとの監視と戻し方・リージョンを決める | M2（`.ai/deploy/readiness.md`・`.ai/environment.md` 5.） | PS-147 | なし |
-| PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | なし |
+| PS-174 G-095 検証の欄のパスが C4 の形のとき標準エラーに出さない | M2（`tools/verify/`・`tests/verify-tests.tsv`・G-096） | PS-155 | TC-066 |
 | PS-146 G-041 図と空の文書の点検に通る形と失敗する形のテストを足す | M2（`.ai/gaps.md` G-041・`tests/test_tc086_doc_and_diagram_checks.py`。`scripts/check.sh` は変えない） | なし | TC-086 |
 | PS-159 G-072 architecture.md の点検の呼び出しをそろえる | M2（`.ai/architecture.md` 2.1 ⑤・`.ai/gaps.md` G-072） | なし | なし |
 | PS-160 G-073 ADR 0010 を置き換えて受け持ちを PS-131 にする | M2（`.ai/gaps.md` G-073・ADR 0010・ADR 0017） | なし | なし |
