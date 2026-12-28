@@ -112,6 +112,12 @@ FR の表で指すための区分（3.4）。
     `dist.control_or_search_bad(text, suffix)` が持つ。同じ規則だけを見る入口が `python3 -m tools.verify.dist_control <dist>`
     （S-26。`scripts/checks/no-control-or-search.sh` が呼ぶ）で、失敗は `S-26: <パス>: 操作の経路と検索の受け口` の 1 ファイル 1 行
     （中身は出さない）と終了の値 1、使い方の誤りは 2（渡されたパスは出さない）
+  - レポジトリのファイルの名前の点検の入口が `python3 -m tools.verify.personal_docs <NUL 区切りの一覧>`（S-27。
+    `scripts/checks/no-personal-docs.sh` が `git ls-files -z --cached --others --exclude-standard` の結果を渡す。`tools/` は git を呼ばない）。
+    職務経歴書の名前の規則 `is_resume_name`（パスの要素に `resume`・`cv`・`career`・`職務経歴` を含む、または拡張子が `.pdf`・`.doc`・`.docx`。
+    大文字小文字を区別しない）を 1 か所に持つ。`--dist` 側の検査（TC-081）はこの規則を呼ぶ決まり（PS-178 が受け持つ。まだ実装していない）。チケット・見直し・ADR・TC のテストの
+    決まった形の名前だけ数えない（`is_excluded`）。失敗は `S-27: <パス>: 職務経歴書の名前` の 1 ファイル 1 行（中身は開かない）と
+    終了の値 1、使い方の誤り・一覧が読めない・0 件は 2
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
   - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
@@ -335,7 +341,7 @@ FR の表で指すための区分（3.4）。
 | FR-047 | 生成 | 開発時間と AI 実行時間を別の指標として C7 と表示で受ける |
 | FR-048 | 生成 | Overview と Developer の単独の URL・OGP・相互のリンクを生成し、ビルドの結果の検査で確かめる |
 | FR-049 | 生成 | ページ 6 つ・同じナビゲーション・フォームやスクリプトのなさを、ビルドの結果の検査（`--dist`）で確かめる |
-| FR-050 | 生成 | Developer の一文と連絡先を生成し、職務経歴書のファイルがないことをビルドの結果の検査で確かめる |
+| FR-050 | 生成 | Developer の一文と連絡先を生成し、職務経歴書のファイルがないことをビルドの結果の検査とレポジトリのファイルの名前の点検（S-27）で確かめる |
 | FR-051 | 画面のみ | M2 のデザインレビューの節とスクリーンショットで満たし、処理を持たない |
 | FR-052 | 画面のみ | 直しの指示の表とスクリーンショットの行の形の点検で満たし、処理を持たない |
 | FR-053 | 生成 | 見た目の規則を CSS とビルドの結果の点検で確かめる |

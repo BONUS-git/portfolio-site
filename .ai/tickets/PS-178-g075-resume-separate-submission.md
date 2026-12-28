@@ -14,6 +14,7 @@ Developer のページに別途提出の一文と `https://` の連絡先のリ�
 ## 範囲
 
 - 変える: `templates/`（Developer の一文が足りないときだけ）・`tools/build/` の検査（`dist`。職務経歴書のファイルがないこと・一文と連絡先のリンクがあること）
+- 職務経歴書の名前の規則は `tools.verify.personal_docs.is_resume_name`（PS-207 の S-27 が持つ）を呼ぶ。規則を 2 つ持たない
 - 変える: テスト `tests/test_tc081_resume_separate.py`。TC は `.ai/tests/test-plan.md` の TC-081
 - 変える: `.ai/` の文書で食い違うもの
 - 変えない: `.ai/mvp.md`・`.ai/status.md`・`.ai/allocation.md`・`standards/`・`scripts/check.sh` の命令

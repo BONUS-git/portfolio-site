@@ -145,7 +145,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
   マスターの承認だけにする `[assumed]`。LLM（BONUS・ジョブ・秘書の見直し）の判断では、公開を決めない
   （FR-015・FR-016・FR-032・ADR 0014）
 - レポジトリへの変更（ジョブの変更と、BONUS の取り込みの依頼）では、`sh scripts/check.sh` が通ること（S-01〜S-03・
-  S-15〜S-18・S-22〜S-26。S-15・S-23 は `CHECK_PR_BASE` があるときだけ）を欠かせない条件にする `[assumed]`。秘書の見直しとマスターの承認は、その上に重ねる確認で、
+  S-15〜S-18・S-22〜S-27。S-15・S-23 は `CHECK_PR_BASE` があるときだけ）を欠かせない条件にする `[assumed]`。秘書の見直しとマスターの承認は、その上に重ねる確認で、
   点検を外したり失敗を通したりする判断にはしない。固定の点検で形を決められないもの（実在の人や団体の名前）と、固定の点検が
   動かない環境のもの（S-15 が動かない環境でのジョブの変更の範囲）と、`scripts/` などの `content/` の外を変えた取り込みの依頼
   （S-15 の段を消せてしまう。G-030 の条件が入るまで）は、
@@ -155,10 +155,10 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
   上乗せにだけ使う（NFR-001・ADR 0020・ADR 0014）
 - BONUS が書く `verification: passed` は自己申告で、それだけでは通さない。検証の 2・3 が同じ検査を独立に動かす
   （FR-030・`.ai/architecture.md` 3.「更新の記録」）
-- 点検が失敗したら、直したコミットで最初から動かし直す。下の S-01・S-02・S-04〜S-17・S-22〜S-26 を飛ばす引数や環境変数は持たない
+- 点検が失敗したら、直したコミットで最初から動かし直す。下の S-01・S-02・S-04〜S-17・S-22〜S-27 を飛ばす引数や環境変数は持たない
   `[assumed]`。理由: 飛ばす入口があると、送る側がそれを使えば関門がなくなる。例外は次の 2 つで、どちらも送る側は外せない
   - `CHECK_SELFTEST=0`: 自己テスト（S-03・S-18）の中の入れ子の `scripts/check.sh` が同じテストを繰り返さないための値。飛ばすのは
-    S-03・S-18 と、Python のテスト（⑥）だけで、S-01・S-02・S-17・S-22・S-24・S-25・S-26 は飛ばさない。秘書の確認の環境は環境変数なしで `scripts/check.sh` を動かすので、
+    S-03・S-18 と、Python のテスト（⑥）だけで、S-01・S-02・S-17・S-22・S-24・S-25・S-26・S-27 は飛ばさない。秘書の確認の環境は環境変数なしで `scripts/check.sh` を動かすので、
     S-03・S-18 も動く
   - S-15・S-23 は `CHECK_PR_BASE` があるときだけ動く。この値を渡すのは送る側が変えられない自動の実行の定義だけ（3.・G-030）で、
     自動の実行の定義が取り込み先の枝の `scripts/check.sh` を使う条件（G-030）が入れば、送る側は外せない。値のない手元と秘書の確認の環境では S-15・S-23 は動かず、ジョブの変更の範囲は秘書の見直しで確かめる
@@ -193,6 +193,7 @@ M1 で扱うデータの種類は `.ai/db.md` の「置き場のまとめ」の 
 | S-24 | モックの点検（`.ai/design/mock/` に `<script`・`on*=`・`javascript:` がない、`src`/`href`/`@import`/`url(` で外から読まない、`url(` は相対、記号リンクなし。失敗の出力はパスと項目と行の番号だけで、値は出さない） | `scripts/checks/mock-safety.sh`（`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-135。TC-074） | FR-001・NFR-001 |
 | S-25 | `infra/` の点検（置き場の説明 `README.md` がある。秘密の値（C1）・ユーザー名を含む絶対パス（C4）は S-16 の `tools.verify.repo_scan` を呼んで照らし、行の頭を `S-25:` に置き換えて出す（規則は写さない）。ドメイン（拡張子と予約の名前 `.invalid`・`.example`・`example.com` などを除いた、ラベルを `.` でつないだ形）`[assumed]`・アカウントの ID（12 桁の数字・32 桁の 16 進・UUID の形）`[assumed]`・状態のファイル・鍵のファイル・隠しのファイル・記号リンクがない。失敗の出力はパスと項目（と行の番号）だけで、値は出さない） | `scripts/checks/infra-safety.sh`（`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-172。TC-099）。宣言のファイルの文法の確認は G-093 | NFR-005・REQ-195・REQ-208・ADR 0015 |
 | S-26 | 生成したサイトの点検（ビルドの結果の `.html`・`.css`・`.svg` に、操作の経路と検索の受け口の要素 `<form`・`<input`・`<button`・`<select`・`<textarea`・`<search`・`role="search"`・`type="search"` `[assumed]`、スクリプト・`on…=`・`javascript:`・内部の接続先・外への読み込みがない。記号リンク・読めないファイルも失敗。規則は写さず `tools.verify.dist.control_or_search_bad` を呼ぶ（`--dist` と同じ規則）。引数がなければ一時の場所に生成して見て、`dist/`・`test-results/` には触れない。失敗の出力は `S-26: <パス>: 操作の経路と検索の受け口` の 1 ファイル 1 行で、中身は出さない） | `scripts/checks/no-control-or-search.sh`（入口 `python3 -m tools.verify.dist_control <dist>`。`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-193。TC-094） | FR-057・REQ-173・REQ-178・NFR-004・NFR-005 |
+| S-27 | 職務経歴書のファイルをレポジトリに置かない点検（`git ls-files -z --cached --others --exclude-standard` の追跡中と、無視されていない未追跡のファイルの名前を照らす。名前の規則は `tools.verify.personal_docs.is_resume_name` の 1 か所で、パスの要素に `resume`・`cv`・`career`・`職務経歴` を含む、または拡張子が `.pdf`・`.doc`・`.docx`（大文字小文字を区別しない）`[assumed]`。チケット（`.ai/tickets/PS-NNN-*.md`）・見直し（`.ai/reviews/NNNN-*.md`）・ADR（`.ai/adr/NNNN-*.md`）・TC のテスト（`tests/test_tcNNN_*.py`）の決まった形に完全に一致する名前だけ数えない（題に語を含む文書が今後も増えるので、PS-207 の範囲の「このチケットと見直しの記録」より広げた `[assumed]`。形に一致しない名前は数える）。ファイルの中身は開かない。失敗の出力は `S-27: <パス>: 職務経歴書の名前` の 1 ファイル 1 行） | `scripts/checks/no-personal-docs.sh`（入口 `python3 -m tools.verify.personal_docs <一覧>`。`scripts/check.sh` から。`CHECK_SELFTEST=0` でも動く） | 実装済み（PS-207。TC-106） | FR-050・REQ-076・NFR-001 |
 
 固定の点検で決めないもの（マスターが決める。FR-016・OQ-005）:
 
