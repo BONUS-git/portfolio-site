@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_dist, run_verify, temp_content
 
 CARD = re.compile(r'<li class="mcard" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
 IDS = ("test-pass-rate", "development-time", "ai-execution-time")
@@ -27,16 +27,16 @@ class Tc079TestAndTimeMetrics(unittest.TestCase):
         return d, v
 
     def test_tc079_sample_has_six_fields_and_passes_checks(self):
-        by_id = _by_id(load(CONTENT / "metrics.json"))
+        by_id = _by_id(load(SAMPLE / "metrics.json"))
         for mid in IDS:
             for f in FIELDS:
                 self.assertTrue(by_id[mid].get(f), (mid, f))
         self.assertEqual(by_id["test-pass-rate"]["measurement"], "measured")
         self.assertNotEqual(by_id["development-time"]["measurement"], by_id["ai-execution-time"]["measurement"])
         self.assertNotEqual(by_id["development-time"]["source"], by_id["ai-execution-time"]["source"])
-        code, err = run_verify(CONTENT)
+        code, err = run_verify(SAMPLE)
         self.assertEqual(code, 0, err)
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         code, err = run_dist(out)
         self.assertEqual(code, 0, err)
@@ -44,6 +44,12 @@ class Tc079TestAndTimeMetrics(unittest.TestCase):
         cards = {m.group(1) for m in CARD.finditer(page)}
         for mid in IDS:
             self.assertIn(mid, cards)
+
+    def test_tc079_real_content_passes_verify_build_and_dist_check(self):
+        self.assertEqual(run_verify(CONTENT), (0, ""))
+        out, cleanup = build_pages(CONTENT)
+        self.addCleanup(cleanup)
+        self.assertEqual(run_dist(out), (0, ""))
 
     def test_tc079_no_record_shape_shows_note_instead_of_value(self):
         def edit(v):
@@ -71,7 +77,7 @@ class Tc079TestAndTimeMetrics(unittest.TestCase):
                 self.assertIn(f'<p class="mfrac">{by_id[mid]["note"]}</p>', cards[mid])
 
     def test_tc079_failing_shapes_report_path_without_value(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         i_test = _index(data, "test-pass-rate")
         i_dev = _index(data, "development-time")
         i_ai = _index(data, "ai-execution-time")

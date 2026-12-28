@@ -85,7 +85,8 @@ DB サーバー（常に動くデータベースの処理）も、CMS も持た�
 - どの形式で: 1 セクション 1 つの JSON（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・
   `developer.json`）と、長い本文の Markdown（`content/text/*.md`。JSON から `content/text/` の中の相対のパスで指す）。
   UTF-8（`.ai/architecture.md` 2.1・`.ai/api.md` 3.1）。会社名・顧客名・個人名・案件名の欄を型に持たない（FR-028）
-- サンプルの中身（FR-005）: M1 のサンプルは、システムの役割・機能・開発の進め方だけを、架空で本物と見分けのつく値
+- サンプルの中身（FR-005）: 架空のサンプルは `tests/fixtures/sample-content/` に置き、テストの架空の値はそこで確かめる
+  （本物の `content/` には形の確かめだけを当てる。ADR 0019）。サンプルは、システムの役割・機能・開発の進め方だけを、架空で本物と見分けのつく値
   （`example.invalid`・「プロジェクト A」・12・1234 など）で書く。私生活（お金・収入・給与・家族・健康・住まい・契約）・金額・
   名前の由来・実名・勤務先・本物の連絡先・アカウントの ID・絶対パスを書かない（連絡先は `https://example.invalid/` の架空のリンクだけ。TC-006・S-20 が確かめる）
 - Overview の欄 `[assumed]`（FR-017）: `overview.json` は `title`・`tagline`・`concept_text`（`content/text/` の Markdown のパス）・

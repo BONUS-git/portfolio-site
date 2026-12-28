@@ -3,6 +3,7 @@ import re
 import unittest
 
 from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tools.build.development import KINDS
 
 TRICKY = 'A < B & "C"'
 ESCAPED = "A &lt; B &amp; &quot;C&quot;"
@@ -50,25 +51,38 @@ class Tc024Development(unittest.TestCase):
             self.assertIn(f"<p>{html.escape(p['summary'])}</p>", page)
             self.assertIn(f'aria-label="進捗 {p["progress"]}%"', page)
             self.assertIn(f"style=\"width:{p['progress']}%\"", page)
-        self.assertIn('<span class="state state-wip">開発中</span>', page)
+        for p in dev["projects"]:
+            label = {"active": ("state-wip", "開発中"), "done": ("state-done", "完了")}[p["status"]]
+            self.assertIn(f'<span class="state {label[0]}">{label[1]}</span>', page)
+            first = next((n["text"] for n in dev["next"] if n["project"] == p["name"]), None)
+            self.assertIn(f"次の予定: {html.escape(first) if first is not None else '—'}", page)
         for h in dev["history"]:
             self.assertIn(f'<time datetime="{h["date"]}">{h["date"]}</time>', page)
             self.assertIn(html.escape(h["title"]), page)
+            cls = KINDS[h["kind"]].replace("timeline-", "tl-")
+            self.assertIn(f'class="tl-item {cls}"', page)
             if h["kind"] == "issue":
                 self.assertIn(f'<span class="small-label">解決</span>{html.escape(h["resolution"])}', page)
-        self.assertIn('class="tl-item tl-done"', page)
-        self.assertIn('class="tl-item tl-issue"', page)
+            elif h["kind"] == "intervention":
+                self.assertIn(f'<span class="small-label">決めたこと</span>{html.escape(h["resolution"])}', page)
         for n in dev["next"]:
             self.assertIn(f'<span class="when">{html.escape(n["when"])}</span> <strong>{html.escape(n["project"])}</strong> {html.escape(n["text"])}', page)
-        # プロジェクトの「次の予定」は、そのプロジェクトの最初の 1 件
-        self.assertIn(f"次の予定: {html.escape(dev['next'][0]['text'])}", page)
-        # 時系列は日付の新しい順。ファイルの順のままではない
+        # 時系列は日付の新しい順
         dates = TIMES.findall(page)
         self.assertEqual(dates, sorted((h["date"] for h in dev["history"]), reverse=True))
-        self.assertNotEqual(dates, [h["date"] for h in dev["history"]])
         # 殻: ナビの現在地・稼働の状態
         self.assertIn('<a href="development.html" aria-current="page">Development</a>', page)
         self.assertIn(html.escape(load(CONTENT / "overview.json")["status"]["state"]), page)
+
+    def test_tc024_fixture_shows_wip_both_history_kinds_and_reorders_by_date(self):
+        data = make_data(3)
+        page = self._page(self._content(data))
+        self.assertIn("state-wip", page)
+        self.assertIn("tl-done", page)
+        self.assertIn("tl-issue", page)
+        dates = TIMES.findall(page)
+        self.assertNotEqual(dates, [h["date"] for h in data["history"]])
+        self.assertEqual(dates, sorted((h["date"] for h in data["history"]), reverse=True))
 
     def test_tc024_zero_projects_shows_empty_sentences(self):
         page = self._page(self._content(make_data(0)))

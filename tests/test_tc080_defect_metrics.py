@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_dist, run_verify, temp_content
 
 CARD = re.compile(r'<li class="mcard" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
 IDS = ("defects-found", "defects-fixed", "defects-open")
@@ -24,15 +24,15 @@ class Tc080DefectMetrics(unittest.TestCase):
         return d
 
     def test_tc080_sample_has_three_counts_and_passes_checks(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         by_id = {m["id"]: m for m in data["metrics"]}
         for mid in IDS:
             for f in FIELDS:
                 self.assertTrue(by_id[mid].get(f), (mid, f))
         self.assertEqual(len({by_id[m]["period"] for m in IDS}), 1)
-        code, err = run_verify(CONTENT)
+        code, err = run_verify(SAMPLE)
         self.assertEqual(code, 0, err)
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         code, err = run_dist(out)
         self.assertEqual(code, 0, err)
@@ -41,8 +41,14 @@ class Tc080DefectMetrics(unittest.TestCase):
         for mid in IDS:
             self.assertIn(mid, cards)
 
+    def test_tc080_real_content_passes_verify_build_and_dist_check(self):
+        self.assertEqual(run_verify(CONTENT), (0, ""))
+        out, cleanup = build_pages(CONTENT)
+        self.addCleanup(cleanup)
+        self.assertEqual(run_dist(out), (0, ""))
+
     def test_tc080_ticket_id_shape_fails_c5(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         i = _index(data, "defects-found")
         for key in ("label", "definition", "source"):
             with self.subTest(key=key):
@@ -53,7 +59,7 @@ class Tc080DefectMetrics(unittest.TestCase):
                 self.assertNotIn(TICKET_LIKE.split()[-1], err)
 
     def test_tc080_period_mismatch_and_missing_count_fail_without_value(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         i_found = _index(data, "defects-found")
         i_fixed = _index(data, "defects-fixed")
         i_open = _index(data, "defects-open")
@@ -72,7 +78,7 @@ class Tc080DefectMetrics(unittest.TestCase):
         self.assertNotIn("件", err)
 
     def test_tc080_non_string_id_and_period_do_not_crash_c7(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         i_found = _index(data, "defects-found")
         i_fixed = _index(data, "defects-fixed")
 

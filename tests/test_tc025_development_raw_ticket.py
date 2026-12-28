@@ -1,6 +1,6 @@
 import unittest
 
-from tests.support import TempBuildTree, build_pages, dump, load, run_verify, temp_content, CONTENT
+from tests.support import TempBuildTree, build_pages, dump, load, run_verify, temp_content, SAMPLE
 
 # 偽の値は文字列をつないで組み立てる
 FAKE_ID = "AB" + "C-123"
@@ -22,7 +22,7 @@ class Tc025DevelopmentRawTicket(unittest.TestCase):
         self.dir, cleanup = temp_content()
         self.addCleanup(cleanup)
         self.path = self.dir / "development.json"
-        self.original = load(CONTENT / "development.json")
+        self.original = load(SAMPLE / "development.json")
 
     def _verify(self, data):
         dump(self.path, data)
@@ -37,7 +37,7 @@ class Tc025DevelopmentRawTicket(unittest.TestCase):
         for field in RAW_FIELDS:
             for section in ("projects", "history", "next", None):
                 with self.subTest(field=field, section=section):
-                    data = load(CONTENT / "development.json")
+                    data = load(SAMPLE / "development.json")
                     if section is None:
                         data[field] = "内容"
                         path = "$"
@@ -53,7 +53,7 @@ class Tc025DevelopmentRawTicket(unittest.TestCase):
                   ("next", "text"))
         for section, field in fields:
             with self.subTest(section=section, field=field):
-                data = load(CONTENT / "development.json")
+                data = load(SAMPLE / "development.json")
                 item = next(h for h in data[section] if field in h)
                 item[field] = "前置き " + FAKE_ID + " 後ろ"
                 idx = data[section].index(item)
@@ -66,7 +66,7 @@ class Tc025DevelopmentRawTicket(unittest.TestCase):
     def test_tc025_ticket_body_copy_fails_with_c5_and_value_is_not_printed(self):
         for name, fake in FAKE_COPIES.items():
             with self.subTest(name=name):
-                data = load(CONTENT / "development.json")
+                data = load(SAMPLE / "development.json")
                 data["history"][0]["title"] = "前置き。\n" + fake + "\n続き。"
                 code, err = self._verify(data)
                 self.assertEqual(code, 1)
@@ -74,7 +74,7 @@ class Tc025DevelopmentRawTicket(unittest.TestCase):
                 self.assertNotIn(fake, err)
 
     def test_tc025_extra_field_value_is_never_written_to_the_page(self):
-        data = load(CONTENT / "development.json")
+        data = load(SAMPLE / "development.json")
         data["history"][0]["ticket"] = FAKE_ID
         data["history"][0]["body"] = "内部の本文の写し"
         dump(self.path, data)

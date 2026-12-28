@@ -1,6 +1,6 @@
 import unittest
 
-from tests.support import CONTENT, dump, load, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, dump, load, run_verify, temp_content
 
 # 偽の値は文字列をつないで組み立てる
 BAD_URLS = {
@@ -25,8 +25,16 @@ class Tc068DeveloperContacts(unittest.TestCase):
         return run_verify(self.dir)
 
     def test_tc068_sample_contact_passes(self):
+        self.assertEqual(run_verify(SAMPLE), (0, ""))
+        contacts = load(SAMPLE / "developer.json")["contacts"]
+        self.assertEqual(contacts, [{"label": "連絡用のページ", "url": "https://example.invalid/contact"}])
         self.assertEqual(run_verify(CONTENT), (0, ""))
-        self.assertEqual(len(load(CONTENT / "developer.json")["contacts"]), 1)
+        self.assertGreaterEqual(len(load(CONTENT / "developer.json")["contacts"]), 1)
+
+    def test_tc068_two_contacts_pass(self):
+        code, err = self._edit(lambda v: v["contacts"].append(
+            {"label": "別の連絡用のページ", "url": "https://example.invalid/contact-2"}))
+        self.assertEqual((code, err), (0, ""))
 
     def test_tc068_non_https_url_fails_schema(self):
         for name, bad in BAD_URLS.items():

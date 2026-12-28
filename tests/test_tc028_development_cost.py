@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, TempBuildTree, build_pages, dump, load, run_build, temp_content
+from tests.support import SAMPLE, TempBuildTree, build_pages, dump, load, run_build, temp_content
 
 CARD = re.compile(r'<li class="mcard" data-metric="development-cost">(.*?)</li>', re.DOTALL)
 TILE = re.compile(r'<li class="tile" data-metric="development-cost">(.*?)</li>', re.DOTALL)
@@ -64,9 +64,9 @@ class Tc028DevelopmentCost(unittest.TestCase):
                 self.assertIn(f'class="cat {cls}">{label}</span>', tile)
 
     def test_tc028_not_measured_shows_note_instead_of_amount(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
-        cost = next(m for m in load(CONTENT / "metrics.json")["metrics"] if m["id"] == "development-cost")
+        cost = next(m for m in load(SAMPLE / "metrics.json")["metrics"] if m["id"] == "development-cost")
         for name, pattern in (("metrics.html", CARD), ("index.html", TILE)):
             with self.subTest(page=name):
                 body = pattern.search((out / name).read_text(encoding="utf-8")).group(1)

@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, ROOT, build_pages, run_dist
+from tests.support import SAMPLE, ROOT, build_pages, run_dist
 
 CSS = ROOT / "assets" / "style.css"
 LINE = re.compile(r"^.+: \$: dist$")
@@ -29,7 +29,7 @@ def run_script(path=None):
 class Tc090DenseLayoutDist(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built, cleanup = build_pages(CONTENT)
+        cls.built, cleanup = build_pages(SAMPLE)
         cls.addClassCleanup(cleanup)
 
     def setUp(self):

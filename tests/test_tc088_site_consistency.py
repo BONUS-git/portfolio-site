@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, run_dist
+from tests.support import SAMPLE, build_pages, run_dist
 
 MARKER = "FAKE-PAGE-MARKER"
 LINE = re.compile(r"^.+: \$: dist$")
@@ -17,7 +17,7 @@ SHEET = '<link rel="stylesheet" href="style.css">'
 class Tc088SiteConsistency(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built, cleanup = build_pages(CONTENT)
+        cls.built, cleanup = build_pages(SAMPLE)
         cls.addClassCleanup(cleanup)
 
     def setUp(self):

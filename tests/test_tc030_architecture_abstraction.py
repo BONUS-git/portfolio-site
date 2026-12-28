@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from tests.support import CONTENT, TempBuildTree, build_pages, dump, load
+from tests.support import CONTENT, SAMPLE, TempBuildTree, build_pages, dump, load
 from tools.build.architecture import foreign_words
 
 # 偽の値は文字列をつないで組み立てる（実在の名前は使わない）
@@ -37,7 +37,7 @@ class Tc030ArchitectureAbstraction(unittest.TestCase):
         for fake, rule in ((FAKE_HOST, "C4"), (FAKE_PORT, "C6")):
             for name, edit, path in FIELDS:
                 with self.subTest(rule=rule, field=name):
-                    self.tree.write("content/architecture.json", (CONTENT / "architecture.json").read_bytes())
+                    self.tree.write("content/architecture.json", (SAMPLE / "architecture.json").read_bytes())
                     self._edit(lambda v: edit(v, "前置き " + fake + " 後ろ"))
                     code, err = self.tree.build()
                     self._assert_failed_without_dist(code, err)
@@ -67,7 +67,7 @@ class Tc030ArchitectureAbstraction(unittest.TestCase):
         )
         for name, edit, path in fields:
             with self.subTest(field=name):
-                self.tree.write("content/architecture.json", (CONTENT / "architecture.json").read_bytes())
+                self.tree.write("content/architecture.json", (SAMPLE / "architecture.json").read_bytes())
                 self._edit(lambda v: edit(v, "使う " + FAKE_PRODUCT))
                 code, err = self.tree.build()
                 self._assert_failed_without_dist(code, err)

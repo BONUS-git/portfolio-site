@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, dump, load, run_build, run_verify, temp_content
+from tests.support import SAMPLE, build_pages, dump, load, run_build, run_verify, temp_content
 
 TILE = re.compile(r'<li class="tile" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
 CATEGORY_LABELS = {"measured": "実測", "estimated": "推定", "manual": "手動入力", "not-measured": "未計測", "in-progress": "計測中"}
@@ -17,14 +17,14 @@ def tiles(page):
 
 class Tc021MetricHighlights(unittest.TestCase):
     def test_tc021_tiles_match_metrics_json_by_id(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         found = tiles((out / "index.html").read_text(encoding="utf-8"))
-        ov = load(CONTENT / "overview.json")
+        ov = load(SAMPLE / "overview.json")
         highlights = ov["metric_highlights"]
         # 状況の指標（status.metrics）→ 抜粋の順で、過不足なし。どれも metrics.json の ID で引く
         self.assertEqual(list(found), ov["status"]["metrics"] + highlights)
-        by_id = {m["id"]: m for m in load(CONTENT / "metrics.json")["metrics"]}
+        by_id = {m["id"]: m for m in load(SAMPLE / "metrics.json")["metrics"]}
         for mid in list(found):
             m, tile = by_id[mid], found[mid]
             with self.subTest(metric=mid):
@@ -36,10 +36,10 @@ class Tc021MetricHighlights(unittest.TestCase):
                     self.assertIn(f'<span class="val">{m["value"]}<small>{html.escape(m["unit"])}</small></span>', tile)
 
     def test_tc021_not_measured_shows_label_and_note_without_a_number(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         tile = tiles((out / "index.html").read_text(encoding="utf-8"))["development-cost"]
-        note = html.escape(next(m for m in load(CONTENT / "metrics.json")["metrics"] if m["id"] == "development-cost")["note"])
+        note = html.escape(next(m for m in load(SAMPLE / "metrics.json")["metrics"] if m["id"] == "development-cost")["note"])
         self.assertIn('<span class="val val-none">未計測</span>', tile)
         self.assertIn('class="cat cat-n">未計測</span>', tile)
         self.assertIn(note, tile)
@@ -78,11 +78,11 @@ class Tc021MetricHighlights(unittest.TestCase):
         self.assertNotIn("fake-unknown-metric", err)
 
     def test_tc021_status_metric_is_shown_with_category_and_note(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         page = (out / "index.html").read_text(encoding="utf-8")
-        sid = load(CONTENT / "overview.json")["status"]["metrics"][0]
-        m = next(x for x in load(CONTENT / "metrics.json")["metrics"] if x["id"] == sid)
+        sid = load(SAMPLE / "overview.json")["status"]["metrics"][0]
+        m = next(x for x in load(SAMPLE / "metrics.json")["metrics"] if x["id"] == sid)
         tile = tiles(page)[sid]
         self.assertIn(CATEGORY_LABELS[m["measurement"]], tile)
         self.assertIn(html.escape(m["note"]), tile)

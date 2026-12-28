@@ -1,5 +1,5 @@
 # PS-205 G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,9 +26,9 @@ M: M2
 
 ## 受け入れ確認
 
-- [ ] `tests/` の `content/` を読むテストが、「Developer A」「プロジェクト A」「（架空）」と `example.invalid` の連絡先の値を、本物の `content/` に求めていない（fixture で確かめる）
-- [ ] 本物の `content/` に対する確かめ（連絡先に mailto・tel・メールアドレスがない・私生活や金額・絶対パスの語がない・URL の欄がない）は残っている
-- [ ] 試しに `content/developer.json` と `content/development.json` を別の中身（`Developer A` でない名前・`プロジェクト A` でない一覧）（連絡先 2 件・課題の履歴なし・日付順の一覧）にしても、`sh scripts/check.sh` 全体が通る
-- [ ] `CONTENT` を読むテスト全体で、本物の `content/` の件数・添字・値の形・札の種類・履歴の種類・並びの順（例: 連絡先がちょうど 1 件・`state-wip`・`tl-issue`・日付順でない並び）を固定で求めるものがない（TC-068・TC-024 を含む）
-- [ ] TC-006・TC-031・TC-024・TC-068 の文と FR-005 が、fixture で架空の値を確かめ、本物の `content/` には形の確かめだけを当てる向きに直っている
-- [ ] `sh scripts/check.sh` が通る
+- [x] `tests/` の `content/` を読むテストが、「Developer A」「プロジェクト A」「（架空）」と `example.invalid` の連絡先の値を、本物の `content/` に求めていない（fixture で確かめる）
+- [x] 本物の `content/` に対する確かめ（連絡先に mailto・tel・メールアドレスがない・私生活や金額・絶対パスの語がない・URL の欄がない）は残っている
+- [x] 試しに `content/developer.json` と `content/development.json` を別の中身（`Developer A` でない名前・`プロジェクト A` でない一覧）（連絡先 2 件・課題の履歴なし・日付順の一覧）にしても、`sh scripts/check.sh` 全体が通る（実施済み: 試し 1 は `developer.json` を表示名 `Handle Z`・https の偽の連絡先 2 件、`development.json` を偽のプロジェクト 2 件（開発中と完了）・課題なしの日付順の履歴・次の予定 1 件にし、試し 2 は `projects`・`history`・`next` を空にした。どちらも `sh scripts/check.sh` が `check: ok`（645 件）。試しのあと `content/` は元の中身に戻した）
+- [x] `CONTENT` を読むテスト全体で、本物の `content/` の件数・添字・値の形・札の種類・履歴の種類・並びの順（例: 連絡先がちょうど 1 件・`state-wip`・`tl-issue`・日付順でない並び）を固定で求めるものがない（TC-068・TC-024 を含む）
+- [x] TC-006・TC-031・TC-024・TC-068 の文と FR-005 が、fixture で架空の値を確かめ、本物の `content/` には形の確かめだけを当てる向きに直っている
+- [x] `sh scripts/check.sh` が通る
