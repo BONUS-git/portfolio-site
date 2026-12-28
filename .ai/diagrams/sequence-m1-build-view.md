@@ -1,8 +1,8 @@
 # シーケンス図 — M1 のビルドと閲覧
 
-- FR: FR-006, FR-007〜FR-014, FR-017, FR-018, FR-019, FR-020, FR-022, FR-023, FR-025, FR-027, FR-029, FR-031, FR-036, FR-037
+- FR: FR-006, FR-007〜FR-014, FR-017, FR-018, FR-019, FR-020, FR-022, FR-023, FR-025, FR-027, FR-029, FR-031, FR-036, FR-037, FR-048, FR-049, FR-056, FR-057
 - ADR: 0019, 0020
-- 確かめた M: M1
+- 確かめた M: M2
 
 M1 の主な流れ（`.ai/mvp.md` の「最初に通す流れ」: 公開用データ → 公開前検証 → ビルド → Overview → 各セクション →
 更新履歴・最終更新日時）を、`.ai/roadmap.md` 2. の M1-2〜M1-5・M1-7 の段と、`.ai/async.md` 3.1・3.2
@@ -48,7 +48,7 @@ sequenceDiagram
             gen->>dist: assets/ をそのまま写す
             build->>verify: python3 -m tools.verify --dist dist
             verify->>dist: 読む（一覧は読まない）
-            alt ビルドの結果の検査で見つけた（内部への接続先・外への読み込み・スクリプト・許さないファイルの種類・OGP の欠け）
+            alt ビルドの結果の検査で見つけた（内部への接続先・外への読み込み・スクリプト・許さないファイルの種類・OGP の欠け・ページの構成の崩れ・管理とログインの名前・操作と検索の要素）
                 verify-->>build: 0 でない終了の値と失敗の行
                 build->>dist: 消す
                 build-->>job: 0 でない終了の値
@@ -63,12 +63,17 @@ sequenceDiagram
     dist-->>viewer: 概要・稼働と開発の状況・メトリクスの抜粋・各セクションへの導線・最近の更新
     viewer->>dist: 導線から各セクションへ進む
     dist-->>viewer: Development・Metrics・Architecture・Developer
+    viewer->>dist: Overview から Developer へ、Developer から Overview へ本文の導線で 1 回のクリックで移る（FR-048）
+    dist-->>viewer: どちらも固有のタイトル・説明・OGP を持つ 6 ページのうちの 1 つ。ナビは全ページ同じ 6 項目（FR-049）
     viewer->>dist: 更新履歴を開く（updates.html）
     dist-->>viewer: 更新の記録と最終更新日時
 ```
 
 ## 読み方
 
+- ビルドの結果の検査は、ページの数と全ページ同じナビ・Overview と Developer の値と導線（FR-048・FR-049。`dist_site.py`）と、
+  管理・ログインの名前と HTML・CSS・画像以外のファイルがないこと（FR-056）、操作と検索の要素がないこと（FR-057）も確かめる。
+  ページの構成は `.ai/diagrams/flow-m2-site-pages.md`
 - 失敗の分かれは 4 つ（版がないか違う・検証で見つけた・使い方の誤り・ビルドの結果の検査で見つけた）で、どれも `dist/` を
   消して 0 でない終了の値で終わる（FR-019・ADR 0019・`.ai/async.md` 3.2）
 - 公開前検証は読むだけで、失敗の行に見つけた値と一覧の中身を出さない（`.ai/async.md` 3.1）。拒否の一覧はファイルのパスを
