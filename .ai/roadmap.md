@@ -191,7 +191,7 @@ M2 の行と同じにする。
 - G-076: 見た目の規則と統一・動きの点検（REQ-141・REQ-147・REQ-148。FR-053。PS-188。TC-087・TC-088）、技術・AI・自律性の表現と
   密度の高い画面の読みやすさ（REQ-145・REQ-146。FR-054。PS-189。TC-089・TC-090）、静的サイトの技術と管理機能・内部データを
   持たないこと（REQ-153・REQ-171・REQ-172。FR-055・FR-056。PS-190。TC-091〜TC-093）。見た目の判定はマスター（PS-180）
-- G-077: 操作の経路と検索の受け口を持たないこと（REQ-173・REQ-178・REQ-196。FR-057・FR-056。PS-193。TC-094）と、進め方の
+- G-077: 操作の経路と検索の受け口を持たないこと（REQ-173・REQ-178・REQ-196。FR-057・FR-056。PS-193。TC-094。点検 S-26 は `scripts/checks/no-control-or-search.sh`・`tools/verify/dist_control.py`）と、進め方の
   要件（REQ-200・REQ-206・REQ-216・REQ-219。NFR-016〜NFR-019。PS-194。TC-095〜TC-098）。M2 の完了の判断はマスター
 - G-003: 開発コストを金額（月ごとの合計・円）で公開する（FR-024。OQ-003 の決定。コードとテストは PS-133。TC-028）
 - G-032: 載せてはいけない値が git の履歴に入ったとき、個人情報と拒否の一覧の語だけ履歴を書き換える・`content/updates.json` は例外なし（OQ-010 の決定・ADR 0016。手順の文書と点検は PS-140。TC-085）
@@ -362,7 +362,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-165 G-078 BONUS の更新と送りの要件の番号を FR に足す | M2（`.ai/requirements.md` FR-034・FR-040・`.ai/tests/test-plan.md`・`.ai/gaps.md` G-078・G-101） | なし | なし（既存の TC の FR の列に REQ の番号を足す） |
 | PS-166 G-079 本物の中身・構成・ずっと守る約束の要件の番号を足す | M2（`.ai/requirements.md` 3.1・`.ai/tests/test-plan.md`・`.ai/gaps.md` G-079） | なし | なし（既存の TC の FR の列に REQ の番号を足す） |
 | PS-164 G-077 操作の経路を持たない要件と進め方の要件を FR と TC にする | M2（`.ai/requirements.md` FR-057・NFR-016〜NFR-019・`.ai/tests/test-plan.md`・`.ai/gaps.md` G-077） | なし | なし |
-| PS-193 G-077 操作の経路と検索の受け口を持たない点検を足す | M2（`tests/`・`tools/verify/dist.py`・FR-057・REQ-173・REQ-178） | PS-190 | TC-094 |
+| PS-193 G-077 操作の経路と検索の受け口を持たない点検を足す | M2（`tests/`・`tools/verify/dist.py`・`tools/verify/dist_control.py`・`scripts/checks/no-control-or-search.sh`・FR-057・REQ-173・REQ-178） | PS-190 | TC-094 |
 | PS-194 G-077 進め方の要件の文書の点検を足す | M2（`tests/`・NFR-016〜NFR-019・REQ-200・REQ-206・REQ-216・REQ-219） | なし | TC-095〜TC-098 |
 | PS-172 G-091 infra の置き場と秘密の値の点検を作る | M2（`infra/`・`scripts/checks/infra-safety.sh`・`tests/`・ADR 0015。宣言のファイルは G-093） | なし | TC-099 |
 | PS-196 G-101 Development の履歴の種類と整合を実装する | M2（`schema/development.schema.json`・`templates/`・`tools/`・`tests/`・`docs/bonus-update.md`・FR-058・REQ-079〜085・REQ-087・REQ-187） | なし | TC-100〜TC-104 |
