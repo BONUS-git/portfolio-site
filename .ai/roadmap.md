@@ -371,6 +371,8 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-205 G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする | M2（`tests/test_tc031_developer_page.py`・`tests/test_tc006_fictitious.py`・`tests/test_tc068_developer_contacts.py`・`tests/test_tc024_development.py`。G-075・G-001・G-008） | なし | TC-006・TC-031・TC-068・TC-024 |
 | PS-200 G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す | M2（ADR 0009・ADR 0014・ADR 0015・`scripts/check.sh` のコメント・`.ai/gaps.md` G-106） | なし | なし |
 | PS-203 G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする | M2（ADR 0009・ADR 0014・ADR 0016・ADR 0018・ADR 0019・ADR 0020・`.ai/mvp.md` F-03・`.ai/gaps.md` G-106） | なし | なし |
+| PS-206 M2 のセキュリティの見直し | M2（`.ai/reviews/0022-m2-security-review.md`・`.ai/gaps.md` G-109〜G-111。FR-034・FR-040・FR-042〜FR-058） | なし | なし |
+| PS-207 R-075 職務経歴書のファイルをレポジトリに置かない点検を足す | M2（`scripts/checks/`・`tools/verify/`。FR-050・REQ-076） | なし | なし |
 
 M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「前に要るもの」の順で取る。
 
