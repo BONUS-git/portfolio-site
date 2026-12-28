@@ -19,7 +19,6 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
   - `sh scripts/build-site.sh`: 6 ページを生成する。中身は `content/` の架空のサンプル
 - まだないもの:
   - 公開（デプロイ）していないので、公開の URL はまだない。ホスティングの契約、公開、BONUS 側の収集と送りは M2（[ADR 0009](.ai/adr/0009-publish-external-waits-to-m2.md)、[.ai/deploy/readiness.md](.ai/deploy/readiness.md)）
-  - 背景の画像 `assets/background.jpg` と、モックと比べるスクリーンショットはまだ置いていない（M1 の残り）
 - 細かい進捗は `.ai/status.md`、段の順は `.ai/roadmap.md` 2. を見る
 
 ## 動かし方
@@ -43,7 +42,7 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
 | `content/` | 公開用データ（6 つの JSON と `content/text/*.md`。架空のサンプル） |
 | `schema/` | 公開用データのスキーマ |
 | `templates/` | ページのテンプレートと `site.json` |
-| `assets/` | CSS |
+| `assets/` | CSS と背景の画像 |
 | `tools/verify/` | 公開前検証とビルドの結果の検査 |
 | `tools/build/` | ページの生成 |
 | `scripts/` | `check.sh`・`build-site.sh`・`build.sh`（ビルドの確かめ。CI の macOS の段が動かす）・`check-python-version.sh` |
