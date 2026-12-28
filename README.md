@@ -13,9 +13,9 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
 
 ## 今の段階
 
-- フェーズ: 実装。今の M は M1（MVP の F-01〜F-13）。M2 は公開と、BONUS による更新運用の開始（`.ai/roadmap.md` 1.）
+- フェーズ: 実装。今の M は M2（公開と、BONUS による更新運用の開始）。M1 は MVP の F-01〜F-13（`.ai/roadmap.md` 1.）
 - 今動くもの:
-  - `sh scripts/check.sh`: 版の点検、拒否の一覧の置き場の点検（本物の一覧がレポジトリにないこと）、レポジトリ全体の点検、環境の計画の表（`.ai/environment.md`）の点検、BONUS 側の手順の文書（`docs/bonus-update.md`）の点検、公開前検証、一時の場所でのページの生成とその検査、デザインの点検、モックの点検、テスト
+  - `sh scripts/check.sh`: 版の点検、拒否の一覧の置き場の点検（本物の一覧がレポジトリにないこと）、レポジトリ全体の点検、環境の計画の表（`.ai/environment.md`）の点検、BONUS 側の手順の文書（`docs/bonus-update.md`）の点検、公開前検証、一時の場所でのページの生成とその検査、デザインの点検、`scripts/checks/` の点検（名前の順にすべて。モックの点検 S-24（`mock-safety`）、CSS の見た目の規則 TC-087（`css-rules`）、余白の段 TC-090（`spacing-scale`）、`infra/` の点検 S-25（`infra-safety`）、生成したサイトに操作の経路と検索の受け口がないことの点検 S-26（`no-control-or-search`）、職務経歴書のファイルを置かない点検 S-27（`no-personal-docs`））、テスト
   - `sh scripts/build-site.sh`: 6 ページを生成する。中身は `content/` の架空のサンプル
 - まだないもの:
   - 公開（デプロイ）していないので、公開の URL はまだない。ホスティングの契約、公開、BONUS 側の収集と送りは M2（[ADR 0009](.ai/adr/0009-publish-external-waits-to-m2.md)、[.ai/deploy/readiness.md](.ai/deploy/readiness.md)）
@@ -46,6 +46,7 @@ AI 秘書 B.O.N.U.S. が、マスターの構想（[.ai/brief.md](.ai/brief.md)�
 | `tools/verify/` | 公開前検証とビルドの結果の検査 |
 | `tools/build/` | ページの生成 |
 | `scripts/` | `check.sh`・`build-site.sh`・`build.sh`（ビルドの確かめ。CI の macOS の段が動かす）・`check-python-version.sh` |
+| `scripts/checks/` | `check.sh` から動く点検の置き場（1 つ 1 ファイルの sh の台本。`check.sh` がここのファイルを名前の順にすべて、1 つずつ別のプロセスで動かし、1 つでも落ちれば失敗にする） |
 | `tests/` | テスト（偽のファイルは `tests/fixtures/`） |
 | `docs/` | 運用の手順（`docs/bonus-update.md`） |
 | `.ai/` | 設計と計画（入口は `.ai/INDEX.md`） |

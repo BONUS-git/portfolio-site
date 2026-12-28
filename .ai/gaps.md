@@ -109,3 +109,4 @@
 | G-109 | 後回し | M3 | ビルドの結果の検査（`--dist`・S-26）が、`<meta http-equiv="refresh">`・`<frame>`・`<frameset>` と `ping` の属性を断らない。今のテンプレートにはなく、BONUS の送りからは入らない（値はエスケープされる）。断る規則とテストを足す（FR-057・NFR-005）。暫定 `[assumed]`: 足すまで今のテンプレートに入れない | R-076・`.ai/reviews/0022-m2-security-review.md`・PS-206 |
 | G-110 | 後回し | M3 | `.ai/security.md` の冒頭の範囲（M1 だけ）と、前提の FR・NFR の範囲（FR-001〜FR-041・NFR-001〜NFR-015）を、6. が持つ M2 の守りに合わせて書き直す。M2 の守りは S-24〜S-27・FR-049・FR-055〜FR-057・NFR-016〜NFR-019 | R-077・`.ai/reviews/0022-m2-security-review.md`・PS-206 |
 | G-111 | 後回し | M3 | `.ai/environment.md` 1. と `.ai/INDEX.md` の `security.md` の行の点検の番号の範囲を、`security.md` 6. の今の範囲（S-27 まで）にそろえる | R-078・`.ai/reviews/0022-m2-security-review.md`・PS-206 |
+| G-112 | 後回し | M3 | `.ai/roadmap.md` 1.（19 行）が「今の M は M1」と書くが、今の M は M2。その文を M2 にそろえる（確かめ済みの文書に当たるなら、その確かめ直しの変更で出す）。`README.md` の「今の段階」は PS-208 で M2 にそろえた | PS-208・R-087 |
