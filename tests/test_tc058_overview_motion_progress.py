@@ -2,7 +2,7 @@ import html
 import re
 import unittest
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_dist, run_verify, temp_content
 
 TRICKY = 'A < B & "C"'
 ESCAPED = "A &lt; B &amp; &quot;C&quot;"
@@ -22,20 +22,27 @@ def _projects(page):
 
 
 class Tc058OverviewMotionProgress(unittest.TestCase):
-    def test_tc058_overview_shows_motion_and_progress_from_development_json(self):
-        self.assertEqual(run_verify(CONTENT), (0, ""))
-        out, cleanup = build_pages(CONTENT)
+    def test_tc058_real_overview_shows_motion_and_progress_from_development_json(self):
+        self._motion_and_progress(CONTENT, strict_cut=False)
+
+    def test_tc058_fixture_overview_shows_motion_and_progress_from_development_json(self):
+        self._motion_and_progress(SAMPLE, strict_cut=True)
+
+    def _motion_and_progress(self, root, strict_cut):
+        self.assertEqual(run_verify(root), (0, ""))
+        out, cleanup = build_pages(root)
         self.addCleanup(cleanup)
         self.assertEqual(run_dist(out), (0, ""))
         page = (out / "index.html").read_text(encoding="utf-8")
-        dev = load(CONTENT / "development.json")
+        dev = load(root / "development.json")
         motion = _motion(page)
         # 日付の新しい順の先頭 4 件だけ
         newest = sorted((h["date"] for h in dev["history"]), reverse=True)
         dates = re.findall(r'<time datetime="([^"]+)"', motion)
         self.assertEqual(dates, newest[:4])
-        for old in newest[4:]:
-            self.assertNotIn(old, motion)
+        if strict_cut:  # 同じ日付が重なる本物では、4 件より古い日付の不在は言えない
+            for old in newest[4:]:
+                self.assertNotIn(old, motion)
         self.assertIn('<a href="development.html">開発の履歴をすべて見る</a>', motion)
         # プロジェクトの進捗
         panel = _projects(page)

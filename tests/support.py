@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
+# 架空のサンプルの固定の木（FR-005）。架空の値・件数・添字はここに当てる
+SAMPLE = ROOT / "tests" / "fixtures" / "sample-content"
 SCHEMA = ROOT / "schema"
 SECTIONS = ("overview", "development", "metrics", "architecture", "developer", "updates")
 
@@ -35,10 +37,10 @@ def run_verify(content_dir, extra_args=None, deny_list=FAKE_LIST):
 
 
 def temp_content():
-    """content/ の一時のコピーを作り、(ディレクトリ, 後始末) を返す。"""
+    """架空のサンプルの固定の木（SAMPLE）の一時のコピーを作り、(ディレクトリ, 後始末) を返す。"""
     tmp = Path(tempfile.mkdtemp(prefix="ps068-"))
     dst = tmp / "content"
-    shutil.copytree(CONTENT, dst)
+    shutil.copytree(SAMPLE, dst)
     return dst, lambda: shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -71,7 +73,8 @@ class TempRepo:
         (r / "tests" / "fixtures").mkdir(parents=True)
         for name in ("scripts/check.sh", "scripts/check-python-version.sh", ".python-version", ".gitignore"):
             shutil.copy(ROOT / name, r / name)
-        for name in ("content", "schema", "tools", "templates", "assets"):
+        shutil.copytree(SAMPLE, r / "content")
+        for name in ("schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / name, r / name, ignore=shutil.ignore_patterns("__pycache__"))
         (r / ".ai" / "brief.md").write_text("brief\n", encoding="utf-8")
         (r / "LICENSE").write_text("license\n", encoding="utf-8")
@@ -182,7 +185,8 @@ class TempBuildTree:
         (r / "tests" / "fixtures").mkdir(parents=True)
         for name in ("scripts/build-site.sh", "scripts/build.sh", "scripts/check-python-version.sh", ".python-version"):
             shutil.copy(ROOT / name, r / name)
-        for name in ("content", "schema", "tools", "templates", "assets"):
+        shutil.copytree(SAMPLE, r / "content")
+        for name in ("schema", "tools", "templates", "assets"):
             shutil.copytree(ROOT / name, r / name, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy(FAKE_LIST, r / "tests" / "fixtures" / "deny-list.fake.txt")
         self.fake_list = r / "tests" / "fixtures" / "deny-list.fake.txt"

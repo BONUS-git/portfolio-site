@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, temp_content
+from tests.support import SAMPLE, build_pages, dump, load, run_dist, temp_content
 
 LINE = re.compile(r"^.+: \$: dist$")
 
@@ -15,7 +15,7 @@ LINE = re.compile(r"^.+: \$: dist$")
 class Tc089ExpressionParts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built, cleanup = build_pages(CONTENT)
+        cls.built, cleanup = build_pages(SAMPLE)
         cls.addClassCleanup(cleanup)
 
     def setUp(self):

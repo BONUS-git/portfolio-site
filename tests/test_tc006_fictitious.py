@@ -2,7 +2,7 @@ import re
 import unittest
 from urllib.parse import urlsplit
 
-from tests.support import CONTENT, load
+from tests.support import CONTENT, SAMPLE, SCHEMA, load
 
 _URL = re.compile(r"https?://[^\s)\"'>\]]+")
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
@@ -38,38 +38,62 @@ def _walk(v, keys, strings):
             _walk(x, keys, strings)
 
 
-def _all_content():
+def _all_content(root):
     keys, strings = [], []
-    for p in sorted(CONTENT.glob("*.json")):
+    for p in sorted(root.glob("*.json")):
         _walk(load(p), keys, strings)
-    for p in sorted((CONTENT / "text").glob("*.md")):
+    for p in sorted((root / "text").glob("*.md")):
         strings.append(p.read_text(encoding="utf-8"))
     return keys, strings
 
 
+def _url_keys(v, found, path="$"):
+    """入れ子を含め、url・link・href を含むキーの場所を集める。"""
+    if isinstance(v, dict):
+        for k, x in v.items():
+            if any(w in k.lower() for w in ("url", "link", "href")):
+                found.append(f"{path}.{k}")
+            _url_keys(x, found, f"{path}.{k}")
+    elif isinstance(v, list):
+        for x in v:
+            _url_keys(x, found, f"{path}[]")
+
+
 class Tc006Fictitious(unittest.TestCase):
     def test_tc006_urls_use_only_example_invalid(self):
-        _, strings = _all_content()
+        _, strings = _all_content(SAMPLE)
         for s in strings:
             for u in _URL.findall(s):
                 self.assertEqual(urlsplit(u).hostname, "example.invalid")
 
     def test_tc006_project_names_are_project_a_form(self):
-        for p in load(CONTENT / "development.json")["projects"]:
+        for p in load(SAMPLE / "development.json")["projects"]:
             self.assertRegex(p["name"], r"^プロジェクト [A-Z]$")
 
     def test_tc006_no_contact_or_identity_fields(self):
-        keys, strings = _all_content()
-        for k in keys:
-            for bad in _FORBIDDEN_KEYS:
-                self.assertNotIn(bad, k.lower())
-        for s in strings:
-            self.assertIsNone(_EMAIL.search(s))
+        for root in (SAMPLE, CONTENT):
+            with self.subTest(root=root.name):
+                keys, strings = _all_content(root)
+                for k in keys:
+                    for bad in _FORBIDDEN_KEYS:
+                        self.assertNotIn(bad, k.lower())
+                for s in strings:
+                    self.assertIsNone(_EMAIL.search(s))
 
     def test_tc006_no_private_life_money_or_name_origin_words(self):
-        _, strings = _all_content()
-        for s in strings:
-            self.assertEqual(find_private(s), [])
+        for root in (SAMPLE, CONTENT):
+            with self.subTest(root=root.name):
+                _, strings = _all_content(root)
+                for s in strings:
+                    self.assertEqual(find_private(s), [])
+
+    def test_tc006_development_has_no_url_field(self):
+        found = []
+        _url_keys(load(CONTENT / "development.json"), found)
+        self.assertEqual(found, [])
+        found = []
+        _url_keys(load(SCHEMA / "development.schema.json").get("properties", {}), found)
+        self.assertEqual(found, [])
 
     def test_tc006_private_word_check_finds_words(self):
         self.assertEqual(find_private("月収の話"), ["private-word"])

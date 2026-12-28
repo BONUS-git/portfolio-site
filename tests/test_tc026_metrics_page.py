@@ -2,7 +2,7 @@ import html
 import re
 import unittest
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import SAMPLE, build_pages, dump, load, run_dist, run_verify, temp_content
 from tools.build import metrics as metrics_page
 from tools.build.__main__ import TEMPLATES_DIR
 
@@ -43,20 +43,20 @@ class Tc026MetricsPage(unittest.TestCase):
         return (out / "index.html").read_text(encoding="utf-8"), (out / "metrics.html").read_text(encoding="utf-8")
 
     def test_tc026_sample_flows_through_verify_build_and_dist_check(self):
-        _, page = self._pages(CONTENT)
+        _, page = self._pages(SAMPLE)
         self.assertIn("<h1>Metrics</h1>", page)
         self.assertIn('<a href="metrics.html" aria-current="page">Metrics</a>', page)
-        self.assertIn(html.escape(load(CONTENT / "overview.json")["status"]["state"]), page)
+        self.assertIn(html.escape(load(SAMPLE / "overview.json")["status"]["state"]), page)
         # 凡例に 5 つの区分
         for label, _ in CATEGORY_LABELS.values():
             self.assertIn(f">{label}</span>", page.split("<section>")[0])
-        ids = [m["id"] for m in load(CONTENT / "metrics.json")["metrics"]]
+        ids = [m["id"] for m in load(SAMPLE / "metrics.json")["metrics"]]
         self.assertEqual(list(cards(page)), ids)
 
     def test_tc026_each_metric_shows_definition_method_period_source_and_category(self):
-        _, page = self._pages(CONTENT)
+        _, page = self._pages(SAMPLE)
         found = cards(page)
-        for m in load(CONTENT / "metrics.json")["metrics"]:
+        for m in load(SAMPLE / "metrics.json")["metrics"]:
             with self.subTest(metric=m["id"]):
                 card = found[m["id"]]
                 label, css = CATEGORY_LABELS[m["measurement"]]
@@ -69,7 +69,7 @@ class Tc026MetricsPage(unittest.TestCase):
                 self.assertIn(f"<dt>注記</dt><dd>{html.escape(m['note'])}</dd>", card)
 
     def test_tc026_cards_match_overview_tiles(self):
-        index, page = self._pages(CONTENT)
+        index, page = self._pages(SAMPLE)
         found, shown = cards(page), tiles(index)
         self.assertGreaterEqual(len(shown), 3)
         for mid, tile in shown.items():
@@ -111,8 +111,8 @@ class Tc026MetricsPage(unittest.TestCase):
         self.assertGreaterEqual(page.count(ESCAPED), 10)
 
     def test_tc026_trend_svg_has_no_external_reference(self):
-        _, page = self._pages(CONTENT)
-        metric = next(m for m in load(CONTENT / "metrics.json")["metrics"] if "trend" in m)
+        _, page = self._pages(SAMPLE)
+        metric = next(m for m in load(SAMPLE / "metrics.json")["metrics"] if "trend" in m)
         n = len(metric["trend"])
         found = SVG.findall(page)
         self.assertEqual(len(found), 1)
@@ -157,8 +157,8 @@ class Tc026MetricsPage(unittest.TestCase):
             self.assertNotIn("inf", page)
 
     def test_tc026_limits_come_from_data_then_one_sentence_per_valueless_metric(self):
-        _, page = self._pages(CONTENT)
-        data = load(CONTENT / "metrics.json")
+        _, page = self._pages(SAMPLE)
+        data = load(SAMPLE / "metrics.json")
         items = re.findall(r"<li>(.*?)</li>", page.split('<ul class="limits">')[1].split("</ul>")[0], re.DOTALL)
         expected = [html.escape(t) for t in data["limits"]]
         expected += [

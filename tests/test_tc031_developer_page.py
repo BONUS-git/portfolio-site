@@ -2,7 +2,7 @@ import html
 import re
 import unittest
 
-from tests.support import CONTENT, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_dist, run_verify, temp_content
 
 TRICKY = 'A < B & "C"'
 SECTIONS = ("BONUS での役割", "担当工程", "開発経験", "推進とリードの経験", "技術スタック", "強み", "関心")
@@ -54,23 +54,38 @@ class Tc031DeveloperPage(unittest.TestCase):
         for t in data["strengths"] + data["interests"]:
             self.assertIn(f"<li>{e(t)}</li>", page)
 
-    def test_tc031_display_name_is_developer_a_and_contact_is_https_link_only(self):
+    def test_tc031_real_name_avatar_and_contacts_follow_the_data(self):
         page = self._page(CONTENT)
         data = load(CONTENT / "developer.json")
+        e = html.escape
+        initial = data["name"].split()[-1][0]
+        self.assertIn(f'<div class="avatar" aria-hidden="true">{e(initial)}</div>', page)
+        links = "・".join(f'<a href="{e(c["url"])}">{e(c["label"])}</a>' for c in data["contacts"])
+        self.assertIn(f"<p>連絡先: {links}</p>", page)
+
+    def test_tc031_fixture_display_name_is_developer_a_and_contact_is_example_link(self):
+        page = self._page(SAMPLE)
+        data = load(SAMPLE / "developer.json")
         self.assertEqual(data["name"], "Developer A")
         self.assertIn('<p class="profile-name">Developer A</p>', page)
         self.assertIn('<div class="avatar" aria-hidden="true">A</div>', page)
         main = page.split('<main id="main" class="main">')[1].split("</main>")[0]
         self.assertIn(
             '<p>連絡先: <a href="https://example.invalid/contact">連絡用のページ</a></p>', main)
-        hrefs = [h for h in re.findall(r'href="([^"]*)"', main)]
-        self.assertTrue(hrefs)
-        self.assertTrue(any(h.startswith("https://") for h in hrefs))
-        for h in hrefs:
-            self.assertTrue(h.startswith("https://") or h in ("architecture.html", "development.html", "index.html"), h)
-        for bad in ("mailto:", "tel:"):
-            self.assertNotIn(bad, main)
-        self.assertIsNone(EMAIL.search(main))
+
+    def test_tc031_contacts_are_https_links_only(self):
+        for root in (SAMPLE, CONTENT):
+            with self.subTest(root=root.name):
+                page = self._page(root)
+                main = page.split('<main id="main" class="main">')[1].split("</main>")[0]
+                hrefs = re.findall(r'href="([^"]*)"', main)
+                self.assertTrue(any(h.startswith("https://") for h in hrefs))
+                for h in hrefs:
+                    self.assertTrue(
+                        h.startswith("https://") or h in ("architecture.html", "development.html", "index.html"), h)
+                for bad in ("mailto:", "tel:"):
+                    self.assertNotIn(bad, main)
+                self.assertIsNone(EMAIL.search(main))
 
     def test_tc031_values_are_escaped(self):
         def edit(v):

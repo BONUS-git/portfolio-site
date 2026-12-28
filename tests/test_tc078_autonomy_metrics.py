@@ -2,7 +2,7 @@ import html
 import re
 import unittest
 
-from tests.support import CONTENT, TempBuildTree, build_pages, dump, load, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, TempBuildTree, build_pages, dump, load, run_dist, run_verify, temp_content
 
 CARD = re.compile(r'<li class="mcard" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
 IDS = (
@@ -34,9 +34,9 @@ class Tc078AutonomyMetrics(unittest.TestCase):
         return d, v
 
     def test_tc078_sample_passes_verify_build_and_dist_check(self):
-        code, err = run_verify(CONTENT)
+        code, err = run_verify(SAMPLE)
         self.assertEqual(code, 0, err)
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         code, err = run_dist(out)
         self.assertEqual(code, 0, err)
@@ -45,8 +45,14 @@ class Tc078AutonomyMetrics(unittest.TestCase):
         for mid in IDS:
             self.assertIn(mid, cards)
 
+    def test_tc078_real_content_passes_verify_build_and_dist_check(self):
+        self.assertEqual(run_verify(CONTENT), (0, ""))
+        out, cleanup = build_pages(CONTENT)
+        self.addCleanup(cleanup)
+        self.assertEqual(run_dist(out), (0, ""))
+
     def test_tc078_definitions_and_method_wording(self):
-        by_id = _by_id(load(CONTENT / "metrics.json"))
+        by_id = _by_id(load(SAMPLE / "metrics.json"))
         self.assertNotEqual(by_id["autonomous-execution-rate"]["definition"],
                             by_id["autonomous-completion-rate"]["definition"])
         method = by_id["autonomous-completion-rate"]["method"]
@@ -56,14 +62,14 @@ class Tc078AutonomyMetrics(unittest.TestCase):
         self.assertIn("公開の前の承認は数えない", by_id["intervention-density"]["definition"])
 
     def test_tc078_execution_rate_label(self):
-        by_id = _by_id(load(CONTENT / "metrics.json"))
+        by_id = _by_id(load(SAMPLE / "metrics.json"))
         label = by_id["autonomous-execution-rate"]["label"]
         old = "自動で完了した変更の割合"
         self.assertIn("実行率", label)
         self.assertNotIn("完了", label)
         self.assertNotIn(old, label)
         self.assertNotEqual(label, by_id["autonomous-completion-rate"]["label"])
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         metrics_page = (out / "metrics.html").read_text(encoding="utf-8")
         index_page = (out / "index.html").read_text(encoding="utf-8")
@@ -74,18 +80,18 @@ class Tc078AutonomyMetrics(unittest.TestCase):
         self.assertNotIn(old, index_page)
 
     def test_tc078_in_progress_shows_note_instead_of_value(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         page = (out / "metrics.html").read_text(encoding="utf-8")
         cards = {m.group(1): m.group(2) for m in CARD.finditer(page)}
-        by_id = _by_id(load(CONTENT / "metrics.json"))
+        by_id = _by_id(load(SAMPLE / "metrics.json"))
         for mid in ("intervention-count", "intervention-density"):
             with self.subTest(metric=mid):
                 self.assertIn('<p class="mval mval-none">計測中</p>', cards[mid])
                 self.assertIn(f'<p class="mfrac">{by_id[mid]["note"]}</p>', cards[mid])
 
     def test_tc078_failing_shapes_report_path_without_value(self):
-        data = load(CONTENT / "metrics.json")
+        data = load(SAMPLE / "metrics.json")
         i_exec = _index(data, "autonomous-execution-rate")
         i_comp = _index(data, "autonomous-completion-rate")
         i_cnt = _index(data, "intervention-count")

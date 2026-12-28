@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, TempBuildTree, build_pages, dump, load, run_build, temp_content
+from tests.support import SAMPLE, TempBuildTree, build_pages, dump, load, run_build, temp_content
 
 CARD = re.compile(r'<li class="mcard" data-metric="([^"]+)">(.*?)</li>', re.DOTALL)
 NO_VALUE = {"development-cost": "未計測", "intervention-density": "計測中"}
@@ -21,14 +21,14 @@ class Tc027MetricsNoValue(unittest.TestCase):
         return tree
 
     def _index(self, mid):
-        return [m["id"] for m in load(CONTENT / "metrics.json")["metrics"]].index(mid)
+        return [m["id"] for m in load(SAMPLE / "metrics.json")["metrics"]].index(mid)
 
     def test_tc027_not_measured_and_in_progress_show_note_instead_of_value(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         page = (out / "metrics.html").read_text(encoding="utf-8")
         cards = {m.group(1): m.group(2) for m in CARD.finditer(page)}
-        by_id = {m["id"]: m for m in load(CONTENT / "metrics.json")["metrics"]}
+        by_id = {m["id"]: m for m in load(SAMPLE / "metrics.json")["metrics"]}
         for mid, label in NO_VALUE.items():
             with self.subTest(metric=mid):
                 card = cards[mid]

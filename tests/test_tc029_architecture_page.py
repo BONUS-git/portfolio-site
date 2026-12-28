@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, dump, load, run_build, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_build, run_dist, run_verify, temp_content
 
 TRICKY = 'A < B & "C"'
 ESCAPED = "A &lt; B &amp; &quot;C&quot;"
@@ -49,6 +49,9 @@ class Tc029ArchitecturePage(unittest.TestCase):
         for d in data["decisions"]:
             self.assertIn(f"<h3>{html.escape(d['title'])}</h3>", page)
             self.assertIn(f'<span class="small-label">理由</span>{html.escape(d["reason"])}', page)
+
+    def test_tc029_fixture_summary_markdown_becomes_a_list(self):
+        page = self._page(SAMPLE)
         self.assertIn("<ul>", page.split("</figure>")[1].split("</section>")[0])  # 要約の本文
 
     def test_tc029_diagram_svgs_have_boxes_and_no_external_reference(self):
@@ -85,7 +88,8 @@ class Tc029ArchitecturePage(unittest.TestCase):
             self.assertNotIn("<B", svg)
 
     def test_tc029_public_boxes_one_to_four_pass_and_five_fail(self):
-        base = load(CONTENT / "architecture.json")["flow"]["public"]
+        base = load(SAMPLE / "architecture.json")["flow"]["public"]
+        self.assertEqual(len(base), 4)
         for n in (1, 4):
             with self.subTest(n=n):
                 d = self._content(lambda v, n=n: v["flow"].update(public=base[:n]))

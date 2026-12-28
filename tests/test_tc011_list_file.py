@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, FAKE_LIST, ROOT, dump, load, run_verify, run_verify_env, temp_content
+from tests.support import CONTENT, SAMPLE, FAKE_LIST, ROOT, dump, load, run_verify, run_verify_env, temp_content
 
 BASE_ENV = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
 
@@ -104,7 +104,7 @@ class Tc011ListFile(unittest.TestCase):
                 self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
                 self.assertIn("check: ok", p.stdout)
         # 対照: 同じ一覧を入口に直接渡すと落ちる
-        code, err = run_verify(CONTENT, deny_list=outside)
+        code, err = run_verify(SAMPLE, deny_list=outside)
         self.assertEqual(code, 1)
         self.assertIn("C3", err)
         self.assertNotIn("システム A", err)

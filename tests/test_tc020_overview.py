@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, dump, load, run_build, run_dist, run_verify, temp_content
+from tests.support import CONTENT, SAMPLE, build_pages, dump, load, run_build, run_dist, run_verify, temp_content
 
 TRICKY = 'A < B & "C"'
 ESCAPED = "A &lt; B &amp; &quot;C&quot;"
@@ -22,9 +22,6 @@ class Tc020Overview(unittest.TestCase):
         ov = load(CONTENT / "overview.json")
         self.assertIn(f"<h1>{html.escape(ov['title'])}</h1>", page)
         self.assertIn(html.escape(ov["tagline"]), page)
-        # コンセプトの本文（content/text の Markdown が HTML になる）
-        self.assertIn("<strong>役割</strong>", page)
-        self.assertIn("<li>", page)
         # 稼働と開発の状況
         self.assertIn(html.escape(ov["status"]["state"]), page)
         for fact in ov["status"]["facts"]:
@@ -44,6 +41,13 @@ class Tc020Overview(unittest.TestCase):
         self.assertIn('<main id="main"', page)
         self.assertIn('<a href="index.html" aria-current="page">Overview</a>', page)
         self.assertTrue((out / "style.css").is_file())
+
+    def test_tc020_fixture_concept_markdown_becomes_html(self):
+        out, cleanup = build_pages(SAMPLE)
+        self.addCleanup(cleanup)
+        page = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<strong>役割</strong>", page)
+        self.assertIn("<li>", page)
 
     def test_tc020_values_with_markup_characters_are_escaped(self):
         d, cleanup_c = temp_content()

@@ -1,0 +1,166 @@
+{
+  "metrics": [
+    {
+      "id": "autonomous-execution-rate",
+      "label": "自律実行率（架空）",
+      "definition": "依頼した作業のうち、人の指示を足さずに着手から実行までシステム A が進めた割合（架空）",
+      "method": "人の指示を足さずに実行まで進めた作業の数 ÷ 依頼した作業の数（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 A",
+      "value": 12,
+      "unit": "%",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。",
+      "trend": [
+        {"label": "2000-01 前半", "value": 8},
+        {"label": "2000-01 後半", "value": 6},
+        {"label": "2000-02 前半", "value": 9},
+        {"label": "2000-02 後半", "value": 11},
+        {"label": "2000-03 前半", "value": 10},
+        {"label": "2000-03 後半", "value": 12}
+      ]
+    },
+    {
+      "id": "test-pass-rate",
+      "label": "テストが通った割合（架空）",
+      "definition": "対象期間に実行したテストのうち通った割合（架空）",
+      "method": "通ったテストの数 ÷ 実行したテストの数（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空のテストの実行の記録 B",
+      "value": 34,
+      "unit": "%",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "review-count",
+      "label": "見直しの回数（架空）",
+      "definition": "変更ごとの見直しの回数の合計（架空）",
+      "method": "見直しの記録を数える（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 C",
+      "value": 1234,
+      "unit": "回",
+      "measurement": "manual",
+      "note": "架空のサンプルの値です。手で入力した値の例です。"
+    },
+    {
+      "id": "development-cost",
+      "label": "開発コスト（架空）",
+      "definition": "開発に使った費用の月ごとの合計。含める費用は開発に使った AI の利用料・ホスティング・ドメインで、BONUS 側の更新の処理の費用と人の作業は入れない（架空）",
+      "method": "請求の記録の金額を月ごとに足し、百円単位に丸める（架空）",
+      "period": "架空の期間: 未定",
+      "source": "請求の記録（架空）",
+      "measurement": "not-measured",
+      "note": "未計測です。値が届くまでは金額を載せません（架空）。"
+    },
+    {
+      "id": "intervention-density",
+      "label": "人の介入の密度（架空）",
+      "definition": "完了した変更 1 件あたりに人が介入した回数。介入は、人が指示の足し・手直し・差し戻しをした 1 回を 1 と数え、公開の前の承認は数えない（架空）",
+      "method": "介入の回数 ÷ 完了した変更の数（架空）",
+      "period": "架空の期間: 2000-03 から",
+      "source": "架空の記録 D",
+      "measurement": "in-progress",
+      "note": "計測を始めたところです（架空）。"
+    },
+    {
+      "id": "autonomous-completion-rate",
+      "label": "人の手直しなしで完了した割合（架空）",
+      "definition": "着手した作業のうち、人の手直しや差し戻しなしに完了した割合（架空）",
+      "method": "分母: 着手した作業の数。分子: 人の手直しや差し戻しなしに完了した数。公開の前の承認は除く（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 E",
+      "value": 9,
+      "unit": "%",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "intervention-count",
+      "label": "人の介入の回数（架空）",
+      "definition": "人が指示の足し・手直し・差し戻しをした回数の合計。公開の前の承認は数えない（架空）",
+      "method": "介入の記録を数える（架空）",
+      "period": "架空の期間: 2000-03 から",
+      "source": "架空の記録 D",
+      "measurement": "in-progress",
+      "note": "計測を始めたところです（架空）。"
+    },
+    {
+      "id": "approval-count",
+      "label": "公開の前の承認の回数（架空）",
+      "definition": "公開の前に人が承認した回数の合計（架空）",
+      "method": "承認の記録を数える（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の記録 F",
+      "value": 56,
+      "unit": "回",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "defects-found",
+      "label": "見つけた不具合の件数（架空）",
+      "definition": "対象期間に見つけた不具合の件数の合計（架空）",
+      "method": "内部の集計を数える（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の内部の集計 G",
+      "value": 21,
+      "unit": "件",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "defects-fixed",
+      "label": "修正した不具合の件数（架空）",
+      "definition": "対象期間に見つけた不具合のうち修正を終えた件数（架空）",
+      "method": "内部の集計を数える（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の内部の集計 G",
+      "value": 18,
+      "unit": "件",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "defects-open",
+      "label": "未修正の不具合の件数（架空）",
+      "definition": "対象期間の終わりに修正が済んでいない不具合の件数（架空）",
+      "method": "見つけた件数 − 修正した件数（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の内部の集計 G",
+      "value": 3,
+      "unit": "件",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    },
+    {
+      "id": "development-time",
+      "label": "開発にかかった時間（架空）",
+      "definition": "人が開発にかけた時間の合計（架空）",
+      "method": "手で記録した時間を足す（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空の手動の記録 H",
+      "value": 78,
+      "unit": "時間",
+      "measurement": "manual",
+      "note": "架空のサンプルの値です。手で入力した値の例です。"
+    },
+    {
+      "id": "ai-execution-time",
+      "label": "AI の実行にかかった時間（架空）",
+      "definition": "システム A がジョブを実行した時間の合計（架空）",
+      "method": "ジョブの実行の記録の時間を足す（架空）",
+      "period": "架空の期間: 2000-01 から 2000-03",
+      "source": "架空のジョブの実行の記録 I",
+      "value": 90,
+      "unit": "時間",
+      "measurement": "measured",
+      "note": "架空のサンプルの値です。"
+    }
+  ],
+  "limits": [
+    "期間が短く件数も少ないため、割合は期間ごとに大きく動きます（架空）。",
+    "変更の大きさをそろえていません。件数の比べは目安です（架空）。"
+  ]
+}

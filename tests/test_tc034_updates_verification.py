@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.support import CONTENT, build_pages, dump, load, run_build, run_verify, temp_content
+from tests.support import SAMPLE, build_pages, dump, load, run_build, run_verify, temp_content
 
 
 class Tc034UpdatesVerification(unittest.TestCase):
@@ -40,10 +40,10 @@ class Tc034UpdatesVerification(unittest.TestCase):
         self.assertIn("updates.json: $[1].verification: 生成", err)
 
     def test_tc034_history_shows_passed_badge_for_every_record(self):
-        out, cleanup = build_pages(CONTENT)
+        out, cleanup = build_pages(SAMPLE)
         self.addCleanup(cleanup)
         page = (out / "updates.html").read_text(encoding="utf-8")
-        n = len(load(CONTENT / "updates.json"))
+        n = len(load(SAMPLE / "updates.json"))
         self.assertGreaterEqual(n, 1)
         self.assertEqual(page.count('<span class="tag tag-ok">公開前検証: 通過</span>'), n)
         history = re.search(r'<ol class="ulist">(.*?)</ol>', page, re.S).group(1)

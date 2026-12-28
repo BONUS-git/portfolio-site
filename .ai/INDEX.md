@@ -182,7 +182,8 @@
 | `content/` の 6 つの JSON と本文の存在 | なし | `tests/test_tc003_content_files.py` | テスト（TC-003） |
 | `content/` が型に合う | なし | `tests/test_tc004_schema_matches.py` | テスト（TC-004） |
 | 型に合わないデータの失敗と通る形 | なし | `tests/test_tc005_schema_failures.py` | テスト（TC-005） |
-| サンプルが架空だけで私生活・金額・名前の由来・絶対パスの語がない | なし | `tests/test_tc006_fictitious.py` | テスト（TC-006。S-20） |
+| fixture が架空だけで、fixture と本物の `content/` に私生活・金額・名前の由来・絶対パスの語・連絡先や個人の欄がない（本物の Development に URL の欄もない） | なし | `tests/test_tc006_fictitious.py` | テスト（TC-006。S-20） |
+| 架空のサンプルの固定の木（テストが架空の値・件数・添字を確かめる。8 ファイル） | なし | `tests/fixtures/sample-content/`（`overview.json`・`development.json`・`metrics.json`・`architecture.json`・`developer.json`・`updates.json`・`text/overview-concept.md`・`text/architecture-summary.md`） | fixture（FR-005。ADR 0019） |
 | 版の点検の通る形と失敗する形 | なし | `tests/test_tc049_python_version.py` | テスト（TC-049） |
 | テストの台本の終了の値と JUnit XML | なし | `tests/test_tc053_runner.py` | テスト（TC-053） |
 
@@ -286,14 +287,14 @@
 | Architecture の型 | なし | `schema/architecture.schema.json` | 型（`flow`・`components`・`technologies`・`boundary`・`safety`・`decisions`。`.ai/db.md` 3.1） |
 | Developer の型 | なし | `schema/developer.schema.json` | 型（`contacts`（`{label, url}`。`url` は `^https://`）・`areas`・`bonus_role`・`phases`・`experience`（担当範囲・技術・規模・成果）・`leadership`・`stack`・`strengths`・`interests`。`.ai/db.md` 3.1） |
 | 更新の記録の型 | なし | `schema/updates.schema.json` | 型（`section`・`verification: passed`） |
-| Overview のサンプル | なし | `content/overview.json` | 架空の公開用データ（`.ai/db.md` 3.1） |
-| Development のサンプル | なし | `content/development.json` | 架空の公開用データ |
-| Metrics のサンプル | なし | `content/metrics.json` | 架空の公開用データ（開発コストは「未計測」。推移・計測中の指標・測定上の制約つき） |
-| Architecture のサンプル | なし | `content/architecture.json` | 架空の公開用データ |
-| Developer のサンプル | なし | `content/developer.json` | 架空の公開用データ |
-| 更新の記録のサンプル | なし | `content/updates.json` | 架空の公開用データ |
-| コンセプトの本文のサンプル | なし | `content/text/overview-concept.md` | 架空の本文（役割・機能・開発の進め方だけ） |
-| 構成の流れの本文のサンプル | なし | `content/text/architecture-summary.md` | 架空の本文 |
+| Overview の公開用データ | なし | `content/overview.json` | 公開用データ（本物の中身を置ける。ADR 0019。`.ai/db.md` 3.1） |
+| Development の公開用データ | なし | `content/development.json` | 公開用データ（本物の中身を置ける。ADR 0019） |
+| Metrics の公開用データ | なし | `content/metrics.json` | 公開用データ（本物の中身を置ける。ADR 0019） |
+| Architecture の公開用データ | なし | `content/architecture.json` | 公開用データ（本物の中身を置ける。ADR 0019） |
+| Developer の公開用データ | なし | `content/developer.json` | 公開用データ（本物の中身を置ける。ADR 0019） |
+| 更新の記録の公開用データ | なし | `content/updates.json` | 公開用データ（本物の中身を置ける。ADR 0019） |
+| コンセプトの本文 | なし | `content/text/overview-concept.md` | 公開用の本文（本物の中身を置ける。ADR 0019） |
+| 構成の流れの本文 | なし | `content/text/architecture-summary.md` | 公開用の本文（本物の中身を置ける。ADR 0019） |
 
 ## 段階の評価
 

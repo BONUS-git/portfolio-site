@@ -1,6 +1,6 @@
 import unittest
 
-from tests.support import CONTENT, dump, load, run_verify, temp_content
+from tests.support import SAMPLE, dump, load, run_verify, temp_content
 from tools.verify import check_c7
 
 
@@ -15,7 +15,7 @@ class Tc015Metrics(unittest.TestCase):
         self.path = self.dir / "metrics.json"
 
     def _reset(self):
-        dump(self.path, load(CONTENT / "metrics.json"))
+        dump(self.path, load(SAMPLE / "metrics.json"))
 
     def _edit(self, fn):
         v = load(self.path)
@@ -23,7 +23,7 @@ class Tc015Metrics(unittest.TestCase):
         dump(self.path, v)
 
     def test_tc015_sample_passes(self):
-        code, err = run_verify(CONTENT)
+        code, err = run_verify(SAMPLE)
         self.assertEqual((code, err), (0, ""))
 
     def test_tc015_missing_definition_period_measurement_fail_with_c7(self):
