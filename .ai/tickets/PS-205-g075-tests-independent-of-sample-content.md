@@ -16,7 +16,7 @@ M: M2
 - 変える: `tests/test_tc006_fictitious.py`（本物の `content/` に当てている「URL が example.invalid だけ」「プロジェクト名が `プロジェクト [A-Z]` の形」を、fixture に当てる。本物の中身には、連絡先・個人を示す欄がない確かめ・私生活や金額の語がない確かめ・URL の欄がない確かめを当て続ける）
 - 変える: `tests/test_tc068_developer_contacts.py`（本物の `content/developer.json` の連絡先がちょうど 1 件であることを求めている部分は、1 件以上で確かめる形にする）
 - 変える: `tests/test_tc024_development.py`（本物の `content/development.json` に求めている「開発中」の札（`state-wip`）・履歴の `tl-done` と `tl-issue` の両方・履歴のファイルの順が日付の新しい順でないこと（`assertNotEqual`）を、`make_data` などの fixture で確かめる形にする。本物の中身には、検証・ビルド・`dist` の確かめが通ることと、書かれた項目が描かれることだけを当てる）
-- 変える: 文書。`.ai/tests/test-plan.md` の TC-006・TC-031・TC-024・TC-068 の文を「架空の値は fixture で確かめ、本物の `content/` には形の確かめだけを当てる」向きに書き直す。`.ai/requirements.md` の FR-005 と TC-006 の「サンプルは fixture」の向きの文は PS-181 の変更で直してある（ここでは TC の文をテストに合わせる）。ほかの文書（`.ai/INDEX.md` など）に同じ記述があれば同じ変更でそろえる
+- 変える: 文書。`.ai/tests/test-plan.md` の TC-006・TC-031・TC-024・TC-068 の文を「架空の値は fixture で確かめ、本物の `content/` には形の確かめだけを当てる」向きに書き直す。`.ai/requirements.md` の FR-005 も同じ向きに書き直し、`.ai/architecture.md` の `content/` の行・`.ai/api.md` の FR-005 の行・`.ai/db.md` から「移すのは PS-205」などの途中の言い方を消す。ほかの文書（`.ai/INDEX.md` など）に同じ記述があれば同じ変更でそろえる
 - そのほか、本物の `content/` の値・件数・並びの形（固定の件数・添字・架空の文字列）に頼るテストがあれば、同じ向きで直す。探すのは文字列だけにせず、`CONTENT` を読むテスト（`load(CONTENT / ...)`・`run_verify(CONTENT)`）を全部見て、件数の固定（`len(...) == N`）・添字の固定・値の一致を確かめる
 - 変えない: `content/`（本物の中身を置くのはマスターの PS-204）・`scripts/check.sh` の命令・`.ai/status.md`・`standards/`
 
