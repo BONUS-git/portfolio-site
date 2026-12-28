@@ -140,7 +140,7 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。`scripts/checks/` の点検（S-24・S-25）を名前の順に動かす。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
+| 確かめの入り口と固定の点検（S-01・S-02・S-15・S-16・S-17・S-22・S-23・デザインの点検。`scripts/checks/` の点検（S-24〜S-27）を名前の順に動かす。自己テスト S-03・S-18 を動かす） | なし | `scripts/check.sh` | 確かめの台本（`.ai/security.md` 6.） |
 | モックの点検 S-24（`<script`・`on*=`・`javascript:`・外への読み込み・記号リンクがない。`scripts/check.sh` の `scripts/checks/` の段） | なし | `scripts/checks/mock-safety.sh` | コード（TC-074。PS-135・G-018） |
 | CSS の見た目の規則の点検（影・グラデーションの文字・4px を超える角丸・カスタムプロパティの外の色・稼働中の点のほかの `animation` がない。`scripts/checks/` の段） | なし | `scripts/checks/css-rules.sh` | コード（TC-087。PS-188・G-076） |
 | 余白の段の点検（`margin`・`padding`・`gap` の px の直書き 7px 以上が 8・12・16・24・32・48 の中・`:root` の `--s1`〜`--s7` が 4〜48px の段。`scripts/checks/` の段） | なし | `scripts/checks/spacing-scale.sh` | コード（TC-090。PS-189・G-076） |
@@ -149,7 +149,9 @@
 | `infra/` の点検 S-25（秘密の値・絶対パス・ドメイン・アカウントの ID・状態・鍵・隠しのファイル・記号リンクがない。`scripts/checks/` の段） | なし | `scripts/checks/infra-safety.sh` | コード（TC-099。PS-172・G-091。`.ai/security.md` 6.） |
 | `infra/` の点検の通る形と失敗する形 | なし | `tests/test_tc099_infra_safety.py` | テスト（TC-099。PS-172） |
 | 生成したサイトの点検 S-26（操作の経路と検索の受け口・スクリプト・内部の接続先・外への読み込みがない。入口 `tools/verify/dist_control.py`。`scripts/checks/` の段） | なし | `scripts/checks/no-control-or-search.sh` | コード（TC-094。PS-193・G-077。`.ai/security.md` 6.） |
+| 職務経歴書のファイルをレポジトリに置かない点検 S-27（追跡中と無視されていない未追跡のファイルの名前を照らす。入口 `tools/verify/personal_docs.py`。`scripts/checks/` の段） | なし | `scripts/checks/no-personal-docs.sh` | コード（TC-106。PS-207・R-075。`.ai/security.md` 6.） |
 | 操作の経路と検索の受け口を持たない出力の通る形と失敗する形 | なし | `tests/test_tc094_no_control_or_search.py` | テスト（TC-094。PS-193） |
+| 職務経歴書の名前の点検 S-27 の通る形と失敗する形 | なし | `tests/test_tc106_resume_not_in_repo.py` | テスト（TC-106。PS-207） |
 | 空の文書と図の点検の通る形と失敗する形 | なし | `tests/test_tc086_doc_and_diagram_checks.py` | テスト（TC-086。PS-146） |
 | 進め方の要件の文書の点検（gaps の M2 の行の整理・OQ の書き方・roadmap 3. の M2 の枠・ブリーフ 10. の追跡の表。入口 `python3 -m tests.check_process_docs`） | なし | `tests/check_process_docs.py` | コード（TC-095〜TC-098。PS-194） |
 | 進め方の要件の文書の点検の通る形と失敗する形 | なし | `tests/test_tc095_gaps_triage.py`・`tests/test_tc096_open_questions_form.py`・`tests/test_tc097_m2_done_frame.py`・`tests/test_tc098_brief_acceptance_trace.py` | テスト（TC-095〜TC-098。PS-194） |
@@ -233,6 +235,7 @@
 | Overview の型 | なし | `schema/overview.schema.json` | 型（`title`・`tagline`・`concept_text`・`status`・`features`・`metric_highlights` 1 件以上。`.ai/db.md` 3.1） |
 | ビルドの結果の検査 `python3 -m tools.verify --dist <dir>`（必須のファイル・拡張子・スクリプト・外への読み込み・内部の接続先・各ページの OGP） | なし | `tools/verify/dist.py` | コード（PS-073・PS-074・PS-075・PS-076・PS-077・PS-078・PS-082。PS-099。S-14。`og:image` の実在も確かめる。`admin`・`login`・`api` の名前の点検は PS-190・TC-092。全ページが同じ `style.css`・同じ「最近の更新」の帯の検査は PS-188・TC-088。4 つの表現・`<details>`・表の囲み・縦の構成図の検査は PS-189・TC-089・TC-090。`.ai/api.md` 3.2） |
 | 生成したサイトの点検 S-26 の入口 `python3 -m tools.verify.dist_control <dist>`（`.html`・`.css`・`.svg` を見て、失敗は 1 行ずつ） | なし | `tools/verify/dist_control.py` | コード（TC-094。PS-193・G-077。`.ai/api.md` 3.2・`.ai/security.md` 6.） |
+| レポジトリのファイルの名前の点検 S-27 の入口 `python3 -m tools.verify.personal_docs <一覧>`（職務経歴書の名前の規則 `is_resume_name` を 1 か所に持つ） | なし | `tools/verify/personal_docs.py` | コード（TC-106。PS-207・R-075。`.ai/api.md` 3.2・`.ai/security.md` 6.） |
 | ビルドの結果のページの構成の検査（6 ページ・ナビゲーション・Overview と Developer の値とリンク） | なし | `tools/verify/dist_site.py`・`tests/test_tc076_portfolio_only_pages.py`・`tests/test_tc077_overview_developer_share.py` | コード・テスト（PS-176。TC-076・TC-077） |
 | 静的サイトの技術の点検（ADR 0019・外の依存とほかのビルドの入口がない） | なし | `tests/test_tc091_static_site_tech.py` | テスト（PS-190。TC-091） |
 | 公開サイトの出力に管理・ログイン・フォーム・スクリプトがない点検 | なし | `tests/test_tc092_no_admin_output.py` | テスト（PS-190。TC-092） |
