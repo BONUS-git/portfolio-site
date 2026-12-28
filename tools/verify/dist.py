@@ -11,6 +11,8 @@
 - 各ページの `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである
   （ない・ディレクトリ・記号リンクは失敗。同じ画像は 1 行。TC-041・G-060）
 - `<form`・`<input` がない（`<script` と同じ。TC-076）
+- `<button`・`<select`・`<textarea`・`<search`・`role="search"`・`type="search"` がない（FR-057。TC-094。
+  `control_or_search_bad` が上の規則とまとめて見る。入口は `dist_control.py`）
 - 名前に `admin`・`login` を含むファイル・フォルダ、`api` のフォルダがない（PS-190・TC-092）
 - ページの構成: 6 ページのほかの `.html` がない・ナビゲーションが全ページで同じ 6 項目・Overview と Developer の値が固有で
   本文のリンクがそろう（`dist_site.py`。TC-076・TC-077）
@@ -37,7 +39,10 @@ OGP_FIELDS = ("og:title", "og:description", "og:url", "og:image")
 
 _ABSOLUTE = re.compile(r"^\s*(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 _LOAD_ATTRS = ("src", "srcset", "poster", "data", "action", "formaction")
-_FORBIDDEN_TAGS = re.compile(r"<\s*(?:script|iframe|object|embed|base|form|input)\b", re.IGNORECASE)
+_FORBIDDEN_TAGS = re.compile(r"<\s*(?:script|iframe|object|embed|base)\b", re.IGNORECASE)
+# [assumed] FR-057: 操作の経路と検索の受け口の要素（TC-076・TC-094）
+_CONTROL_TAGS = re.compile(r"<\s*(?:form|input|button|select|textarea|search)\b", re.IGNORECASE)
+_SEARCH_ATTR = re.compile(r"\b(?:role|type)\s*=\s*[\"']?\s*search\b", re.IGNORECASE)
 _JS_URL = re.compile(r"javascript\s*:", re.IGNORECASE)
 _IMPORT = re.compile(r"@import", re.IGNORECASE)
 _CSS_URL = re.compile(r"url\(\s*['\"]?\s*(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
@@ -81,10 +86,20 @@ class _Scan(HTMLParser):
             self.title += data
 
 
-def _text_bad(text):
-    if _FORBIDDEN_TAGS.search(text) or _JS_URL.search(text) or _IMPORT.search(text) or _CSS_URL.search(text):
+def control_or_search_bad(text, suffix):
+    """FR-057（TC-094）: 操作の経路・検索の受け口・スクリプト・内部の接続先・外への読み込みがあれば True。
+    `suffix` は `.html`・`.css`・`.svg`（`.css` は属性の走査をしない）。値は返さない。"""
+    if (_FORBIDDEN_TAGS.search(text) or _CONTROL_TAGS.search(text) or _SEARCH_ATTR.search(text)
+            or _JS_URL.search(text) or _IMPORT.search(text) or _CSS_URL.search(text)):
         return True
-    return bool(find_c4(text))
+    if find_c4(text):
+        return True
+    if suffix.lower() == ".css":
+        return False
+    scan = _Scan()
+    scan.feed(text)
+    scan.close()
+    return scan.bad
 
 
 def _og_image_name(scan):
@@ -126,16 +141,14 @@ def _file_bad(path):
     if suffix not in TEXT_SUFFIXES:
         return False
     text = path.read_text(encoding="utf-8", errors="replace")
-    if _text_bad(text):
+    if control_or_search_bad(text, suffix):
         return True
-    if suffix == ".css":
+    if suffix != ".html":
         return False
     scan = _Scan()
     scan.feed(text)
     scan.close()
-    if scan.bad:
-        return True
-    return suffix == ".html" and _ogp_bad(scan)
+    return _ogp_bad(scan)
 
 
 _VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"))

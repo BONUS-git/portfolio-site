@@ -107,6 +107,11 @@ FR の表で指すための区分（3.4）。
     `action`・`formaction`、`<link>`（と SVG の `<image>`・`<use>`）の絶対 URL の `href`、`@import`、絶対 URL の `url(`）・
     `<iframe`・`<object`・`<embed`・`<base`・内部への接続先（`rules_c4_c6.find_c4` を呼ぶ。C4 と同じ規則）がない。
     `<a href>` の外へのリンクは許す
+  - 同じファイルに、操作の経路と検索の受け口の要素 `<form`・`<input`・`<button`・`<select`・`<textarea`・`<search`・
+    `role="search"`・`type="search"` がない（FR-057・TC-094）`[assumed]`。この規則はスクリプトなどの規則とまとめて
+    `dist.control_or_search_bad(text, suffix)` が持つ。同じ規則だけを見る入口が `python3 -m tools.verify.dist_control <dist>`
+    （S-26。`scripts/checks/no-control-or-search.sh` が呼ぶ）で、失敗は `S-26: <パス>: 操作の経路と検索の受け口` の 1 ファイル 1 行
+    （中身は出さない）と終了の値 1、使い方の誤りは 2（渡されたパスは出さない）
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
   - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
