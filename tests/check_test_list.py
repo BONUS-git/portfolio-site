@@ -10,7 +10,7 @@
 - メソッド名に `tcNNN` が入っている（TC の番号と同じ）。同じテストの行が重ならない
 - TC-008〜TC-015・TC-066〜TC-068・TC-084 のすべてに行がある。C1〜C7 のすべてに `失敗` と `通る` の行がある
 - 一覧のテストが JUnit にあり、failure・error・skipped でない
-- JUnit にある test_tc008〜test_tc015・test_tc066〜test_tc068 のテストが一覧にある [assumed]
+- JUnit にある test_tc008〜test_tc015・test_tc066〜test_tc068・test_tc084 のテストが一覧にある [assumed]
 - JUnit に skipped が 1 件もない [assumed]
 """
 import argparse

@@ -1,5 +1,5 @@
 # PS-184 R-073 check_test_list の説明に TC-084 の照合が抜ける
-状態: open
+状態: done
 M: M3
 種類: 文書の更新
 担当: ジョブ
@@ -24,6 +24,6 @@ R-073（C-011、`.ai/reviews/0021-code-review-2026-12-25.md`）に対応する�
 
 ## 受け入れ確認
 
-- [ ] その項に `test_tc084` があり、並ぶ番号が `TC_ITEM` のキーと同じ範囲である
-- [ ] docstring の外が変わっていない
-- [ ] `sh scripts/check.sh` が通る
+- [x] その項に `test_tc084` があり、並ぶ番号が `TC_ITEM` のキーと同じ範囲である
+- [x] docstring の外が変わっていない
+- [x] `sh scripts/check.sh` が通る
