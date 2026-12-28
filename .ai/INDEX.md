@@ -317,6 +317,7 @@
 | 2026-12-22 の点検の指摘 R-065 | なし | `.ai/reviews/0017-code-review-2026-12-22.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M1） |
 | 2026-12-22 の評価の指摘 R-066〜R-067 | なし | `.ai/reviews/0018-phase-evaluation-2026-12-22.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M1） |
 | 2026-12-25 の点検の指摘 R-072〜R-074 | なし | `.ai/reviews/0021-code-review-2026-12-25.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M2） |
+| M2 の実装のセキュリティの見直しの指摘 R-075〜R-078 | なし | `.ai/reviews/0022-m2-security-review.md`（読んだ範囲・M2 の FR ごとの照らし合わせ・観点ごとの表・指摘） | セキュリティの見直し（PS-206・M2） |
 
 ## チケット
 
@@ -527,3 +528,5 @@
 | PS-203 | なし | `.ai/tickets/PS-203-g106-adr0001-refs-to-adr0020.md` | G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする |
 | PS-204 | PS-205 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
 | PS-205 | なし | `.ai/tickets/PS-205-g075-tests-independent-of-sample-content.md` | G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする |
+| PS-206 | なし | `.ai/tickets/PS-206-m2-security-review.md` | M2 のセキュリティの見直し |
+| PS-207 | なし | `.ai/tickets/PS-207-r075-resume-not-in-repo-check.md` | R-075 職務経歴書のファイルをレポジトリに置かない点検を足す |
