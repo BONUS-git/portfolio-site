@@ -319,6 +319,7 @@
 | 2026-12-25 の点検の指摘 R-072〜R-074 | なし | `.ai/reviews/0021-code-review-2026-12-25.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M2） |
 | M2 の実装のセキュリティの見直しの指摘 R-075〜R-078 | なし | `.ai/reviews/0022-m2-security-review.md`（読んだ範囲・M2 の FR ごとの照らし合わせ・観点ごとの表・指摘） | セキュリティの見直し（PS-206・M2） |
 | 2026-12-28 の評価の指摘 R-079〜R-086 | なし | `.ai/reviews/0023-phase-evaluation-2026-12-28.md`（観点ごとの所見・指摘） | 秘書の段階の評価（実装・M2） |
+| 2026-12-28 の点検の指摘 R-087〜R-088 | なし | `.ai/reviews/0024-code-review-2026-12-28.md`（所見・指摘） | 秘書の定期の点検（コードの見直し・実装・M2） |
 
 ## チケット
 
@@ -531,3 +532,4 @@
 | PS-205 | なし | `.ai/tickets/PS-205-g075-tests-independent-of-sample-content.md` | G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする |
 | PS-206 | なし | `.ai/tickets/PS-206-m2-security-review.md` | M2 のセキュリティの見直し |
 | PS-207 | なし | `.ai/tickets/PS-207-r075-resume-not-in-repo-check.md` | R-075 職務経歴書のファイルをレポジトリに置かない点検を足す |
+| PS-208 | なし | `.ai/tickets/PS-208-r087-readme-scripts-checks.md` | R-087 README の構成と今動くものに scripts/checks/ がない |
