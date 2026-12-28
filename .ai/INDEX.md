@@ -537,9 +537,18 @@
 | PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
 | PS-202 | なし | `.ai/tickets/PS-202-g108-allocation-req101-adr0020-ref.md` | G-108 allocation の REQ-101 の ADR 0001 の参照を ADR 0020 にする |
 | PS-203 | なし | `.ai/tickets/PS-203-g106-adr0001-refs-to-adr0020.md` | G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする |
-| PS-204 | PS-205 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
+| PS-204 | PS-205, G-008, PS-210 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
 | PS-205 | なし | `.ai/tickets/PS-205-g075-tests-independent-of-sample-content.md` | G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする |
 | PS-206 | なし | `.ai/tickets/PS-206-m2-security-review.md` | M2 のセキュリティの見直し |
 | PS-207 | なし | `.ai/tickets/PS-207-r075-resume-not-in-repo-check.md` | R-075 職務経歴書のファイルをレポジトリに置かない点検を足す |
 | PS-208 | なし | `.ai/tickets/PS-208-r087-readme-scripts-checks.md` | R-087 README の構成と今動くものに scripts/checks/ がない |
 | PS-209 | なし | `.ai/tickets/PS-209-m2-diagrams-confirmed-m2.md` | M2 の FR にかかわる図を作り、確かめた M を M2 にする |
+| PS-210 | なし | `.ai/tickets/PS-210-g001-prepare-real-developer-content.md` | G-001 Developer の本物の中身とハンドル名・連絡先を用意する |
+| PS-211 | PS-214, PS-213, PS-212 | `.ai/tickets/PS-211-g008-issue-bonus-send-credential.md` | G-008 BONUS の送る用の認証情報を発行し、最初の更新を確かめる |
+| PS-212 | PS-213, PS-214 | `.ai/tickets/PS-212-g009-hosting-contract-and-post-deploy-check.md` | G-009 ホスティングを契約し、デプロイのあとの接続を確かめる |
+| PS-213 | PS-214 | `.ai/tickets/PS-213-g013-real-deny-list-and-secret.md` | G-013 本物の拒否の一覧を用意し、秘密の値に登録する |
+| PS-214 | なし | `.ai/tickets/PS-214-g022-private-place-and-branch-protection.md` | G-022 非公開の受け取りの置き場と主の枝の保護を用意する |
+| PS-215 | PS-212 | `.ai/tickets/PS-215-g026-decide-custom-domain.md` | G-026 独自ドメインに切り替えるかを決める |
+| PS-216 | なし | `.ai/tickets/PS-216-g093-choose-iac-tool.md` | G-093 宣言型の構成管理の道具と版を選ぶ |
+| PS-217 | PS-211 | `.ai/tickets/PS-217-g100-confirm-development-cost-values.md` | G-100 開発コストの月ごとの金額を承認のときに確かめる |
+| PS-218 | なし | `.ai/tickets/PS-218-g036-bonus-update-idempotency-doc.md` | G-036 BONUS の送りの冪等性とやり直しを docs/bonus-update.md に決めて書く |
