@@ -129,6 +129,11 @@
 | 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0014・0020・0009・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0019・0020・確かめた M: M1） |
 | 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0020・0019・確かめた M: M1） |
+| M2 の BONUS の送りとマスターの承認（収集・生成 → 検証の 1 → 置き場 → 承認 → 公開レポジトリ → 検証の 2 → 主の枝 → 検証の 3 → 配信） | `.ai/diagrams/sequence-m2-bonus-send-approve.md` | `.ai/diagrams/sequence-m2-bonus-send-approve.md`（読み方・図で決めた細部） | シーケンス図（送りと承認。FR-034・FR-040・FR-016・FR-030・ADR 0014・0009・0020・確かめた M: M2） |
+| M2 のページの構成と共有（6 ページ・同じナビ・Overview と Developer の導線・職務経歴書を置かない） | `.ai/diagrams/flow-m2-site-pages.md` | `.ai/diagrams/flow-m2-site-pages.md`（読み方・図で決めた細部） | フロー図（ページの構成。FR-048・FR-049・FR-050・FR-036・ADR 0019・0017・確かめた M: M2） |
+| M2 の Metrics の指標と値の出どころ（指標の ID → 5 つの欄と測定区分 → C7 → カード） | `.ai/diagrams/flow-m2-metrics-indicators.md` | `.ai/diagrams/flow-m2-metrics-indicators.md`（読み方・図で決めた細部） | フロー図（Metrics の指標。FR-042〜FR-047・ADR 0019・0014・確かめた M: M2） |
+| M2 の Development の履歴の種類と整合（4 つの種類と札・`resolution`・`project` の参照・`progress`・`next`・更新の記録） | `.ai/diagrams/flow-m2-development-history.md` | `.ai/diagrams/flow-m2-development-history.md`（読み方・図で決めた細部） | フロー図（Development の履歴。FR-058・FR-020・FR-021・ADR 0019・0014・確かめた M: M2） |
+| M2 のデザインレビュー（点検 → 本物の中身で撮る → 観点の表 → 直しの指示 → 撮り直し → 済み） | `.ai/diagrams/flow-m2-design-review.md` | `.ai/diagrams/flow-m2-design-review.md`（読み方・図で決めた細部） | フロー図（デザインレビュー。FR-051〜FR-054・ADR 0019・確かめた M: M2） |
 
 ## 運用の手順
 
@@ -537,3 +542,4 @@
 | PS-206 | なし | `.ai/tickets/PS-206-m2-security-review.md` | M2 のセキュリティの見直し |
 | PS-207 | なし | `.ai/tickets/PS-207-r075-resume-not-in-repo-check.md` | R-075 職務経歴書のファイルをレポジトリに置かない点検を足す |
 | PS-208 | なし | `.ai/tickets/PS-208-r087-readme-scripts-checks.md` | R-087 README の構成と今動くものに scripts/checks/ がない |
+| PS-209 | なし | `.ai/tickets/PS-209-m2-diagrams-confirmed-m2.md` | M2 の FR にかかわる図を作り、確かめた M を M2 にする |

@@ -1,8 +1,8 @@
 # コンポーネント図 — ポートフォリオサイト
 
-- FR: FR-001〜FR-033, FR-035〜FR-039, FR-041（M1。`.ai/mvp.md` の F-01〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
+- FR: FR-001〜FR-041, FR-048〜FR-050, FR-053, FR-055〜FR-057（`.ai/mvp.md` の F-01〜F-13 の FR と、M2 の FR-034・FR-040・FR-048〜FR-050・FR-053・FR-055〜FR-057。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
 - ADR: 0019, 0014, 0020, 0009
-- 確かめた M: M1
+- 確かめた M: M2
 
 ADR 0019 の 6 つの部品と置き場、ADR 0014 の更新の経路（BONUS → 非公開の受け取りの置き場 → マスターの承認 → 公開レポジトリの
 作業の枝 → 取り込み → 自動の実行の環境のビルド → 配信）と公開前検証を動かす 3 か所、ADR 0020 の拒否の一覧の受け渡しを描く。太い矢印（`==>`）が公開用データの一方向の
@@ -29,10 +29,10 @@ flowchart LR
             content[("公開用データ content/<br/>F-02")]
             schema[("スキーマ schema/<br/>F-02")]
             verify["公開前検証 tools/verify/<br/>C1〜C7 とスキーマ F-03"]
-            gen["ページの生成<br/>tools/build/・templates/<br/>F-04〜F-09・F-12"]
+            gen["ページの生成<br/>tools/build/・templates/<br/>F-04〜F-09・F-12<br/>標準ライブラリだけ・入口は build-site.sh だけ FR-055"]
             assets[("静的ファイル assets/<br/>F-01・F-11")]
             dist[("ビルドの結果 dist/")]
-            distCheck["ビルドの結果の検査<br/>tools/verify/ の中 F-13"]
+            distCheck["ビルドの結果の検査<br/>tools/verify/ の中 F-13<br/>ページの構成 dist_site.py FR-049<br/>管理とログインの名前がない FR-056<br/>操作と検索の要素がない FR-057"]
         end
         fake[("偽の拒否の一覧<br/>tests/fixtures/deny-list.fake.txt")]
     end
@@ -42,6 +42,7 @@ flowchart LR
         run3["検証の 3 取り込みのあと<br/>scripts/build-site.sh"]
         macBuild["macOS の build の段 ADR 0019<br/>scripts/build.sh<br/>偽の一覧で一時の木に build-site.sh を動かし捨てる"]
         secret[("保護した実行の場の秘密の値<br/>本物の拒否の一覧")]
+        checksDir["scripts/checks/ の点検（名前の順にすべて動かす）<br/>S-24 モック・css-rules・spacing-scale FR-053<br/>S-25 infra・S-26 操作と検索 FR-057・S-27 職務経歴書の名前 FR-050"]
     end
 
     subgraph pub["公開サイト（静的ホスティング。閲覧のときにサーバー側の処理なし）"]
@@ -74,6 +75,8 @@ flowchart LR
     req -.->|"移した依頼のたびに動く"| run2
     fake -.->|"DENY_LIST_FILE"| run2
     run2 -.->|"検査とテストを動かす"| verify
+    run2 -.->|"名前の順にすべて動かす"| checksDir
+    checksDir -.->|"S-26 は生成したサイトに dist_control.py を動かす"| distCheck
     run2 -.->|"通ったあと macOS で"| macBuild
     fake -.->|"DENY_LIST_FILE"| macBuild
     macBuild -.->|"一時の木で検証・生成・検査を動かす。dist/ は作らない"| verify
@@ -111,7 +114,8 @@ flowchart LR
 | 公開前検証 | `tools/verify/` | F-03 | 0019・0020・0014 |
 | ページの生成 | `tools/build/`・`templates/` | F-04〜F-09・F-12 | 0019 |
 | 静的ファイル | `assets/` | F-01・F-11 | 0019 |
-| ビルドの結果の検査 | `tools/verify/` の中 | F-13 | 0019 |
+| ビルドの結果の検査 | `tools/verify/` の中（ページの構成 `dist_site.py`・操作と検索の要素 `dist_control.py`） | F-13（FR-049・FR-056・FR-057） | 0019 |
+| `scripts/checks/` の点検 | `scripts/checks/`（`mock-safety.sh`・`css-rules.sh`・`spacing-scale.sh`・`infra-safety.sh`・`no-control-or-search.sh`・`no-personal-docs.sh`。`tools/verify/personal_docs.py`） | F-01・F-11・F-13・F-08（FR-050・FR-053・FR-057） | 0019 |
 | ビルドの確かめ（macOS の build の段） | `scripts/build.sh` | F-13 | 0019 |
 | 非公開の受け取りの置き場（作業の枝・取り込みの依頼） | 非公開のレポジトリ（レポジトリの外） | F-10（送りと承認は FR-040・M2・G-008・G-022） | 0014・0009 |
 | 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ（公開） | F-10（受け取りの点検は FR-032・M1。移しと取り込みの承認は FR-040・M2・G-008・G-022） | 0014・0009 |
@@ -122,4 +126,7 @@ flowchart LR
 
 - 主の枝から `content/` への矢印は「取り込んだ公開用データが部品の入力になる」ことを表し、別の写しの処理を意味しない `[assumed]`
 - 検証の 2・3 と macOS の build の段からの点線は、ADR 0019 の入口の台本が動かす先の代表として公開前検証だけに引き、生成と検査への線は省く `[assumed]`
+- `scripts/checks/` の点検は S-24〜S-27 の 6 つのファイルを 1 つの節点にまとめ、部品への線は S-26（`dist_control.py`。生成したサイトの検査）だけ引く。
+  S-27（`personal_docs.py`）はレポジトリのファイルの名前を見る点検で、`dist/` は見ないので線を引かず、この節点の中に置く。M2 のデザインの流れは `.ai/diagrams/flow-m2-design-review.md`、ページの構成は
+  `.ai/diagrams/flow-m2-site-pages.md`、送りと承認は `.ai/diagrams/sequence-m2-bonus-send-approve.md` に任せる `[assumed]`
 - 静的ファイルは生成を通さず `dist/` に写す線で描く（ADR 0019「そのまま `dist/` に写す」） `[assumed]`

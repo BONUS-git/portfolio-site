@@ -1,6 +1,6 @@
 # システムアーキテクチャと技術選定（architecture）
 
-M1 で作るサイトの構成（部品・データの流れ・置き場）と技術選定を書く。範囲は M1 だけで、M1 の外の細部は書かず
+M1 と M2 で作るサイトの構成（部品・データの流れ・置き場）と技術選定を書く。範囲は M2 までで、M2 の外の細部は書かず
 `.ai/gaps.md` の行に置く。選んだ理由の正本は ADR で、この文書は ADR の決定を 1 か所にまとめ、ADR にない技術の細部を
 `[assumed]` の既定で決める（理由をその場に書く）。図は `.ai/diagrams/component-site.md`。
 
@@ -12,8 +12,10 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   前提にしない
 - 費用の前提は OQ-007 の決定（上限の金額を置かず案ごとの見積もりで判断）と OQ-009 の決定（案 A: 独自ドメインなし・年 0 円）を
   直接引く
-- `.ai/mvp.md`（F-01〜F-13）・`.ai/requirements.md`（FR-001〜FR-041・NFR-001〜NFR-015）・
-  `.ai/diagrams/component-site.md`（部品と置き場・更新の経路）
+- `.ai/mvp.md`（F-01〜F-13）・`.ai/requirements.md`（FR-001〜FR-058・NFR-001〜NFR-019）・
+  `.ai/diagrams/component-site.md`（部品と置き場・更新の経路）。M2 の図: `.ai/diagrams/sequence-m2-bonus-send-approve.md`（送りと承認）・
+  `.ai/diagrams/flow-m2-site-pages.md`（ページの構成）・`.ai/diagrams/flow-m2-metrics-indicators.md`（Metrics の指標）・
+  `.ai/diagrams/flow-m2-development-history.md`（Development の履歴）・`.ai/diagrams/flow-m2-design-review.md`（デザインレビュー）
 - 開発と検証の環境の計画（スタック・手元と CI での検証・IaC の設計・マスターが用意する道具）は `.ai/environment.md` にある
 - 書き方: 外部のサービスや製品は役割の名前で書く（OQ-004 の決定）。レポジトリの道具の名前と版は ADR 0019 のとおり書く。
   例の値は架空のもの（`example.invalid`・`FAKE-` で始まる語）だけを使う
@@ -31,7 +33,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
 | 公開前検証 | `tools/verify/` | C1〜C7 の検査とスキーマの検査（抜粋の ID の参照の点検を含む）。入口は `python3 -m tools.verify content`（ビルドの結果の検査は `--dist dist`）`[assumed]` | FR-007〜FR-015 | 0019・0020・0014 |
 | ページの生成 | `tools/build/`・`templates/` | 6 画面のテンプレート（`templates/*.html`）・部分のテンプレート（ナビ・最近の更新）・サイトの設定 `templates/site.json`・Markdown の部分集合の変換・インラインの SVG の生成 | FR-017〜FR-030・FR-036 | 0019 |
 | 静的ファイル | `assets/` | `style.css`（モック ac-timeline の `style.css` が元）と背景の画像。そのまま `dist/` に写す | FR-001・FR-035 | 0019 |
-| ビルドの結果の検査 | `tools/verify/` の中 | `dist/` の全体に、内部への接続先・外への読み込み・スクリプトがなく、ファイルの種類が HTML・CSS・画像だけであることと、各 HTML にタイトル・説明・OGP の欄があることを確かめる。`og:image` が指すファイルが `dist/` にあることも確かめる（TC-041）。ページの構成（6 ページだけ・全ページ同じ 6 項目のナビゲーション・`<form`・`<input` がない・Overview と Developer の値が固有で本文のリンクがそろう）も確かめる（`dist_site.py`。TC-076・TC-077） | FR-036・FR-037・NFR-004・NFR-013 | 0019 |
+| ビルドの結果の検査 | `tools/verify/` の中 | `dist/` の全体に、内部への接続先・外への読み込み・スクリプトがなく、ファイルの種類が HTML・CSS・画像だけであることと、各 HTML にタイトル・説明・OGP の欄があることを確かめる。`og:image` が指すファイルが `dist/` にあることも確かめる（TC-041）。ページの構成（6 ページだけ・全ページ同じ 6 項目のナビゲーション・`<form`・`<input` がない・Overview と Developer の値が固有で本文のリンクがそろう）も確かめる（`dist_site.py`。TC-076・TC-077）。管理・ログインの名前と HTML・CSS・画像以外のファイルがないこと（TC-092）と、操作と検索の要素・スクリプト・内部の接続先・外への読み込みがないこと（S-26 `tools/verify/dist_control.py`・TC-094）も確かめる | FR-036・FR-037・FR-048・FR-049・FR-056・FR-057・NFR-004・NFR-013 | 0019 |
 
 `[assumed]` の理由:
 
@@ -52,7 +54,7 @@ M1 で作るサイトの構成（部品・データの流れ・置き場）と�
   ② `content/` の外の点検と、続けて `content/updates.json` の追記だけの点検 S-23（どちらも `CHECK_PR_BASE` があるときだけ。2.2）→ ③ 公開前検証（偽の拒否の一覧を渡す）→
   ④ `mktemp -d` で作るレポジトリの外の一時の場所へのページの生成（`python3 -m tools.build content "$tmp/dist"`）→
   ⑤ その場所へのビルドの結果の検査（`python3 -m tools.verify --dist "$tmp/dist"`。直後にデザインの点検 `python3 -m tests.check_design --repo . --require-shots-once-placed --dist "$tmp/dist"`
-  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-063・TC-065。呼び出しは `--require-shots-once-placed` 付きで、12 枚が置かれた今は TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。本物のレポジトリの TC-039 は `tests/test_tc039_compare_rows.py` の `test_tc039_real_repo_all_twelve_shots` も `run_tests` から確かめる。背景の画像は、`assets/background.jpg` があればモックの画像とバイトが同じ（TC-063。ないときは通す）。`--require-background`（TC-064）は、本物のレポジトリを `test_tc064_real_repo_background_matches_mock` が `run_tests` から確かめる）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ `scripts/checks/` の点検（S-24 モックの点検 `scripts/checks/mock-safety.sh`。TC-074。そこのファイルを名前の順にすべて動かす。`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）→ その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）。
+  （`tests/check_design.py`。TC-001・TC-002・TC-061・TC-040・TC-063・TC-065。呼び出しは `--require-shots-once-placed` 付きで、12 枚が置かれた今は TC-039 と同じ点検（全行が `済み` で 12 枚が実在）。本物のレポジトリの TC-039 は `tests/test_tc039_compare_rows.py` の `test_tc039_real_repo_all_twelve_shots` も `run_tests` から確かめる。背景の画像は、`assets/background.jpg` があればモックの画像とバイトが同じ（TC-063。ないときは通す）。`--require-background`（TC-064）は、本物のレポジトリを `test_tc064_real_repo_background_matches_mock` が `run_tests` から確かめる）。固定の点検で、`CHECK_SELFTEST=0` でも飛ばさない）→ `scripts/checks/` の点検（6 つ: S-24 モックの点検 `mock-safety.sh`（TC-074）・`css-rules.sh`（TC-087）・`spacing-scale.sh`（TC-090）・S-25 `infra-safety.sh`（TC-099）・S-26 `no-control-or-search.sh`（TC-094）・S-27 `no-personal-docs.sh`（TC-106）。そこのファイルを名前の順にすべて動かす。`CHECK_SELFTEST=0` でも飛ばさない）→ ⑥ テスト（今あるシェルのテスト（`tests/check-deny-list.test.sh`・`tests/check-environment.test.sh`）→ `python3 -m tests.run_tests --junit test-results/unittest.xml`（`tests/run_tests.py`。TC-053）→ その直後の一覧の点検 `python3 -m tests.check_test_list --list tests/verify-tests.tsv --junit test-results/unittest.xml`（`tests/check_test_list.py`。TC-018）。
   結果は `test-results/` に）の順に動かす（FR-015・FR-037）。一時の場所は `trap`（EXIT・INT・TERM）で消し、`dist/` は作らず消さない
   （`dist/` を作るのは `scripts/build-site.sh` だけ）。`[assumed]` 理由: 生成の先をレポジトリの外にすれば、
   「レポジトリの中に書くのは `.gitignore` で除く `test-results/` の JUnit XML だけ」（`.ai/async.md` 3.3）と「`dist/` を作るのは build-site.sh だけ」を崩さずに、送るたびに生成と検査を

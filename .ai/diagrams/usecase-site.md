@@ -1,8 +1,8 @@
 # ユースケース図 — ポートフォリオサイト
 
-- FR: FR-003〜FR-033, FR-035〜FR-039, FR-041（M1。`.ai/mvp.md` の F-02〜F-13 の FR。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」。F-01（FR-001〜FR-002）は流れに入る前の合意で、図に描かない）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
-- ADR: 0019, 0009, 0014
-- 確かめた M: M1
+- FR: FR-003〜FR-041, FR-048, FR-049, FR-050（`.ai/mvp.md` の F-02〜F-13 の FR と、M2 の FR-034・FR-040・FR-048〜FR-050。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」。F-01（FR-001〜FR-002）は流れに入る前の合意で、図に描かない）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
+- ADR: 0019, 0009, 0014, 0017
+- 確かめた M: M2
 
 誰が何をするかと、公開用データ → 公開前検証 → ビルド → 公開サイトの一方向（太い矢印）と公開の境界を描く。
 もとにするのは、確かめた `.ai/mvp.md` の「中心の体験」と「最初に通す流れ」、M1 の F、モック ac-timeline の 6 画面
@@ -13,6 +13,7 @@ flowchart LR
     viewer(["閲覧者<br/>採用担当者・技術面接の担当者"])
     bonus(["BONUS"])
     master(["マスター"])
+    ucResume(["正式な職務経歴書を<br/>応募先ごとに別途出す<br/>サイトにもレポジトリにも置かない FR-050"])
 
     subgraph internal["BONUS の内部（公開しない）"]
         ucGen(["公開用データを作る<br/>FR-034・M2 で確かめる・G-008"])
@@ -31,7 +32,7 @@ flowchart LR
         build(["ビルド<br/>ページの生成とビルドの結果の検査"])
     end
 
-    subgraph site["公開サイト（静的配信。内部へつながらない F-13）"]
+    subgraph site["公開サイト（静的配信。内部へつながらない F-13。6 ページだけ・同じナビ FR-049）"]
         ucOverview(["Overview を読む F-04"])
         ucDev(["Development を読む F-05"])
         ucMetrics(["Metrics を読む F-06"])
@@ -60,7 +61,12 @@ flowchart LR
     ucOverview --> ucArch
     ucOverview --> ucDeveloper
     ucOverview --> ucUpdates
+    ucOverview -->|"Developer への導線 FR-048"| ucDeveloper
+    ucDeveloper -->|"Overview への導線 FR-048"| ucOverview
     ucShare --> ucOverview
+    ucShare -->|"Developer も単独で共有できる FR-048"| ucDeveloper
+    master --- ucResume
+    ucResume -.->|"Developer の一文で案内する FR-050"| ucDeveloper
 
     viewer --- ucShare
     viewer --- ucOverview
@@ -83,6 +89,10 @@ flowchart LR
 - M1 で確かめるのは受け取り側（FR-031〜FR-033: 契約・検査・反映・記録・`content/` の外の点検・BONUS 側の手順の文書）までで、
   架空の更新データで確かめる
 - 閲覧者の線（`---`）は使う関係で、データの流れではない
+- M2 で足したもの: 公開サイトのページは 6 つだけで、どのページも同じナビの 6 項目（FR-049）。Overview と Developer は互いに 1 回の
+  クリックで移れ、それぞれ単独で共有できる（FR-048）。正式な職務経歴書はサイトにもレポジトリにも置かず、マスターが応募先ごとに
+  別途出し、Developer の一文で案内する（FR-050）。ページの構成の詳細は `.ai/diagrams/flow-m2-site-pages.md`、BONUS の送りと承認の流れは
+  `.ai/diagrams/sequence-m2-bonus-send-approve.md`
 
 ## ユースケースと F と画面
 
@@ -101,7 +111,8 @@ flowchart LR
 | Architecture を読む | F-07 | `architecture.html` |
 | Developer を読む | F-08 | `developer.html` |
 | 更新履歴・最終更新日時を見る | F-09 | `updates.html`（と全画面の「最近の更新」） |
-| 共有のリンクから入る | F-12 | 各ページの OGP |
+| 共有のリンクから入る | F-12・FR-048（Overview と Developer は単独の URL で共有できる） | 各ページの OGP |
+| 正式な職務経歴書を応募先ごとに別途出す | F-08・FR-050（マスターの作業。サイトにもレポジトリにも置かない） | `developer.html` の一文 |
 | PC とスマートフォンで読む | F-11 | 全画面（3 段の幅。ADR 0019） |
 
 ## 図で決めた細部
