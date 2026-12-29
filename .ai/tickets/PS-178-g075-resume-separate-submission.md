@@ -1,5 +1,5 @@
 # PS-178 G-075 職務経歴書を別途出す一文と、置かない検査を足す
-状態: open
+状態: done
 M: M2
 種類: 実装
 担当: ジョブ
@@ -26,6 +26,6 @@ Developer のページに別途提出の一文と `https://` の連絡先のリ�
 
 ## 受け入れ確認
 
-- [ ] TC-081（REQ-076）のテストが通り、`sh scripts/check.sh` から動く
-- [ ] 失敗の出力にページの中身を出さない
-- [ ] `sh scripts/check.sh` が通る
+- [x] TC-081（REQ-076）のテストが通り、`sh scripts/check.sh` から動く
+- [x] 失敗の出力にページの中身を出さない
+- [x] `sh scripts/check.sh` が通る

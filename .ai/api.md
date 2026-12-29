@@ -115,9 +115,13 @@ FR の表で指すための区分（3.4）。
   - レポジトリのファイルの名前の点検の入口が `python3 -m tools.verify.personal_docs <NUL 区切りの一覧>`（S-27。
     `scripts/checks/no-personal-docs.sh` が `git ls-files -z --cached --others --exclude-standard` の結果を渡す。`tools/` は git を呼ばない）。
     職務経歴書の名前の規則 `is_resume_name`（パスの要素に `resume`・`cv`・`career`・`職務経歴` を含む、または拡張子が `.pdf`・`.doc`・`.docx`。
-    大文字小文字を区別しない）を 1 か所に持つ。`--dist` 側の検査（TC-081）はこの規則を呼ぶ決まり（PS-178 が受け持つ。まだ実装していない）。チケット・見直し・ADR・TC のテストの
+    大文字小文字を区別しない）を 1 か所に持つ。`--dist` 側の検査（TC-081）はこの規則を呼ぶ（`tools/verify/dist_personal.py`。次の項）。チケット・見直し・ADR・TC のテストの
     決まった形の名前だけ数えない（`is_excluded`）。失敗は `S-27: <パス>: 職務経歴書の名前` の 1 ファイル 1 行（中身は開かない）と
     終了の値 1、使い方の誤り・一覧が読めない・0 件は 2
+  - 職務経歴書がない・別途提出の一文がある（TC-081・FR-050。PS-178。`tools/verify/dist_personal.py`）: `<dir>` の下のフォルダ・ファイルの
+    相対パスのどれかが `personal_docs.is_resume_name` に当たれば、そのパスを断る。`developer.html` の `<main>` の中に
+    「正式な職務経歴書は応募先ごとに別途お渡しします」の一文（空白を除いて照らす）と、「連絡先」で始まる段落の中に `href` が `https://` で始まる `<a>`（連絡先のリンク。FR-041）が
+    なければ `developer.html` を断る。失敗は `<dir>/<相対パス>: $: dist` の行だけで、中身は出さない
   - 各 HTML に、空でない `<title>`・`<meta name="description">`・`og:title`・`og:description`・`og:url`・`og:image` がある。
     `og:url` と `og:image` は同じホストの `https://` の URL で、`og:image` は `og:url` のフォルダの下の `.jpg`/`.png` の名前（`..` なし）
   - 各 HTML の `og:image` が指すファイル（そのページのフォルダの下の名前）が普通のファイルである。ない・ディレクトリ・記号リンクは
