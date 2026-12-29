@@ -48,6 +48,7 @@ class Tc106ResumeNotInRepo(unittest.TestCase):
     def test_tc106_temp_repo_passes(self):
         self.write(".ai/tickets/PS-999-resume-fake.md")
         self.write(".ai/reviews/0999-resume-fake.md")
+        self.write(".ai/adr/0999-resume-fake.md")
         self.write("tests/test_tc999_resume_fake.py")
         self.assertEqual(run(self.repo), (0, ""))
 
