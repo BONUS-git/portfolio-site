@@ -557,3 +557,4 @@
 | PS-219 | なし | `.ai/tickets/PS-219-m2-readiness-review.md` | M2 の終わりに準備書を見直す |
 | PS-220 | なし | `.ai/tickets/PS-220-merge-leftovers.md` | マージのときに残った指摘を直す |
 | PS-221 | なし | `.ai/tickets/PS-221-m2-retros.md` | M2 の開発中の失敗と再発防止を retros に書く |
+| PS-222 | なし | `.ai/tickets/PS-222-m2-deploy-bound-master-tickets-oq.md` | M2 のデプロイにかかわるマスターのチケットをどの M で済ませるかを問う |
