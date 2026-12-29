@@ -243,6 +243,7 @@
 | 生成したサイトの点検 S-26 の入口 `python3 -m tools.verify.dist_control <dist>`（`.html`・`.css`・`.svg` を見て、失敗は 1 行ずつ） | なし | `tools/verify/dist_control.py` | コード（TC-094。PS-193・G-077。`.ai/api.md` 3.2・`.ai/security.md` 6.） |
 | レポジトリのファイルの名前の点検 S-27 の入口 `python3 -m tools.verify.personal_docs <一覧>`（職務経歴書の名前の規則 `is_resume_name` を 1 か所に持つ） | なし | `tools/verify/personal_docs.py` | コード（TC-106。PS-207・R-075。`.ai/api.md` 3.2・`.ai/security.md` 6.） |
 | ビルドの結果のページの構成の検査（6 ページ・ナビゲーション・Overview と Developer の値とリンク） | なし | `tools/verify/dist_site.py`・`tests/test_tc076_portfolio_only_pages.py`・`tests/test_tc077_overview_developer_share.py` | コード・テスト（PS-176。TC-076・TC-077） |
+| ビルドの結果の職務経歴書の名前と Developer の一文・https のリンクの検査 | なし | `tools/verify/dist_personal.py`・`tests/test_tc081_resume_separate.py` | コード・テスト（PS-178。TC-081） |
 | 静的サイトの技術の点検（ADR 0019・外の依存とほかのビルドの入口がない） | なし | `tests/test_tc091_static_site_tech.py` | テスト（PS-190。TC-091） |
 | 公開サイトの出力に管理・ログイン・フォーム・スクリプトがない点検 | なし | `tests/test_tc092_no_admin_output.py` | テスト（PS-190。TC-092） |
 | CSS の見た目の規則の点検のテスト | なし | `tests/test_tc087_css_rules.py` | テスト（PS-188。TC-087） |

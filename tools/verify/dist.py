@@ -22,6 +22,8 @@
   （`ol.timeline` の項目か空の文 `.empty`）、`architecture.html` に `figure.diagram` の幅広・縦の 2 つの `svg`、
   `metrics.html` の定義・取得元・注記が `<details>` の中、どのページの表も `div.scroll` の中、`style.css` に背景の画像の参照・
   `.scroll` の横スクロール・639px 未満の構成図の切り替え、`background.jpg` が普通のファイル。落ちたファイルだけを 1 行で出す
+- 職務経歴書の名前（`personal_docs.is_resume_name`）のファイル・フォルダがなく、`developer.html` の `<main>` に別途提出の一文と
+  「連絡先」で始まる段落の中の `https://` のリンク（連絡先のリンク）がある（`dist_personal.py`。TC-081）
 """
 import os
 import re
@@ -29,7 +31,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-from tools.verify import dist_site
+from tools.verify import dist_personal, dist_site
 from tools.verify.rules_c4_c6 import find_c4
 
 REQUIRED = ("index.html", "development.html", "metrics.html", "architecture.html", "developer.html", "updates.html", "style.css")
@@ -419,4 +421,5 @@ def check(dist_dir):
     failed |= dist_site.check(root)
     failed |= _consistency(root)
     failed |= _expression_bad(root)
+    failed |= dist_personal.check(root)
     return [f"{p}: $: dist" for p in sorted(failed)]
