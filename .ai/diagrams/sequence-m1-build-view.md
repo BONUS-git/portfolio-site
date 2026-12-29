@@ -58,7 +58,7 @@ sequenceDiagram
             end
         end
     end
-    Note over job,dist: dist/ を使うのは終了の値が 0 のときだけ。M1 は手元の dist/ で確かめ、配信は M2（G-022）
+    Note over job,dist: dist/ を使うのは終了の値が 0 のときだけ。M1 は手元の dist/ で確かめ、配信は M3（G-022）
     viewer->>dist: Overview を開く（index.html）
     dist-->>viewer: 概要・稼働と開発の状況・メトリクスの抜粋・各セクションへの導線・最近の更新
     viewer->>dist: 導線から各セクションへ進む
@@ -80,7 +80,7 @@ sequenceDiagram
   `DENY_LIST_FILE` で受け取り、M1 のジョブとテストは偽の一覧 `tests/fixtures/deny-list.fake.txt` を渡す（ADR 0020）
 - 同じコミットと同じ一覧からは、何度動かしても同じ `dist/` になる（現在の時刻を読まない。`.ai/async.md` 3.2）
 - 閲覧者の矢印は、M1 では手元の `dist/` のページを開くことを表す。公開のホスティングでの配信と本物の一覧での実行
-  （検証の 3）は M2（G-022）で、この図の外
+  （検証の 3）は M3（G-022）で、この図の外
 
 ## 図で決めた細部
 

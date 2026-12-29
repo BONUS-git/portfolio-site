@@ -94,7 +94,8 @@
 | 置き換えた前の端末と部品の構成の決定（ビルドの入口が `scripts/build.sh` だった版） | なし | `.ai/adr/0008-static-site-python-stdlib.md` | ADR 0008（置き換え（→ 0011）） |
 | 置き換えた前の端末と部品の構成の決定（確かめの入口 `scripts/build.sh` を置かず、CI の build の段を飛ばした版） | なし | `.ai/adr/0011-static-site-python-stdlib-build-site.md` | ADR 0011（置き換え（→ 0012）。0012 は置き換え（→ 0013）。0013 は置き換え（→ 0019）） |
 | ビルドの確かめの置き場（ubuntu の `check.sh`・macOS の `build` の段・CI で確かめないもの）と処理系の選び方 | なし | `.ai/adr/0019-static-site-python-3-14-check-build-ps152.md`（決定の「ビルドの確かめの置き場」「処理系の選び方」） | ADR 0019・`.ai/environment.md` 4. |
-| F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0009-publish-external-waits-to-m2.md`（決定・影響） | ADR 0009 公開の作業の外待ちを M2 に向ける |
+| F-10 の外待ち（BONUS 側の生成・送る用の認証情報）と公開の作業の外待ち（ホスティングの契約・本物の拒否の一覧の登録・本番の URL・`CHECK_PR_BASE` を渡す設定）が M1 の完了にかかるか | `.ai/diagrams/usecase-site.md` | `.ai/adr/0021-publish-external-waits-to-m3.md`（決定・影響） | ADR 0021 デプロイ前提の外待ちを M3 に向ける（0009 を置き換え） |
+| 置き換えた前の公開の作業の外待ちの決定（M2 に向けていた版） | なし | `.ai/adr/0009-publish-external-waits-to-m2.md` | ADR 0009 公開の作業の外待ちを M2 に向ける（置き換え（→ 0021）） |
 | Developer の連絡先をどんな形で載せるか（`contacts`・`https://` のリンクだけ・メールと電話は載せない） | なし | `.ai/adr/0017-developer-contact-https-links-ps131.md`（決定・影響） | ADR 0017 Developer の連絡先は https のリンクだけにする（ADR 0010 を置き換え） |
 | 拒否の一覧を変えたときの照合のやり直しと、落ちたときの公開の取り下げ | なし | `.ai/adr/0018-recheck-on-deny-list-change.md`（決定） | ADR 0018 拒否の一覧を変えたら手で照合し直し、落ちたら公開を下げる（G-037。OQ-027） |
 | 置き換えた前の連絡先の決定（影響の受け持ちが取り下げた PS-116 だった版） | なし | `.ai/adr/0010-developer-contact-https-links-only.md` | ADR 0010（置き換え（→ 0017）） |
@@ -126,11 +127,11 @@
 
 | 知りたいこと | 図 | 文書の節 | 何の文書か |
 |---|---|---|---|
-| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0009・0014・確かめた M: M1） |
-| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0014・0020・0009・確かめた M: M1） |
+| 誰が何をするか・公開用データの一方向の流れと公開の境界・ユースケースと F と画面 | `.ai/diagrams/usecase-site.md` | `.ai/diagrams/usecase-site.md`（読み方・ユースケースと F と画面） | ユースケース図（FR-003〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0021・0014・確かめた M: M1） |
+| 部品と置き場・更新の経路・公開前検証を動かす 3 か所・拒否の一覧の受け渡し | `.ai/diagrams/component-site.md` | `.ai/diagrams/component-site.md`（読み方・部品と F と ADR） | コンポーネント図（FR-001〜FR-033, FR-035〜FR-039, FR-041・ADR 0019・0014・0020・0021・確かめた M: M1） |
 | M1 の主な流れ（版の点検 → 公開前検証 → ページの生成 → ビルドの結果の検査 → 閲覧）と失敗の分かれ | `.ai/diagrams/sequence-m1-build-view.md` | `.ai/diagrams/sequence-m1-build-view.md`（読み方・図で決めた細部） | シーケンス図（ビルドと閲覧。ADR 0019・0020・確かめた M: M1） |
-| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0009・0020・0019・確かめた M: M1） |
-| M2 の BONUS の送りとマスターの承認（収集・生成 → 検証の 1 → 置き場 → 承認 → 公開レポジトリ → 検証の 2 → 主の枝 → 検証の 3 → 配信） | `.ai/diagrams/sequence-m2-bonus-send-approve.md` | `.ai/diagrams/sequence-m2-bonus-send-approve.md`（読み方・図で決めた細部） | シーケンス図（送りと承認。FR-034・FR-040・FR-016・FR-030・ADR 0014・0009・0020・確かめた M: M2） |
+| 更新の受け取り（作業の枝 → 公開用データの置き場の外の点検 → 公開前検証 → マスターの差分の確認）と失敗の分かれ | `.ai/diagrams/sequence-m1-update-receive.md` | `.ai/diagrams/sequence-m1-update-receive.md`（読み方・図で決めた細部） | シーケンス図（更新の受け取り。FR-015・FR-016・FR-029・FR-030〜FR-033・FR-037・ADR 0014・0021・0020・0019・確かめた M: M1） |
+| M2 の BONUS の送りとマスターの承認（収集・生成 → 検証の 1 → 置き場 → 承認 → 公開レポジトリ → 検証の 2 → 主の枝 → 検証の 3 → 配信） | `.ai/diagrams/sequence-m2-bonus-send-approve.md` | `.ai/diagrams/sequence-m2-bonus-send-approve.md`（読み方・図で決めた細部） | シーケンス図（送りと承認。FR-034・FR-040・FR-016・FR-030・ADR 0014・0021・0020・確かめた M: M2） |
 | M2 のページの構成と共有（6 ページ・同じナビ・Overview と Developer の導線・職務経歴書を置かない） | `.ai/diagrams/flow-m2-site-pages.md` | `.ai/diagrams/flow-m2-site-pages.md`（読み方・図で決めた細部） | フロー図（ページの構成。FR-048・FR-049・FR-050・FR-036・ADR 0019・0017・確かめた M: M2） |
 | M2 の Metrics の指標と値の出どころ（指標の ID → 5 つの欄と測定区分 → C7 → カード） | `.ai/diagrams/flow-m2-metrics-indicators.md` | `.ai/diagrams/flow-m2-metrics-indicators.md`（読み方・図で決めた細部） | フロー図（Metrics の指標。FR-042〜FR-047・ADR 0019・0014・確かめた M: M2） |
 | M2 の Development の履歴の種類と整合（4 つの種類と札・`resolution`・`project` の参照・`progress`・`next`・更新の記録） | `.ai/diagrams/flow-m2-development-history.md` | `.ai/diagrams/flow-m2-development-history.md`（読み方・図で決めた細部） | フロー図（Development の履歴。FR-058・FR-020・FR-021・ADR 0019・0014・確かめた M: M2） |
@@ -539,7 +540,7 @@
 | PS-201 | なし | `.ai/tickets/PS-201-g107-allocation-adr0019-refs.md` | G-107 allocation の要件の仕様の ADR 0013 の参照を ADR 0019 にする |
 | PS-202 | なし | `.ai/tickets/PS-202-g108-allocation-req101-adr0020-ref.md` | G-108 allocation の REQ-101 の ADR 0001 の参照を ADR 0020 にする |
 | PS-203 | なし | `.ai/tickets/PS-203-g106-adr0001-refs-to-adr0020.md` | G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする |
-| PS-204 | PS-205, G-008, PS-210 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
+| PS-204 | PS-205, PS-210 | `.ai/tickets/PS-204-g075-real-content-for-review.md` | G-075 デザインレビューのために本物の中身を content/ に置く |
 | PS-205 | なし | `.ai/tickets/PS-205-g075-tests-independent-of-sample-content.md` | G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする |
 | PS-206 | なし | `.ai/tickets/PS-206-m2-security-review.md` | M2 のセキュリティの見直し |
 | PS-207 | なし | `.ai/tickets/PS-207-r075-resume-not-in-repo-check.md` | R-075 職務経歴書のファイルをレポジトリに置かない点検を足す |
@@ -550,7 +551,7 @@
 | PS-212 | PS-213, PS-214 | `.ai/tickets/PS-212-g009-hosting-contract-and-post-deploy-check.md` | G-009 ホスティングを契約し、デプロイのあとの接続を確かめる |
 | PS-213 | PS-214 | `.ai/tickets/PS-213-g013-real-deny-list-and-secret.md` | G-013 本物の拒否の一覧を用意し、秘密の値に登録する |
 | PS-214 | なし | `.ai/tickets/PS-214-g022-private-place-and-branch-protection.md` | G-022 非公開の受け取りの置き場と主の枝の保護を用意する |
-| PS-215 | PS-212 | `.ai/tickets/PS-215-g026-decide-custom-domain.md` | G-026 独自ドメインに切り替えるかを決める |
+| PS-215 | なし | `.ai/tickets/PS-215-g026-decide-custom-domain.md` | G-026 独自ドメインに切り替えるかを決める |
 | PS-216 | なし | `.ai/tickets/PS-216-g093-choose-iac-tool.md` | G-093 宣言型の構成管理の道具と版を選ぶ |
 | PS-217 | PS-211 | `.ai/tickets/PS-217-g100-confirm-development-cost-values.md` | G-100 開発コストの月ごとの金額を承認のときに確かめる |
 | PS-218 | なし | `.ai/tickets/PS-218-g036-bonus-update-idempotency-doc.md` | G-036 BONUS の送りの冪等性とやり直しを docs/bonus-update.md に決めて書く |
@@ -559,3 +560,5 @@
 | PS-221 | なし | `.ai/tickets/PS-221-m2-retros.md` | M2 の開発中の失敗と再発防止を retros に書く |
 | PS-222 | なし | `.ai/tickets/PS-222-m2-deploy-bound-master-tickets-oq.md` | M2 のデプロイにかかわるマスターのチケットをどの M で済ませるかを問う |
 | PS-223 | なし | `.ai/tickets/PS-223-ps153-merge-leftovers.md` | PS-153 のマージのときに残った指摘を直す |
+| PS-224 | PS-215, PS-212 | `.ai/tickets/PS-224-g026-switch-custom-domain.md` | G-026 独自ドメインに切り替える |
+| PS-225 | なし | `.ai/tickets/PS-225-g114-mvp-m3-wording.md` | G-114 mvp.md の「M2 で確かめる」を M3 にする |
