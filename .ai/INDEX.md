@@ -554,3 +554,4 @@
 | PS-217 | PS-211 | `.ai/tickets/PS-217-g100-confirm-development-cost-values.md` | G-100 開発コストの月ごとの金額を承認のときに確かめる |
 | PS-218 | なし | `.ai/tickets/PS-218-g036-bonus-update-idempotency-doc.md` | G-036 BONUS の送りの冪等性とやり直しを docs/bonus-update.md に決めて書く |
 | PS-219 | なし | `.ai/tickets/PS-219-m2-readiness-review.md` | M2 の終わりに準備書を見直す |
+| PS-220 | なし | `.ai/tickets/PS-220-merge-leftovers.md` | マージのときに残った指摘を直す |
