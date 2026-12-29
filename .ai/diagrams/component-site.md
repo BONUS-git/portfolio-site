@@ -1,7 +1,7 @@
 # コンポーネント図 — ポートフォリオサイト
 
-- FR: FR-001〜FR-041, FR-048〜FR-050, FR-053, FR-055〜FR-057（`.ai/mvp.md` の F-01〜F-13 の FR と、M2 の FR-034・FR-040・FR-048〜FR-050・FR-053・FR-055〜FR-057。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は M2 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」）
-- ADR: 0019, 0014, 0020, 0009
+- FR: FR-001〜FR-041, FR-048〜FR-050, FR-053, FR-055〜FR-057（`.ai/mvp.md` の F-01〜F-13 の FR と、M2 の FR-034・FR-040・FR-048〜FR-050・FR-053・FR-055〜FR-057。F と FR-NNN の対応は `.ai/requirements.md`「3. F と FR の対応」）。M2 の FR-034・FR-040 は、実際の送りを確かめる M3 の印を付けて描く（`.ai/roadmap.md`「1. M の一覧」・OQ-028）
+- ADR: 0019, 0014, 0020, 0021
 - 確かめた M: M2
 
 ADR 0019 の 6 つの部品と置き場、ADR 0014 の更新の経路（BONUS → 非公開の受け取りの置き場 → マスターの承認 → 公開レポジトリの
@@ -11,7 +11,7 @@ ADR 0019 の 6 つの部品と置き場、ADR 0014 の更新の経路（BONUS �
 ```mermaid
 flowchart LR
     subgraph internal["BONUS の内部（公開しない）"]
-        bGen["公開用データの生成<br/>FR-034・M2 で確かめる・G-008"]
+        bGen["公開用データの生成<br/>FR-034・M3 で確かめる・G-008"]
         bVerify["公開前検証 検証の 1<br/>tools/verify/ と同じ検査"]
         bList[("本物の拒否の一覧<br/>BONUS の手元")]
     end
@@ -54,12 +54,12 @@ flowchart LR
 
     bGen --> bVerify
     bList -.->|"DENY_LIST_FILE"| bVerify
-    bVerify ==>|"通ったときだけ送る。公開の境界を一方向に越える。FR-040・M2"| iWork
+    bVerify ==>|"通ったときだけ送る。公開の境界を一方向に越える。FR-040・M3"| iWork
     iWork ==> iReq
-    master -.->|"置き場で確かめて承認 FR-016・FR-040・M2"| iReq
-    iReq ==>|"承認したものを移す（マスター）FR-040・M2"| work
+    master -.->|"置き場で確かめて承認 FR-016・FR-040・M3"| iReq
+    iReq ==>|"承認したものを移す（マスター）FR-040・M3"| work
     work ==> req
-    master -.->|"承認 FR-040・M2・G-022"| req
+    master -.->|"承認 FR-040・M3・G-022"| req
     req ==>|"取り込み"| mainBr
     mainBr ==> content
 
@@ -80,7 +80,7 @@ flowchart LR
     run2 -.->|"通ったあと macOS で"| macBuild
     fake -.->|"DENY_LIST_FILE"| macBuild
     macBuild -.->|"一時の木で検証・生成・検査を動かす。dist/ は作らない"| verify
-    mainBr -.->|"取り込みのあとに動く M2"| run3
+    mainBr -.->|"取り込みのあとに動く M3"| run3
     secret -.->|"一時のファイルを DENY_LIST_FILE で渡す"| run3
     run3 -.->|"検証・生成・検査を順に動かす"| verify
 ```
@@ -98,9 +98,9 @@ flowchart LR
   公開のための実行で本物の一覧が渡らないか読めなければ、検査を通さず失敗にし、`dist/` を公開に使わない
 - 送る用の認証情報が届くのは非公開の受け取りの置き場の作業の枝への送りと取り込みの依頼の作成まで。公開レポジトリ・
   自動の実行の定義・`scripts/`・`tools/` は変えられない（ADR 0014）
-- BONUS の送り（FR-040）と、マスターの承認（置き場での取り込み・公開レポジトリへの移し・主の枝への取り込み。FR-040。主の枝の保護）は M2 で確かめる（`.ai/gaps.md`
+- BONUS の送り（FR-040）と、マスターの承認（置き場での取り込み・公開レポジトリへの移し・主の枝への取り込み。FR-040。主の枝の保護）は M3 で確かめる（`.ai/gaps.md`
   G-008・G-022）。M1 で確かめるのは受け取り側（FR-031〜FR-033）まで
-- 検証の 3 の実行の設定・保護した実行の場・主の枝の保護・配信・非公開の受け取りの置き場の用意は M2 の作業（ADR 0009・0014、`.ai/gaps.md` G-022）。
+- 非公開の受け取りの置き場の用意・保護した実行の場・主の枝の保護は M2 の作業、検証の 3 の実行の設定と配信は M3 の作業（ADR 0021・0014、`.ai/gaps.md` G-022）。
   M1 でジョブが作るのは部品と `scripts/check.sh`（検証の 2）まで
 - 置き場の名前（`content/`・`schema/`・`tools/`・`templates/`・`assets/`・`scripts/build-site.sh`・`scripts/build.sh`）は ADR 0019 の `[assumed]` で、
   レポジトリにある。`scripts/build.sh` は確かめの入口で、CI の macOS の build の段が動かす（ADR 0019）
@@ -117,8 +117,8 @@ flowchart LR
 | ビルドの結果の検査 | `tools/verify/` の中（ページの構成 `dist_site.py`・操作と検索の要素 `dist_control.py`） | F-13（FR-049・FR-056・FR-057） | 0019 |
 | `scripts/checks/` の点検 | `scripts/checks/`（`mock-safety.sh`・`css-rules.sh`・`spacing-scale.sh`・`infra-safety.sh`・`no-control-or-search.sh`・`no-personal-docs.sh`。`tools/verify/personal_docs.py`） | F-01・F-11・F-13・F-08（FR-050・FR-053・FR-057） | 0019 |
 | ビルドの確かめ（macOS の build の段） | `scripts/build.sh` | F-13 | 0019 |
-| 非公開の受け取りの置き場（作業の枝・取り込みの依頼） | 非公開のレポジトリ（レポジトリの外） | F-10（送りと承認は FR-040・M2・G-008・G-022） | 0014・0009 |
-| 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ（公開） | F-10（受け取りの点検は FR-032・M1。移しと取り込みの承認は FR-040・M2・G-008・G-022） | 0014・0009 |
+| 非公開の受け取りの置き場（作業の枝・取り込みの依頼） | 非公開のレポジトリ（レポジトリの外） | F-10（送りと承認は FR-040・M3・G-008・G-022） | 0014・0021 |
+| 作業の枝・取り込みの依頼・主の枝 | 版管理のレポジトリ（公開） | F-10（受け取りの点検は FR-032・M1。移しと取り込みの承認は FR-040・M3・G-008・G-022） | 0014・0021 |
 | 検証の 2・検証の 3 | 自動の実行の環境 | F-03・F-10・F-13 | 0014 |
 | 配信 | 静的ホスティング（役割の名前） | F-13 | 0019・0014 |
 
