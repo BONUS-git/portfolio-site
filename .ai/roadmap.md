@@ -16,7 +16,7 @@ M の行の FR-NNN は `.ai/requirements.md` の番号で、どの FR もどれ�
 BONUS 側の収集と生成（FR-034）と送りと主の枝への取り込みの承認（FR-040）を受け持つ（ADR 0009・`.ai/gaps.md` G-008）。M2 で片づける `.ai/gaps.md` の
 行は「3. M2」の範囲にある。
 
-今の M は M1。M2 は M1 を閉じたあとに今の M にする。
+今の M は M2（M1 は閉じた）。
 
 ## 2. M1 の段
 
@@ -217,12 +217,12 @@ ADR 0009 の影響の節の M2 の受け入れ条件に沿う。
   - 契約で決まった本番の URL を `templates/site.json` に置く（G-029）
 - 向かう M が M2 の `.ai/gaps.md` の行に、残りがない（`[外待ち]` の行は確かめた事実か、次の M に向けた理由を書く）
 
-M2 の段の分け方と、M2 の中の設計の細部（G-042・G-054 など）は、M2 を今の M にするときに決める（今の M の外の設計の細部は
-その M を今の M にするまで ADR にしない）。
+M2 の段の分け方と、M2 の中の設計の細部（G-042・G-054 など）は、M2 の設計の中で決める（決めるまでは `.ai/gaps.md` の暫定に置き、
+ADR にしない）。
 
 ## 4. チケットと TC
 
-今の M（M1）のチケットと、受け持つ段・TC。TC は `.ai/tests/test-plan.md` にあり、M1 の FR のそれぞれに 1 つ以上ある。
+M1 と今の M（M2）のチケットと、受け持つ段・TC。TC は `.ai/tests/test-plan.md` にあり、M1 の FR のそれぞれと、M2 で受けた FR の TC に 1 つ以上ある。
 TC の行を置く変更で、受け持つチケットを切り、この表のそのチケットの行に TC の番号を書く。
 各行のチケットは、その行の「前に要るもの」がすべて done になってから取る。
 
@@ -367,7 +367,7 @@ TC の行を置く変更で、受け持つチケットを切り、この表の�
 | PS-172 G-091 infra の置き場と秘密の値の点検を作る | M2（`infra/`・`scripts/checks/infra-safety.sh`・`tests/`・ADR 0015。宣言のファイルは G-093） | なし | TC-099 |
 | PS-196 G-101 Development の履歴の種類と整合を実装する | M2（`schema/development.schema.json`・`templates/`・`tools/`・`tests/`・`docs/bonus-update.md`・FR-058・REQ-079〜085・REQ-087・REQ-187） | なし | TC-100〜TC-104 |
 | PS-173 G-092 モックの updates.html の点検を足す | M2（`tests/check_design.py`・`tests/`・FR-001。REQ-128 は G-094） | なし | TC-105 |
-| PS-204 G-075 デザインレビューのために本物の中身を content/ に置く | M2（`content/developer.json`・`content/development.json`。マスターの作業。G-001・G-008・REQ-038） | PS-205 | なし |
+| PS-204 G-075 デザインレビューのために本物の中身を content/ に置く | M2（`content/developer.json`・`content/development.json`。マスターの作業。G-001・G-008・REQ-038） | PS-205, G-008, PS-210 | なし |
 | PS-205 G-075 架空のサンプルの中身を前提にするテストを、本物の中身でも通る確かめにする | M2（`tests/test_tc031_developer_page.py`・`tests/test_tc006_fictitious.py`・`tests/test_tc068_developer_contacts.py`・`tests/test_tc024_development.py`・`tests/support.py`・`tests/fixtures/sample-content/`・`CONTENT` を読むそのほかのテスト。G-075・G-001・G-008） | なし | TC-006・TC-031・TC-068・TC-024 |
 | PS-200 G-106 ADR 0009・0014・0015 と check.sh のコメントの古い参照を直す | M2（ADR 0009・ADR 0014・ADR 0015・`scripts/check.sh` のコメント・`.ai/gaps.md` G-106） | なし | なし |
 | PS-203 G-106 採用の ADR と mvp.md F-03 の ADR 0001 の参照を ADR 0020 にする | M2（ADR 0009・ADR 0014・ADR 0016・ADR 0018・ADR 0019・ADR 0020・`.ai/mvp.md` F-03・`.ai/gaps.md` G-106） | なし | なし |
@@ -383,7 +383,7 @@ M1-2〜M1-7 の実装のチケット（PS-068〜PS-083）は、上の表の「�
 M と M1 の段（段階）どうしの依存と、各段階の受け入れ条件の節。依存の正本はこの表で、値は「2. M1 の段」の表・各段の
 「依存」の行・「3. M2」と同じにする。「前に要るもの」には、その依存の値（ほかの段階の受け入れ条件・ADR・`.ai/gaps.md` の行）
 だけを書き、受け入れ条件の中で参照する ADR と、その段階の範囲の中で作るか決める `.ai/gaps.md` の行（M2 の「範囲」の
-G-NNN など）は書かない。M2 の段は、M2 を今の M にするときに段を分けてこの表に行を足す。
+G-NNN など）は書かない。M2 の段は、M2 の段を分けたときにこの表に行を足す。
 
 | 段階 | 前に要る段階 | 前に要るもの | 受け入れ条件の節 |
 |---|---|---|---|
