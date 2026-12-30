@@ -563,3 +563,4 @@
 | PS-223 | なし | `.ai/tickets/PS-223-ps153-merge-leftovers.md` | PS-153 のマージのときに残った指摘を直す |
 | PS-224 | PS-215, PS-212 | `.ai/tickets/PS-224-g026-switch-custom-domain.md` | G-026 独自ドメインに切り替える |
 | PS-225 | なし | `.ai/tickets/PS-225-g114-mvp-m3-wording.md` | G-114 mvp.md の「M2 で確かめる」を M3 にする |
+| PS-226 | なし | `.ai/tickets/PS-226-merge-leftovers.md` | マージのときに残った指摘を直す |
